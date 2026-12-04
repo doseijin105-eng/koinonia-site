@@ -3,7 +3,7 @@
 - 公開URL(予定):https://koinonia-nagoya.netlify.app/goliath/
 - 聖書箇所:サムエル記第一 17章(新改訳2017)
 - 対象:小中学生。画面の漢字はふりがな付き(`{漢字|よみ}` → `R()`)、ゲーム中の文字はひらがな
-- 作り:`index.html`(HTML5 canvas)+ `assets/`(Gemini で作ったキャラクターと背景の webp)。絵が読みこめないときは、コードで描いた絵に自動で切りかわる。効果音とBGMはその場で作っている(音声ファイルなし)
+- 作り:`index.html`(HTML5 canvas)+ `assets/`(Gemini で作ったキャラクターと背景の webp)。絵が読みこめないときは、コードで描いた絵に自動で切りかわる。BGM は Gemini で作った mp3(`assets/music/`)。鳴らせないときと効果音は、その場で作る音(Web Audio)
 - もとは ChatGPT で作った「ELAH ダビデとゴリヤテ」(https://elah-david-and-goliath.doseijin105.chatgpt.site)。それを小中学生向けに作り直したもの
 
 ## 企画
@@ -35,8 +35,9 @@
 
 ## 素材
 - `assets/`:`david_idle / aim / throw / jump / hurt`、`gol_stand / throw / stomp / sword / fall`、`lion_walk / crouch / run / dizzy`、`bear_walk / roar / swipe / dizzy`、`sheep / sheep_run`、`bearer / bearer_up / bearer_run`、`bg_field / bg_elah`(すべて .webp、Gemini で作成、2026年12月)
+- `assets/music/`:`bgm_field.mp3`(牧場・ステージ選び。原題 Hills of the Morning)、`bgm_boss.mp3`(ゴリヤテ戦。The Shepherd's Aim、2分に切ってフェードアウト)、`bgm_ending.mp3`(エンディング。Light Over the Valley、75秒)。Gemini で作成、96kbps。Gemini のチャット名「ダビデの牧場BGM制作」
 - 絵は表示の2倍の大きさ。大きさと足もとの位置は `index.html` の `AM`(幅・高さ・足の中心)、ゴリヤテのひたいの位置は `GF` に書いてある。絵を差しかえたら両方を直す
-- 元ファイル:新井さんのPC「ダウンロード › ゲーム素材_ダビデとゴリヤテ」(7枚のシート)。Gemini のチャット名「ダビデのポーズ集生成」
+- 元ファイル:新井さんのPC「ダウンロード › ゲーム素材_ダビデとゴリヤテ」(絵のシート7枚、曲の mp3 3つ)。Gemini のチャット名「ダビデのポーズ集生成」
 
 ## これからやりたいこと(メモ)
 - つぼ・丸太・岩・投げ槍・川の石も Gemini の絵にする(今はコードの絵)
