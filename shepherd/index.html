@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>羊飼いの旅｜ダビデとひつじの冒険</title>
+<meta name="description" content="羊飼いの少年ダビデになって、5頭のひつじを守り、緑の牧場へ導く横スクロールの冒険ゲーム。サムエル記第一16〜17章と詩篇23篇から着想。">
+<link rel="icon" href="assets/moko_face.webp">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173d40;--teal:#176d66;--cream:#fffaf0;--gold:#e0a63c}
+body{margin:0;background:#0f2e34;color:#edf8ee;font-family:"Hiragino Maru Gothic ProN","Rounded Mplus 1c","BIZ UDPGothic",system-ui,sans-serif;min-height:100dvh}
+rt{font-size:.5em;font-weight:500;opacity:.9}
+body.noruby rt{display:none}
+header{max-width:1250px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:44px;height:44px;border-radius:50%;background:#fff3;object-fit:cover}
+h1{font-size:22px;letter-spacing:2px;margin:0;font-weight:800}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#a2cbbc}
+.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;border:0;border-radius:14px;background:#d8ece2;color:#194b46;cursor:pointer;padding:10px 15px;font-weight:800;min-height:44px;touch-action:none;user-select:none;-webkit-user-select:none;transition:filter .15s,transform .1s}
+button:hover{filter:brightness(.96)}button:focus-visible{outline:4px solid #ffcf63;outline-offset:3px}
+.toggle{padding:7px 12px;font-size:14px}
+main{max-width:1250px;margin:auto;padding:0 16px 16px}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:15px;flex-wrap:wrap}
+.pill{background:#20454b;border:1px solid #3b6265;padding:7px 13px;border-radius:30px;display:inline-flex;align-items:center;gap:8px}
+.pill img{width:22px;height:22px;object-fit:contain}
+.game{position:relative;border:1px solid #5d8888;border-radius:20px;overflow:hidden;box-shadow:0 18px 65px #0005;margin:auto;width:min(100%,calc((100dvh - 290px)*16/9))}
+canvas{display:block;width:100%;aspect-ratio:16/9;background:#bde4e3}
+.controls{display:flex;justify-content:space-between;gap:8px;margin:10px auto 0;max-width:1100px}
+.group{display:flex;gap:7px}
+.controls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;padding:6px 14px}
+.controls button img{width:30px;height:30px;object-fit:contain;pointer-events:none}
+.controls small{font-size:11px;font-weight:600;opacity:.75}
+.dir{min-width:70px;font-size:26px!important;background:#dfe6d6}
+.jump{background:#f0c36d;color:#3b2c12}.call{background:#39785f;color:#fff}.care{background:#bcdcef}.wait{background:#e3d49a}
+.touching{filter:brightness(.85);transform:translateY(2px)}
+.notice{font-size:16px;min-height:48px;padding:10px 16px;margin-top:10px;border:1px solid #3b6265;border-radius:13px;background:#20454b;line-height:1.9}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.flock{display:flex;gap:6px;flex-wrap:wrap}
+.sheep{font-size:14px;padding:5px 11px 5px 6px;border-radius:20px;background:#e2e9d7;color:#244940;display:flex;align-items:center;gap:6px;font-weight:700}
+.sheep i{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid #fff}
+.sheep.warn{background:#f4d9b3}.sheep.done{background:#c9ecd4}
+.caption{font-size:13px;color:#b4ccca;line-height:1.9;margin-top:8px}
+.overlay{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:linear-gradient(90deg,#0e363ccc,#0e363c33 60%,transparent),url('assets/title.webp') center/cover}
+.overlay.plain{background:#0e363cdd}
+.overlay[hidden]{display:none}
+.card{color:var(--ink);background:#fffffff2;border-radius:27px;padding:30px;max-width:540px;width:100%;box-shadow:0 24px 90px #0b313e66;max-height:94dvh;overflow:auto}
+@media(min-width:950px){.overlay:not(.plain) .card{margin-right:38vw}}
+.card .eyebrow{color:#547b71}
+.card h2{font-size:34px;line-height:1.6;margin:6px 0}
+.card p{font-size:16px;line-height:2}
+.card button{width:100%;margin-top:9px;background:var(--teal);color:#fff}
+.card .secondary{background:#e3eee6;color:#49604e}
+.title-sheep{width:96px;height:96px;object-fit:contain;float:right;margin-left:8px}
+.steps{display:flex;gap:8px;margin:14px 0}.steps span{flex:1;background:#e6f0e7;border-radius:12px;padding:9px;text-align:center;font-size:14px;font-weight:700}
+.steps[hidden]{display:none}
+.stars{font-size:38px;letter-spacing:6px;color:#e0a63c;text-align:center;margin:4px 0}
+.stars .off{color:#d6d6cc}
+.verse{background:#f3efe2;border-radius:16px;padding:14px 18px;margin:12px 0;font-size:17px;line-height:2.2}
+.verse cite{display:block;text-align:right;font-style:normal;font-size:13px;color:#6d7c70}
+.copy{font-size:11px;color:#7a8579}
+.result-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-weight:800;font-size:16px}
+.result-row span{display:flex;align-items:center;gap:5px}.result-row img{width:26px;height:26px}
+.map-screen{position:fixed;inset:0;z-index:15;background:#143c40;display:flex;flex-direction:column;padding:16px;gap:12px}
+.map-screen[hidden]{display:none}
+.map-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.map-top h2{margin:0;font-size:24px}
+.map-art{position:relative;flex:1;min-height:250px;border-radius:24px;background:url('assets/world_map.webp') center/cover;overflow:hidden}
+.map-node{position:absolute;transform:translate(-50%,-50%);background:#fff9e7;border:3px solid #fff;box-shadow:0 6px 20px #173b4c77;min-width:150px;padding:10px 14px;line-height:1.5;color:#173d40}
+.map-node small{display:block;font-size:13px;font-weight:600}
+.map-node .st{color:#e0a63c;font-size:18px;letter-spacing:2px}
+.map-node.locked{filter:grayscale(.8) brightness(.85)}
+.map-note{margin:0;color:#e0ece5;font-size:15px}
+@media(max-width:700px){
+ header{padding:8px 10px}h1{font-size:18px}.eyebrow{display:none}.brand img{width:34px;height:34px}
+ main{padding:0 8px 12px}.hud{font-size:13px}.pill{padding:5px 9px}
+ .controls{flex-wrap:wrap;gap:5px}.controls .group{gap:5px}.controls button{padding:5px 8px;font-size:13px;min-width:60px}
+ .controls button img{width:24px;height:24px}.controls small{display:none}
+ .card{padding:22px}.card h2{font-size:26px}.steps{display:none}.map-node{min-width:104px;font-size:13px;padding:6px 8px}
+ .notice{font-size:14px}.caption{font-size:12px}h1 span{display:none}
+}
+@media(max-height:600px) and (orientation:landscape){
+ header,.hud{padding-top:2px;padding-bottom:2px}.eyebrow,.caption,.bottom,.notice{display:none}
+ .game{width:calc((100dvh - 120px)*16/9)}.controls{margin-top:4px}.controls small{display:none}.controls button img{width:22px;height:22px}
+}
+.story .who{display:flex;align-items:center;gap:12px;margin:6px 0 2px}
+.story .who img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#e6f0e7;border:3px solid #fff;box-shadow:0 2px 8px #0002}
+.story .who b{font-size:18px}
+.story .line{font-size:18px;line-height:2.1;min-height:96px}
+.story .ref{font-size:12px;color:#6d7c70}
+.scene{width:100%;border-radius:14px;display:block;margin:4px 0 8px;aspect-ratio:960/528;object-fit:cover;box-shadow:0 4px 14px #0002}
+.titles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.titles div{background:#e6f0e7;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5}.titles div.off{opacity:.45}.titles b{display:block;font-size:15px}
+.newt{background:#fff3c8;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:800}
+.chapter{font-size:14px;letter-spacing:3px;color:#547b71;font-weight:800}
+.note{font-size:12px;color:#7a8579;line-height:1.7}
+.sling{background:#c9c2b2;color:#3a3226}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="assets/moko_face.webp" alt=""><div><div class="eyebrow">THE SHEPHERD'S JOURNEY</div><h1 id="h1"></h1></div></div>
+ <div class="tools"><button class="toggle" id="sound">♪ おと OFF</button><button class="toggle" id="diff">やさしい</button><button class="toggle" id="ruby">ふりがな ON</button><button class="toggle" id="map">ぼうけんマップ</button><button class="toggle" id="help">あそびかた</button></div>
+</header>
+<main>
+ <div class="hud"><span class="pill" id="stage"></span><span class="pill" id="stats"></span><button class="toggle" id="pause">Ⅱ とめる</button></div>
+ <div class="game"><canvas id="game" width="1920" height="1080" tabindex="0" aria-label="羊飼いの横スクロールアクション。矢印キーで移動、スペースでジャンプ、Cで羊を呼ぶ、Eでお世話、Vで待機。"></canvas></div>
+ <div class="controls">
+  <div class="group"><button class="dir" data-hold="left" aria-label="左へ">◀</button><button class="dir" data-hold="right" aria-label="右へ">▶</button></div>
+  <div class="group">
+   <button class="wait" id="wait"><img src="assets/flag.webp" alt=""><span id="waitLabel">まって</span><small>V キー</small></button>
+   <button class="care" id="care"><img src="assets/ic_care.webp" alt="">おせわ<small>E キー</small></button>
+   <button class="call" id="call"><img src="assets/ic_whistle.webp" alt="">よぶ<small>C キー</small></button>
+   <button class="sling" id="sling"><img src="assets/stone.webp" alt="">いし<small>X キー</small></button>
+   <button class="jump" id="jump"><img src="assets/ic_boot.webp" alt="">ジャンプ<small>スペース</small></button>
+  </div>
+ </div>
+ <div class="notice" id="notice" role="status" aria-live="polite"></div>
+ <div class="bottom"><div id="flock" class="flock"></div><button class="toggle" id="retry">↻ やりなおす</button></div>
+ <div class="caption" id="caption"></div>
+</main>
+<div class="overlay" id="overlay"><div class="card">
+ <div class="eyebrow" id="eyebrow">RUN · JUMP · CARE</div><img class="title-sheep" id="cardImg" src="assets/moko_face.webp" alt="ひつじのモコ">
+ <h2 id="title"></h2><div id="desc"></div>
+ <div class="steps" id="steps"><span>① いどう・ジャンプ</span><span>② よぶ・おせわ</span><span>③ ひつじを まもる</span></div>
+ <button id="start">ぼうけんを はじめる</button><button id="fresh" class="secondary">はじめから あそぶ</button>
+</div></div>
+<div class="map-screen" id="mapScreen" hidden><div class="map-top"><h2>たびの つづきを えらぼう</h2><button id="mapClose">もどる</button></div><div class="map-art" id="mapNodes"></div><p class="map-note" id="mapNote"></p></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),c=$('game'),g=c.getContext('2d');
+const SC=2;g.scale(SC,SC);g.imageSmoothingQuality='high';
+/* ふりがな: {漢字|よみ} → <ruby> */
+const R=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+const COPY='聖書 新改訳2017©2017新日本聖書刊行会';
+$('h1').innerHTML=R('{羊飼|ひつじか}いの{旅|たび} <span style="font-size:12px;color:#a2cbbc">ダビデとひつじの{冒険|ぼうけん}</span>');
+$('caption').innerHTML=R('PC：← → / A D で{移動|いどう}・スペース / ↑ でジャンプ（{空中|くうちゅう}でもう{一回|いっかい}）・X で{石|いし}を{投|な}げる・C で{呼|よ}ぶ・E でお{世話|せわ}／レバー・V で{待|ま}ってもらう・P で{一時停止|いちじていし}。スマホは{下|した}のボタン（{横向|よこむ}きがおすすめ）。<br>{聖書|せいしょ}の{羊飼|ひつじか}いの{少年|しょうねん}ダビデ（サムエル{記|き}{第一|だいいち}16〜17{章|しょう}）と{詩篇|しへん}23{篇|ぺん}をもとにした、ゲームのためのお{話|はなし}です。{会話|かいわ}や{羊|ひつじ}の{名前|なまえ}はゲームのための{創作|そうさく}です。');
+const tell=t=>{$('notice').innerHTML=R(t)};
+
+/* ---------- 素材 ---------- */
+const IMG={};
+const imgList=['sh_idle','sh_run1','sh_run2','sh_jump','sh_fall','sh_hurt','sh_call','sh_care','bg_meadow','bg_forest','bg_windmill','bg_moon','fg_grass','plat_grass','plat_wood','bridge','trough','gate','lantern','flag','bell','lever_base','lever_arm','ic_heart','ic_water','ic_moon','ic_care','ic_whistle','lion_walk','lion_run','bear_walk','bear_run','stone','sh_sling1','sh_sling2','sh_harp','sh_cheer','sh_carry','sh_pull'];
+const COLORS=[{k:'teal',hex:'#3aa597'},{k:'yellow',hex:'#e8c23a'},{k:'purple',hex:'#7b5ccc'},{k:'red',hex:'#e2633f'},{k:'pink',hex:'#d356a4'}];
+COLORS.forEach(cl=>['idle','run1','run2','happy','graze'].forEach(f=>imgList.push(`sheep_${cl.k}_${f}`)));
+imgList.forEach(k=>{const i=new Image();i.src='assets/'+k+'.webp';IMG[k]=i});
+const ok=k=>IMG[k]&&IMG[k].complete&&IMG[k].naturalWidth;
+function spr(k,x,y,h,flip=false,alpha=1){if(!ok(k))return;const a=IMG[k],w=h*a.naturalWidth/a.naturalHeight;g.save();g.globalAlpha*=alpha;g.translate(x,y);if(flip)g.scale(-1,1);g.drawImage(a,-w/2,-h,w,h);g.restore()}
+function sprW(k,x,y,w){if(!ok(k))return;const a=IMG[k];g.drawImage(a,x,y,w,w*a.naturalHeight/a.naturalWidth)}
+
+/* ---------- 物語 ---------- */
+const D='assets/david_face.webp',M='assets/moko_face.webp';
+const WHO={d:{n:'ダビデ',img:D},m:{n:'モコ',img:M},n:{n:'',img:null},f:{n:'{父|ちち}エッサイ',img:null}};
+/* ---------- ステージ ---------- */
+const names=['モコ','ムギ','ルナ','ソラ','ユキ'];
+const stages=[
+ {name:'はじまりの{草原|そうげん}',bg:'bg_meadow',width:3000,cp:1560,
+  obstacles:[{x:730,w:65,h:35},{x:1300,w:85,h:48},{x:1970,w:72,h:42}],
+  plats:[{x:880,y:345,w:190},{x:1460,y:340,w:200},{x:1560,y:262,w:150}],
+  stations:[{x:470,type:'grass'},{x:1120,type:'water'},{x:1750,type:'rest'},{x:2490,type:'all'}],gaps:[],stray:[],preds:[],thorns:[],lamb:{x:1635,y:262},
+  intro:[['n','ベツレヘムの{町|まち}。エッサイの{末|すえ}の{息子|むすこ}ダビデは、{父|ちち}の{羊|ひつじ}の{世話|せわ}をまかされていました。','サムエル{記|き}{第一|だいいち} 16{章|しょう}11{節|せつ}より','scene_depart'],
+   ['f','この{辺|あた}りの{草|くさ}は{少|すく}なくなった。{山|やま}の{向|む}こうの{緑|みどり}の{牧場|まきば}まで、{羊|ひつじ}たちを{連|つ}れて{行|い}っておくれ。'],
+   ['d','まかせて！ モコ、ムギ、ルナ、ソラ、ユキ。さあ、{出発|しゅっぱつ}だ！'],
+   ['m','メェ〜！（ダビデのあとなら、どこへでも{行|い}くよ）']],
+  outro:[['d','みんな、よく{食|た}べてよく{歩|ある}いたね。{明日|あした}は{森|もり}をこえよう。'],['m','メェ。（ダビデはぼくたちの{名前|なまえ}を、ひとりずつ{呼|よ}んでくれるね）']],
+  fact:'{羊|ひつじ}は{仲間|なかま}といっしょにいると{安心|あんしん}しやすい{動物|どうぶつ}だよ。'},
+ {name:'せせらぎの{森|もり}',bg:'bg_forest',width:3450,cp:1350,
+  obstacles:[{x:650,w:70,h:45},{x:1500,w:90,h:55},{x:2450,w:70,h:45}],
+  plats:[{x:980,y:340,w:180},{x:1080,y:262,w:150},{x:2200,y:338,w:200}],
+  stations:[{x:430,type:'grass'},{x:1150,type:'water'},{x:2040,type:'rest'},{x:2920,type:'all'}],gaps:[{x:1770,w:110}],stray:[],thorns:[{i:4,x:920}],lamb:{x:1155,y:262},
+  preds:[{type:'bear',at:1250,from:'right'}],
+  intro:[['n','{森|もり}の{奥|おく}から、ガサガサという{音|おと}が{聞|き}こえます……。','','scene_bear'],['n','あっ、ユキが{いばら|いばら}に{引|ひ}っかかって{動|うご}けなくなっています！ {近|ちか}くで「おせわ」を{押|お}すと、{杖|つえ}で{助|たす}け{出|だ}せるよ。'],['d','{熊|くま}がいる！ {羊|ひつじ}はぼくが{守|まも}るんだ。{石投|いしな}げの{袋|ふくろ}を{用意|ようい}しよう。'],['n','<b>あたらしい わざ：</b>「いし」ボタン（X キー）で{石|いし}を{投|な}げられます。{熊|くま}に3{回|かい}あてると{逃|に}げていくよ。{遠|とお}くの{鈴|すず}にあてても{取|と}れるよ。']],
+  outro:[['d','ふう、{熊|くま}は{逃|に}げていった。みんな、こわかったね。'],['m','メェ〜！（ダビデが{来|き}てくれたから、だいじょうぶだったよ）']],
+  fact:'{羊|ひつじ}は、{仲間|なかま}やお{世話|せわ}をする{人|ひと}の{顔|かお}を{見分|みわ}ける{力|ちから}を{持|も}っているよ。'},
+ {name:'{風|かぜ}の{丘|おか}',bg:'bg_windmill',width:3900,cp:1300,wind:true,
+  obstacles:[{x:700,w:85,h:45},{x:1420,w:90,h:58},{x:2200,w:70,h:50},{x:2990,w:90,h:55}],
+  plats:[{x:880,y:340,w:170},{x:1560,y:262,w:160},{x:2620,y:338,w:180},{x:2740,y:258,w:150}],
+  stations:[{x:470,type:'grass'},{x:1190,type:'water'},{x:1990,type:'rest'},{x:2700,type:'all'},{x:3430,type:'all'}],gaps:[{x:1700,w:100},{x:2450,w:110}],stray:[{i:4,x:1850}],thorns:[{i:3,x:940}],lamb:{x:2815,y:258},
+  preds:[{type:'bear',at:2350,from:'left'}],
+  intro:[['n','{見晴|みは}らしのいい{丘|おか}。ときどき、ビューッと{強|つよ}い{風|かぜ}が{吹|ふ}きます。'],['d','{風|かぜ}が{来|く}る{前|まえ}に「まって」で{羊|ひつじ}たちを{集|あつ}めて{待|ま}たせよう。そうすれば{飛|と}ばされない！'],['n','<b>あたらしい しかけ：</b>「かぜが くるよ！」が{出|で}たら「まって」。{熊|くま}が{後|うし}ろからねらってくることも……。']],
+  outro:[['d','{風|かぜ}の{日|ひ}も、みんなで{寄|よ}りそえばだいじょうぶだね。'],['m','メェ。（ダビデの{竪琴|たてごと}が{聞|き}きたいな）']],
+  fact:'{羊|ひつじ}は{羊飼|ひつじか}いの{声|こえ}をよく{覚|おぼ}えて、{呼|よ}ばれるとついてくるよ。'},
+ {name:'{月|つき}あかりの{谷|たに}',bg:'bg_moon',width:4300,cp:1700,night:true,
+  obstacles:[{x:640,w:70,h:42},{x:1250,w:90,h:55},{x:1995,w:75,h:50},{x:2900,w:95,h:58},{x:3550,w:75,h:46}],
+  plats:[{x:820,y:338,w:170},{x:1480,y:300,w:150},{x:1610,y:240,w:140},{x:3150,y:336,w:200},{x:3260,y:258,w:150}],
+  stations:[{x:420,type:'grass'},{x:1080,type:'water'},{x:1900,type:'rest'},{x:2700,type:'water'},{x:3800,type:'all'}],gaps:[{x:2300,w:110},{x:3330,w:105}],stray:[{i:2,x:1180},{i:3,x:2620},{i:4,x:3450}],thorns:[],lamb:{x:1680,y:240},
+  preds:[{type:'lion',at:2450,from:'right'}],
+  intro:[['n','{夜|よる}になりました。{暗|くら}い{谷|たに}で、3{頭|とう}の{羊|ひつじ}がはぐれてしまいました。'],['d','{暗|くら}くてよく{見|み}えない……。「メェ〜」という{声|こえ}をたよりに{探|さが}そう。'],['d','「たてごと」の{看板|かんばん}では、{竪琴|たてごと}をひいてあげよう。みんな{安心|あんしん}するよ。','ダビデは{竪琴|たてごと}がじょうずでした（サムエル{記|き}{第一|だいいち} 16{章|しょう}23{節|せつ}）','scene_harp']],
+  outro:[['d','みんな、{見|み}つかってよかった！ {一匹|いっぴき}も{失|うしな}いたくないんだ。'],['m','メェ〜……。（{竪琴|たてごと}の{音|おと}で、ぐっすり{眠|ねむ}れそう）']],
+  fact:'{夜|よる}の{羊飼|ひつじか}いは、{羊|ひつじ}が{安心|あんしん}して{眠|ねむ}れるように{見張|みは}りをしたんだって。'},
+ {name:'{緑|みどり}の{牧場|まきば}への{道|みち}',bg:'bg_meadow',width:4200,cp:1300,sunset:true,
+  obstacles:[{x:620,w:70,h:42},{x:1150,w:85,h:52},{x:2250,w:80,h:50},{x:3050,w:90,h:56}],
+  plats:[{x:760,y:338,w:170},{x:2400,y:330,w:180},{x:2520,y:252,w:150},{x:3500,y:336,w:200}],
+  stations:[{x:420,type:'grass'},{x:1000,type:'water'},{x:2000,type:'rest'},{x:3700,type:'all'}],gaps:[{x:1500,w:110},{x:2750,w:110}],stray:[],thorns:[{i:2,x:2330}],lamb:{x:2595,y:252},
+  preds:[{type:'lion',at:1650,from:'right',boss:true,target:0}],
+  intro:[['n','いよいよ{最後|さいご}の{道|みち}。{夕日|ゆうひ}の{向|む}こうに、{緑|みどり}の{牧場|まきば}が{見|み}えてきました。'],['d','あと{少|すこ}しだ！ ……あれ？ {草|くさ}むらで{何|なに}かが{光|ひか}った。'],['n','{大|おお}きなライオンが、モコをねらっています！ {石|いし}を{投|な}げて、モコを{助|たす}け{出|だ}そう！']],
+  outro:[['d','モコ、もうだいじょうぶ！ さあ、みんなで{緑|みどり}の{牧場|まきば}へ！'],['n','ダビデは{羊|ひつじ}を{守|まも}るために、ライオンや{熊|くま}にも{立|た}ち{向|む}かいました。','サムエル{記|き}{第一|だいいち} 17{章|しょう}34〜35{節|せつ}より'],['n','この{羊飼|ひつじか}いの{少年|しょうねん}ダビデは、のちにイスラエルの{王|おう}になり、たくさんの{詩|し}を{作|つく}りました。そのひとつが{詩篇|しへん}23{篇|ぺん}です。','','scene_pasture']],
+  fact:'{羊飼|ひつじか}いは、{一匹|いっぴき}の{羊|ひつじ}もいなくならないように、{毎日|まいにち}{数|かぞ}えて{見守|みまも}ったんだって。'}
+];
+const NS=stages.length;
+let level=0,best={};
+try{level=Math.max(0,Math.min(NS-1,Number(localStorage.getItem('shepherdActionStage'))||0));best=JSON.parse(localStorage.getItem('shepherdBest')||'{}')||{}}catch(e){}
+const saveBest=()=>{try{localStorage.setItem('shepherdBest',JSON.stringify(best))}catch(e){}};
+
+let p,sheep,cam=0,running=false,paused=false,modal='intro',time=0,elapsed=0,callTimer=0,callCooldown=0,careTimer=0,sparks=[],bells=[],collected=0,falls=0,sound=false,actx,uiTimer=0,old=0,goalHint=0,shake=0;
+let cared=new Set(),careProgress=0;const held={left:false,right:false};const floor=430;let stage;
+let waiting=false,waitX=0,checkpoint=false,mapWasRunning=false,bridgeOpen=false,airJump=true,hearts=[],notes=[];
+let preds=[],stones=[],slingCd=0,snatched=0,wind={t:6,phase:'calm',dur:0},flies=[],darkC=null;
+let diff='normal';try{diff=localStorage.getItem('shepherdDiff')||'normal'}catch(e){}const EASY=()=>diff==='easy';
+let thorns=[],lamb=null,bannerT=0,fadeT=0,finishing=0,amb=[],newTitles=[];
+let stats={hits:0,harp:0,freed:0,lambs:{}},titlesGot=[];
+try{stats=Object.assign(stats,JSON.parse(localStorage.getItem('shepherdStats')||'{}'));titlesGot=JSON.parse(localStorage.getItem('shepherdTitles')||'[]')}catch(e){}
+const saveStats=()=>{try{localStorage.setItem('shepherdStats',JSON.stringify(stats));localStorage.setItem('shepherdTitles',JSON.stringify(titlesGot))}catch(e){}};
+const TITLES=[
+ {id:'first',n:'はじめの{一歩|いっぽ}',d:'{第|だい}1{章|しょう}をクリア'},
+ {id:'thorn',n:'いばらの{救|すく}い{手|て}',d:'いばらから{羊|ひつじ}を3{回|かい}{助|たす}ける'},
+ {id:'sling',n:'{石投|いしな}げ{名人|めいじん}',d:'{石|いし}を{動物|どうぶつ}に20{回|かい}あてる'},
+ {id:'harp',n:'{竪琴|たてごと}の{名手|めいしゅ}',d:'{竪琴|たてごと}を10{回|かい}ひく'},
+ {id:'safe',n:'{一匹|いっぴき}も{失|うしな}わない',d:'{動物|どうぶつ}が{出|で}る{章|しょう}で、だれも{連|つ}れていかれずにクリア'},
+ {id:'bells',n:'{鈴|すず}あつめ{名人|めいじん}',d:'1つの{章|しょう}で{鈴|すず}を{全部|ぜんぶ}あつめる'},
+ {id:'wind',n:'{風|かぜ}に{負|ま}けない',d:'{第|だい}3{章|しょう}をクリア'},
+ {id:'night',n:'{夜|よる}の{見張|みは}り{番|ばん}',d:'{第|だい}4{章|しょう}をクリア'},
+ {id:'lion',n:'ライオンに{立|た}ち{向|む}かう{者|もの}',d:'{第|だい}5{章|しょう}でモコを{助|たす}けてクリア'},
+ {id:'lamb',n:'{子羊|こひつじ}の{友|とも}',d:'{隠|かく}れた{子羊|こひつじ}を5{匹|ひき}{全部|ぜんぶ}{見|み}つける'},
+ {id:'good',n:'よい{羊飼|ひつじか}い',d:'5{章|しょう}すべてクリア'},
+ {id:'star',n:'{星|ほし}の{羊飼|ひつじか}い',d:'{★|ほし}を15こ{全部|ぜんぶ}あつめる'}];
+function award(id){if(!titlesGot.includes(id)){titlesGot.push(id);newTitles.push(id);saveStats()}}
+
+/* ---------- 音 ---------- */
+function audio(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}return actx}
+function tone(f=600,d=.1,type='sine',vol=.05){if(!sound||!audio())return;try{const o=actx.createOscillator(),v=actx.createGain();o.connect(v);v.connect(actx.destination);o.frequency.value=f;o.type=type;v.gain.setValueAtTime(vol,actx.currentTime);v.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function noise(d=.3,vol=.04){if(!sound||!audio())return;try{const n=actx.sampleRate*d,b=actx.createBuffer(1,n,actx.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=actx.createBufferSource(),v=actx.createGain(),f=actx.createBiquadFilter();f.type='lowpass';f.frequency.value=700;s.buffer=b;s.connect(f);f.connect(v);v.connect(actx.destination);v.gain.value=vol;s.start()}catch(e){}}
+const MEL=[0,2,4,7,4,2,4,9,7,4,2,0,2,4,2,0],BASE=523.25;let bgmStep=0,bgmT=0;
+function bgm(dt){const w=sound?wantTrack():null;if(w!==curTrack){if(curTrack&&AUD[curTrack])AUD[curTrack].pause();curTrack=null;if(w)music(w)}if(w&&trackOk[w]!==false)return;if(!sound||!running||paused)return;bgmT-=dt;if(bgmT>0)return;const danger=preds.some(q=>q.state!=='flee');bgmT=danger?.26:.42;const n=MEL[bgmStep%MEL.length]+(danger?-3:0);const f=BASE*Math.pow(2,n/12)*(stage.night?.75:1);tone(f,danger?.22:.38,danger?'square':'triangle',danger?.012:.022);if(bgmStep%4===0)tone(f/2,.8,'sine',.018);bgmStep++}
+const TRACKS={field:'assets/music/bgm_field.mp3',night:'assets/music/bgm_night.mp3',battle:'assets/music/bgm_battle.mp3'};const AUD={};let curTrack=null,trackOk={};
+function music(name){if(curTrack===name)return;for(const k in AUD){if(k!==name)AUD[k].pause()}curTrack=name;if(!name||!sound)return;let a=AUD[name];if(!a){a=new Audio(TRACKS[name]);a.loop=true;a.volume=.42;a.onerror=()=>{trackOk[name]=false};a.oncanplay=()=>{trackOk[name]=true};AUD[name]=a}a.play().catch(()=>{})}
+function wantTrack(){if(!running||paused)return null;if(preds.some(q=>q.state!=='flee'))return'battle';return stage.night?'night':'field'}
+function harp(){[0,4,7,12,16].forEach((n,i)=>setTimeout(()=>tone(392*Math.pow(2,n/12),.6,'triangle',.035),i*90))}
+
+/* ---------- 初期化 ---------- */
+function unit(x,s=false){return{x,y:floor,vx:0,vy:0,ground:true,w:s?20:14,h:s?30:52,face:1,safe:x,energy:85,active:!s,done:false,flash:0}}
+function init(){stage=stages[level];waiting=false;checkpoint=false;bridgeOpen=false;airJump=true;$('waitLabel').textContent='まって';cared=new Set();careProgress=0;
+ p=unit(190);sheep=names.map((name,i)=>({...unit(70+i*24,true),name,col:COLORS[i],active:true,energy:88-i*3,phase:i*1.7,carried:null,baa:Math.random()*3,stuck:null}));
+ stage.stray.forEach(a=>{sheep[a.i].x=a.x;sheep[a.i].safe=a.x;sheep[a.i].active=false});
+ cam=0;time=0;elapsed=0;collected=0;falls=0;careTimer=0;callTimer=0;callCooldown=0;sparks=[];hearts=[];notes=[];shake=0;
+ preds=[];stones=[];slingCd=0;snatched=0;stage.preds.forEach(q=>q.spawned=false);wind={t:5,phase:'calm',dur:0};
+ flies=Array.from({length:40},()=>({x:Math.random()*stage.width,y:120+Math.random()*280,ph:Math.random()*6}));
+ thorns=(stage.thorns||[]).map(t=>({...t,free:false}));thorns.forEach(t=>{const s=sheep[t.i];s.x=t.x;s.safe=t.x;s.active=false;s.stuck=t});
+ lamb=stage.lamb?{x:stage.lamb.x,y:stage.lamb.y,found:false}:null;bannerT=3;fadeT=.7;finishing=0;newTitles=[];
+ amb=Array.from({length:24},()=>({x:Math.random()*960,y:Math.random()*540,v:20+Math.random()*30,ph:Math.random()*6,r:2+Math.random()*3}));
+ bells=[];const n=8;for(let i=0;i<n;i++){const x=380+i*(stage.width-800)/n;if(stage.gaps.some(b=>x>b.x-40&&x<b.x+b.w+40))continue;bells.push({x,y:floor-95-(i%3)*16,taken:false})}
+ stage.plats.forEach(pl=>{bells.push({x:pl.x+pl.w*.3,y:pl.y-40,taken:false});bells.push({x:pl.x+pl.w*.7,y:pl.y-40,taken:false})});
+ held.left=held.right=false;paused=false;$('pause').textContent='Ⅱ とめる';
+ $('stage').innerHTML=R(`{第|だい}${level+1}{章|しょう} / ${NS}　${stage.name}`);
+ tell(level===0?'まずは ▶ で{進|すす}もう！ {倒木|たおれぎ}はジャンプ。{空中|くうちゅう}でもう{一回|いっかい}とべるよ。':stage.preds.length?'{羊|ひつじ}をねらう{動物|どうぶつ}に{気|き}をつけて！「いし」で{追|お}いはらおう。':'はぐれた{羊|ひつじ}をさがして「よぶ」で{仲間|なかま}にしよう。');ui()}
+
+function burst(x,y,color='#fff4bc',n=10){for(let i=0;i<n;i++)sparks.push({x,y,vx:(Math.random()-.5)*160,vy:-40-Math.random()*100,t:1,color})}
+function gapAt(x){return stage.gaps.find((a,i)=>!(i===0&&bridgeOpen)&&x>a.x&&x<a.x+a.w)}
+function physics(a,dt,isSheep=false){const prevY=a.y,prevX=a.x;a.vy+=1100*dt;a.x=Math.max(20,Math.min(stage.width-35,a.x+a.vx*dt));a.y+=a.vy*dt;a.ground=false;
+ for(const b of stage.obstacles){if(a.x+a.w>b.x&&a.x-a.w<b.x+b.w&&a.y>floor-b.h&&a.y-a.h<floor){if(prevY<=floor-b.h+4&&a.vy>=0){a.y=floor-b.h;a.vy=0;a.ground=true}else if(prevX+a.w<=b.x+5){a.x=b.x-a.w;a.vx=0}else if(prevX-a.w>=b.x+b.w-5){a.x=b.x+b.w+a.w;a.vx=0}}}
+ if(!isSheep)for(const pl of stage.plats){if(a.vy>=0&&prevY<=pl.y+2&&a.y>=pl.y&&a.x>pl.x-6&&a.x<pl.x+pl.w+6){a.y=pl.y;a.vy=0;a.ground=true}}
+ if(!gapAt(a.x)&&a.y>=floor&&prevY<=floor+20&&a.vy>=0){a.y=floor;a.vy=0;a.ground=true}
+ if(a.ground&&a.y>=floor-60&&!gapAt(a.x)&&!stage.gaps.some(b=>Math.abs(a.x-b.x)<70||Math.abs(a.x-b.x-b.w)<70))a.safe=a.x;
+ if(a.y>640){a.x=a.safe;a.y=floor-10;a.vy=0;a.flash=1.5;if(!isSheep){falls++;shake=.3;tell('だいじょうぶ！ {近|ちか}くからもう{一度|いちど}。{川|かわ}の{手前|てまえ}でジャンプしよう。')}burst(a.x,a.y-30,'#c9eefa')}
+ a.flash=Math.max(0,a.flash-dt)}
+
+/* ---------- 操作 ---------- */
+function jump(){if(!running||paused)return;if(p.ground){p.vy=-470;p.ground=false;airJump=true;tone(430,.12);burst(p.x,p.y,'#f2e4c5',5)}else if(airJump){airJump=false;p.vy=-400;tone(620,.12);burst(p.x,p.y-20,'#ffffff',8)}}
+function call(){if(!running||paused||callCooldown>0)return;waiting=false;$('waitLabel').textContent='まって';callTimer=3;callCooldown=1.2;tone(740,.15,'triangle');setTimeout(()=>tone(990,.18,'triangle'),120);let found=0;
+ for(const s of sheep){if(Math.abs(s.x-p.x)<580&&!s.done&&!s.carried&&!s.stuck){if(!s.active){found++;burst(s.x,s.y-40);hearts.push({x:s.x,y:s.y-80,t:1.4})}s.active=true}}
+ if(!found&&sheep.some(s=>s.stuck&&Math.abs(s.x-p.x)<580)){tell('いばらに{引|ひ}っかかっていて{動|うご}けないみたい。{近|ちか}くで「おせわ」！');return}
+ tell(found?'{声|こえ}が{届|とど}いた！ はぐれていた{羊|ひつじ}が{仲間|なかま}になったよ。':'♪ みんな、おいで！ {近|ちか}くの{羊|ひつじ}があなたを{追|お}いかけるよ。')}
+function waitFlock(){if(!running||paused)return;if(waiting){waiting=false;$('waitLabel').textContent='まって';tell('みんなといっしょに{出発|しゅっぱつ}！');return}
+ if(!p.ground||p.y<floor-5||gapAt(p.x)||stage.gaps.some(b=>Math.abs(p.x-b.x)<150||Math.abs(p.x-b.x-b.w)<150)){tell('{川|かわ}から{離|はな}れた{平|たい}らな{地面|じめん}で、みんなを{待|ま}たせよう。');return}
+ waiting=true;waitX=p.x;$('waitLabel').textContent='ついてきて';tell('{旗|はた}のそばで{待|ま}っていてね。「よぶ」か「ついてきて」で{再出発|さいしゅっぱつ}！')}
+function care(){if(!running||paused)return;if(stage.gaps.length&&!bridgeOpen&&Math.abs(p.x-(stage.gaps[0].x-120))<85){bridgeOpen=true;shake=.25;burst(stage.gaps[0].x+stage.gaps[0].w/2,floor-10,'#ffe39a',20);tell('{橋|はし}がかかった！ みんなを{呼|よ}んで、{安全|あんぜん}に{渡|わた}ろう。');tone(650,.2);setTimeout(()=>tone(880,.2),150);return}
+ const th=thorns.find(t=>!t.free&&Math.abs(t.x-p.x)<90);if(th){th.free=true;p.pullT=1.1;const s=sheep[th.i];setTimeout(()=>{s.stuck=null;s.active=true;s.vy=-300;s.ground=false;hearts.push({x:s.x,y:s.y-70,t:1.6});burst(s.x,s.y-30,'#9fd37a',16);stats.freed++;if(stats.freed>=3)award('thorn');saveStats();tell(`${s.name}をいばらから{助|たす}け{出|だ}した！`);[600,800,1000].forEach((f,i)=>setTimeout(()=>tone(f,.15,'triangle'),i*90))},700);tell('{杖|つえ}で いばらをかきわけて……');noise(.5,.04);return}
+ const st=stage.stations.find(s=>Math.abs(s.x-p.x)<120);if(!st){tell('{草|くさ}・{水|みず}・{休|やす}みの{看板|かんばん}の{近|ちか}くで「おせわ」を{押|お}そう。');return}
+ careTimer=6;careProgress=0;p.vx=0;
+ if(st.type==='rest'||st.type==='all'){harp();p.harpT=6;stats.harp++;if(stats.harp>=10)award('harp');saveStats();tell('ダビデは{竪琴|たてごと}をひいた♪ {羊|ひつじ}たちがほっとしているよ。')}else tell('おせわ{中|ちゅう} ♡ {近|ちか}くの{羊|ひつじ}の{元気|げんき}が{回復|かいふく}するよ。ここで{待|ま}ってあげよう！');tone(560,.25)}
+function sling(){if(!running||paused||slingCd>0)return;slingCd=.38;p.slingT=.25;
+ stones.push({x:p.x+p.face*18,y:p.y-70,vx:p.face*560+p.vx*.3,vy:-250,t:2.2});noise(.12,.05);tone(300,.08,'square',.02)}
+
+/* ---------- 猛獣 ---------- */
+function spawnPred(def){const fromRight=def.from==='right';const q={type:def.type,boss:!!def.boss,target:def.target,x:fromRight?cam+1060:Math.max(-60,cam-100),y:floor,face:fromRight?-1:1,state:'enter',hp:(def.boss?6:def.type==='lion'?4:3)-(EASY()?(def.boss?2:1):0),carry:null,hit:0,t:0,run:0};q.maxhp=q.hp;preds.push(q);
+ shake=.3;noise(.6,.07);tell(q.type==='lion'?'ガオーッ！ ライオンが{羊|ひつじ}をねらっている！ 「いし」で{追|お}いはらおう！':'グルル……{熊|くま}が{羊|ひつじ}をねらっている！ 「いし」で{追|お}いはらおう！')}
+function updatePreds(dt){
+ for(const def of stage.preds){if(!def.spawned&&p.x>def.at){def.spawned=true;spawnPred(def)}}
+ for(const q of preds){q.t+=dt;q.hit=Math.max(0,q.hit-dt);const sp=(q.type==='lion'?(q.boss?(q.state==='carry'?(q.hp<=3?195:170):260):150):115)*(EASY()?.78:1);
+  if(q.state==='flee'){q.x+=q.face*300*dt;q.run+=dt;continue}
+  if(q.state==='enter'||q.state==='stalk'){q.state='stalk';
+   let tgt=q.target!=null&&!sheep[q.target].done&&!sheep[q.target].carried?sheep[q.target]:null;
+   if(!tgt){let bd=1e9;for(const s of sheep){if(s.done||s.carried)continue;const d=Math.abs(s.x-q.x);if(d<bd){bd=d;tgt=s}}}
+   if(!tgt){q.state='flee';continue}
+   const dx=tgt.x-q.x;q.face=Math.sign(dx)||q.face;if(q.hit>0)q.x-=q.face*90*dt;else q.x+=q.face*sp*dt;q.run+=dt;
+   if(Math.abs(dx)<28&&q.hit<=0){q.state='carry';q.carry=tgt;tgt.carried=q;tgt.active=false;snatched++;q.face=-q.face;shake=.25;noise(.4,.06);tell(`たいへん！ ${tgt.name}が{連|つ}れていかれた！ {追|お}いかけて{石|いし}をあてよう！`)}
+  }else if(q.state==='carry'){const away=q.x>p.x?1:-1;
+   if(q.boss){q.roarCd=(q.roarCd??3.5)-dt;if(q.roarCd<=0&&!q.roar){q.roar=1.1;tell('ガオーッ！ ほえ{声|ごえ}が{来|く}る！ ジャンプでよけよう！');noise(.9,.08)}
+    if(q.roar){q.face=-away;q.roar-=dt;if(q.roar<=.35&&!q.waved){q.waved=true;shake=.4;q.wave=1;if(p.ground&&Math.abs(p.x-q.x)<420){p.x-=Math.sign(q.x-p.x)*(EASY()?45:90);p.flash=.8;tell('ほえ{声|ごえ}でおしもどされた！ {次|つぎ}はジャンプでよけよう。')}}
+     if(q.roar<=0){q.roar=0;q.waved=false;q.roarCd=q.hp<=3?2.6:3.8}const s=q.carry;s.x=q.x+q.face*30;s.y=floor-36;s.vy=0;continue}}
+   q.face=away;const edge=away>0?stage.width-60:60;if(q.hit<=0&&Math.abs(q.x-edge)>10)q.x+=away*(sp*.62)*dt;q.run+=dt;
+   const s=q.carry;s.x=q.x+q.face*30;s.y=floor-36;s.vy=0}
+  if(q.state!=='flee'&&Math.abs(q.x-p.x)<40&&Math.abs(p.y-floor)<60&&q.hit<=0){p.vx=0;p.x-=Math.sign(q.x-p.x)*30;p.flash=.6}}
+ preds=preds.filter(q=>!(q.state==='flee'&&(q.x<cam-400||q.x>cam+1400)));
+ for(const s of stones){s.vy+=900*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.t-=dt;
+  for(const q of preds){if(q.state==='flee')continue;if(Math.abs(s.x-q.x)<(q.type==='lion'?60:55)&&s.y>floor-110&&s.y<floor+5){s.t=0;if(q.boss&&q.state!=='carry'){burst(s.x,s.y,'#ffffff',6);tell('ライオンはすばやくて、{石|いし}をよけた！');continue}q.hp--;q.hit=.5;stats.hits++;if(stats.hits>=20)award('sling');q.x+=Math.sign(s.vx)*22;burst(s.x,s.y,'#ffe39a',10);tone(220,.15,'square',.04);
+    if(q.hp<=0){q.state='flee';q.face=Math.sign(s.vx)||1;if(q.carry){const sh=q.carry;sh.carried=null;sh.active=true;sh.y=floor-20;sh.vy=-200;sh.safe=sh.x;hearts.push({x:sh.x,y:sh.y-60,t:1.6});tell(`${sh.name}を{助|たす}け{出|だ}した！ {動物|どうぶつ}は{逃|に}げていったよ。`)}else tell('{追|お}いはらった！ みんな{無事|ぶじ}だよ。');q.carry=null;shake=.3;[660,880,1100].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle'),i*120))}
+    else tell(`あたった！ あと ${q.hp} {回|かい}！`)}}
+  for(const l of bells){if(!l.taken&&Math.abs(s.x-l.x)<26&&Math.abs(s.y-l.y)<30){l.taken=true;collected++;s.t=0;tone(1300,.15,'triangle');burst(l.x,l.y,'#f5d66c',8)}}
+  if(s.y>floor+4&&!gapAt(s.x))s.t=0}
+ stones=stones.filter(s=>s.t>0&&s.x>cam-50&&s.x<cam+1010)}
+function updateWind(dt){if(!stage.wind)return;wind.t-=dt;
+ if(wind.phase==='calm'&&wind.t<=0){wind.phase='warn';wind.t=1.8;tell('ビュー…… かぜが くるよ！「まって」でみんなを{集|あつ}めよう！');tone(300,.4,'sine',.03)}
+ else if(wind.phase==='warn'&&wind.t<=0){wind.phase='gust';wind.t=2.6;noise(2.4,.05)}
+ else if(wind.phase==='gust'){if(wind.t<=0){wind.phase='calm';wind.t=6+Math.random()*3}}}
+
+/* ---------- 更新 ---------- */
+function update(dt){time+=dt;elapsed+=dt;shake=Math.max(0,shake-dt);slingCd=Math.max(0,slingCd-dt);p.slingT=Math.max(0,(p.slingT||0)-dt);
+ if(!checkpoint&&p.x>stage.cp&&p.ground){checkpoint=true;sheep.filter(s=>Math.abs(s.x-p.x)<400).forEach(s=>s.energy=Math.min(100,s.energy+15));burst(p.x,p.y-70,'#ffe39a',18);tell('ランタンに{到着|とうちゃく}！ {近|ちか}くの{羊|ひつじ}の{元気|げんき}が{回復|かいふく}したよ。');tone(900,.2)}
+ callTimer=Math.max(0,callTimer-dt);callCooldown=Math.max(0,callCooldown-dt);careTimer=Math.max(0,careTimer-dt);
+ updateWind(dt);const gust=wind.phase==='gust';
+ let dir=(held.right?1:0)-(held.left?1:0);if(dir){careTimer=0;p.face=dir}p.vx=dir*235+(gust?-120:0);if(p.flash>.3&&p.vx)p.vx*=.5;physics(p,dt);
+ for(let i=0;i<sheep.length;i++){const s=sheep[i];if(s.done||s.carried)continue;const dx=p.x-s.x;let following=!waiting&&s.active&&Math.abs(dx)<(callTimer>0?680:460);s.energy=Math.max(15,s.energy-dt*(EASY()?.06:.13));s.vx=0;
+  if(following&&Math.abs(dx)>55+i*18){s.face=Math.sign(dx);s.vx=Math.sign(dx)*(s.energy<35?135:205);if(s.ground){let near=stage.obstacles.some(b=>s.face>0?b.x-s.x>0&&b.x-s.x<80:s.x-b.x-b.w>0&&s.x-b.x-b.w<80);let edge=stage.gaps.some((b,gi)=>!(gi===0&&bridgeOpen)&&(s.face>0?b.x-s.x>0&&b.x-s.x<35:s.x-b.x-b.w>0&&s.x-b.x-b.w<35));if(near||edge){s.vy=-450;s.ground=false}}}
+  else if(!s.active&&Math.random()<dt*.4){s.face=-s.face}
+  const huddled=waiting&&Math.abs(s.x-waitX)<200;
+  if(gust&&!huddled){s.vx-=150;s.energy=Math.max(15,s.energy-dt*4);if(Math.random()<dt*.6)s.active=s.active}
+  physics(s,dt,true);
+  if(careTimer>0&&Math.abs(s.x-p.x)<240){s.energy=Math.min(100,s.energy+dt*15);if(Math.random()<dt*1.5)hearts.push({x:s.x+(Math.random()-.5)*30,y:s.y-60,t:1.2})}
+  if(!s.active){s.baa-=dt;if(s.baa<=0){s.baa=2.5+Math.random()*2;s.baaT=1.2;tone(stage.night?330:420,.25,'sawtooth',.01)}}s.baaT=Math.max(0,(s.baaT||0)-dt);
+  if(s.x>stage.width-280&&p.x>stage.width-350&&s.energy>=35){s.done=true;burst(s.x,s.y-40);tone(880+i*60,.1)}}
+ if(careTimer>0&&Math.random()<dt*3){const st=stage.stations.find(s=>Math.abs(s.x-p.x)<120);if(st&&(st.type==='rest'||st.type==='all'))notes.push({x:p.x+20,y:p.y-90,t:1.6,ch:Math.random()<.5?'♪':'♫'})}
+ updatePreds(dt);bannerT=Math.max(0,bannerT-dt);fadeT=Math.max(0,fadeT-dt);p.pullT=Math.max(0,(p.pullT||0)-dt);p.harpT=Math.max(0,(p.harpT||0)-dt);p.cheerT=Math.max(0,(p.cheerT||0)-dt);if(Math.abs(p.vx)>30)p.harpT=0;preds.forEach(q=>{if(q.wave)q.wave=Math.max(0,q.wave-dt*1.5)});
+ if(lamb&&!lamb.found&&Math.abs(lamb.x-p.x)<36&&Math.abs(lamb.y-p.y)<60){lamb.found=true;p.cheerT=1.2;burst(lamb.x,lamb.y-30,'#fff4bc',24);hearts.push({x:lamb.x,y:lamb.y-60,t:1.8});[880,1100,1320,1760].forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle'),i*100));tell('かくれていた{子羊|こひつじ}を{見|み}つけた！ いっしょに{連|つ}れていこう。');stats.lambs[level]=true;if(Object.keys(stats.lambs).length>=NS)award('lamb');saveStats()}
+ if(lamb&&lamb.found){const tx=p.x-p.face*34,ty=Math.min(floor,p.y);lamb.x+=(tx-lamb.x)*Math.min(1,dt*6);lamb.y+=(ty-lamb.y)*Math.min(1,dt*8)}
+ for(const l of bells){if(!l.taken&&Math.abs(l.x-p.x)<32&&Math.abs(l.y-(p.y-30))<55){l.taken=true;collected++;tone(1200+collected*30,.12,'triangle');burst(l.x,l.y,'#f5d66c',8)}}
+ cam+=((Math.max(0,Math.min(stage.width-960,p.x-320)))-cam)*Math.min(1,dt*7);
+ for(const z of sparks){z.x+=z.vx*dt;z.y+=z.vy*dt;z.vy+=180*dt;z.t-=dt}sparks=sparks.filter(z=>z.t>0);
+ for(const h of hearts){h.y-=40*dt;h.t-=dt}hearts=hearts.filter(h=>h.t>0);for(const h of notes){h.y-=50*dt;h.x+=Math.sin(h.t*6)*.6;h.t-=dt}notes=notes.filter(h=>h.t>0);
+ const danger=preds.some(q=>q.state!=='flee');
+ if(p.x>stage.width-280&&time-goalHint>6&&sheep.some(s=>!s.done)){goalHint=time;tell(sheep.some(s=>s.carried)?'まだ{連|つ}れていかれた{羊|ひつじ}がいるよ！ {石|いし}で{助|たす}け{出|だ}そう。':'あと '+sheep.filter(s=>!s.done).length+' {頭|とう}！ {左|ひだり}に{戻|もど}って{迎|むか}えよう。{元気|げんき}が{足|た}りなければ{手前|てまえ}の「おせわ」で{回復|かいふく}。')}
+ const actv=sheep.filter(s=>s.active).length;
+ if(careTimer>0&&sheep.filter(s=>s.active&&Math.abs(s.x-p.x)<240).length>=Math.max(2,Math.min(4,actv))){careProgress+=dt;if(careProgress>2){const st=stage.stations.find(s=>Math.abs(s.x-p.x)<120);if(st){const before=cared.size;if(st.type==='all')['grass','water','rest'].forEach(k=>cared.add(k));else cared.add(st.type);if(cared.size>before){tone(1040,.15);burst(p.x,p.y-80,'#f9cad1',14)}}}}
+ if(sheep.every(s=>s.done)&&cared.size===3&&!danger){if(!finishing){finishing=1.6;p.cheerT=1.6;for(let k=0;k<5;k++)setTimeout(()=>burst(p.x+(Math.random()-.5)*300,floor-150-Math.random()*100,['#ffd36b','#ff8fb1','#9fd3ff','#b6f09c'][k%4],22),k*200)}finishing-=dt;held.left=held.right=false;if(finishing<=0)finish();return}
+ else if(sheep.every(s=>s.done)&&time-goalHint>4){goalHint=time;tell('みんな{到着|とうちゃく}！ {仕上|しあ}げに{手前|てまえ}のおせわ{広場|ひろば}で、{草|くさ}・{水|みず}・{休|やす}みを{整|ととの}えよう。');sheep.forEach(s=>s.done=false)}}
+
+/* ---------- 物語の表示 ---------- */
+let story=null;
+function showStory(lines,after,chapterTitle){story={lines,i:0,after,chapterTitle};running=false;modal='story';clear();$('overlay').className='overlay plain';$('steps').hidden=true;$('cardImg').hidden=true;$('fresh').textContent='とばす';$('overlay').hidden=false;storyPage()}
+function storyPage(){const [w,t,ref,scene]=story.lines[story.i];const who=WHO[w];
+ $('eyebrow').textContent='STORY';$('title').innerHTML=story.chapterTitle?`<span class="chapter">${R(story.chapterTitle)}</span>`:'';
+ $('desc').innerHTML=`<div class="story">${scene?`<img class="scene" src="assets/${scene}.webp" alt="">`:''}${who.n?`<div class="who">${who.img?`<img src="${who.img}" alt="">`:''}<b>${R(who.n)}</b></div>`:''}<div class="line">${R(t)}</div>${ref?`<div class="ref">${R(ref)}</div>`:''}<div class="note">${story.i+1} / ${story.lines.length}</div></div>`;
+ $('start').textContent=story.i<story.lines.length-1?'つぎへ ▶':'すすむ ▶';tone(700,.06,'triangle',.02)}
+function storyNext(skip){if(!story)return;if(!skip&&story.i<story.lines.length-1){story.i++;storyPage();return}const f=story.after;story=null;$('cardImg').hidden=false;$('eyebrow').textContent='RUN · JUMP · CARE';f()}
+
+function finish(){running=false;modal='win';held.left=held.right=false;tell('{牧草地|ぼくそうち}に{到着|とうちゃく}しました！');
+ const total=bells.length,avg=sheep.reduce((a,s)=>a+s.energy,0)/5;
+ const third=stage.preds.length?snatched===0:avg>=70;
+ const st=[true,collected>=Math.ceil(total*.7),third];const n=st.filter(Boolean).length;
+ const b=best[level]||{stars:0,bells:0};best[level]={stars:Math.max(b.stars,n),bells:Math.max(b.bells,collected),lamb:b.lamb||!!(lamb&&lamb.found)};saveBest();
+ if(level===0)award('first');if(level===2)award('wind');if(level===3)award('night');if(level===NS-1)award('lion');
+ if(stage.preds.length&&snatched===0)award('safe');if(collected>=total)award('bells');
+ if(Object.keys(best).filter(k=>best[k]).length>=NS)award('good');if(Object.values(best).reduce((a,x)=>a+(x.stars||0),0)>=NS*3)award('star');
+ try{localStorage.setItem('shepherdActionStage',level===NS-1?0:level+1)}catch(e){}
+ [1040,1320,1560].forEach((f,i)=>setTimeout(()=>tone(f,.3,'triangle'),i*160));
+ const result=()=>showResult(st,total,avg);
+ showStory(stage.outro,result,`{第|だい}${level+1}{章|しょう}　${stage.name}　クリア！`)}
+function showResult(st,total,avg){const final=level===NS-1;modal='win';
+ $('overlay').className='overlay plain';$('steps').hidden=true;$('cardImg').hidden=false;
+ $('title').innerHTML=R(final?'みんなで、{緑|みどり}の{牧場|まきば}に{着|つ}いた！':'{第|だい}'+(level+1)+'{章|しょう} クリア！');
+ const third=stage.preds.length?'だれも {連|つ}れていかれない':'みんなの{元気|げんき}{平均|へいきん}70{以上|いじょう}';
+ $('desc').innerHTML=`<div class="stars">${st.map(x=>x?'★':'<span class="off">★</span>').join('')}</div>
+  <div class="result-row"><span><img src="assets/bell.webp" alt="">${collected} / ${total}</span><span><img src="assets/ic_heart.webp" alt="">${R('{元気|げんき}')} ${Math.round(avg)}</span><span>⏱ ${Math.floor(elapsed/60)}:${String(Math.floor(elapsed%60)).padStart(2,'0')}</span></div>
+  <p style="font-size:13px;line-height:1.8;text-align:center">${R('★ 5{頭|とう}みんなで{到着|とうちゃく}　★ {鈴|すず}を7{割|わり}{以上|いじょう}　★ '+third)}</p>
+  ${lamb?`<p style="text-align:center;font-weight:800">${R(lamb.found?'{隠|かく}れた{子羊|こひつじ}を{見|み}つけた！':'{隠|かく}れた{子羊|こひつじ}がどこかにいるよ…（{高|たか}い{足場|あしば}をさがそう）')}</p>`:''}
+  ${newTitles.map(id=>{const t=TITLES.find(x=>x.id===id);return `<div class="newt">${R('🏅 {称号|しょうごう}「'+t.n+'」を{手|て}に{入|い}れた！')}</div>`}).join('')}
+  <p>${R(stage.fact)}</p>
+  ${final?`<div class="verse">${R('「{主|しゅ}は{私|わたし}の{羊飼|ひつじか}い。{私|わたし}は{乏|とぼ}しいことがありません。」')}<cite>${R('{詩篇|しへん}23{篇|ぺん}1{節|せつ}')}</cite><span class="copy">${COPY}</span></div><p>${R('ダビデが{羊|ひつじ}を{守|まも}ったように、{神|かみ}さまはわたしたちを{守|まも}り、{導|みちび}いてくださる{羊飼|ひつじか}いです。')}</p>`:''}`;
+ $('start').textContent=final?'もう いちど あそぶ':'つぎの しょうへ';$('fresh').textContent='ぼうけんマップへ';$('overlay').hidden=false}
+
+function ui(){const done=sheep.filter(s=>s.done).length;const total=bells.length;
+ $('stats').innerHTML=`<img src="assets/moko_face.webp" alt="ひつじ">${done}/5　<img src="assets/bell.webp" alt="すず">${collected}/${total}　<img src="assets/ic_care.webp" alt="おせわ">${cared.size}/3${lamb?`　${lamb.found?'<img src="assets/sheep_yellow_idle.webp" alt="こひつじ">':''}`:''}`;
+ $('flock').innerHTML=sheep.map(s=>`<span class="sheep ${s.done?'done':s.carried||s.stuck||s.energy<35||!s.active?'warn':''}"><i style="background:${s.col.hex}"></i>${s.name} ${s.done?'✓とうちゃく':s.carried?'！たすけて':s.stuck?'！いばら':!s.active?'？まいご':Math.round(s.energy)+'♡'}</span>`).join('')}
+
+/* ---------- 描画 ---------- */
+function ellipse(x,y,rx,ry,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}
+function label(t,x,y,size=16,color='#2f5240',bg=null){g.textAlign='center';g.font=`800 ${size}px "Hiragino Maru Gothic ProN","Rounded Mplus 1c",system-ui`;if(bg){const w=g.measureText(t).width+18;g.fillStyle=bg;rr(x-w/2,y-size-4,w,size+12,9);g.fill()}g.fillStyle=color;g.fillText(t,x,y)}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function drawBG(){const k=stage.bg;if(stage.sunset)g.filter='sepia(.35) saturate(1.35) hue-rotate(-12deg) brightness(.97)';if(ok(k)){const a=IMG[k],h=540*1.08,w=h*a.naturalWidth/a.naturalHeight;const t=cam/Math.max(1,stage.width-960);g.drawImage(a,-(w-960)*t,-20,w,h)}else{g.fillStyle='#bde4e3';g.fillRect(0,0,960,540)}g.filter='none';
+ if(stage.sunset){const gr=g.createLinearGradient(0,0,0,540);gr.addColorStop(0,'#ff9a5a55');gr.addColorStop(.6,'#ffcf8022');gr.addColorStop(1,'#00000000');g.fillStyle=gr;g.fillRect(0,0,960,540)}
+ if(stage.night){g.fillStyle='#0b1440';g.globalAlpha=.18;g.fillRect(0,0,960,540);g.globalAlpha=1}}
+function drawGround(){const tw=240;if(stage.night)g.filter='brightness(.62) saturate(.8)';else if(stage.sunset)g.filter='sepia(.2) saturate(1.2)';g.fillStyle=stage.night?'#3e3424':'#6b4a30';g.fillRect(0,floor+40,960,140);
+ for(let x=Math.floor(cam/tw)*tw-tw;x<cam+960+tw;x+=tw){const ok2=!stage.gaps.some(b=>x+tw>b.x&&x<b.x+b.w);
+  if(ok2)sprW('plat_grass',x-cam,floor-14,tw+2);else{for(const b of stage.gaps){if(x<b.x&&x+tw>b.x){g.save();g.beginPath();g.rect(x-cam,0,b.x-x,540);g.clip();sprW('plat_grass',x-cam,floor-14,tw+2);g.restore()}if(x<b.x+b.w&&x+tw>b.x+b.w){g.save();g.beginPath();g.rect(b.x+b.w-cam,0,x+tw-(b.x+b.w),540);g.clip();sprW('plat_grass',x-cam,floor-14,tw+2);g.restore()}}}}
+ g.filter='none'}
+function drawGap(b,i){const x=b.x-cam;if(x<-200||x>1100)return;const wg=g.createLinearGradient(0,floor,0,540);wg.addColorStop(0,stage.night?'#3a5f8f':'#7cc6dc');wg.addColorStop(1,stage.night?'#142a55':'#3b8fb0');g.fillStyle=wg;g.fillRect(x,floor+6,b.w,140);
+ g.strokeStyle='#ffffff88';g.lineWidth=2;for(let k=0;k<4;k++){const o=(time*30+k*37)%b.w;g.beginPath();g.moveTo(x+o-12,floor+30+k*24);g.lineTo(x+Math.min(b.w,o+12),floor+30+k*24);g.stroke()}
+ if(i===0&&bridgeOpen){sprW('bridge',x-35,floor-12,b.w+70)}else label('ジャンプ！',x+b.w/2,floor+90,14,'#fff')}
+function drawLog(b){const x=b.x-cam;if(x<-150||x>1100)return;const y=floor-b.h;g.fillStyle='#8a5d3a';rr(x,y,b.w,b.h,b.h/2.4);g.fill();g.strokeStyle='#5d3c22';g.lineWidth=3;g.stroke();
+ g.strokeStyle='#a87a50';g.lineWidth=2;g.beginPath();g.moveTo(x+10,y+b.h*.35);g.lineTo(x+b.w-14,y+b.h*.35);g.moveTo(x+16,y+b.h*.65);g.lineTo(x+b.w-20,y+b.h*.65);g.stroke();
+ ellipse(x+b.w-4,y+b.h/2,b.h*.32,b.h/2-1,'#d8b07c');g.strokeStyle='#8a5d3a';g.lineWidth=2;g.beginPath();g.ellipse(x+b.w-4,y+b.h/2,b.h*.16,b.h*.25,0,0,7);g.stroke();ellipse(x+14,y+3,10,5,'#6fa04f')}
+function drawStation(st){const x=st.x-cam;if(x<-170||x>1130)return;const near=Math.abs(p.x-st.x)<120;
+ if(st.type==='water')sprW('trough',x-70,floor-46,140);
+ else if(st.type==='grass'){for(let k=0;k<7;k++)ellipse(x-60+k*20,floor-4,13,12,k%2?'#78a84d':'#8fbf5c')}
+ else if(st.type==='rest'){ellipse(x,floor-2,70,10,'#c9b98a')}
+ else{for(let k=0;k<5;k++)ellipse(x-50+k*25,floor-4,12,10,'#8fbf5c');sprW('trough',x+20,floor-34,90)}
+ g.fillStyle='#7a5532';g.fillRect(x-4,floor-120,8,118);g.fillStyle='#fff6dc';rr(x-72,floor-150,144,44,12);g.fill();g.strokeStyle='#8a6a3c';g.lineWidth=3;g.stroke();
+ const ic={grass:null,water:'ic_water',rest:'ic_moon',all:'ic_care'}[st.type];if(ic)spr(ic,x-50,floor-110,32);else{g.font='26px system-ui';g.textAlign='center';g.fillText('🌿',x-50,floor-117)}
+ label({grass:'くさを たべる',water:'みずを のむ',rest:'たてごと',all:'おせわひろば'}[st.type],x+14,floor-121,14,'#3c5a40');
+ if(near)label('E / おせわ',x,floor-162,13,'#fff','#2f6e5ecc')}
+function sheepFrame(s){const moving=Math.abs(s.vx)>0;if(s.carried)return'run2';if(s.done)return'happy';if(!s.ground)return'run2';if(moving)return Math.floor(time*9+s.phase)%2?'run1':'run2';if(careTimer>0&&Math.abs(s.x-p.x)<240)return'graze';if(!s.active)return Math.sin(time*.8+s.phase)>.3?'graze':'idle';return'idle'}
+function drawSheep(s,i){const x=s.x-cam;if(x<-120||x>1080)return;const f=sheepFrame(s);
+ const bob=s.ground&&Math.abs(s.vx)>0?Math.abs(Math.sin(time*14+i))*3:0;g.save();if(s.flash>0)g.globalAlpha=.55+.4*Math.sin(time*30);
+ if(!s.carried)ellipse(x,floor+2,30,6,'#23402a33');g.save();if(s.carried){g.translate(x,s.y);g.rotate(s.carried.face*-.25*Math.sin(time*10));g.translate(-x,-s.y)}spr(`sheep_${s.col.k}_${f}`,x,s.y+6-bob,f==='graze'?54:66,s.face<0);g.restore();
+ if(s.carried)label('たすけて〜！',x,s.y-70,13,'#fff','#c0473acc');
+ else if(!s.active&&!s.stuck&&!stage.night)label('？',x,s.y-78+Math.sin(time*4)*3,24,'#fff','#c9832fcc');
+ if(s.energy<35&&!s.done&&s.active&&!s.carried)label('つかれた…',x,s.y-74,12,'#fff','#b0603acc');
+ g.restore()}
+function drawThorn(t){const x=t.x-cam;if(x<-100||x>1060)return;const s=sheep[t.i];
+ g.save();g.strokeStyle=stage.night?'#24402a':'#3d5e2e';g.lineWidth=3;for(let k=0;k<9;k++){const a=k*.7+time*(t.free?3:.2);g.beginPath();g.moveTo(x-50+k*12,floor);g.bezierCurveTo(x-60+k*14,floor-50-Math.sin(a)*8,x-20+k*8,floor-70,x-40+k*11+Math.cos(a)*10,floor-30);g.stroke()}
+ g.fillStyle='#c0392b';for(let k=0;k<6;k++)ellipse(x-36+k*14,floor-30-(k%3)*14,3.5,3.5,'#c0392b');g.restore();
+ if(!t.free&&s.stuck){label('いばら！ Eで たすける',x,floor-96+Math.sin(time*4)*3,13,'#fff','#7a3b2ecc')}}
+function drawLamb(){if(!lamb)return;const x=lamb.x-cam;if(x<-60||x>1020)return;
+ if(!lamb.found){g.save();g.globalAlpha=.6+.4*Math.sin(time*5);ellipse(x,lamb.y-22,34,26,'#fff7c8');g.restore();for(let k=0;k<3;k++){const a=time*2+k*2.1;ellipse(x+Math.cos(a)*30,lamb.y-26+Math.sin(a)*18,2.5,2.5,'#fff')}}
+ spr('sheep_yellow_'+(lamb.found&&Math.abs(p.vx)>20?(Math.floor(time*10)%2?'run1':'run2'):'idle'),x,lamb.y+4,40,lamb.found?p.face<0:false);
+ if(!lamb.found)label('？',x,lamb.y-56,16,'#fff','#e0a63ccc')}
+function drawPred(q){const x=q.x-cam;if(x<-260||x>1220)return;const moving=q.state!=='carry'||q.hit<=0;const k=q.type+'_'+((q.state==='flee'||(moving&&Math.floor(q.run*7)%2))?'run':'walk');
+ const h=(q.type==='lion'?(q.boss?118:100):100);ellipse(x,floor+2,56,8,'#23402a44');g.save();if(q.hit>0)g.globalAlpha=.5+.5*Math.sin(time*40);spr(k,x,floor+6-(moving?Math.abs(Math.sin(q.run*10))*4:0),h,q.face<0);g.restore();
+ if(q.roar>0){label('ガオーッ！',x,floor-h-30,20,'#fff','#c0473acc')}if(q.wave>0){g.strokeStyle=`rgba(255,220,160,${q.wave})`;g.lineWidth=6;g.beginPath();g.arc(x,floor-50,(1-q.wave)*420+40,Math.PI*1.05,Math.PI*1.95);g.stroke();g.beginPath();g.arc(x,floor-50,(1-q.wave)*420+40,Math.PI*1.05,Math.PI*1.95,true);g.stroke()}
+ if(q.state!=='flee'){const w=70;g.fillStyle='#0006';rr(x-w/2,floor-h-22,w,9,4);g.fill();g.fillStyle=q.type==='lion'?'#e0a63c':'#a06a3c';rr(x-w/2,floor-h-22,w*q.hp/q.maxhp,9,4);g.fill()}}
+function drawShepherd(){const x=p.x-cam,y=p.y;let f='idle';
+ if(p.flash>0)f='hurt';else if(p.cheerT>0)f='cheer';else if(p.pullT>0)f='pull';else if(p.slingT>0)f=p.slingT>.13?'sling1':'sling2';else if(p.harpT>0&&careTimer>0)f='harp';else if(callTimer>2.2)f='call';else if(careTimer>0)f='care';else if(!p.ground)f=p.vy<0?'jump':'fall';else if(Math.abs(p.vx)>20)f=Math.floor(time*8)%2?'run1':'run2';
+ const bob=p.ground&&Math.abs(p.vx)>20?Math.abs(Math.sin(time*16))*2:0;g.save();if(p.flash>0)g.globalAlpha=.6+.35*Math.sin(time*30);
+ ellipse(x,(p.y>=floor-2?floor:p.y)+2,22,5,'#23402a44');spr('sh_'+f,x,y+8-bob,f==='harp'?112:f==='cheer'?118:124,p.face<0);g.restore();
+ if(careTimer>0&&!(p.harpT>0))label('♡ おせわ中',x,y-128,15,'#fff','#c0607acc')}
+function drawDark(){if(!stage.night)return;if(!darkC){darkC=document.createElement('canvas');darkC.width=960;darkC.height=540}const d=darkC.getContext('2d');d.globalCompositeOperation='source-over';d.clearRect(0,0,960,540);d.fillStyle='rgba(6,10,40,.80)';d.fillRect(0,0,960,540);d.globalCompositeOperation='destination-out';
+ const hole=(x,y,r,a=1)=>{const gr=d.createRadialGradient(x,y,r*.25,x,y,r);gr.addColorStop(0,`rgba(0,0,0,${a})`);gr.addColorStop(1,'rgba(0,0,0,0)');d.fillStyle=gr;d.beginPath();d.arc(x,y,r,0,7);d.fill()};
+ hole(p.x-cam,p.y-60,190+Math.sin(time*3)*6);hole(stage.cp-cam,floor-60,checkpoint?220:120);stage.stations.forEach(s=>hole(s.x-cam,floor-100,90,.7));sheep.forEach(s=>{if(s.active&&!s.carried)hole(s.x-cam,s.y-30,70,.6)});
+ for(const f of flies){const x=f.x-cam;if(x<-20||x>980)continue;hole(x,f.y+Math.sin(time+f.ph)*10,18,.5)}
+ g.drawImage(darkC,0,0);
+ for(const f of flies){const x=f.x-cam;if(x<-20||x>980)continue;ellipse(x,f.y+Math.sin(time+f.ph)*10,2.2,2.2,`rgba(255,240,150,${.5+.5*Math.sin(time*3+f.ph)})`)}}
+function drawAmb(){const kind=['petal','leaf','seed',null,'gold'][level];if(!kind)return;for(const a of amb){a.y+=a.v*.016;a.x+=Math.sin(time+a.ph)*.5-(kind==='seed'?.8:.2);if(a.y>560){a.y=-10;a.x=Math.random()*980}if(a.x<-10)a.x=970;
+ const col={petal:'#ffd1e0',leaf:'#8fc46a',seed:'#ffffff',gold:'#ffe3a0'}[kind];g.save();g.translate(a.x,a.y);g.rotate(time+a.ph);g.globalAlpha=.8;g.fillStyle=col;g.beginPath();g.ellipse(0,0,a.r*(kind==='seed'?.8:1.6),a.r*.8,0,0,7);g.fill();g.restore()}}
+function drawWind(){if(!stage.wind||wind.phase==='calm')return;const n=wind.phase==='gust'?30:8;g.strokeStyle=wind.phase==='gust'?'#4d7f8ccc':'#4d7f8c66';g.lineWidth=3;for(let i=0;i<n;i++){const y=(i*53)%420+40,x=960-((time*(wind.phase==='gust'?900:300)+i*137)%1100);g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+40,y-8,x+90,y);g.stroke()}
+ if(wind.phase==='warn')label('かぜが くるよ！ 「まって」！',480,90,24,'#fff','#2f6e5ecc');else label('ビューーッ！',480,90,26,'#fff','#4d7f8ccc')}
+function draw(){g.save();if(shake>0)g.translate((Math.random()-.5)*8*shake/.3,(Math.random()-.5)*6*shake/.3);
+ drawBG();drawGround();stage.gaps.forEach(drawGap);
+ const gx=stage.width-230-cam;if(gx>-300&&gx<1200){spr('gate',gx-20,floor+6,150);spr('flag',gx+110,floor+4,140);label(level===NS-1?'みどりの まきば':'つぎの まきば',gx+40,floor-160,22,'#fff','#2f6e5ecc')}
+ stage.stations.forEach(drawStation);stage.obstacles.forEach(drawLog);
+ for(const pl of stage.plats){const x=pl.x-cam;if(x<-260||x>1100)continue;sprW('plat_wood',x-8,pl.y-6,pl.w+16)}
+ const lx=stage.cp-cam;if(lx>-100&&lx<1060){if(checkpoint){const gl=g.createRadialGradient(lx,floor-60,5,lx,floor-60,90);gl.addColorStop(0,'#ffe9a0aa');gl.addColorStop(1,'#ffe9a000');g.fillStyle=gl;g.fillRect(lx-100,floor-160,200,200)}spr('lantern',lx,floor+6,96,false,checkpoint?1:.8)}
+ if(stage.gaps.length){let vx=stage.gaps[0].x-120-cam;if(vx>-120&&vx<1080){g.save();g.translate(vx,floor-38);g.rotate(bridgeOpen?.7:-.7);spr('lever_arm',0,4,70);g.restore();spr('lever_base',vx,floor+6,52);if(!bridgeOpen)label('E で はしを かける',vx,floor-92,13,'#fff','#2f6e5ecc')}}
+ if(waiting){spr('flag',waitX-cam,floor+6,110);if(stage.wind){g.strokeStyle='#ffffff55';g.lineWidth=3;g.beginPath();g.arc(waitX-cam,floor-20,200,Math.PI,0);g.stroke()}}
+ for(const l of bells){if(l.taken)continue;const x=l.x-cam;if(x<-40||x>1000)continue;g.save();g.translate(x,l.y);g.rotate(Math.sin(time*3+l.x)*.18);spr('bell',0,20,40);g.restore()}
+ sheep.forEach((s,i)=>{if(!s.carried)drawSheep(s,i)});thorns.forEach(drawThorn);drawLamb();preds.forEach(drawPred);sheep.forEach((s,i)=>{if(s.carried)drawSheep(s,i)});drawShepherd();
+ for(const s of stones){const x=s.x-cam;spr('stone',x,s.y+8,16)}
+ if(callTimer>0){g.strokeStyle='#ffffffaa';g.lineWidth=3;for(let k=0;k<2;k++){g.beginPath();g.arc(p.x-cam,p.y-40,40+((time*140+k*80)%200),0,7);g.stroke()}label('♪',p.x-cam+34,p.y-110,28,'#fff')}
+ for(const h of hearts)spr('ic_heart',h.x-cam,h.y,22,false,Math.min(1,h.t));
+ for(const h of notes){g.globalAlpha=Math.min(1,h.t);label(h.ch,h.x-cam,h.y,24,'#fff6c8');g.globalAlpha=1}
+ for(const z of sparks){g.globalAlpha=Math.max(0,z.t);ellipse(z.x-cam,z.y,3.2,3.2,z.color)}g.globalAlpha=1;
+ if(ok('fg_grass')){const a=IMG.fg_grass,w=960,h=w*a.naturalHeight/a.naturalWidth;const off=-((cam*1.25)%w);if(stage.night)g.filter='brightness(.5) saturate(.7)';else if(stage.sunset)g.filter='sepia(.25) saturate(1.2)';for(let k=-1;k<2;k++)g.drawImage(a,off+k*w,540-h*.72,w,h);g.filter='none'}
+ drawAmb();drawDark();
+ if(stage.night)sheep.forEach(s=>{if(!s.active&&!s.carried&&s.baaT>0){const x=s.x-cam;if(x>-40&&x<1000)label('メェ〜',x,s.y-60-(1.2-s.baaT)*20,15,'#fff','#6a5acdcc')}});
+ drawWind();
+ g.restore();
+ const behind=sheep.filter(s=>!s.done&&s.x<cam-10),ahead=sheep.filter(s=>!s.done&&s.x>cam+970);
+ if(behind.length)label('◀ '+behind.length+'とう',56,250,17,'#fff','#b06a2ccc');if(ahead.length)label(ahead.length+'とう ▶',900,250,17,'#fff','#b06a2ccc');
+ for(const q of preds){if(q.state==='flee')continue;const x=q.x-cam;if(x<0)label('◀ '+(q.type==='lion'?'ライオン':'くま')+'！',70,300,16,'#fff','#c0473acc');else if(x>960)label((q.type==='lion'?'ライオン':'くま')+'！ ▶',890,300,16,'#fff','#c0473acc')}
+ g.fillStyle='#00000033';rr(20,18,220,12,6);g.fill();g.fillStyle='#ffe9a0';rr(20,18,Math.max(12,220*p.x/stage.width),12,6);g.fill();spr('flag',240,40,30);label('まきばまで '+Math.max(0,Math.round((stage.width-230-p.x)/10))+' m',130,52,12,'#fff');
+ if(bannerT>0&&running){const al=Math.min(1,bannerT*1.5,(3-bannerT)*3);g.globalAlpha=al;const gr=g.createLinearGradient(0,70,0,160);gr.addColorStop(0,'#0d2c3300');gr.addColorStop(.25,'#0d2c33bb');gr.addColorStop(.75,'#0d2c33bb');gr.addColorStop(1,'#0d2c3300');g.fillStyle=gr;g.fillRect(0,70,960,90);label('だい'+(level+1)+'しょう',480,102,16,'#ffe9a0');label(stage.name.replace(/\{([^|}]+)\|([^}]+)\}/g,'$1'),480,142,32,'#fff');g.globalAlpha=1}
+ if(fadeT>0){g.fillStyle=`rgba(10,30,36,${fadeT/.7})`;g.fillRect(0,0,960,540)}
+ if(paused){g.fillStyle='#1e3c4699';g.fillRect(0,0,960,540);label('ひとやすみ中',480,260,34,'#fff');label('「つづける」で さいかい',480,300,16,'#fff')}}
+
+function frame(t){const dt=Math.min(.033,(t-old)/1000||0);old=t;if(running&&!paused&&document.visibilityState==='visible'){update(dt);bgm(dt)}else if(curTrack){AUD[curTrack]?.pause();curTrack=null}draw();uiTimer+=dt;if(uiTimer>.25){ui();uiTimer=0}requestAnimationFrame(frame)}
+
+/* ---------- 画面 ---------- */
+function showIntro(){$('overlay').className='overlay';$('steps').hidden=false;$('cardImg').hidden=false;$('eyebrow').textContent='RUN · JUMP · CARE';
+ $('title').innerHTML=`<span style="font-size:.82em">${R('{羊飼|ひつじか}いの{少年|しょうねん}ダビデと<br>5{頭|とう}の{羊|ひつじ}の{旅|たび}')}</span>`;
+ $('desc').innerHTML=`<p>${R('{羊|ひつじ}たちを{緑|みどり}の{牧場|まきば}へ{連|つ}れて{行|い}こう！ ジャンプで{進|すす}み、はぐれた{羊|ひつじ}を{呼|よ}び、お{世話|せわ}をして、ライオンや{熊|くま}からは{石投|いしな}げで{守|まも}ろう。{全|ぜん}5{章|しょう}のお{話|はなし}です。')}</p><div class="legend"><button class="toggle secondary" id="introSound" style="width:auto;margin:0">${sound?'♪ おと ON':'♪ おとを ON にする'}</button><button class="toggle secondary" id="introDiff" style="width:auto;margin:0">${EASY()?'むずかしさ：やさしい':'むずかしさ：ふつう'}</button></div>`;$('introSound').onclick=()=>{$('sound').onclick();showIntro()};$('introDiff').onclick=()=>{$('diff').onclick();showIntro()};
+ $('start').textContent=level>0?`第${level+1}章から つづける`:'ぼうけんを はじめる';$('fresh').textContent='はじめから あそぶ';$('overlay').hidden=false;modal='intro'}
+function play(){modal='play';running=true;paused=false;clear();$('pause').textContent='Ⅱ とめる';$('overlay').hidden=true;$('mapScreen').hidden=true;c.focus()}
+function begin(lv){level=lv;init();showStory(stages[level].intro,play,`{第|だい}${level+1}{章|しょう}　${stages[level].name}`)}
+function openMap(){mapWasRunning=running;running=false;clear();
+ const pos=[[18,78],[24,40],[56,44],[44,16],[78,24]];
+ $('mapNodes').innerHTML=stages.map((st,i)=>{const b=best[i]||{stars:0};return `<button class="map-node" data-level="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${R(st.name)}<small>{第|だい}${i+1}{章|しょう}</small><span class="st">${'★'.repeat(b.stars)}${'☆'.repeat(3-b.stars)}${stats.lambs[i]?' 🐑':''}</span></button>`.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')}).join('');
+ $('mapNodes').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('mapScreen').hidden=true;begin(Number(b.dataset.level))});
+ const tot=Object.values(best).reduce((a,b)=>a+(b.stars||0),0);
+ $('mapNote').innerHTML=R(`すきな{章|しょう}から{遊|あそ}べます。あつめた{★|ほし}：${tot} / ${NS*3}　{子羊|こひつじ}：${Object.keys(stats.lambs).length} / ${NS}　{称号|しょうごう}：${titlesGot.length} / ${TITLES.length}`)+' <button id="titleBtn" class="toggle">しょうごう を みる</button>';$('titleBtn').onclick=showTitles;$('mapScreen').hidden=false}
+function showTitles(){$('mapScreen').hidden=true;modal='titles';$('overlay').className='overlay plain';$('steps').hidden=true;$('cardImg').hidden=true;$('eyebrow').textContent='TITLES';
+ $('title').innerHTML=R('{称号|しょうごう}あつめ');$('desc').innerHTML=`<div class="titles">${TITLES.map(t=>`<div class="${titlesGot.includes(t.id)?'':'off'}"><b>${titlesGot.includes(t.id)?'🏅 ':'？ '}${R(t.n)}</b>${R(t.d)}</div>`).join('')}</div>`;
+ $('start').textContent='マップへ もどる';$('fresh').textContent='はじめから あそぶ';$('overlay').hidden=false}
+function clear(){held.left=held.right=false;document.querySelectorAll('.touching').forEach(b=>b.classList.remove('touching'))}
+
+document.querySelectorAll('[data-hold]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held[b.dataset.hold]=true;b.classList.add('touching')};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{held[b.dataset.hold]=false;b.classList.remove('touching')}});
+$('jump').onpointerdown=e=>{e.preventDefault();jump()};$('sling').onpointerdown=e=>{e.preventDefault();sling()};$('call').onclick=call;$('wait').onclick=waitFlock;$('care').onclick=care;
+window.onkeydown=e=>{if(e.target.tagName==='BUTTON'&&['Enter',' '].includes(e.key))return;const k=e.key.toLowerCase();
+ if(modal==='story'&&!e.repeat&&(k==='enter'||k===' ')){e.preventDefault();storyNext();return}
+ if(['arrowleft','arrowright','arrowup',' ','a','d','c','e','v','w','x','f'].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')held.left=true;if(k==='arrowright'||k==='d')held.right=true;
+ if(!e.repeat){if(k===' '||k==='arrowup'||k==='w')jump();if(k==='x'||k==='f')sling();if(k==='c')call();if(k==='e')care();if(k==='v')waitFlock();if(k==='p'||k==='escape')$('pause').onclick()}};
+window.onkeyup=e=>{let k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')held.left=false;if(k==='arrowright'||k==='d')held.right=false};
+window.onblur=clear;document.addEventListener('visibilitychange',clear);
+$('start').onclick=()=>{if(modal==='titles'){$('overlay').hidden=true;$('cardImg').hidden=false;openMap();return}if(modal==='story'){storyNext();return}if(modal==='win'){begin(level===NS-1?0:level+1);return}if(modal==='intro'){begin(level);return}play()};
+$('fresh').onclick=()=>{if(modal==='story'){storyNext(true);return}if(modal==='win'){$('overlay').hidden=true;openMap();return}try{localStorage.setItem('shepherdActionStage',0)}catch(e){}begin(0)};
+$('pause').onclick=()=>{if(!running&&!paused)return;paused=!paused;clear();$('pause').textContent=paused?'▶ つづける':'Ⅱ とめる'};
+$('help').onclick=()=>{if(modal==='win'||modal==='story')return;running=false;clear();modal='help';$('overlay').className='overlay plain';$('steps').hidden=true;
+ $('title').innerHTML=R('ダビデの{冒険|ぼうけん}のコツ');
+ $('desc').innerHTML=`<p>${R('① ◀ ▶ で{移動|いどう}、ジャンプで{倒木|たおれぎ}と{川|かわ}を{越|こ}えよう。{空中|くうちゅう}でもう{一回|いっかい}とべるよ。<br>② 「よぶ」：はぐれた{羊|ひつじ}を{仲間|なかま}にする。{近|ちか}くの{羊|ひつじ}はついてきて、{自分|じぶん}でもジャンプするよ。<br>③ 「まって」：{旗|はた}のまわりで{羊|ひつじ}が{待|ま}つ。{風|かぜ}の{日|ひ}は{飛|と}ばされないよ。<br>④ 「おせわ」：{看板|かんばん}の{近|ちか}くで{元気|げんき}を{回復|かいふく}。「たてごと」では{竪琴|たてごと}をひくよ。レバーのそばなら{橋|はし}がかかる。<br>⑤ 「いし」：ライオンや{熊|くま}に{石|いし}をあてて{追|お}いはらう。{連|つ}れていかれた{羊|ひつじ}も{助|たす}け{出|だ}せる。{遠|とお}くの{鈴|すず}にあてても{取|と}れるよ。<br>⑥ いばらに{引|ひ}っかかった{羊|ひつじ}は、{近|ちか}くで「おせわ」を{押|お}すと{杖|つえ}で{助|たす}け{出|だ}せる。<br>⑦ {各章|かくしょう}の{高|たか}い{足場|あしば}には{子羊|こひつじ}が{隠|かく}れているよ。<br>⑧ {草|くさ}・{水|みず}・{休|やす}みの3つのお{世話|せわ}をして、5{頭|とう}みんなで{右|みぎ}の{門|もん}へ。')}</p>`;
+ $('start').textContent='ゲームへ もどる';$('fresh').textContent='はじめから あそぶ';$('overlay').hidden=false};
+$('retry').onclick=()=>{if(modal==='story')return;init();play()};
+$('diff').onclick=()=>{diff=EASY()?'normal':'easy';try{localStorage.setItem('shepherdDiff',diff)}catch(e){}$('diff').textContent=EASY()?'やさしい ✓':'ふつう';tell(EASY()?'「やさしい」：{動物|どうぶつ}がゆっくりで、{羊|ひつじ}がつかれにくくなります。':'「ふつう」にもどしました。')};$('diff').textContent=EASY()?'やさしい ✓':'ふつう';
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♪ おと ON':'♪ おと OFF';if(sound){audio();tone(660,.15,'triangle')}};
+$('ruby').onclick=()=>{document.body.classList.toggle('noruby');$('ruby').textContent=document.body.classList.contains('noruby')?'ふりがな OFF':'ふりがな ON'};
+$('map').onclick=()=>{if(modal==='story')return;openMap()};$('mapClose').onclick=()=>{$('mapScreen').hidden=true;running=mapWasRunning};
+init();showIntro();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
