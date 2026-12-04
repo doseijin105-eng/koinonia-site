@@ -487,7 +487,7 @@ function update(dt){
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=grid.get((cx+i)+','+(cy+j));if(!a)continue;
       for(const o of a){if(o===e)continue;const dx=e.x-o.x,dy=e.y-o.y,d=Math.hypot(dx,dy)||.01,m=(e.r+o.r)*.85;if(d<m){const p=(m-d)*.5;e.x+=dx/d*p;e.y+=dy/d*p;}}}}
   // 矢
-  for(const a of arrows){a.x+=a.vx*dt;a.y+=a.vy*dt;a.life-=dt;if(Math.hypot(a.x-hero.x,a.y-(hero.y-25))<14&&hero.inv<=0&&hero.swing<=0&&state==='play'){a.life=0;hurt('arrow');}if(state!=='play')return;}
+  for(const a of arrows){a.x+=a.vx*dt;a.y+=a.vy*dt;a.life-=dt;if(mode==='water'&&Math.hypot(hero.x-DAVID.x,hero.y-DAVID.y)<230){if(Math.hypot(a.x-DAVID.x,a.y-DAVID.y)<230)a.life=0;}else if(Math.hypot(a.x-hero.x,a.y-(hero.y-25))<14&&hero.inv<=0&&hero.swing<=0&&state==='play'){a.life=0;hurt('arrow');}if(state!=='play')return;}
   arrows=arrows.filter(a=>a.life>0);
 }
 
@@ -937,7 +937,7 @@ function makeBoss(type){
   const e={type,x:hero.x+rand(-80,80),y:Math.max(120,hero.y-380),c:1,sp:type==='lion'?100:68,r:type==='lion'?40:44,ph:0,stun:0,flash:0,cd:2.4,mode:'chase',mt:0,dx:0,dy:0,face:-1,age:0,
     hp:type==='lion'?100:130,max:type==='lion'?100:130,armed:true,hitT:0};
   enemies.push(e);introT=0;
-  pop(type==='lion'?'ゆきの ひの ししが あらわれた!':'エジプト人の おおおとこが あらわれた!',hero.x,hero.y-170,'#ffd23f',2.4,18);
+  pop(type==='lion'?'ゆきの ひの ししが あらわれた!':'エジプトじんの おおおとこが あらわれた!',hero.x,hero.y-170,'#ffd23f',2.4,18);
   tone(110,.6,'sawtooth',.06,1.5);shake=.4;return e;
 }
 function bossAI(e,dt,hdx,hdy,dh){
@@ -977,7 +977,7 @@ function bossDown(e){
   flashT=.3;shake=.8;slowT=.6;celebrate(60);sparksBurst(e.x,e.y-60,['#ffffff','#ffd23f','#ff9a3c','#7dff9b'],120,900);
   [523,659,784,1047].forEach((f,i)=>tone(f,.25,'square',.05,0,i*.1));save.st.bosses++;
   if(e.type==='lion'){unlock('lion');tr.phase=2;tr.inter=3.2;tr.spear=null;pop('ししを たおした!',hero.x,hero.y-160,'#7dff9b',3,26);}
-  else{unlock('egypt');tr.done=true;cleared=true;clearT=3.2;jingle('jingle_clear',true);if(powerSpear>0||tr.usedSpear)unlock('benaiah');pop('エジプト人を たおした!',hero.x,hero.y-160,'#7dff9b',3,26);}
+  else{unlock('egypt');tr.done=true;cleared=true;clearT=3.2;jingle('jingle_clear',true);if(powerSpear>0||tr.usedSpear)unlock('benaiah');pop('エジプトじんを たおした!',hero.x,hero.y-160,'#7dff9b',3,26);}
   persist();
 }
 function trialUpdate(dt){
@@ -1026,7 +1026,7 @@ function hudSpecial(){
   if(mode==='water'){txt('ベツレヘムの みず',W/2,14*S,13*S,'#ffe6b0');txt('はこんだ '+wt.delivered+' / '+WATER_TRIPS,W/2,36*S,19*S,'#fff');
     txt(wt.carry?'みずがめ '+'💧'.repeat(wt.drops)+'·'.repeat(3-wt.drops):'いどへ いこう',W-10*S,42*S,12*S,wt.carry?'#bfe8ff':'#f3e0b8','right');}
   else{txt('ゆうしの しれん',W/2,14*S,13*S,'#ffe6b0');const b=enemies.find(isBoss);
-    if(b){const bw=Math.min(W*.5,240*S),bx=(W-bw)/2,by=30*S;txt(b.type==='lion'?'ゆきの ひの しし':'エジプト人の おおおとこ',W/2,by,12*S,'#fff');ctx.fillStyle='rgba(30,18,8,.7)';ctx.fillRect(bx-2,by+9*S,bw+4,10*S+4);ctx.fillStyle=b.hp/b.max>.5?'#ff9a3c':'#ff6b5a';ctx.fillRect(bx,by+9*S+2,bw*b.hp/b.max,10*S);}
+    if(b){const bw=Math.min(W*.5,240*S),bx=(W-bw)/2,by=30*S;txt(b.type==='lion'?'ゆきの ひの しし':'エジプトじんの おおおとこ',W/2,by,12*S,'#fff');ctx.fillStyle='rgba(30,18,8,.7)';ctx.fillRect(bx-2,by+9*S,bw+4,10*S+4);ctx.fillStyle=b.hp/b.max>.5?'#ff9a3c':'#ff6b5a';ctx.fillRect(bx,by+9*S+2,bw*b.hp/b.max,10*S);}
     else txt(tr.inter>0?'つぎの あいてが くる…':'',W/2,38*S,15*S,'#fff');
     if(powerSpear>0)txt('ゆうしの やり ×'+powerSpear,W-10*S,42*S,12*S,'#ffe680','right');}
 }
