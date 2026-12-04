@@ -1,4 +1,4 @@
-// 一騎当八百「みんなのランキング」(タイムアタック・サバイバル・畑を守れ)
+// 一騎当八百「みんなのランキング」(タイムアタック・サバイバル・畑を守れ・ベツレヘムの水・勇士の試練)
 // Netlify Blobs にボードごとの記録を保存します。
 import { getStore } from "@netlify/blobs";
 
@@ -15,6 +15,8 @@ const ORDER = {
   ta: (a, b) => a.time - b.time || b.score - a.score,
   surv: (a, b) => b.score - a.score || b.sec - a.sec,
   field: (a, b) => b.wave - a.wave || b.score - a.score,
+  water: (a, b) => b.score - a.score || a.time - b.time,
+  trial: (a, b) => a.time - b.time || b.score - a.score,
 };
 
 export default async (req, context) => {
@@ -39,6 +41,8 @@ export default async (req, context) => {
     if (board === "ta") ent.time = num1(b.time, 10, 3600);
     if (board === "surv") ent.sec = int(b.sec, 1, 36000);
     if (board === "field") ent.wave = int(b.wave, 0, 999);
+    if (board === "water") { ent.time = num1(b.time, 20, 3600); if (score > 20000) ent.score = null; }
+    if (board === "trial") ent.time = num1(b.time, 15, 3600);
     if (Object.values(ent).some(v => v === null)) return json({ error: "invalid" }, 400);
 
     // 同じ所からの連続送信をふせぐ(3秒に1回)
