@@ -135,7 +135,7 @@ function bgmTick(){
 function bgmStart(){if(!ac)return;bgmOn=true;bgmNext=ac.currentTime+.05;}
 setInterval(bgmTick,50);
 // ---------- 音楽(Geminiで作った曲) ----------
-const MUS={story:'bgm_story',ta:'bgm_ta',surv:'bgm_surv',field:'bgm_field',water:'bgm_ta',trial:'bgm_boss'};const AUD={};let curTrack=null,menuTrack='title',jingleUntil=0,duckUntil=0;
+const MUS={story:'bgm_story',ta:'bgm_ta',surv:'bgm_surv',field:'bgm_field',water:'bgm_ta',trial:'bgm_boss',prac:'bgm_story'};const AUD={};let curTrack=null,menuTrack='title',jingleUntil=0,duckUntil=0;
 function aud(n){if(!AUD[n]){const a=new Audio('assets/music/'+n+'.mp3');a.preload='auto';AUD[n]=a;}return AUD[n];}
 function stopTrack(){if(curTrack){try{AUD[curTrack].pause();}catch(e){}}curTrack=null;}
 function wantTrack(){if(!save.sound)return null;const now=performance.now();if(now<jingleUntil)return null;
@@ -183,7 +183,7 @@ const UPS={
 // ---------- セーブ ----------
 let save={stage:0,up:{spear:0,feet:0,rock:0,armor:0,horn:0},best:[],unlocked:0,stars:[],sound:true,rank:[],hs:[],name:'',coins:0,shop:{},ach:{},title:'',st:{}};
 try{const s=JSON.parse(localStorage.getItem('ichido800')||'null');if(s&&s.up)save=Object.assign(save,s);}catch(e){}
-save.stars=save.stars||[];save.coins=save.coins||0;save.shop=Object.assign({spear:0,feet:0,gauge:0,heart:0,special:0,magnet:0},save.shop||{});save.ach=save.ach||{};save.st=Object.assign({kills:0,items:0,specials:0,bosses:0,coins:0,plays:0,quiz:{}},save.st||{});save.title=save.title||'';save.char=save.char||'yosh';save.chars=Object.assign({yosh:1},save.chars||{});save.rank=save.rank||[];save.hs=save.hs||[];save.name=save.name||'';if(save.unlocked==null)save.unlocked=save.stage||0;if(save.sound==null)save.sound=true;
+save.stars=save.stars||[];save.coins=save.coins||0;save.shop=Object.assign({spear:0,feet:0,gauge:0,heart:0,special:0,magnet:0},save.shop||{});save.ach=save.ach||{};save.st=Object.assign({kills:0,items:0,specials:0,bosses:0,coins:0,plays:0,quiz:{}},save.st||{});save.title=save.title||'';save.char=save.char||'yosh';save.chars=Object.assign({yosh:1},save.chars||{});save.rank=save.rank||[];save.hs=save.hs||[];save.name=save.name||'';if(save.unlocked==null)save.unlocked=save.stage||0;if(save.sound==null)save.sound=true;if(save.diff==null)save.diff=1;
 function persist(){try{localStorage.setItem('ichido800',JSON.stringify(save));}catch(e){}}
 
 // ---------- 状態 ----------
@@ -227,11 +227,12 @@ function countHits(sh,g){let n=0;for(const e of enemies){if(e.doom!=null||hitInf
 const ZERO_UP={spear:1,feet:1,rock:1,armor:0,horn:0};
 const up=()=>mode==='ta'?TAUP:mode==='story'?save.up:ZERO_UP;
 const SH=()=>save.shop;
-const spMul=()=>mode==='story'?[.7,.78,.85,.9,.95,1,1][stg]:mode==='ta'?1.05:mode==='surv'?Math.min(1.25,.85+elapsed/400):Math.min(1.2,.8+(fw?fw.n:1)*.04);
+const DIFFS=[{n:'やさしい',sp:.82,h:2,inv:2.3,tel:1.35,coin:1},{n:'ふつう',sp:1,h:0,inv:1.6,tel:1,coin:1},{n:'むずかしい',sp:1.15,h:-1,inv:1.2,tel:.8,coin:1.5}];const DF=()=>DIFFS[save.diff]||DIFFS[1];
+const spMul=()=>DF().sp*(mode==='story'?[.7,.78,.85,.9,.95,1,1][stg]:mode==='ta'?1.05:mode==='surv'?Math.min(1.25,.85+elapsed/400):Math.min(1.2,.8+(fw?fw.n:1)*.04));
 const radius=g=>(80+(190+35*up().spear+14*SH().spear)*g)*(mode==='trial'&&powerSpear>0?1.35:1);
 const speed=()=>185*(1+.15*up().feet+.05*SH().feet)*(hero.spd>0?1.4:1)*(mode==='water'&&wt&&wt.carry?.88:1);
 const gaugeTime=()=>2.8*(1-.07*SH().gauge);
-const maxHearts=()=>4+up().armor+SH().heart;
+const maxHearts=()=>Math.max(2,4+up().armor+SH().heart+DF().h);
 const FIELD_R=95;
 const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'$2');
 const SPBTN=()=>({x:W-58*S,y:H-104*S,r:34*S});
@@ -256,9 +257,9 @@ function startMode(m,bonus){
   Object.assign(hero,{x:WORLD/2,y:WORLD/2+(m==='field'?150:0),face:1,g:bonus?.5:0,hearts:maxHearts(),inv:0,swing:0,hurtT:0,spd:0,shield:0,dir:{x:1,y:0},still:0,dash:null});projs=[];
   spawnT=0;bossDone=false;cleared=false;clearT=0;slowT=0;shake=0;big=null;hintT=0;startT=0;drag=null;paused=false;flashT=0;hurtFlash=0;dust=[];lastLv=bonus?1:0;tut=(m==='story'&&stg===0)?1:0;tutT=0;swings=0;introT=m==='story'?3:2.2;if(save.sound)bgmStart();
   decor=[];wt=null;tr=null;powerSpear=0;snowP=[];confetti=[];
-  if(m==='water')setupWater();else if(m==='trial')setupTrial();
+  if(m==='water')setupWater();else if(m==='trial')setupTrial();pr=m==='prac'?{step:1,t:0,base:0,sp0:0}:null;
   if(m==='water'||m==='trial')introT=2.8;
-  if(m!=='field'&&m!=='trial')for(let i=0;i<(m==='ta'?16:m==='surv'?8:5);i++)spawn();
+  if(m!=='field'&&m!=='trial'&&m!=='prac')for(let i=0;i<(m==='ta'?16:m==='surv'?8:5);i++)spawn();
   save.st.plays++;persist();
   hideOv();state='play';
   tone(523,.12,'square',.05);tone(784,.2,'square',.05,0,.12);
@@ -281,7 +282,7 @@ const alivePeople=()=>enemies.reduce((s,e)=>s+e.c,0);
 // ---------- アイテム・称号・必殺技 ----------
 const ITEMS={water:{e:'💧',n:'みずがめ',w:3},grape:{e:'🍇',n:'ぶどう',w:3},star:{e:'⭐',n:'きんのほし',w:3},guard:{e:'🛡️',n:'まもりのたて',w:2},horn:{e:'📯',n:'つのぶえ',w:2},coin:{e:'💰',n:'ぎんかぶくろ',w:4}};
 function dropItem(x,y){if(items.length>=8)return;let tot=0;for(const k in ITEMS)tot+=ITEMS[k].w;let r=Math.random()*tot,k0='coin';for(const k in ITEMS){r-=ITEMS[k].w;if(r<=0){k0=k;break;}}items.push({k:k0,x,y,t:0});}
-function addCoins(n){save.coins+=n;runCoins+=n;save.st.coins+=n;}
+function addCoins(n){n=Math.ceil(n*DF().coin);save.coins+=n;runCoins+=n;save.st.coins+=n;}
 function takeItem(it){
   save.st.items++;tone(880,.08,'square',.04);tone(1320,.12,'square',.04,0,.07);
   const y=hero.y-110;
@@ -375,12 +376,13 @@ function doSwing(sh,g,special){
   if(blocked)pop(blocked+'たい はじかれた!',hero.x,hero.y-130,'#ffd0c0',1.2,16);
 }
 let runId=0;
-function endRun(why){if(state!=='play')return;jingle('jingle_over',true);state='over';chargeSet(false);bgmOn=false;persist();const id=runId;setTimeout(()=>{if(id!==runId||state!=='over')return;mode==='story'?showFail(why):(mode==='water'||mode==='trial')?showSpFail(why):showRunResult(why);},700);}
+function endRun(why){if(state!=='play')return;jingle('jingle_over',true);state='over';chargeSet(false);bgmOn=false;persist();const id=runId;setTimeout(()=>{if(id!==runId||state!=='over')return;mode==='story'?showFail(why):(mode==='water'||mode==='trial')?showSpFail(why):mode==='prac'?showTitle():showRunResult(why);},700);}
 let hurtSrc={};function hurt(src){
   if(hero.shield>0)return;
+  if(mode==='prac'){hero.inv=1.2;hero.hurtT=.3;pop('れんしゅうでは ハートは へらないよ',hero.x,hero.y-120,'#bfe8ff',1.2,15);return;}
   hurtSrc[src||'touch']=(hurtSrc[src||'touch']||0)+1;
   if(mode==='ta'){taPen+=3;combo=0;comboT=0;pop('+3びょう!',hero.x,hero.y-120,'#ff8a7a',1,20);}else if(mode==='water'&&wt&&wt.carry){spillWater();}else{hero.hearts--;stageHurt=true;}
-  hero.inv=1.6;hero.hurtT=.5;hero.g*=up().rock?.8:.5;shake=.3;hurtFlash=.45;buzz(80);lastLv=hero.g>=.8?2:hero.g>=.5?1:0;
+  hero.inv=DF().inv;hero.hurtT=.5;hero.g*=up().rock?.8:.5;shake=.3;hurtFlash=.45;buzz(80);lastLv=hero.g>=.8?2:hero.g>=.5?1:0;
   tone(160,.25,'square',.07,.5);
   for(const e of enemies){const d=Math.hypot(e.x-hero.x,e.y-hero.y);if(d<90){const k=(90-d)/(d||1);e.x+=(e.x-hero.x)*k;e.y+=(e.y-hero.y)*k;}}
   if(mode!=='ta'&&hero.hearts<=0)endRun('やられてしまった…');
@@ -412,12 +414,12 @@ function update(dt){
     if(!fw.active){fw.rest-=dt;if(fw.rest<=0){fw.n++;const n=fw.n;fw.left=12+n*10+n*n;fw.active=true;cfg.every=Math.max(.15,.5-.025*n);cfg.sq=[1+Math.floor(n/2),2+n];cfg.mix=n<3?{foot:1}:n<5?{foot:.75,shield:.25}:n<7?{foot:.6,shield:.2,archer:.2}:{foot:.55,shield:.2,archer:.15,chariot:.1};if(n%5===0)spawn('boss');introT=0;pop('WAVE '+n,field.x,field.y-160,'#ffd23f',1.8,30);tone(440,.2,'square',.05);tone(660,.3,'square',.05,0,.15);}}
     else if(fw.left<=0&&enemies.length===0){fw.active=false;fw.rest=3.5;score+=fw.n*300;addCoins(fw.n*10);field.hp=Math.min(field.max,field.hp+12);pop('WAVE '+fw.n+' クリア!',field.x,field.y-160,'#7dff9b',2,26);[523,659,784].forEach((f,i)=>tone(f,.2,'square',.05,0,i*.1));if(fw.n>=5)unlock('f5');if(fw.n>=10)unlock('f10');persist();}
     if(field.hp<=0){field.hp=0;endRun('はたけが あらされてしまった…');return;}}
-  if(mode==='water')waterUpdate(dt);
+  if(mode==='water')waterUpdate(dt);if(mode==='prac')pracUpdate(dt);
   if(mode==='trial')trialUpdate(dt);
   if(mode==='ta'){if(!cleared)taTime+=dt;}
   else if(mode==='story'){timeLeft-=dt;if(timeLeft<=0&&!cleared){timeLeft=0;endRun('じかんぎれ…');return;}}
   if(introT>0)introT-=dt;
-  if(cleared){clearT-=dt;if(clearT<=0){state='over';bgmOn=false;chargeSet(false);mode==='ta'?showTAResult():mode==='water'?showWaterResult():mode==='trial'?showTrialResult():showClear();return;}}
+  if(cleared){clearT-=dt;if(clearT<=0){state='over';bgmOn=false;chargeSet(false);mode==='ta'?showTAResult():mode==='water'?showWaterResult():mode==='trial'?showTrialResult():mode==='prac'?showPracDone():showClear();return;}}
   // 主人公
   if(hero.inv>0)hero.inv-=dt;if(hero.hurtT>0)hero.hurtT-=dt;
   let mx=0,my=0,mag=0;
@@ -441,7 +443,7 @@ function update(dt){
   // 出現
   spawnT-=dt;
   if(mode==='field'){if(fw.active&&fw.left>0&&spawnT<=0){const c=Math.min(fw.left,randInt(cfg.sq[0],cfg.sq[1]));const t=pickType();const e=spawn(t,null,null,t==='chariot'?3:c);fw.left-=e.c;spawnT=cfg.every*rand(.7,1.3);}}
-  else{const cap=mode==='ta'?950:mode==='surv'?Math.min(1200,60+elapsed*5):mode==='water'?waterCap():mode==='trial'?0:Math.max(30,cfg.t*2);
+  else{const cap=mode==='ta'?950:mode==='surv'?Math.min(1200,60+elapsed*5):mode==='water'?waterCap():(mode==='trial'||mode==='prac')?0:Math.max(30,cfg.t*2);
   if(spawnT<=0){if(alivePeople()<cap)spawn();spawnT=cfg.every*rand(.7,1.3);}}
   if(((mode==='story'&&cfg.boss&&startT>3)||(mode==='ta'&&taKills>=350))&&!bossDone){bossDone=true;const b=spawn('boss');pop('ペリシテの たいしょうが あらわれた!',hero.x,hero.y-150,'#ffd23f',2,18);b.sum=4;}
   // アイテム
@@ -634,6 +636,7 @@ function hud(){
     txt('タイムアタック',W/2,14*S,13*S,'#ffe6b0');txt('たおした '+Math.min(taKills,cfg.t)+' / '+cfg.t+'にん',W/2,34*S,17*S,'#fff');
     const pw=W*.5,px=(W-pw)/2;ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(px,47*S,pw,6*S);ctx.fillStyle='#ffd23f';ctx.fillRect(px,47*S,pw*Math.min(1,taKills/cfg.t),6*S);
     txt('SCORE '+score,W-10*S,20*S,15*S,'#ffe680','right');
+  }else if(mode==='prac'){hudPrac();
   }else if(mode==='water'||mode==='trial'){hudSpecial();
   }else if(mode==='surv'||mode==='field'){
     drawHearts();txt('SCORE '+score,10*S,44*S,13*S,'#ffe680','left');
@@ -667,8 +670,8 @@ function hud(){
   // 一時停止ボタン
   {const bx=W-54*S,by=66*S,bs=44*S;ctx.fillStyle='rgba(30,18,8,.55)';ctx.beginPath();ctx.arc(bx+bs/2,by+bs/2,bs/2,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(bx+bs*.34,by+bs*.28,bs*.1,bs*.44);ctx.fillRect(bx+bs*.56,by+bs*.28,bs*.1,bs*.44);}
   // ステージ紹介
-  if(introT>0&&state==='play'){const a=Math.min(1,introT/.5),y=H*.36;const ta=mode!=='story',nw=mode==='ta'?'ぶつかると +3びょう!':mode==='surv'?'どこまで たえられるか!':mode==='field'?'てきから はたけを まもろう!':mode==='water'?'ぶつかると みずが こぼれる!':mode==='trial'?'ゲージを ためて つよい いちげき!':NEWS_PLAIN[stg];ctx.fillStyle='rgba(30,18,8,'+(.55*a)+')';ctx.fillRect(0,y-46*S,W,(nw?112:92)*S);
-    txt({ta:'タイムアタック',surv:'サバイバル',field:'シャンマの はたけを まもれ',water:'ベツレヘムの みず',trial:'ゆうしの しれん',story:'ステージ'+(stg+1)}[mode],W/2,y-22*S,(mode==='field'?24:30)*S,'#ffe680','center',a);txt({ta:'800にんを はやく たおせ!',surv:'おしよせる てきを たおしつづけろ',field:'WAVEを のりこえろ',water:'いどの みずを ダビデに 3かい とどけろ',trial:'ししと おおおとこを たおせ',story:'もくひょう:いちどに '+cfg.t+'にん'}[mode],W/2,y+12*S,20*S,'#fff','center',a);if(nw)txt(nw,W/2,y+42*S,14*S,'#ffd0c0','center',a);}
+  if(introT>0&&state==='play'){const a=Math.min(1,introT/.5),y=H*.36;const ta=mode!=='story',nw=mode==='ta'?'ぶつかると +3びょう!':mode==='surv'?'どこまで たえられるか!':mode==='field'?'てきから はたけを まもろう!':mode==='water'?'ぶつかると みずが こぼれる!':mode==='trial'?'ゲージを ためて つよい いちげき!':mode==='prac'?'ハートは へらないよ。あんしんして ためそう':NEWS_PLAIN[stg];ctx.fillStyle='rgba(30,18,8,'+(.55*a)+')';ctx.fillRect(0,y-46*S,W,(nw?112:92)*S);
+    txt({ta:'タイムアタック',surv:'サバイバル',field:'シャンマの はたけを まもれ',water:'ベツレヘムの みず',trial:'ゆうしの しれん',prac:'れんしゅう',story:'ステージ'+(stg+1)}[mode],W/2,y-22*S,(mode==='field'?24:30)*S,'#ffe680','center',a);txt({ta:'800にんを はやく たおせ!',surv:'おしよせる てきを たおしつづけろ',field:'WAVEを のりこえろ',water:'いどの みずを ダビデに 3かい とどけろ',trial:'ししと おおおとこを たおせ',prac:'5つの ステップで おぼえよう',story:'もくひょう:いちどに '+cfg.t+'にん'}[mode],W/2,y+12*S,20*S,'#fff','center',a);if(nw)txt(nw,W/2,y+42*S,14*S,'#ffd0c0','center',a);}
   // チュートリアル
   if(tut&&state==='play'&&introT<=0){const msg=[,'がめんを ドラッグして はしってみよう',['てきを ひきつけながら はしると','ゲージが たまって わが ひろがるよ'],['きいろい わの なかに てきが はいったら','ゆびを はなして ひとふり!'],['もくひょうは いちどに '+cfg.t+'にん!','たくさん あつめてから ふろう']][tut];
     const lines=Array.isArray(msg)?msg:[msg];ctx.fillStyle='rgba(30,18,8,.6)';ctx.fillRect(0,H*.72-20*S,W,(lines.length*26+16)*S);lines.forEach((l,i)=>txt(l,W/2,H*.72+i*26*S,17*S,i?'#ffe680':'#fff'));}
@@ -714,8 +717,8 @@ function showTitle(){
   state='menu';chargeSet(false);
   const tn=titleName();
   showOv(`<div class="cloud"></div><div class="cloud c2"></div><div class="cloud c3"></div>${[[12,30],[82,24],[64,8],[30,14],[90,44]].map(([l,t],i)=>`<span class="spark" style="left:${l}%;top:${t}%;animation-delay:${i*.5}s">✦</span>`).join('')}<div class="tcard" style="position:relative"><p class="sub" style="font-size:12px;letter-spacing:.3em;margin:0">MIGHTY MEN OF DAVID</p><h1>${ruby('{一騎当八百|いっきとうはっぴゃく}')}</h1><p class="sub">${ruby('ダビデの{勇士伝|ゆうしでん}')}</p>${tn?`<p class="sub" style="font-size:14px;margin:0">🏅 ${ruby(tn)}</p>`:''}<p class="sub" style="font-size:14px;margin:0">💰 ${ruby('{銀貨|ぎんか}')} ${save.coins}</p></div>
-  <div class="tbtns"><button id="bStory">${ruby('ストーリー')}</button><button id="bModes" style="background:#b5302a;box-shadow:0 4px 0 #7a1c18;position:relative">${ruby('モードをえらぶ')}<span class="newdot">NEW</span></button><button id="bChar" class="sub2">${ruby('なかま')}</button><button id="bShop" class="sub2">${ruby('きょうか')}</button><button id="bAch" class="sub2">${ruby('しょうごう')}</button><button id="bRank" class="sub2">${ruby('ランキング')}</button><button id="bHow" class="sub2">${ruby('あそびかた')}</button><div class="tcopy">聖書 新改訳2017©2017新日本聖書刊行会</div></div>`,'title');
-  on('bStory',()=>{initAudio();showStoryMenu();});on('bModes',()=>{initAudio();showModes();});on('bShop',showShop);on('bChar',showChars);on('bAch',showAch);on('bRank',()=>showRank('ta'));on('bHow',showHow);
+  <div class="tbtns"><button id="bStory">${ruby('ストーリー')}</button><button id="bModes" style="background:#b5302a;box-shadow:0 4px 0 #7a1c18;position:relative">${ruby('モードをえらぶ')}<span class="newdot">NEW</span></button><button id="bChar" class="sub2">${ruby('なかま')}</button><button id="bShop" class="sub2">${ruby('きょうか')}</button><button id="bAch" class="sub2">${ruby('しょうごう')}</button><button id="bRank" class="sub2">${ruby('ランキング')}</button><button id="bHow" class="sub2">${ruby('あそびかた')}</button><button id="bDiff" class="sub2" style="font-size:14px">${ruby('むずかしさ:'+DF().n)}</button><div class="tcopy">聖書 新改訳2017©2017新日本聖書刊行会</div></div>`,'title');
+  on('bStory',()=>{initAudio();showStoryMenu();});on('bModes',()=>{initAudio();showModes();});on('bShop',showShop);on('bChar',showChars);on('bAch',showAch);on('bRank',()=>showRank('ta'));on('bHow',showHow);on('bDiff',showDiff);
 }
 function showStoryMenu(){
   const cont=save.stage>0&&save.stage<STAGES.length;
@@ -777,9 +780,9 @@ function showAch(){
   on('bBack',showTitle);
 }
 function showHow(){
-  showOv(`<div class="card"><h2>${ruby('あそびかた')}</h2><div class="rules">${ruby(
+  showOv(`<div class="card"><h2>${ruby('あそびかた')}</h2><button id="bPrac">${ruby('れんしゅうステージで やってみる')}</button><a href="guide.html" style="display:inline-block;margin:6px 0 10px;padding:10px 14px;font-weight:bold;color:#8a4b12">${ruby('▶ どうがと くわしい{解説|かいせつ}を{見|み}る')}</a><div class="rules">${ruby(
   '・{画面|がめん}をドラッグすると{走|はし}る。{走|はし}っている{間|あいだ}、ゲージがたまって{足|あし}もとの{輪|わ}が{広|ひろ}がる<br>・{指|ゆび}をはなすと、ぐるっと{回転|かいてん}ひとふり!{輪|わ}の{中|なか}の{敵|てき}をまとめて{吹|ふ}き{飛|と}ばす<br>・{盾|たて}の{兵|へい}はゲージ{半分|はんぶん}{以上|いじょう}、{大将|たいしょう}は8{割|わり}{以上|いじょう}で{倒|たお}せる<br>・{赤|あか}い{線|せん}が{出|で}たら{戦車|せんしゃ}が{突進|とっしん}してくる!{横|よこ}によけよう<br>・3.5{秒|びょう}いないに つづけて{倒|たお}すと COMBO!スコアが ふえる<br>・{敵|てき}を{倒|たお}すと{右下|みぎした}の「ひっさつ」がたまる。いっぱいになったら タップで{必殺技|ひっさつわざ}「{勇士|ゆうし}の{大旋風|だいせんぷう}」!{画面|がめん}じゅうの{敵|てき}を{吹|ふ}き{飛|と}ばす<br>・アイテム:💧ハート+1 🍇はやさアップ ⭐ゲージMAX 🛡️むてき 📯{敵|てき}がひるむ 💰{銀貨|ぎんか}<br>・「なかま」で エルアザル・シャンマ・アビシャイ・ベナヤも つかえる。かけぬけ・{踏|ふ}みとどまり・{投|な}げ{槍|やり}・{扇|おうぎ}の{一撃|いちげき}など、{攻撃|こうげき}が それぞれ ちがう<br>・{銀貨|ぎんか}で「きょうか」できる。いろいろな{条件|じょうけん}で「しょうごう」がもらえる<br>・{右上|みぎうえ}のボタンで{一時停止|いちじていし}、おとの ON/OFF')}</div><button id="bBack">${ruby('もどる')}</button></div>`);
-  on('bBack',showTitle);
+  on('bBack',showTitle);on('bPrac',()=>{initAudio();startMode('prac',false);});
 }
 function showPause(){if(state!=='play')return;paused=true;drag=null;bgmOn=false;chargeSet(false);
   showOv(`<div class="card"><h2>${ruby('{一時停止|いちじていし}')}</h2><button id="bRes">${ruby('つづける')}</button><br><button id="bSnd" class="sub2">${ruby('おと:'+(save.sound?'ON':'OFF'))}</button><br><button id="bQuit" class="sub2">${ruby('タイトルへ')}</button></div>`);
@@ -820,11 +823,11 @@ function showFail(why){
   on('bRetry',()=>startStage(false));on('bShop2',showShop);on('bTop',showTitle);
 }
 function taRank(t){return t<30?'S':t<45?'A':t<65?'B':'C';}
-function nameBox(){return `<input id="nm" maxlength="8" value="${esc(save.name)}" placeholder="ニックネーム" style="font:inherit;font-size:20px;padding:8px 12px;border-radius:12px;border:2px solid #d9b98a;width:70%;text-align:center"><br><span style="font-size:11.5px;color:#7a6650">${ruby('みんなのランキングにも のります。ほんとうの{名前|なまえ}は いれないでね')}</span><br>`;}
+function nameBox(){return `<input id="nm" maxlength="8" value="${esc(save.name)}" placeholder="ニックネーム" style="font:inherit;font-size:20px;padding:8px 12px;border-radius:12px;border:2px solid #d9b98a;width:70%;text-align:center"><br><span style="font-size:11.5px;color:#7a6650">${ruby(save.diff===0?'「やさしい」の{記録|きろく}は このたんまつだけに のこります。ほんとうの{名前|なまえ}は いれないでね':'みんなのランキングにも のります。ほんとうの{名前|なまえ}は いれないでね')}</span><br>`;}
 function readName(){const nm=(document.getElementById('nm').value||'').trim().slice(0,8)||'ゆうし';save.name=nm;return nm;}
 const NETAPI='/api/ikki-scores';
 async function netList(board){const r=await fetch(NETAPI+'?board='+board,{cache:'no-store'});if(!r.ok)throw new Error('load');return r.json();}
-function netPost(board,ent){try{return fetch(NETAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({board,name:ent.name,score:ent.score,time:ent.time,sec:ent.sec,wave:ent.wave,char:CH()})}).then(r=>r.ok?r.json():null).catch(()=>null);}catch(e){return Promise.resolve(null);}}
+function netPost(board,ent){if(save.diff===0)return Promise.resolve(null);try{return fetch(NETAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({board,name:ent.name,score:ent.score,time:ent.time,sec:ent.sec,wave:ent.wave,char:CH()})}).then(r=>r.ok?r.json():null).catch(()=>null);}catch(e){return Promise.resolve(null);}}
 function pushRank(ent){ent.id=Date.now();ent.date=new Date().toLocaleDateString('ja-JP');save.rank.push(ent);save.rank=save.rank.slice(-90);persist();return ent.id;}
 function showTAResult(){
   const t=+finalT.toFixed(1),rk=taRank(t);unlock('ta');if(rk==='S')unlock('taS');addCoins(100);persist();
@@ -934,7 +937,7 @@ function waterScore(){return wt.dropsTotal*1000+Math.max(0,6000-Math.floor(elaps
 // 勇士の試練
 function setupTrial(){decor=[];tr={phase:1,t:0,inter:0,spear:null,done:false};makeBoss('lion');hero.y=WORLD/2+120;}
 function makeBoss(type){
-  const e={type,x:hero.x+rand(-80,80),y:Math.max(120,hero.y-380),c:1,sp:type==='lion'?100:68,r:type==='lion'?40:44,ph:0,stun:0,flash:0,cd:2.4,mode:'chase',mt:0,dx:0,dy:0,face:-1,age:0,
+  const e={type,x:hero.x+rand(-80,80),y:Math.max(120,hero.y-380),c:1,sp:(type==='lion'?100:68)*(.5+.5*DF().sp),r:type==='lion'?40:44,ph:0,stun:0,flash:0,cd:2.4,mode:'chase',mt:0,dx:0,dy:0,face:-1,age:0,
     hp:type==='lion'?100:130,max:type==='lion'?100:130,armed:true,hitT:0};
   enemies.push(e);introT=0;
   pop(type==='lion'?'ゆきの ひの ししが あらわれた!':'エジプトじんの おおおとこが あらわれた!',hero.x,hero.y-170,'#ffd23f',2.4,18);
@@ -943,7 +946,7 @@ function makeBoss(type){
 function bossAI(e,dt,hdx,hdy,dh){
   e.mt-=dt;e.cd-=dt;if(e.hitT>0)e.hitT-=dt;let vx=0,vy=0;
   if(e.type==='lion'){
-    if(e.mode==='chase'){vx=hdx/dh*e.sp;vy=hdy/dh*e.sp;if(dh<430&&e.cd<=0){e.mode='aim';e.mt=.9;e.dx=hdx/dh;e.dy=hdy/dh;pop('ガオーッ!',e.x,e.y-120,'#ffb070',1,22);tone(90,.5,'sawtooth',.07,2);shake=.2;}}
+    if(e.mode==='chase'){vx=hdx/dh*e.sp;vy=hdy/dh*e.sp;if(dh<430&&e.cd<=0){e.mode='aim';e.mt=.9*DF().tel;e.dx=hdx/dh;e.dy=hdy/dh;pop('ガオーッ!',e.x,e.y-120,'#ffb070',1,22);tone(90,.5,'sawtooth',.07,2);shake=.2;}}
     else if(e.mode==='aim'){if(e.mt<=0){e.mode='leap';e.mt=.6;noiseF(.4,.12,'lowpass',300,80);}}
     else if(e.mode==='leap'){vx=e.dx*640;vy=e.dy*640;if(e.mt<=0){e.mode='rest';e.mt=1.2;}}
     else if(e.mt<=0){e.mode='chase';e.cd=rand(1.6,2.6);}
@@ -951,7 +954,7 @@ function bossAI(e,dt,hdx,hdy,dh){
     if(!e.armed){
       if(tr.spear){const dx=tr.spear.x-e.x,dy=tr.spear.y-e.y,d=Math.hypot(dx,dy)||1;vx=dx/d*95;vy=dy/d*95;if(d<30){e.armed=true;tr.spear=null;pop('やりを ひろわれた!',e.x,e.y-130,'#ffd0c0',1.4,17);}}
       else{vx=hdx/dh*90;vy=hdy/dh*90;}
-    }else if(e.mode==='chase'){vx=hdx/dh*e.sp;vy=hdy/dh*e.sp;if(dh<330&&e.cd<=0){e.mode='aim';e.mt=1.25;e.dx=hdx/dh;e.dy=hdy/dh;pop('やりが くるぞ!',e.x,e.y-130,'#ff8a7a',.9,16);tone(300,.3,'square',.04,.6);}}
+    }else if(e.mode==='chase'){vx=hdx/dh*e.sp;vy=hdy/dh*e.sp;if(dh<330&&e.cd<=0){e.mode='aim';e.mt=1.25*DF().tel;e.dx=hdx/dh;e.dy=hdy/dh;pop('やりが くるぞ!',e.x,e.y-130,'#ff8a7a',.9,16);tone(300,.3,'square',.04,.6);}}
     else if(e.mode==='aim'){if(e.mt<=0){e.mode='thrust';e.mt=.35;noiseF(.25,.15,'bandpass',900,3000);}}
     else if(e.mode==='thrust'){const ex=e.x+e.dx*340,ey=e.y+e.dy*340;const q=segDist(hero.x,hero.y,e.x,e.y,ex,ey);if(q[0]<26&&hero.inv<=0&&hero.swing<=0&&state==='play')hurt('egypt');if(e.mt<=0){e.mode='rest';e.mt=1.4;}}
     else if(e.mt<=0){e.mode='chase';e.cd=rand(1.8,2.8);}
@@ -1060,6 +1063,42 @@ function showTrialResult(){
   on('bAgain',()=>startMode('trial',false));on('bTop',showTitle);
 }
 
+
+// ---------- むずかしさ・れんしゅう ----------
+let pr=null;
+function showDiff(){
+  const desc=['{敵|てき}がゆっくり。ハート+2。{記録|きろく}は このたんまつだけ','いつもの むずかしさ','{敵|てき}がはやい。ハート-1。{銀貨|ぎんか}が1.5ばい'];
+  showOv(`<div class="card"><h2>${ruby('むずかしさ')}</h2>${DIFFS.map((d,i)=>`<button id="bD${i}" class="${i===save.diff?'':'sub2'}" style="display:block;width:90%;margin:8px auto">${ruby(d.n)}${i===save.diff?' ✓':''}<br><span style="font-size:12.5px;font-weight:normal">${ruby(desc[i])}</span></button>`).join('')}
+  <p style="font-size:12.5px;color:#7a6650">${ruby('はじめての{人|ひと}は「やさしい」が おすすめ。いつでも かえられます')}</p><button id="bBack" class="sub2">${ruby('もどる')}</button></div>`);
+  DIFFS.forEach((d,i)=>on('bD'+i,()=>{save.diff=i;persist();showTitle();}));on('bBack',showTitle);
+}
+const PRAC_MSG=[,['がめんを ドラッグして','はしってみよう'],['はしりつづけて ゲージを','はんぶん(きいろ)まで ためよう'],['てきを わの なかに あつめて','ゆびを はなして ひとふり!'],['たての へいは ゲージが','はんぶん いじょうで たおせる'],['みぎしたの「ひっさつ」が たまった!','タップして だいせんぷう!'],['れんしゅう おわり!','よく できました']];
+function pracSpawn(type,n,dist){for(let i=0;i<n;i++){const a=Math.PI*2*i/n+rand(-.2,.2);spawn(type,Math.max(60,Math.min(WORLD-60,hero.x+Math.cos(a)*dist)),Math.max(60,Math.min(WORLD-60,hero.y+Math.sin(a)*dist)),1);}}
+function pracNext(){pr.step++;pr.t=0;pr.base=runKills;tone(880,.12,'square',.05);tone(1320,.18,'square',.05,0,.1);pop('できた!',hero.x,hero.y-150,'#7dff9b',1.2,24);
+  enemies=enemies.filter(e=>e.doom!=null);
+  if(pr.step===2)hero.g=Math.min(hero.g,.1);
+  if(pr.step===3)pracSpawn('foot',10,300);
+  if(pr.step===4)pracSpawn('shield',4,280);
+  if(pr.step===5){sp=1;pr.sp0=save.st.specials;pracSpawn('foot',24,340);}
+  if(pr.step===6){cleared=true;clearT=2.6;jingle('jingle_clear',true);celebrate();}
+}
+function pracUpdate(dt){
+  if(!pr||cleared)return;pr.t+=dt;if(pr.step>1&&pr.t<1.5)return;const live=enemies.filter(e=>e.doom==null).length;
+  if(pr.step===1){if(hero.moving)pr.base+=dt;if(pr.base>1.5){pr.base=0;pracNext();}}
+  else if(pr.step===2){if(hero.g>=.5)pracNext();}
+  else if(pr.step===3){if(runKills-pr.base>=3)pracNext();else if(live<5)pracSpawn('foot',8,300);}
+  else if(pr.step===4){if(runKills-pr.base>=1)pracNext();else if(live<2)pracSpawn('shield',3,280);}
+  else if(pr.step===5){if(save.st.specials>pr.sp0)pracNext();else{sp=1;if(live<8)pracSpawn('foot',12,340);}}
+}
+function hudPrac(){
+  txt('れんしゅう',W/2,14*S,13*S,'#ffe6b0');txt('ステップ '+Math.min(5,pr.step)+' / 5',W/2,36*S,19*S,'#fff');
+  if(introT>0)return;const lines=PRAC_MSG[pr.step];ctx.fillStyle='rgba(30,18,8,.6)';ctx.fillRect(0,H*.72-20*S,W,(lines.length*26+16)*S);lines.forEach((l,i)=>txt(l,W/2,H*.72+i*26*S,17*S,i?'#ffe680':'#fff'));
+}
+function showPracDone(){
+  showOv(`<div class="card"><h2>${ruby('れんしゅう おわり!')}</h2><p>${ruby('{走|はし}る・ためる・ふる・{必殺技|ひっさつわざ}。これで{準備|じゅんび}は ばっちり!')}</p>
+  <button id="bStory">${ruby('ストーリーを はじめる')}</button><button id="bAgain" class="sub2">${ruby('もう{一度|いちど} れんしゅう')}</button><button id="bTop" class="sub2">${ruby('タイトルへ')}</button></div>`);
+  on('bStory',showStoryMenu);on('bAgain',()=>startMode('prac',false));on('bTop',showTitle);
+}
 // ---------- ループ ----------
 let last=performance.now();
 function loop(now){
