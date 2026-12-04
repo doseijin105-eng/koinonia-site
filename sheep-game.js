@@ -403,7 +403,8 @@
       ac();
     }
     function endRound(){
-      var sec=Math.max(0.3,(performance.now()-start)/1000); total+=sec; playing=false; round++;
+      // 1ラウンド最低1秒(鈴のボーナスがあっても合計は5秒以上になり、ランキングの下限3秒にかからない)
+      var sec=Math.max(1,(performance.now()-start)/1000); total+=sec; playing=false; round++;
       var sN=starsFor(sec); starsGot+=sN; roundStars.push(sN);
       cv.style.touchAction='manipulation';
       scene.target.jump=performance.now(); foundAt=performance.now(); sndFound();
@@ -428,7 +429,13 @@
       },950);
     }
     btn.addEventListener('click',function(){
-      if(round>=ROUNDS){round=0;total=0;bellsGot=0;starsGot=0;roundStars=[];setTarget(0);card.style.display='flex';}
+      if(round>=ROUNDS){ // もう一度:まず1ラウンド目にさがす羊を見せる
+        round=0;total=0;bellsGot=0;starsGot=0;roundStars=[];
+        setTarget(0); card.style.display='flex'; shepImg.style.display='none'; resultEl.textContent='';
+        title.innerHTML=rbHtml(XX.title); msg.hidden=false; msg.innerHTML=rbHtml(XX.intro); btn.innerHTML=rbHtml(XX.start);
+        if(board) board.hide();
+        return;
+      }
       shepImg.style.display='none'; msg.hidden=false; resultEl.textContent=''; startRound();
     });
     var hb=document.getElementById('g-hint');
