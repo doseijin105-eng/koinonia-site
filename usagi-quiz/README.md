@@ -4,6 +4,7 @@
 - 内容:うさぎのからだ・気持ち・品種のクイズ(写真つき)、今日の5問、ストーリー、うさぎ検定、品種図鑑、ミミの着せ替え
 - 作り:`index.html` 1枚 + `icons/`、`manifest.webmanifest` と `sw.js` で「ホーム画面に追加」に対応(オフラインでも遊べる)
 - `sw.js` の `VERSION` は、`index.html` を変えたら数字を1つ上げる(古いキャッシュが残らないように)。`/api/` はキャッシュしない
+- 解説ページ:`guide.html`(紹介動画 `intro.mp4` は Gemini で作成。元は Googleドライブの素材フォルダ)
 
 ## ふりがな
 - 画面の漢字には `furigana.js` が自動でふりがなを付けます(`docs/games/furigana.md`)

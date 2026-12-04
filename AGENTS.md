@@ -69,6 +69,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
   - 画像は `.webp`(キャラクターは背景を透明に)、BGM は `.mp3`(96kbps 程度)
   - ファイル名は半角英小文字と `_`(例:`elea_run1.webp`、`bgm_boss.mp3`)
   - 1ファイルの目安:画像 300KB、BGM 3MB まで
+  - 紹介動画は `.mp4`(H.264、横854pxまたは縦長360px程度)で 3MB まで。解説ページ(`<ゲーム>/guide.html`)に `<video>` で置く
 
 ## 8. してはいけないこと
 
