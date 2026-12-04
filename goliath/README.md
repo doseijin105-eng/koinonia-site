@@ -3,7 +3,7 @@
 - 公開URL(予定):https://koinonia-nagoya.netlify.app/goliath/
 - 聖書箇所:サムエル記第一 17章(新改訳2017)
 - 対象:小中学生。画面の漢字はふりがな付き(`{漢字|よみ}` → `R()`)、ゲーム中の文字はひらがな
-- 作り:`index.html` 1枚(HTML5 canvas)。キャラクター・背景はすべてコードで描いている(画像なし)。効果音とBGMもその場で作っている(音声ファイルなし)
+- 作り:`index.html`(HTML5 canvas)+ `assets/`(Gemini で作ったキャラクターと背景の webp)。絵が読みこめないときは、コードで描いた絵に自動で切りかわる。効果音とBGMはその場で作っている(音声ファイルなし)
 - もとは ChatGPT で作った「ELAH ダビデとゴリヤテ」(https://elah-david-and-goliath.doseijin105.chatgpt.site)。それを小中学生向けに作り直したもの
 
 ## 企画
@@ -31,10 +31,15 @@
 ## 作り
 - セーブ:`localStorage` の `goliath5_save_v1`(星、ベストスコア、設定)
 - ランキング:まだなし(付けるなら `/api/goliath-scores`、チャレンジのスコア)
-- 確認用:`window.__game`(`startStage(番号)` でステージを直接開ける)
+- 確認用:`window.__game`(`startStage(番号)` でステージを直接開ける。`dbg=true` で当たり判定を表示、`art=false` でコードの絵に切りかえ)
+
+## 素材
+- `assets/`:`david_idle / aim / throw / jump / hurt`、`gol_stand / throw / stomp / sword / fall`、`lion_walk / crouch / run / dizzy`、`bear_walk / roar / swipe / dizzy`、`sheep / sheep_run`、`bearer / bearer_up / bearer_run`、`bg_field / bg_elah`(すべて .webp、Gemini で作成、2026年12月)
+- 絵は表示の2倍の大きさ。大きさと足もとの位置は `index.html` の `AM`(幅・高さ・足の中心)、ゴリヤテのひたいの位置は `GF` に書いてある。絵を差しかえたら両方を直す
+- 元ファイル:新井さんのPC「ダウンロード › ゲーム素材_ダビデとゴリヤテ」(7枚のシート)。Gemini のチャット名「ダビデのポーズ集生成」
 
 ## これからやりたいこと(メモ)
-- Gemini の絵に差し替え(ダビデ、ゴリヤテ、獅子、熊、羊)。今のコードの絵が見本になる
+- つぼ・丸太・岩・投げ槍・川の石も Gemini の絵にする(今はコードの絵)
 - みんなのランキング(まとあてチャレンジ)
 - 他の言語のトップページへのカード追加、解説ページ
 
