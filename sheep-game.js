@@ -1,14 +1,69 @@
-/* 迷子の羊をさがせ / Find the lost sheep — shared game script
-   Strings come from window.SHEEP_I18N (falls back to Japanese). */
+/* 迷子の羊をさがせ / Find the lost sheep — shared game script (v2)
+   Strings come from window.SHEEP_I18N (falls back to Japanese).
+   New strings for v2 live in X below (9 languages). Images: img/sheep/*.webp */
 (function(){
+  var SCRIPT=document.currentScript;
+  var BASE=(SCRIPT&&SCRIPT.src)?SCRIPT.src.replace(/[^\/]*$/,''):'';
   var T=Object.assign({
-    round:'ラウンド {n} / {t}', sec:'{s} 秒', best:'ベスト {b}', none:'--',
-    found:'見つけた！ {s} 秒', nextMsg:'次の公園では、羊がもっと小さく、すばやくなります。', nextBtn:'次のラウンドへ',
-    allFound:'5匹ぜんぶ見つけました！ 合計 {s} 秒', newBest:'(ベスト更新)',
-    finalMsg:'「いなくなった一匹を見つけるまで捜し歩く」羊飼いのように、一人ひとりを大切に。もう一度挑戦しますか？',
-    again:'もう一度あそぶ', bleat:'メェ〜', hint:'ヒント'
+    round:'ラウンド {n} / {t}', sec:'{s} {秒|びょう}', best:'ベスト {b}', none:'--',
+    found:'{見|み}つけた！ {s} {秒|びょう}', nextMsg:'', nextBtn:'{次|つぎ}のラウンドへ',
+    allFound:'5{匹|ひき}ぜんぶ{見|み}つけました！ {合計|ごうけい} {s} {秒|びょう}', newBest:'(ベスト{更新|こうしん})',
+    finalMsg:'「いなくなった{一匹|いっぴき}を{見|み}つけるまで{捜|さが}し{歩|ある}く」{羊飼|ひつじか}いのように、{一人|ひとり}ひとりを{大切|たいせつ}に。もう{一度|いちど}{挑戦|ちょうせん}しますか？',
+    again:'もう{一度|いちど}あそぶ', bleat:'メェ〜', hint:'ヒント'
   }, window.SHEEP_I18N||{});
   function f(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k];});}
+
+  /* ---------- v2 の文字(9言語)。日本語は {漢字|よみ} でふりがな ---------- */
+  var X={
+    ja:{title:'{迷子|まいご}の{羊|ひつじ}が1{匹|ぴき}、いなくなった！',
+        intro:'さがす{羊|ひつじ}は、{首|くび}のスカーフの{色|いろ}が{目印|めじるし}。ちがう{羊|ひつじ}や、なにもない{所|ところ}をタップすると1{秒|びょう}プラス。{金|きん}の{鈴|すず}を{見|み}つけると2{秒|びょう}マイナス！「メェ〜」の{声|こえ}も{手|て}がかりです。',
+        look:'この{羊|ひつじ}をさがそう',
+        tips:['{昼|ひる}の{野原|のはら}。スカーフの{色|いろ}をよく{見|み}てね。','{風車|ふうしゃ}の{丘|おか}。{羊|ひつじ}がふえたよ。','{森|もり}の{中|なか}。{草|くさ}むらのかげにかくれているかも。','{夕方|ゆうがた}。にた{色|いろ}のスカーフにちゅうい！','{夜|よる}の{野原|のはら}。ランタンを{動|うご}かして{照|て}らそう(なぞる/マウスを{動|うご}かす)。'],
+        notMe:'ちがうよ〜', bells:'{金|きん}の{鈴|すず} {n} / {t}', stars:'{星|ほし} {n} / {t}', sound:'{音|おと}', start:'はじめる'},
+    en:{title:'One sheep has wandered away!',
+        intro:'Look at the color of the scarf around its neck. Tapping the wrong sheep or an empty spot adds 1 sec. Find a golden bell to take off 2 sec! Listen for the “Baa!” too.',
+        look:'Find this sheep',
+        tips:['A sunny field. Check the scarf color carefully.','The windmill hill. More sheep now.','In the forest. It may be hiding behind the tall grass.','Evening. Watch out for similar colors!','Night in the field. Move the lantern to search (drag, or move the mouse).'],
+        notMe:'Not me!', bells:'Golden bells {n} / {t}', stars:'Stars {n} / {t}', sound:'Sound', start:'Start'},
+    es:{title:'¡Una oveja se ha perdido!',
+        intro:'Fíjate en el color del pañuelo de su cuello. Tocar otra oveja o un lugar vacío suma 1 s. ¡Encuentra una campanita dorada y resta 2 s! Escucha también su “¡Bee!”.',
+        look:'Busca esta oveja',
+        tips:['Un campo soleado. Mira bien el color del pañuelo.','La colina del molino. Ahora hay más ovejas.','En el bosque. Puede esconderse tras la hierba alta.','Atardecer. ¡Cuidado con los colores parecidos!','Noche en el campo. Mueve la linterna para buscar (arrastra o mueve el ratón).'],
+        notMe:'¡No soy yo!', bells:'Campanitas {n} / {t}', stars:'Estrellas {n} / {t}', sound:'Sonido', start:'Empezar'},
+    id:{title:'Seekor domba hilang!',
+        intro:'Perhatikan warna syal di lehernya. Salah ketuk domba lain atau tempat kosong: tambah 1 dtk. Temukan lonceng emas: kurang 2 dtk! Dengarkan juga suara “Mbeee!”.',
+        look:'Cari domba ini',
+        tips:['Padang yang cerah. Lihat warna syalnya baik-baik.','Bukit kincir angin. Dombanya makin banyak.','Di hutan. Mungkin bersembunyi di balik rumput tinggi.','Sore hari. Hati-hati dengan warna yang mirip!','Malam di padang. Gerakkan lentera untuk mencari (geser, atau gerakkan mouse).'],
+        notMe:'Bukan aku!', bells:'Lonceng emas {n} / {t}', stars:'Bintang {n} / {t}', sound:'Suara', start:'Mulai'},
+    ko:{title:'양 한 마리가 길을 잃었어요!',
+        intro:'목에 두른 스카프 색깔이 단서예요. 다른 양이나 빈 곳을 누르면 1초 추가. 금방울을 찾으면 2초 빼 줘요! “메에~” 소리도 힌트예요.',
+        look:'이 양을 찾아요',
+        tips:['햇살 가득한 들판. 스카프 색을 잘 보세요.','풍차 언덕. 양이 더 많아졌어요.','숲속이에요. 풀숲 뒤에 숨어 있을지도.','저녁이에요. 비슷한 색에 주의!','밤의 들판. 랜턴을 움직여 비춰 보세요(드래그 또는 마우스 이동).'],
+        notMe:'나 아니야~', bells:'금방울 {n} / {t}', stars:'별 {n} / {t}', sound:'소리', start:'시작'},
+    pt:{title:'Uma ovelha se perdeu!',
+        intro:'Repare na cor do lenço no pescoço. Tocar outra ovelha ou um lugar vazio soma 1 s. Ache um sininho dourado e tire 2 s! Ouça também o “Béé!”.',
+        look:'Ache esta ovelha',
+        tips:['Um campo ensolarado. Olhe bem a cor do lenço.','A colina do moinho. Agora há mais ovelhas.','Na floresta. Ela pode estar atrás do capim alto.','Fim de tarde. Cuidado com cores parecidas!','Noite no campo. Mova a lanterna para procurar (arraste ou mova o mouse).'],
+        notMe:'Não sou eu!', bells:'Sininhos {n} / {t}', stars:'Estrelas {n} / {t}', sound:'Som', start:'Começar'},
+    tl:{title:'May isang tupang nawawala!',
+        intro:'Tingnan ang kulay ng bandana sa leeg nito. Kapag ibang tupa o bakanteng lugar ang na-tap mo, dagdag 1 seg. Kapag nakakita ng gintong kampanilya, bawas 2 seg! Pakinggan din ang “Meee!”.',
+        look:'Hanapin ang tupang ito',
+        tips:['Maaraw na parang. Tingnang mabuti ang kulay ng bandana.','Ang burol ng windmill. Dumami ang mga tupa.','Sa gubat. Baka nagtatago sa likod ng matataas na damo.','Dapithapon. Mag-ingat sa magkakahawig na kulay!','Gabi sa parang. Igalaw ang parol para maghanap (i-drag o igalaw ang mouse).'],
+        notMe:'Hindi ako!', bells:'Gintong kampanilya {n} / {t}', stars:'Bituin {n} / {t}', sound:'Tunog', start:'Simulan'},
+    'zh-hans':{title:'有一只羊走丢了！',
+        intro:'看它脖子上围巾的颜色。点错羊或点到空地，加 1 秒。找到金铃铛，减 2 秒！也听听“咩～”的叫声。',
+        look:'找到这只羊',
+        tips:['晴朗的草地。仔细看围巾的颜色。','风车山丘。羊变多了。','在森林里。它可能躲在草丛后面。','傍晚了。小心相似的颜色！','夜晚的草地。移动灯笼照亮来找（拖动，或移动鼠标）。'],
+        notMe:'不是我～', bells:'金铃铛 {n} / {t}', stars:'星星 {n} / {t}', sound:'声音', start:'开始'},
+    'zh-hant':{title:'有一隻羊走丟了！',
+        intro:'看牠脖子上圍巾的顏色。點錯羊或點到空地，加 1 秒。找到金鈴鐺，減 2 秒！也聽聽「咩～」的叫聲。',
+        look:'找到這隻羊',
+        tips:['晴朗的草地。仔細看圍巾的顏色。','風車山丘。羊變多了。','在森林裡。牠可能躲在草叢後面。','傍晚了。小心相似的顏色！','夜晚的草地。移動燈籠照亮來找（拖動，或移動滑鼠）。'],
+        notMe:'不是我～', bells:'金鈴鐺 {n} / {t}', stars:'星星 {n} / {t}', sound:'聲音', start:'開始'}
+  };
+  function rbHtml(s){return esc(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');}
+  function rbKanji(s){return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,'$1');}
+  function rbPlain(s){return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,'$2');}
 
   /* ---------- みんなのランキング(/api/sheep-scores) ---------- */
   var RK={
@@ -59,127 +114,370 @@
     load();
     return {offer:offer,hide:hideForm};
   }
+
+  /* ---------- 効果音(Web Audio で合成。音ファイルなし) ---------- */
+  var AC=null, soundOn=true;
+  try{soundOn=localStorage.getItem('koinonia-sheep-sound')!=='off';}catch(e){}
+  function ac(){
+    if(!soundOn) return null;
+    if(!AC){var C=window.AudioContext||window.webkitAudioContext; if(!C) return null; try{AC=new C();}catch(e){return null;}}
+    if(AC.state==='suspended') AC.resume();
+    return AC;
+  }
+  function out(a,pan){
+    if(pan!=null && a.createStereoPanner){var p=a.createStereoPanner(); p.pan.value=Math.max(-1,Math.min(1,pan)); p.connect(a.destination); return p;}
+    return a.destination;
+  }
+  function tone(freq,dur,type,vol,delay,endFreq){
+    var a=ac(); if(!a) return; var t=a.currentTime+(delay||0);
+    var o=a.createOscillator(), g=a.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(freq,t); if(endFreq) o.frequency.exponentialRampToValueAtTime(endFreq,t+dur);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+0.02);
+  }
+  function sndBleat(pan,pitch){
+    var a=ac(); if(!a) return; var t=a.currentTime, p=pitch||1;
+    var o=a.createOscillator(), lfo=a.createOscillator(), lg=a.createGain(), fl=a.createBiquadFilter(), g=a.createGain();
+    o.type='sawtooth'; o.frequency.setValueAtTime(420*p,t); o.frequency.linearRampToValueAtTime(360*p,t+0.5);
+    lfo.frequency.value=26; lg.gain.value=30*p; lfo.connect(lg); lg.connect(o.frequency);
+    fl.type='lowpass'; fl.frequency.value=1500; fl.Q.value=4;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.07,t+0.06); g.gain.setValueAtTime(0.07,t+0.35); g.gain.exponentialRampToValueAtTime(0.0001,t+0.6);
+    o.connect(fl); fl.connect(g); g.connect(out(a,pan)); o.start(t); lfo.start(t); o.stop(t+0.62); lfo.stop(t+0.62);
+  }
+  function sndBell(){tone(1320,0.7,'sine',0.12); tone(1980,0.5,'sine',0.06,0.01); tone(1568,0.6,'sine',0.08,0.12);}
+  function sndMiss(){tone(220,0.16,'triangle',0.1,0,130);}
+  function sndFound(){[523,659,784,1047].forEach(function(fq,i){tone(fq,0.35,'triangle',0.1,i*0.09);});}
+
+  /* やさしい笛のBGM(音ONのときだけ。オリジナルの短いメロディ) */
+  var MEL=[0,4,7,9,7,4,2,4, 0,2,4,7,4,2,0,-1], bgmStep=0, bgmNext=0;
+  function bgmTick(now,night){
+    if(!soundOn||!AC||now<bgmNext) return;
+    var n=MEL[bgmStep%MEL.length], beat=night?0.62:0.46;
+    if(n>=0) tone(523.25*Math.pow(2,n/12)*(night?0.75:1),beat*0.9,'triangle',0.022);
+    if(bgmStep%4===0) tone(261.63*(night?0.75:1),beat*3,'sine',0.016);
+    bgmStep++; bgmNext=now+beat*1000;
+  }
+
   function init(){
     var cv=document.getElementById('g-canvas'); if(!cv||cv.dataset.ready) return; cv.dataset.ready='1';
     var ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
     var over=document.getElementById('g-over'), btn=document.getElementById('g-start');
     var tEl=document.getElementById('g-time'), rEl=document.getElementById('g-round'), bEl=document.getElementById('g-best');
     var title=document.getElementById('g-title'), msg=document.getElementById('g-msg');
-    var ROUNDS=5, round=0, total=0, start=0, playing=false, scene=null, marks=[], lastBleat=0, bleatUntil=0, hintUntil=0;
+    var L=rkLang(), XX=X[L]||X.ja;
+    var ROUNDS=5, round=0, total=0, start=0, playing=false, scene=null, marks=[], pops=[], lastBleat=0, bleatUntil=0, hintUntil=0;
+    var bellsGot=0, starsGot=0, roundStars=[], nextColor=null, foundAt=0, lamp={x:W/2,y:H*0.75};
     cv.style.touchAction='manipulation';
     var best=null; try{var v=localStorage.getItem('koinonia-sheep-best'); if(v) best=parseFloat(v);}catch(e){}
-    var board=makeBoard(document.getElementById('g-stage')||cv.parentNode,function(t){return f(T.sec,{s:Number(t).toFixed(1)});});
-    function showBest(){bEl.textContent=f(T.best,{b:best?f(T.sec,{s:best.toFixed(1)}):T.none});}
+    var stageEl=document.getElementById('g-stage')||cv.parentNode;
+    var board=makeBoard(stageEl,function(t){return rbKanji(f(T.sec,{s:Number(t).toFixed(1)}));});
+    function showBest(){bEl.innerHTML=rbHtml(f(T.best,{b:best?f(T.sec,{s:best.toFixed(1)}):T.none}));}
     showBest();
     function R(a,b){return a+Math.random()*(b-a);}
+    function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+    /* ---- 素材(Gemini の絵。ゲームの場所に近づいたら読み込む) ---- */
+    var COLORS=['red','yellow','purple','pink','teal'];
+    var POSES=['idle','graze','run1','run2','happy'];
+    var HEX={red:'#D9533A',yellow:'#E9B526',purple:'#8A64C8',pink:'#EE8DB8',teal:'#2E9C94'};
+    var SIMILAR={red:'pink',pink:'red',purple:'pink',yellow:'red',teal:'purple'};
+    var IMG={}, loaded=false;
+    function img(k,file){var im=new Image(); im.decoding='async'; im.src=BASE+'img/sheep/'+file+'.webp'; IMG[k]=im; return im;}
+    function loadAll(){
+      if(loaded) return; loaded=true;
+      ['bg_meadow','bg_windmill','bg_forest','bg_moon','fg_grass','grass_clump1','grass_clump2','trough','lantern','bell','ic_heart','sh_care','sh_call'].forEach(function(k){img(k,k);});
+      COLORS.forEach(function(c){POSES.forEach(function(p){img(c+'_'+p,'sheep_'+c+'_'+p);});});
+    }
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){loadAll(); io.disconnect();}},{rootMargin:'600px'}); io.observe(cv);} else loadAll();
+    function ok(im){return im&&im.complete&&im.naturalWidth>0;}
+
+    /* ---- ステージ ---- */
+    var STAGES=[
+      {decoys:2, clumps:3, props:1, speed:1.0, bg:'bg_meadow'},
+      {decoys:4, clumps:4, props:1, speed:1.2, bg:'bg_windmill'},
+      {decoys:5, clumps:7, props:1, speed:1.2, bg:'bg_forest'},
+      {decoys:6, clumps:5, props:2, speed:1.35,bg:'bg_meadow', dusk:true, similar:true},
+      {decoys:5, clumps:5, props:1, speed:1.1, bg:'bg_moon', night:true}
+    ];
+    var Y0=340, Y1=585; // 羊の足もとの範囲(奥〜手前)
+    function depth(y){return 0.5+0.62*(y-Y0)/(Y1-Y0);}
+
+    /* ---- 画面の文字 ---- */
+    var card=document.createElement('div'); card.className='g-target';
+    card.style.cssText='display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #e6dcc4;border-radius:14px;padding:6px 14px 6px 8px;font-weight:700;color:#1F3550';
+    var cardImg=document.createElement('img'); cardImg.alt=''; cardImg.width=76; cardImg.height=75; cardImg.style.cssText='width:76px;height:auto;display:block';
+    var cardTx=document.createElement('span'); cardTx.style.cssText='text-align:left;line-height:1.5';
+    card.appendChild(cardImg); card.appendChild(cardTx);
+    var resultEl=document.createElement('div'); resultEl.style.cssText='font-size:1.3rem;letter-spacing:.12em;color:#E8A317';
+    var shepImg=document.createElement('img'); shepImg.alt=''; shepImg.style.cssText='height:96px;width:auto;display:none';
+    over.insertBefore(shepImg,title); over.insertBefore(resultEl,msg); over.insertBefore(card,btn);
+    function setTarget(i){
+      nextColor=pick(COLORS);
+      cardImg.src=BASE+'img/sheep/sheep_'+nextColor+'_idle.webp';
+      cardTx.innerHTML='<span style="display:block;font-size:.8rem;color:#5a6b80">'+rbHtml(f(T.round,{n:i+1,t:ROUNDS}))+'</span>'+rbHtml(XX.look)+'<span style="display:block;font-size:.85rem;font-weight:400;color:#2C4560">'+rbHtml(XX.tips[i])+'</span>';
+      card.style.borderColor=HEX[nextColor];
+    }
+    title.innerHTML=rbHtml(XX.title); msg.innerHTML=rbHtml(XX.intro);
+    over.style.overflowY='auto'; over.style.justifyContent='safe center';
+    setTarget(0);
+
+    /* ---- 音・ふりがなボタン ---- */
+    var bar=tEl.parentNode, sb=document.createElement('button');
+    sb.type='button'; sb.className='g-hint g-sound';
+    function sbShow(){sb.textContent=soundOn?'🔊':'🔇'; sb.setAttribute('aria-label',rbPlain(XX.sound)+(soundOn?' ON':' OFF')); sb.setAttribute('aria-pressed',soundOn?'true':'false');}
+    sb.addEventListener('click',function(){soundOn=!soundOn; try{localStorage.setItem('koinonia-sheep-sound',soundOn?'on':'off');}catch(e){} sbShow(); if(soundOn) sndBell();});
+    sbShow(); bar.appendChild(sb);
+    if(L==='ja'){
+      var gameBox=bar.parentNode, st0=document.createElement('style');
+      st0.textContent='.g-noruby rt{display:none}'; document.head.appendChild(st0);
+      var rb=document.createElement('button'); rb.type='button'; rb.className='g-hint g-ruby';
+      var rubyOn=true; try{rubyOn=localStorage.getItem('koinonia-sheep-ruby')!=='off';}catch(e){}
+      function rbShow(){gameBox.classList.toggle('g-noruby',!rubyOn); rb.textContent=rubyOn?'ふりがな ON':'ふりがな OFF'; rb.setAttribute('aria-pressed',rubyOn?'true':'false');}
+      rb.addEventListener('click',function(){rubyOn=!rubyOn; try{localStorage.setItem('koinonia-sheep-ruby',rubyOn?'on':'off');}catch(e){} rbShow();});
+      rbShow(); bar.appendChild(rb);
+    }
+
+    /* ---- 場面づくり ---- */
+    function makeSheep(color,st,isTarget,avoid){
+      var x,y,tries=0;
+      do{x=R(70,W-70); y=R(Y0,Y1); tries++;}while(avoid&&tries<40&&avoid.some(function(a){return Math.abs(a.x-x)<110&&Math.abs(a.y-y)<60;}));
+      return {x:x,y:y,tx:x,ty:y,color:color,target:isTarget,size:isTarget?1:R(0.94,1.06),
+        speed:st.speed*(isTarget?1:R(0.6,0.95)),wait:Math.floor(R(10,90)),dir:Math.random()<0.5?-1:1,phase:R(0,6),moving:false,graze:false,say:0,jump:0};
+    }
     function makeScene(n){
-      var s={trees:[],bushes:[],rocks:[],flowers:[]};
-      var nt=5+n*2, nr=3+n*2;
-      for(var i=0;i<nt;i++) s.trees.push({x:R(60,W-60),y:R(60,H-60),r:R(38,58)});
-      for(i=0;i<8+n;i++) s.bushes.push({x:R(30,W-30),y:R(30,H-30),r:R(18,28)});
-      for(i=0;i<nr;i++) s.rocks.push({x:R(40,W-40),y:R(40,H-40),rx:R(14,22),ry:R(10,15)});
-      for(i=0;i<60;i++) s.flowers.push({x:R(0,W),y:R(0,H),c:['#FFD166','#FF9FB2','#FFFFFF','#B8A6FF'][i%4]});
-      // start in the open, then wander between trees
-      s.sheep={x:R(80,W-80),y:R(80,H-80),tx:0,ty:0,size:Math.max(0.8,1.25-0.1*n),speed:0.8+n*0.22,wait:20,dir:1};
-      s.sheep.tx=s.sheep.x; s.sheep.ty=s.sheep.y;
+      var st=STAGES[n], s={st:st,clumps:[],props:[],sheep:[],bell:null,fireflies:[]};
+      for(var i=0;i<st.clumps;i++) s.clumps.push({x:R(40,W-40),y:R(Y0+20,Y1-10),n:1+(i%2),w:R(300,380)});
+      for(i=0;i<st.props;i++) s.props.push({x:R(120,W-120),y:R(Y0+40,Y1-40),k:'trough'});
+      for(i=0;i<14;i++) s.fireflies.push({x:R(0,W),y:R(H*0.3,H),p:R(0,6)});
+      var tc=nextColor||pick(COLORS);
+      var pool=COLORS.filter(function(c){return c!==tc&&(st.similar||(SIMILAR[tc]!==c&&SIMILAR[c]!==tc));});
+      var tgt=makeSheep(tc,st,true,null); s.sheep.push(tgt);
+      for(i=0;i<st.decoys;i++){
+        var c=(st.similar&&i<2)?SIMILAR[tc]:pick(pool);
+        s.sheep.push(makeSheep(c,st,false,[tgt]));
+      }
+      var cl=pick(s.clumps); s.bell={x:Math.min(W-30,Math.max(30,cl.x+R(-60,60))),y:cl.y-6,got:false,p:R(0,6)};
+      s.target=tgt;
       return s;
     }
     function pickTarget(sh){
-      if(Math.random()<0.55){sh.tx=R(60,W-60);sh.ty=R(60,H-60);}
-      else{var t=scene.trees[Math.floor(Math.random()*scene.trees.length)];sh.tx=t.x+R(-t.r*0.9,t.r*0.9);sh.ty=t.y+t.r*0.7;}
+      if(sh.target&&Math.random()<0.5&&scene.clumps.length){var c=pick(scene.clumps); sh.tx=c.x+R(-50,50); sh.ty=Math.max(Y0,c.y-R(4,20));}
+      else{sh.tx=R(70,W-70); sh.ty=Math.min(Y1,Math.max(Y0,sh.y+R(-70,70)));}
+      sh.tx=Math.min(W-50,Math.max(50,sh.tx));
     }
-    function drawGround(){
-      var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#BFE6A8'); g.addColorStop(1,'#9FD58B');
-      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-      ctx.strokeStyle='#EAD9B5'; ctx.lineWidth=34; ctx.lineCap='round';
-      ctx.beginPath(); ctx.moveTo(-20,H*0.7); ctx.bezierCurveTo(W*0.3,H*0.45,W*0.6,H*0.95,W+20,H*0.55); ctx.stroke();
-      ctx.fillStyle='#8CCBEB'; ctx.beginPath(); ctx.ellipse(W*0.78,H*0.22,90,48,0,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(W*0.76,H*0.2,40,10,0,0,Math.PI*2); ctx.fill();
-      scene.flowers.forEach(function(p){ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,2.6,0,Math.PI*2); ctx.fill();});
+
+    /* ---- 描画 ---- */
+    function drawBg(st){
+      var im=IMG[st.bg];
+      if(ok(im)){var s=Math.max(W/im.naturalWidth,H/im.naturalHeight), w=im.naturalWidth*s, h=im.naturalHeight*s; ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);}
+      else{var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,st.night?'#1b2a4a':'#BFE3F2'); g.addColorStop(0.5,st.night?'#22384a':'#BFE6A8'); g.addColorStop(1,st.night?'#1e3a2e':'#8FCB7B'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);}
     }
-    function drawRock(r){
-      ctx.fillStyle='#F4F2EC'; ctx.beginPath(); ctx.ellipse(r.x,r.y,r.rx,r.ry,0,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='rgba(0,0,0,.08)'; ctx.beginPath(); ctx.ellipse(r.x+3,r.y+4,r.rx,r.ry*0.6,0,0,Math.PI*2); ctx.fill();
+    var VS=1;
+    function sheepBox(sh){var w=118*depth(sh.y)*sh.size*VS; return {w:w,h:w*0.98};}
+    function sheepPose(sh,t){
+      if(sh.jump) return 'happy';
+      if(sh.moving) return Math.floor(t/140+sh.phase)%2?'run1':'run2';
+      return sh.graze?'graze':'idle';
     }
     function drawSheep(sh,t){
-      var s=sh.size, bob=Math.sin(t/120)*1.5;
-      ctx.save(); ctx.translate(sh.x,sh.y+bob); ctx.scale(sh.dir*s,s);
-      ctx.fillStyle='rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(2,20,22,5,0,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='#3B3B3B'; [-10,-3,5,12].forEach(function(lx){ctx.fillRect(lx,8,3.5,12);});
-      ctx.fillStyle='#FFFFFF'; ctx.strokeStyle='rgba(0,0,0,.18)'; ctx.lineWidth=1.5;
-      [[-12,0,10],[-4,-6,11],[6,-5,11],[13,1,9],[0,4,12]].forEach(function(c){ctx.beginPath();ctx.arc(c[0],c[1],c[2],0,Math.PI*2);ctx.fill();ctx.stroke();});
-      ctx.fillStyle='#FFFFFF'; [[-12,0,9],[-4,-6,10],[6,-5,10],[13,1,8],[0,4,11]].forEach(function(c){ctx.beginPath();ctx.arc(c[0],c[1],c[2],0,Math.PI*2);ctx.fill();});
-      ctx.fillStyle='#3B3B3B'; ctx.beginPath(); ctx.ellipse(22,-3,7,9,0.3,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='#FFFFFF'; ctx.beginPath(); ctx.arc(24,-6,1.6,0,Math.PI*2); ctx.fill();
+      var b=sheepBox(sh), w=b.w, h=b.h;
+      var bob=sh.moving?-Math.abs(Math.sin(t/140+sh.phase))*3:0;
+      var jy=0; if(sh.jump){var k=(t-sh.jump)/900; if(k<1) jy=-Math.abs(Math.sin(k*Math.PI*2))*Math.max(0,1-k)*30;}
+      ctx.save(); ctx.translate(sh.x,sh.y);
+      ctx.fillStyle='rgba(0,0,0,.16)'; ctx.beginPath(); ctx.ellipse(0,-2,w*0.34,w*0.06,0,0,Math.PI*2); ctx.fill();
+      ctx.translate(0,bob+jy); ctx.scale(sh.dir,1);
+      var im=IMG[sh.color+'_'+sheepPose(sh,t)];
+      if(ok(im)){var ih=w*im.naturalHeight/im.naturalWidth; ctx.drawImage(im,-w/2,-ih,w,ih);}
+      else{ // 画像が読めないときの予備
+        ctx.fillStyle='#fff'; ctx.strokeStyle='rgba(0,0,0,.25)'; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.ellipse(-4,-h*0.5,w*0.4,h*0.3,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle='#4a3428'; ctx.beginPath(); ctx.ellipse(w*0.32,-h*0.62,w*0.11,h*0.13,0.3,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle=HEX[sh.color]; ctx.fillRect(w*0.12,-h*0.5,w*0.14,h*0.1);
+        ctx.fillStyle='#4a3428'; [-0.25,-0.1,0.1,0.22].forEach(function(lx){ctx.fillRect(w*lx,-h*0.24,4,h*0.22);});
+      }
       ctx.restore();
     }
-    function drawBubble(sh,text,alpha){
+    function drawClump(c){
+      var im=IMG['grass_clump'+c.n], d=depth(c.y)*VS, w=c.w*d;
+      if(ok(im)){var h=w*im.naturalHeight/im.naturalWidth; ctx.drawImage(im,c.x-w/2,c.y-h*0.86,w,h);}
+      else{ctx.fillStyle='rgba(70,150,80,.95)'; ctx.beginPath(); ctx.ellipse(c.x,c.y,w*0.4,26*d,0,Math.PI,0); ctx.fill();}
+    }
+    function drawProp(p){
+      var im=IMG[p.k], d=depth(p.y)*VS, w=190*d;
+      if(ok(im)){var h=w*im.naturalHeight/im.naturalWidth; ctx.drawImage(im,p.x-w/2,p.y-h,w,h);}
+    }
+    function drawBubble(x,y,text,alpha,color){
       ctx.save(); ctx.globalAlpha=alpha; ctx.font='bold 22px sans-serif'; ctx.textAlign='center';
-      var w=ctx.measureText(text).width+20, x=Math.min(Math.max(sh.x,w/2+4),W-w/2-4), y=Math.max(sh.y-42*sh.size,26);
-      ctx.fillStyle='#fff'; ctx.strokeStyle='#1F3550'; ctx.lineWidth=2;
+      var w=ctx.measureText(text).width+20; x=Math.min(Math.max(x,w/2+4),W-w/2-4); y=Math.max(y,26);
+      ctx.fillStyle='#fff'; ctx.strokeStyle=color||'#1F3550'; ctx.lineWidth=2;
       ctx.beginPath(); if(ctx.roundRect){ctx.roundRect(x-w/2,y-22,w,30,14);}else{ctx.rect(x-w/2,y-22,w,30);} ctx.fill(); ctx.stroke();
       ctx.fillStyle='#1F3550'; ctx.fillText(text,x,y); ctx.restore();
     }
-    function drawTree(tr){
-      ctx.fillStyle='rgba(0,0,0,.10)'; ctx.beginPath(); ctx.ellipse(tr.x+8,tr.y+10,tr.r,tr.r*0.8,0,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='rgba(58,140,82,.86)'; ctx.beginPath(); ctx.arc(tr.x,tr.y,tr.r,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='rgba(98,180,110,.85)'; ctx.beginPath(); ctx.arc(tr.x-tr.r*0.3,tr.y-tr.r*0.3,tr.r*0.55,0,Math.PI*2); ctx.fill();
+    function drawBell(bl,t){
+      if(bl.got) return; var s=30*depth(bl.y)*VS, im=IMG.bell, a=Math.sin(t/260+bl.p)*0.18;
+      ctx.save(); ctx.translate(bl.x,bl.y-s/2); ctx.rotate(a);
+      if(ok(im)) ctx.drawImage(im,-s/2,-s/2,s,s*im.naturalHeight/im.naturalWidth);
+      else{ctx.fillStyle='#F2C230'; ctx.beginPath(); ctx.arc(0,0,s*0.4,0,Math.PI*2); ctx.fill();}
+      ctx.restore();
+      if(Math.sin(t/500+bl.p)>0.93){ctx.fillStyle='rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(bl.x+s*0.35,bl.y-s,3,0,Math.PI*2); ctx.fill();}
     }
-    function drawBush(b){ctx.fillStyle='rgba(70,150,80,.92)'; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.arc(b.x+b.r*0.7,b.y+4,b.r*0.7,0,Math.PI*2); ctx.fill();}
+    var dark=document.createElement('canvas'); dark.width=W; dark.height=H; var dctx=dark.getContext('2d');
+    function drawNight(t){
+      dctx.globalCompositeOperation='source-over'; dctx.clearRect(0,0,W,H);
+      dctx.fillStyle='rgba(6,12,34,.86)'; dctx.fillRect(0,0,W,H);
+      dctx.globalCompositeOperation='destination-out';
+      var r=(150+Math.sin(t/180)*3)*Math.min(VS,1.35), g=dctx.createRadialGradient(lamp.x,lamp.y,r*0.35,lamp.x,lamp.y,r);
+      g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(1,'rgba(0,0,0,0)');
+      dctx.fillStyle=g; dctx.beginPath(); dctx.arc(lamp.x,lamp.y,r,0,Math.PI*2); dctx.fill();
+      ctx.drawImage(dark,0,0);
+      ctx.save(); ctx.globalCompositeOperation='lighter'; var gl=ctx.createRadialGradient(lamp.x,lamp.y,0,lamp.x,lamp.y,r);
+      gl.addColorStop(0,'rgba(255,200,110,.16)'); gl.addColorStop(1,'rgba(255,200,110,0)'); ctx.fillStyle=gl; ctx.fillRect(lamp.x-r,lamp.y-r,r*2,r*2); ctx.restore();
+      scene.fireflies.forEach(function(ff){var a=(Math.sin(t/400+ff.p)+1)/2; ctx.fillStyle='rgba(220,255,140,'+(a*0.8)+')'; ctx.beginPath(); ctx.arc(ff.x+Math.sin(t/900+ff.p)*12,ff.y+Math.cos(t/1100+ff.p)*10,2.2,0,Math.PI*2); ctx.fill();});
+      var im=IMG.lantern; if(ok(im)){var lw=46,lh=lw*im.naturalHeight/im.naturalWidth; ctx.drawImage(im,lamp.x+30,lamp.y-lh-4,lw,lh);}
+    }
+    function heart(x,y,s,a){
+      if(a<=0) return; ctx.save(); ctx.globalAlpha=a; var im=IMG.ic_heart;
+      if(ok(im)) ctx.drawImage(im,x-s,y-s,s*2,s*2);
+      else{ctx.fillStyle='#FF6F91'; ctx.beginPath(); ctx.moveTo(x,y+s*0.35); ctx.bezierCurveTo(x-s*1.2,y-s*0.5,x-s*0.4,y-s*1.2,x,y-s*0.45); ctx.bezierCurveTo(x+s*0.4,y-s*1.2,x+s*1.2,y-s*0.5,x,y+s*0.35); ctx.fill();}
+      ctx.restore();
+    }
+
+    /* ---- 毎フレーム ---- */
+    var lastT=0;
     function frame(t){
       if(!scene) return;
-      var sh=scene.sheep;
-      if(playing){
-        if(sh.wait>0){sh.wait--;} else {
-          var dx=sh.tx-sh.x, dy=sh.ty-sh.y, d=Math.hypot(dx,dy);
-          if(d<3){sh.wait=Math.floor(R(20,80)); pickTarget(sh);} else {sh.x+=dx/d*sh.speed; sh.y+=dy/d*sh.speed; if(Math.abs(dx)>1) sh.dir=dx>0?1:-1;}
-        }
-        var el=performance.now()-start;
-        tEl.textContent=f(T.sec,{s:(el/1000).toFixed(1)});
-        if(t-lastBleat>4200){lastBleat=t; bleatUntil=t+900;}
+      var dt=lastT?Math.min(50,t-lastT)/16.7:1; lastT=t;
+      var st=scene.st;
+      var cw=cv.clientWidth||W; VS=cw<520?1.4:cw<760?1.12:1;
+      if(playing||foundAt){
+        scene.sheep.forEach(function(sh){
+          if(sh.jump){sh.moving=false; return;}
+          if(sh.wait>0){sh.wait-=dt; sh.moving=false;} else {
+            var dx=sh.tx-sh.x, dy=sh.ty-sh.y, d=Math.hypot(dx,dy);
+            if(d<3){sh.wait=Math.floor(sh.target?R(30,90):R(50,170)); sh.graze=!sh.target?Math.random()<0.6:Math.random()<0.3; pickTarget(sh); sh.moving=false;}
+            else {var sp=sh.speed*dt*(0.6+0.5*depth(sh.y)); sh.x+=dx/d*Math.min(sp,d); sh.y+=dy/d*Math.min(sp*0.5,d); sh.moving=true; sh.graze=false; if(Math.abs(dx)>1) sh.dir=dx>0?1:-1;}
+          }
+        });
       }
-      drawGround();
-      scene.rocks.forEach(drawRock);
-      scene.bushes.forEach(drawBush);
-      drawSheep(sh,t);
-      scene.trees.forEach(drawTree);
-      if(playing && t<bleatUntil) drawBubble(sh,T.bleat,1);
-      if(playing && t<hintUntil){ctx.save();ctx.strokeStyle='rgba(245,154,58,'+((hintUntil-t)/1500)+')';ctx.lineWidth=5;ctx.beginPath();ctx.arc(sh.x,sh.y,70,0,Math.PI*2);ctx.stroke();ctx.restore();}
+      if(playing){
+        var now=performance.now();
+        tEl.innerHTML=rbHtml(f(T.sec,{s:Math.max(0,(now-start)/1000).toFixed(1)}));
+        if(t-lastBleat>4200){lastBleat=t; bleatUntil=t+900; var tg0=scene.target; sndBleat(tg0.x/W*2-1,1);}
+        bgmTick(now,!!st.night);
+      }
+      drawBg(st);
+      // 奥から手前へ:羊・草むら・水おけ・鈴を足もとの位置でならべてかく
+      var items=[];
+      scene.sheep.forEach(function(sh){items.push({y:sh.y,f:function(){drawSheep(sh,t);}});});
+      scene.clumps.forEach(function(c){items.push({y:c.y+0.5,f:function(){drawClump(c);}});});
+      scene.props.forEach(function(p){items.push({y:p.y+0.5,f:function(){drawProp(p);}});});
+      items.push({y:scene.bell.y-1,f:function(){drawBell(scene.bell,t);}});
+      items.sort(function(a,b){return a.y-b.y;}).forEach(function(it){it.f();});
+      if(ok(IMG.fg_grass)){var gi=IMG.fg_grass, gh=W*gi.naturalHeight/gi.naturalWidth*0.75; ctx.drawImage(gi,0,0,gi.naturalWidth,gi.naturalHeight,0,H-gh*0.62,W,gh);}
+      if(st.dusk){var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'rgba(255,140,60,.32)'); g.addColorStop(1,'rgba(150,70,120,.22)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);}
+      if(st.night) drawNight(t);
+      var tg=scene.target, tb=sheepBox(tg);
+      if(playing && t<bleatUntil) drawBubble(tg.x,tg.y-tb.h-10,rbPlain(T.bleat),1);
+      scene.sheep.forEach(function(sh){ if(sh.say>t){var b=sheepBox(sh); drawBubble(sh.x,sh.y-b.h-10,XX.notMe,Math.min(1,(sh.say-t)/300),HEX[sh.color]);} });
+      if(playing && t<hintUntil){ctx.save();ctx.strokeStyle='rgba(245,154,58,'+((hintUntil-t)/1500)+')';ctx.lineWidth=5;ctx.beginPath();ctx.arc(tg.x,tg.y-tb.h/2,tb.w*0.9,0,Math.PI*2);ctx.stroke();ctx.restore();}
+      if(foundAt){
+        var k=(t-foundAt)/900;
+        for(var i=0;i<6;i++){var ang=i/6*Math.PI*2, rr=20+k*70; heart(tg.x+Math.cos(ang)*rr,tg.y-tb.h/2+Math.sin(ang)*rr*0.7-k*20,11,Math.max(0,1-k));}
+      }
       marks=marks.filter(function(m){return t-m.t<500;});
       marks.forEach(function(m){ctx.strokeStyle='rgba(200,60,40,'+(1-(t-m.t)/500)+')';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(m.x-9,m.y-9);ctx.lineTo(m.x+9,m.y+9);ctx.moveTo(m.x+9,m.y-9);ctx.lineTo(m.x-9,m.y+9);ctx.stroke();});
+      pops=pops.filter(function(p){return t-p.t<900;});
+      pops.forEach(function(p){var k=(t-p.t)/900; ctx.save(); ctx.globalAlpha=1-k; ctx.font='bold 28px sans-serif'; ctx.textAlign='center'; ctx.lineWidth=5; ctx.strokeStyle='#fff'; ctx.fillStyle=p.c; ctx.strokeText(p.s,p.x,p.y-k*40); ctx.fillText(p.s,p.x,p.y-k*40); ctx.restore();});
       requestAnimationFrame(frame);
     }
+
+    /* ---- 進行 ---- */
+    function starsFor(sec){return sec<5?3:sec<10?2:1;}
+    function starStr(n){return '★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);}
     function startRound(){
       if(board&&round===0) board.hide();
-      scene=makeScene(round); marks=[]; playing=true; start=performance.now(); over.hidden=true; lastBleat=0;
-      rEl.textContent=f(T.round,{n:round+1,t:ROUNDS});
+      scene=makeScene(round); marks=[]; pops=[]; foundAt=0; playing=true; start=performance.now(); over.hidden=true; lastBleat=performance.now()-3000;
+      lamp={x:W/2,y:H*0.72}; bgmStep=0; bgmNext=0;
+      cv.style.touchAction=scene.st.night?'none':'manipulation';
+      rEl.innerHTML=rbHtml(f(T.round,{n:round+1,t:ROUNDS}));
+      ac();
     }
-    btn.addEventListener('click',function(){ if(round>=ROUNDS){round=0;total=0;} startRound(); });
-    var hb=document.getElementById('g-hint');
-    if(hb) hb.addEventListener('click',function(){ if(!playing) return; start-=2000; hintUntil=performance.now()+1500; });
-    cv.addEventListener('pointerdown',function(e){
-      if(!playing) return;
-      e.preventDefault();
-      var r=cv.getBoundingClientRect(), k=W/r.width, x=(e.clientX-r.left)*k, y=(e.clientY-r.top)*H/r.height, sh=scene.sheep;
-      var tol=34*sh.size+8+(e.pointerType==='touch'?22*k:8*k);
-      if(Math.hypot(x-(sh.x+6*sh.size*sh.dir),y-sh.y)<tol){
-        var sec=(performance.now()-start)/1000; total+=sec; playing=false; round++;
+    function endRound(){
+      // 1ラウンド最低1秒(鈴のボーナスがあっても合計は5秒以上になり、ランキングの下限3秒にかからない)
+      var sec=Math.max(1,(performance.now()-start)/1000); total+=sec; playing=false; round++;
+      var sN=starsFor(sec); starsGot+=sN; roundStars.push(sN);
+      cv.style.touchAction='manipulation';
+      scene.target.jump=performance.now(); foundAt=performance.now(); sndFound();
+      tEl.innerHTML=rbHtml(f(T.sec,{s:total.toFixed(1)}));
+      setTimeout(function(){
+        foundAt=0;
         if(round<ROUNDS){
-          title.textContent=f(T.found,{s:sec.toFixed(1)}); msg.textContent=T.nextMsg; btn.textContent=T.nextBtn;
+          title.innerHTML=rbHtml(f(T.found,{s:sec.toFixed(1)})); resultEl.textContent=starStr(sN);
+          msg.innerHTML=''; msg.hidden=true; setTarget(round); card.style.display='flex'; btn.innerHTML=rbHtml(T.nextBtn);
         } else {
           var isBest=!best||total<best; if(isBest){best=total; try{localStorage.setItem('koinonia-sheep-best',String(best));}catch(err){} showBest();}
-          title.textContent=f(T.allFound,{s:total.toFixed(1)})+(isBest?T.newBest:'');
-          msg.textContent=T.finalMsg; btn.textContent=T.again;
+          shepImg.src=BASE+'img/sheep/sh_care.webp'; shepImg.style.display='block';
+          title.innerHTML=rbHtml(f(T.allFound,{s:total.toFixed(1)})+(isBest?T.newBest:''));
+          resultEl.innerHTML='<span style="font-size:.95rem;letter-spacing:.02em">'+esc(roundStars.map(starStr).join(' '))+'</span>';
+          msg.hidden=false;
+          msg.innerHTML=rbHtml(f(XX.stars,{n:starsGot,t:ROUNDS*3}))+' ・ 🔔 '+rbHtml(f(XX.bells,{n:bellsGot,t:ROUNDS}))+'<br>'+rbHtml(T.finalMsg);
+          card.style.display='none'; btn.innerHTML=rbHtml(T.again);
           if(board) board.offer(total);
-          rEl.textContent=f(T.round,{n:ROUNDS,t:ROUNDS});
+          rEl.innerHTML=rbHtml(f(T.round,{n:ROUNDS,t:ROUNDS}));
         }
-        tEl.textContent=f(T.sec,{s:total.toFixed(1)});
         over.hidden=false; over.style.display='';
-      } else {
-        start-=1000; marks.push({x:x,y:y,t:performance.now()});
+      },950);
+    }
+    btn.addEventListener('click',function(){
+      if(round>=ROUNDS){ // もう一度:まず1ラウンド目にさがす羊を見せる
+        round=0;total=0;bellsGot=0;starsGot=0;roundStars=[];
+        setTarget(0); card.style.display='flex'; shepImg.style.display='none'; resultEl.textContent='';
+        title.innerHTML=rbHtml(XX.title); msg.hidden=false; msg.innerHTML=rbHtml(XX.intro); btn.innerHTML=rbHtml(XX.start);
+        if(board) board.hide();
+        return;
       }
+      shepImg.style.display='none'; msg.hidden=false; resultEl.textContent=''; startRound();
     });
-    scene=makeScene(0); requestAnimationFrame(frame);
+    var hb=document.getElementById('g-hint');
+    if(hb) hb.addEventListener('click',function(){ if(!playing) return; start-=2000; hintUntil=performance.now()+1500; });
+
+    /* ---- 操作 ---- */
+    function pos(e){var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height, k:W/r.width};}
+    var down=null;
+    cv.addEventListener('pointermove',function(e){
+      if(!playing||!scene||!scene.st.night) return;
+      if(e.pointerType==='mouse'||down){var p=pos(e); lamp.x=p.x; lamp.y=p.y; if(down&&Math.hypot(p.x-down.x,p.y-down.y)>14*p.k) down.drag=true;}
+    });
+    cv.addEventListener('pointerdown',function(e){
+      if(!playing) return;
+      var p=pos(e); down={x:p.x,y:p.y,drag:false};
+      if(scene.st.night){ e.preventDefault(); if(e.pointerType!=='mouse'){lamp.x=p.x; lamp.y=p.y; return;} }
+      tap(p,e);
+    });
+    cv.addEventListener('pointerup',function(e){
+      var d=down; down=null;
+      if(!playing||!d||!scene.st.night||e.pointerType==='mouse'||d.drag) return;
+      tap(pos(e),e);
+    });
+    cv.addEventListener('pointercancel',function(){down=null;});
+    function tap(p,e){
+      if(e.cancelable) e.preventDefault();
+      var x=p.x, y=p.y, now=performance.now(), touch=e.pointerType==='touch';
+      var bl=scene.bell, bs=30*depth(bl.y)*VS;
+      if(!bl.got&&Math.hypot(x-bl.x,y-(bl.y-bs/2))<bs*0.6+(touch?22:10)){bl.got=true; bellsGot++; start+=2000; sndBell(); pops.push({x:bl.x,y:bl.y-bs,s:'🔔 −2',c:'#C88A00',t:now}); return;}
+      var hit=null, hd=1e9, tol=(touch?16:6)*p.k;
+      scene.sheep.forEach(function(sh){
+        var b=sheepBox(sh), cx=sh.x, cy=sh.y-b.h*0.48, rx=b.w*0.46+tol, ry=b.h*0.46+tol;
+        var nd=Math.pow((x-cx)/rx,2)+Math.pow((y-cy)/ry,2);
+        if(nd<1&&nd<hd){hd=nd; hit=sh;}
+      });
+      if(hit&&hit.target){endRound(); return;}
+      start-=1000; sndMiss();
+      if(hit){hit.say=now+1100; hit.wait=Math.max(hit.wait,40); hit.moving=false; sndBleat(hit.x/W*2-1,1.35); pops.push({x:x,y:y-10,s:'+1',c:'#C83C28',t:now});}
+      else {marks.push({x:x,y:y,t:now}); pops.push({x:x,y:y-16,s:'+1',c:'#C83C28',t:now});}
+    }
+
+    scene=makeScene(0); scene.sheep.forEach(function(s){s.wait=1e9;}); requestAnimationFrame(frame);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
