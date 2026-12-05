@@ -163,6 +163,9 @@ const SPECIALS = [
   { id:"cook1",   name:"クックの{友|とも}だち",     ico:"🐰", desc:"{旅|たび}のステージを はじめてクリアする", test:() => core.stamps() >= 1 },
   { id:"moses",   name:"モーセの{五書|ごしょ}",       ico:"📜", desc:"{旅|たび}で「{律法|りっぽう}」の5{巻|かん}すべてにスタンプを{押|お}す", test:() => allStamped("law") },
   { id:"mailman", name:"パウロの{手紙|てがみ}{配達人|はいたつにん}", ico:"📮", desc:"{旅|たび}で「パウロの{手紙|てがみ}」13{巻|かん}すべてにスタンプを{押|お}す", test:() => allStamped("paul") },
+  { id:"post8",   name:"{公同|こうどう}{書簡|しょかん}の{配達人|はいたつにん}", ico:"🕯️", desc:"{旅|たび}で「ほかの{手紙|てがみ}」8{巻|かん}すべてにスタンプを{押|お}す", test:() => allStamped("general") },
+  { id:"all21",   name:"21の{手紙|てがみ}を{読|よ}んだ{人|ひと}", ico:"💌", desc:"{旅|たび}で、パウロの{手紙|てがみ}と ほかの{手紙|てがみ}、21{巻|かん}すべてにスタンプを{押|お}す", test:() => allStamped("paul") && allStamped("general") },
+  { id:"ntdone",  name:"{新約|しんやく}の{旅人|たびびと}", ico:"🌅", desc:"{旅|たび}で、{新約|しんやく}{聖書|せいしょ}27{巻|かん}すべてにスタンプを{押|お}す", test:() => ["gospels","acts","paul","general","revelation"].every(allStamped) },
   { id:"daily7",  name:"{日|ひ}ごとの{糧|かて}",         ico:"🍯", desc:"「{今日|きょう}の5{問|もん}」を7{日|か}{続|つづ}ける", test:() => core.state.daily.best >= 7 },
   { id:"lv10",    name:"{土星|どせい}の{親友|しんゆう}",       ico:"🪐", desc:"クックとの なかよしレベルが10になる", test:() => core.level().lv >= 10 }
 ];
