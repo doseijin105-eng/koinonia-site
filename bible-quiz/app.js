@@ -71,8 +71,8 @@ function show(name){
   SCREENS.forEach(k => { $("#"+k).hidden = (k !== name); });
   $("#tbHome").hidden = (name === "home" || name === "play");
   if (BGM_OF[name]) Snd.bgm(BGM_OF[name]);
-  const bg = name === "home" ? "bg_space" : null, ba = $("#bgArt");
-  if (bg && ART[bg]){ ba.style.backgroundImage = `url(assets/${ART[bg]})`; ba.classList.add("on"); } else ba.classList.remove("on");
+  const ba = $("#bgArt");
+  if (ART.bg_space){ ba.style.backgroundImage = `url(assets/${ART.bg_space})`; ba.classList.add("on"); ba.classList.toggle("dim", name !== "home"); }
   window.scrollTo(0,0);
 }
 $("#tbHome").addEventListener("click", goHome);
@@ -559,5 +559,6 @@ async function boardAfterGame(){
 })();
 
 /* ---------- はじまり ---------- */
+document.body.classList.toggle("hasbg", !!ART.bg_space);
 applyRuby(); applySound(); checkTitles(); goHome();
 })();

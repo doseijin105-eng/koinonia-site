@@ -1,10 +1,19 @@
 /* tools/list-assets.mjs が作るファイルです */
 window.ART = {
+ "bg_acts": "bg_acts.webp",
+ "bg_gospels": "bg_gospels.webp",
+ "bg_law": "bg_law.webp",
+ "bg_paul": "bg_paul.webp",
+ "bg_space": "bg_space.webp",
+ "cook_cheer": "cook_cheer.webp",
  "cook_default": "cook_default.webp",
  "cook_pray": "cook_pray.webp",
+ "cook_read": "cook_read.webp",
  "cook_rest": "cook_rest.webp",
+ "cook_sad": "cook_sad.webp",
  "cook_victory": "cook_victory.webp",
  "cook_wave": "cook_wave.webp",
+ "cook_wow": "cook_wow.webp",
  "emblem_acts": "emblem_acts.svg",
  "emblem_general": "emblem_general.svg",
  "emblem_gospels": "emblem_gospels.svg",
@@ -19,4 +28,4 @@ window.ART = {
  "icon_free": "icon_free.svg",
  "icon_journey": "icon_journey.svg"
 };
-window.SNDFILES = [];
+window.SNDFILES = ["bgm_journey.mp3","bgm_menu.mp3","bgm_quiz.mp3"];

@@ -27,11 +27,16 @@
 | `app.js` `style.css` `index.html` | 画面 |
 | `assets/` `assets.js` | 絵と音。足したら `node tools/list-assets.mjs` で `assets.js` を作り直す。無い絵は絵文字、無い曲は無音で動く |
 
+素材の元:クックの追加表情(cheer/wow/sad/read)、`bg_space`、章の背景4枚(law/gospels/acts/paul)、BGM3曲は Gemini で作成(2026-12-06)。原画と元の曲はパソコンの「ダウンロード › ゲーム素材_聖書クイズ」。章のしるし・アイコン(SVG)は Claude が作成。
+
 絵の名前:`cook_*`(クック。wave/default/pray/rest/victory、追加予定 cheer/wow/sad/read/think)、`emblem_<章>`、`icon_<モード>`、`bg_space`(ホーム背景)、`bg_<章>`(章の背景)。
 
 ## 記録
 - `bible-quiz-progress-v1`(これまでの記録:累計正解数・称号など)はそのまま。新しい記録は `bible-quiz-journey-v1`
 - 前から遊んでいた人のXPは、累計正解数×10 から始まる
+
+## 聖書の確認(2026-12-06)
+- 追加した102問は、内容(だれが・何を・どこで)を bible.com の新改訳第3版で章ごとに照合した。新改訳2017の本文はネットで読めないため、2017だけの言い回し・人名表記(宥めの日、養育係の下、テルティオ、ラオディキア、クレタ、主の御口から出るすべてのことば、あらゆる慰めに満ちた神、真のわが子 など)は紙の聖書での確認が必要
 
 ## 問題の直し方
 - `questions.js` を直す。追加・修正したら、聖書箇所と答えを新改訳2017で確かめる。選択肢4つが重ならないこと

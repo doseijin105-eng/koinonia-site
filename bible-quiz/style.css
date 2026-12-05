@@ -36,7 +36,8 @@ body:not(.noruby) .bubble, body:not(.noruby) .readlist li, body:not(.noruby) .tl
 .stars.s2{background-image:radial-gradient(1px 1px at 28% 33%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 74% 71%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 91% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 46% 6%,#cfe0ff 50%,transparent 51%);background-size:220px 220px;animation:twinkle 4.5s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.35}50%{opacity:.95}}
 .bgart{position:absolute;inset:0;background-size:cover;background-position:center top;opacity:0;transition:opacity .6s}
-.bgart.on{opacity:.55}
+.bgart.on{opacity:1}
+.bgart.on.dim{opacity:.45}
 
 /* ---- 上のバー ---- */
 .topbar{position:relative;z-index:3;max-width:600px;margin:0 auto;padding:8px 12px 0;display:flex;gap:8px;align-items:center}
@@ -138,7 +139,8 @@ body:not(.noruby) .bubble, body:not(.noruby) .readlist li, body:not(.noruby) .tl
 .chapters{position:relative;z-index:1;display:grid;gap:12px}
 .chap{position:relative;display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;text-align:left;padding:12px 14px;border:3px solid var(--gold-dd);border-radius:18px;color:#fff;font-weight:800;overflow:hidden;
   background:var(--g,linear-gradient(120deg,#3550b8,#27357f));box-shadow:0 5px 0 rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.22)}
-.chap .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.5}
+.chap .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.chap .bg::after,.chead .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,64,.78) 0%,rgba(15,23,64,.5) 55%,rgba(15,23,64,.15) 100%)}
 .chap > *:not(.bg){position:relative}
 .chap .art{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);border:3px solid var(--gold);box-shadow:0 3px 0 rgba(0,0,0,.3)}
 .chap .art .emo{font-size:1.9rem}
@@ -148,8 +150,8 @@ body:not(.noruby) .bubble, body:not(.noruby) .readlist li, body:not(.noruby) .tl
 .chap .cp{text-align:center;font-size:.8rem;line-height:1.2;background:rgba(15,23,64,.55);border-radius:12px;padding:6px 8px;min-width:58px}
 .chap .cp b{display:block;font-size:1.15rem;color:var(--gold2)}
 .chap.locked{filter:saturate(.3) brightness(.75)}
-.chead{position:relative;z-index:1;border:3px solid var(--gold-dd);border-radius:18px;padding:14px 16px;color:#fff;font-weight:800;overflow:hidden;background:var(--g);box-shadow:0 5px 0 rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.22);min-height:92px}
-.chead .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.6}
+.chead{position:relative;z-index:1;border:3px solid var(--gold-dd);border-radius:18px;padding:14px 16px;color:#fff;font-weight:800;overflow:hidden;background:var(--g);box-shadow:0 5px 0 rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.22);min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+.chead .bg{position:absolute;inset:0;background-size:cover;background-position:center}
 .chead > *:not(.bg){position:relative}
 .chead h2{font-size:1.4rem;text-shadow:0 2px 0 rgba(0,0,0,.4)} .chead p{font-size:.86rem;text-shadow:0 1px 0 rgba(0,0,0,.4)}
 
@@ -291,3 +293,9 @@ input[type=text],select{width:100%;padding:10px 12px;border:3px solid var(--gold
 
 @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
 @media (max-width:370px){ .mode .art{width:64px;height:64px} .cook .face{width:84px;height:84px} .tb .tbl{display:none} .tb{padding:4px} }
+
+/* 星空の絵があるとき:ロゴを読みやすく、CSSの輪は出さない */
+body.hasbg .logo-ring{display:none}
+body.hasbg .logo .l1{text-shadow:0 3px 0 var(--gold-dd),0 6px 0 #1a1140,0 0 22px #0c1236,0 0 38px #0c1236,0 0 54px #0c1236}
+body.hasbg .logo .l2{background:rgba(15,23,64,.72)}
+.bgart{background-position:center 34%}
