@@ -127,6 +127,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
     <button class="btn" id="bResume">▶ つづける</button>
     <button class="btn sub" id="bRetry">↻ やりなおす</button>
     <button class="btn sub" id="bQuit">ステージをえらぶ</button>
+    <button class="btn sub" id="bSndP"></button>
   </div>
 </div></div>
 
@@ -193,7 +194,7 @@ const CARDS=[
  ['{獅子|しし}や{熊|くま}の{爪|つめ}から{救|すく}い{出|だ}してくださった{主|しゅ}は、このペリシテ{人|じん}の{手|て}からも{救|すく}い{出|だ}してくださる、とダビデは{言|い}いました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}37{節|せつ}より'],
  ['ダビデは{朝|あさ}{早|はや}く{起|お}きて、{羊|ひつじ}を{番人|ばんにん}に{預|あず}け、お{父|とう}さんに{言|い}われたとおりに{出|で}かけて{行|い}きました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}20{節|せつ}より'],
  ['ダビデは{杖|つえ}を{手|て}に{取|と}り、{川|かわ}から{五|いつ}つのなめらかな{石|いし}を{選|えら}んで、{羊飼|ひつじか}いの{袋|ふくろ}に{入|い}れました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}40{節|せつ}より'],
- ['{主|しゅ}は{剣|つるぎ}や{槍|やり}がなくても{救|すく}ってくださる。この{戦|たたか}いは{主|しゅ}の{戦|たたか}いだ、とダビデは{言|い}いました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}47{節|せつ}より']];
+ ['{剣|つるぎ}や{槍|やり}がなくても、{主|しゅ}は{救|すく}ってくださる。{戦|たたか}いは{主|しゅ}の{戦|たたか}いだからです、とダビデは{言|い}いました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}47{節|せつ}より']];
 const TITLES=[[0,'{羊飼|ひつじか}いの みならい'],[3,'{牧場|まきば}の{守|まも}り{手|て}'],[6,'{羊|ひつじ}を{助|たす}ける{少年|しょうねん}'],[9,'いさましい{羊飼|ひつじか}い'],[12,'{五|いつ}つの{石|いし}の{持|も}ち{主|ぬし}'],[15,'{巨人|きょじん}に{立|た}ち{向|む}かう{者|もの}'],[18,'{主|しゅ}に{信頼|しんらい}する{勇士|ゆうし}']];
 const myTitle=()=>{const t=SV.stars.reduce((a,b)=>a+b,0);return TITLES.filter(x=>t>=x[0]).pop()[1]};
 const TAGS=['{小|ちい}さな{石|いし}に、{大|おお}きな{信頼|しんらい}を。','{羊飼|ひつじか}いの{少年|しょうねん}、{巨人|きょじん}に{立|た}ち{向|む}かう!'];
@@ -201,7 +202,8 @@ const TAGS=['{小|ちい}さな{石|いし}に、{大|おお}きな{信頼|し�
 /* ---------- 画面サイズ ---------- */
 let W=960,sc=1,offY=0,cw=0,ch=0,dpr=1;
 function resize(){dpr=Math.min(window.devicePixelRatio||1,2);cw=innerWidth;ch=innerHeight;cv.width=cw*dpr;cv.height=ch*dpr;
- sc=Math.min(cw/720,ch/540);W=cw/sc;offY=(ch-540*sc)*.55;
+ const oldW=W,minW=ch>cw*1.15?640:720;sc=Math.min(cw/minW,ch/540);W=cw/sc;offY=(ch-540*sc)*.55;
+ if(typeof g!='undefined'&&g&&oldW&&Math.abs(oldW-W)>1&&g.id!='errand'){const k=W/oldW,fx=o=>{for(const q of['x','bx','home','tx'])if(typeof o[q]=='number')o[q]*=k};g.en.forEach(fx);g.pr.forEach(fx);if(g.items)g.items.forEach(fx)}
  $('rot').style.display=(ch>cw*1.15&&S.scr=='game')?'block':'none'}
 const wp=e=>({x:e.clientX/sc,y:(e.clientY-offY)/sc});
 
@@ -399,7 +401,7 @@ function mkGoliath(){return{k:'gol',x:W-150,y:G,hp:100,max:100,st:'idle',t:3.2,p
  next(){this.t=rnd(1.7,2.5)*DF([1.75,1.15,.82])*(this.ph>=2?.85:1)},
  onHit(s,b){const fx=s.x,fy=s.y;
   if(b.k=='fore'){const dm=s.pow?24:7;this.hp-=dm;this.fl=.2;this.flinch=.4;sfx.crit();blood(fx,fy,7);puff(fx,fy,10,'#fff',240,5);g.shake=9;addFaith(s.pow?0:14);
-   scoreHit(s.pow?900:300,fx,fy-24,'ひたいに めいちゅう!','#ffd84a');if(this.ph==3)this.tx=(this.tx??this.x)+26;
+   scoreHit(s.pow?900:300,fx,fy-24,'ひたいに めいちゅう!','#ffd84a');g.slowT=Math.max(g.slowT,s.pow?.45:.14);if(this.ph==3)this.tx=(this.tx??this.x)+26;
    if(this.st=='wind'||this.st=='stompw'||this.st=='slam'){this.st='idle';this.t=1.2;fl(fx,fy-70,'こうげきを とめた!','#9df09d',18)}}
   else{const dm=s.pow?(b.k=='helm'?8:5):(b.k=='helm'?2:1);this.hp-=dm;this.fl=.08;sfx.clang();puff(fx,fy,6,'#ffe9a0',200,3);
    g.combo=0;fl(fx,fy-18,b.k=='helm'?'かぶとは かたい!':'よろいは かたい!','#e0e0e0',16);if(this.hp<1)this.hp=1}
@@ -512,7 +514,7 @@ function finish(){const won=g.over==1,i=g.i;let stars=0;paused=true;bgm(null);
  const go=()=>result('ステージクリア!',stars,txt,btns,[CARDS[i][0],CARDS[i][1],first]);
  if(g.id=='goliath'){$('eH').innerHTML=R('{主|しゅ}が{勝利|しょうり}をくださった!');
   $('eT').innerHTML=R('{石|いし}はゴリヤテの{額|ひたい}に{当|あ}たり、{大男|おおおとこ}は うつぶせに{倒|たお}れました。ペリシテ{人|じん}たちは、それを{見|み}て{逃|に}げ{出|だ}しました。ダビデの{手|て}に{剣|つるぎ}はありませんでした。');
-  $('eQ').innerHTML=R('「この{戦|たたか}いは{主|しゅ}の{戦|たたか}いだ。」');$('eR').innerHTML=R('サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}47{節|せつ}(49〜51{節|せつ}より)');
+  $('eQ').innerHTML=R('「{戦|たたか}いは{主|しゅ}の{戦|たたか}い」');$('eR').innerHTML=R('サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}47{節|せつ}より');
   $('bEnd').onclick=()=>{sfx.ui();go()};show('ending');bgm('ending')}else go()}
 function result(h,stars,txt,btns,card){$('rC').style.display=card?'block':'none';if(card)$('rC').innerHTML=R('<b>📖 みことばカード'+(card[2]?' GET!':'')+'</b><br>'+card[0]+'<div class="ref">'+card[1]+'</div>');$('rR').style.display='none';
  $('rH').innerHTML=R(h);$('rS').innerHTML=stars==null?'':'★'.repeat(stars)+'<i>'+'★'.repeat(3-stars)+'</i>';$('rT').innerHTML=R(txt);
@@ -800,7 +802,7 @@ function demo(){bgDraw('boss');const save_=g;g={t:TT,flee:0,id:'demo',over:0};DG
 
 /* ---------- 画面のボタン ---------- */
 function openMap(){paused=false;g=null;bgm('field');
- const tot=SV.stars.reduce((a,b)=>a+b,0);$('mapH').innerHTML=R('ステージをえらぼう <span style="color:#e8a400">★'+tot+'/18</span>');$('mapT').innerHTML=R('しょうごう:'+myTitle());
+ const tot=SV.stars.reduce((a,b)=>a+b,0);$('mapH').innerHTML=R('ステージをえらぼう <span style="color:#e8a400">★'+tot+'/18</span>');$('mapT').innerHTML=R((tot>=18?'🎉 ぜんぶ ★3つ! ':'')+'しょうごう:'+myTitle());
  const box=$('stages');box.innerHTML='';
  ST.forEach((s,i)=>{const open=i==0||SV.stars[i-1]>0||SV.stars.slice(i).some(v=>v>0),b=document.createElement('button');b.className='stg'+(open?'':' lock')+(s.boss?' boss':'');
   b.innerHTML='<span class="ic">'+(open?s.ic:'🔒')+'</span><span><b>'+(i+1)+'. '+R(s.name)+'</b><span class="st">'+'★'.repeat(SV.stars[i])+'<span style="color:#cfc4ad">'+'★'.repeat(3-SV.stars[i])+'</span></span></span>';
@@ -811,7 +813,8 @@ function openMap(){paused=false;g=null;bgm('field');
 function openCards(){const box=$('cardList');box.innerHTML='';CARDS.forEach((cd,i)=>{const got=SV.stars[i]>0,d=document.createElement('div');d.className='vcard'+(got?'':' lock');
   d.innerHTML=got?R('<b>'+(i+1)+'. '+ST[i].name+'</b><br>'+cd[0]+'<div class="ref">'+cd[1]+'</div>'):R('🔒 '+(i+1)+'. ステージをクリアすると もらえるよ');box.appendChild(d)});show('cards')}
 $('bCards').onclick=()=>{au();sfx.ui();openCards()};$('bCardsBack').onclick=()=>{sfx.ui();show('map')};
-function openStory(i){const s=ST[i];S.cur=i;$('stIc').textContent=s.ic;$('stH').innerHTML=R((i+1)+'. '+s.name);$('stT').innerHTML=R(s.story);$('stR').innerHTML=R(s.ref);$('stHow').innerHTML='💡 '+R(s.how);show('story')}
+const STIMG=['david_aim','lion_crouch','bear_roar','david_run','david_pick','gol_stand'];
+function openStory(i){const s=ST[i];S.cur=i;const im=STIMG[i];if(ok(im))$('stIc').innerHTML='<img src="assets/'+im+'.webp" alt="" style="height:'+(i==5?120:96)+'px;vertical-align:bottom">';else $('stIc').textContent=s.ic;$('stH').innerHTML=R((i+1)+'. '+s.name);$('stT').innerHTML=R(s.story);$('stR').innerHTML=R(s.ref);$('stHow').innerHTML='💡 '+R(s.how);show('story')}
 function togglePause(){if(S.scr=='game'&&g&&!g.over){paused=true;show('pausescr')}else if(S.scr=='pausescr'){paused=false;show('game')}syncAudio()}
 $('bPlay').onclick=()=>{au();sfx.ui();openMap()};
 $('bBack').onclick=()=>{sfx.ui();show('title')};
@@ -821,10 +824,12 @@ $('pause').onclick=()=>{au();togglePause()};
 $('bResume').onclick=()=>{sfx.ui();togglePause()};
 $('bRetry').onclick=()=>{sfx.ui();startStage(g.i,g.id=='challenge')};
 $('bQuit').onclick=()=>{sfx.ui();openMap()};
+const sndLbl=()=>{$('bSndP').innerHTML=R(SV.snd?'🔊 {音|おと}:あり':'🔇 {音|おと}:なし')};sndLbl();
+$('bSndP').onclick=()=>{au();SV.snd=SV.snd?0:1;save();sndLbl();sfx.ui();syncAudio()};
 $('bSet').onclick=()=>{au();sfx.ui();syncSet();show('settings')};
 $('bSetOk').onclick=()=>{sfx.ui();save();show('title');if(SV.snd)bgm('field')};
 function seg(id,key){[...$(id).children].forEach((b,i)=>{b.onclick=()=>{au();SV[key]=i;syncSet();sfx.ui();syncAudio()}})}
-function syncSet(){[['sDiff','diff'],['sSnd','snd'],['sBlood','blood']].forEach(([id,k])=>[...$(id).children].forEach((b,i)=>b.classList.toggle('on',SV[k]==i)))}
+function syncSet(){sndLbl();[['sDiff','diff'],['sSnd','snd'],['sBlood','blood']].forEach(([id,k])=>[...$(id).children].forEach((b,i)=>b.classList.toggle('on',SV[k]==i)))}
 seg('sDiff','diff');seg('sSnd','snd');seg('sBlood','blood');
 $('tagline').innerHTML=R(pick(TAGS));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.scr=='game')togglePause();syncAudio()});

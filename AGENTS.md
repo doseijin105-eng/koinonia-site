@@ -14,6 +14,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `sheep-game.js` | 迷子の羊をさがせ(トップページ内のミニゲーム、9言語共通) | `docs/games/sheep.md` |
 | `ichido800/` | 一騎当八百 〜ダビデの勇士伝〜 | `ichido800/README.md` |
 | `shepherd/` | 羊飼いの旅 〜ダビデとひつじの冒険〜 | `shepherd/README.md` |
+| `goliath/` | ダビデとゴリヤテ 〜五つの石〜 | `goliath/README.md` |
 | `usagi-quiz/` | モフ博士のうさぎクイズ | `usagi-quiz/README.md` |
 | `bible-quiz/` | 聖書クイズ | `bible-quiz/README.md` |
 | `typing/` | みことばタイピングクエスト! | `typing/README.md` |
@@ -52,6 +53,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 - 遊ぶ人は小学生もいます。画面の漢字には**ふりがな**を付けます。
 - ゲームの中では `{漢字|よみ}` の書き方を使い、表示のときに `<ruby>` に変換します(`ichido800`・`bible-quiz` の `ruby()` / `R()` を参照)。
 - こわすぎる表現、血やけがの描写は入れません。
+  - 例外:`goliath/` だけは、新井さんの了承のうえで、石が当たったときの小さな赤いしぶきを入れています(「せってい」で消せる。傷や流血の絵、首を切る場面は入れない)。ほかのゲームに広げるときは、先に新井さんに確かめます。
 
 ## 6. 「みんなのランキング」
 
