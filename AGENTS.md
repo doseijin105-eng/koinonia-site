@@ -13,6 +13,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `index.html` ほか各言語フォルダ(`en/` `ko/` など) | サイト本体(9言語) | ― |
 | `sheep-game.js` | 迷子の羊をさがせ(トップページ内のミニゲーム、9言語共通) | `docs/games/sheep.md` |
 | `ichido800/` | 一騎当八百 〜ダビデの勇士伝〜 | `ichido800/README.md` |
+| `shepherd/` | 羊飼いの旅 〜ダビデとひつじの冒険〜 | `shepherd/README.md` |
 | `usagi-quiz/` | モフ博士のうさぎクイズ | `usagi-quiz/README.md` |
 | `bible-quiz/` | 聖書クイズ | `bible-quiz/README.md` |
 | `typing/` | みことばタイピングクエスト! | `typing/README.md` |
