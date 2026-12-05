@@ -23,6 +23,14 @@
 | 6 | 巨人ゴリヤテ | ねらいは「ひたい」。よろい・かぶとはほぼ効かない。3段階:①盾持ちが盾をかかげて跳ねてじゃま+投げ槍 ②盾持ちが逃げ、地ひびきと高い投げ槍(ジャンプしない)が加わる ③怒って近づいてくる。最後の一発はひたいだけ。段階が変わるとハート+1(むずかしい以外) | 17:41-51 |
 | + | まとあてチャレンジ | 60秒のスコアアタック(ステージ1クリアで開く)。みんなのランキングつき | ― |
 
+- キャラクターのこせい(2026年12月):
+  - ダビデ:ねらう間は石投げひもを頭の上でぐるぐる回す(2コマ)。ジャンプ・着地でのびちぢみ、敵がかまえるとおどろく、勝つととびはねて喜ぶ、とどけものは2コマで走る
+  - 羊は3びき「もこ(くいしんぼう)・ちび(元気な子羊)・ねむ(いつもねむい)」。名前と性格はこのゲームのオリジナル。こわいと とび上がる、ときどき ひとこと言う。取られた・助けたときは名前で出る
+  - 獅子:とびかかる前におしりをふる、走るときにのびちぢみとスピード線。熊:のしのし歩く、当たると顔をしかめて後ずさり(`bear_hurt`)
+  - 盾持ち:こわがり。盾に当たると「ひえ〜!」、ときどき ひとりごと
+  - ゴリヤテ:あざけるときは大笑い(`gol_laugh`)、ひたいに当たるとよろめく(`gol_hit`)、怒ると大またで歩く(`gol_walk`)。たおれるときは よろめく→ひざをつく(`gol_kneel`)→うつぶせ
+  - キャラずかん(ステージ選び):聖書に出てくること(箇所つき)と、このゲームだけの設定(🎮)を分けて書いてある
+- こうか(エフェクト):当たったときのわっか・ひばな・星、つぼのかけら、すなぼこり、石の尾、いのりの一投の光、当たった瞬間のカメラの寄り、たおれるときのスローとズーム、ダメージの赤いふち、クリアの紙ふぶき、ふきだし(`emote`)
 - いのりゲージ:当てるとたまり、満タンで「いのりの一投」(光る大きな石。ひたいに当たると約3倍)
 - 星:クリアで1つ、ダメージ1以下(羊を取られない)で+1、命中50%以上で+1。とどけものは 13こ以上で2つ、18こ以上で3つ
 - みことばカード:ステージをクリアすると1枚(聖書本文の言いかえ+箇所)。ステージ選びの「みことばカード」で見返せる
@@ -38,10 +46,10 @@
 - 確認用:`window.__game`(`startStage(番号)` でステージを直接開ける。`dbg=true` で当たり判定を表示、`art=false` でコードの絵に切りかえ)
 
 ## 素材
-- `assets/`:`david_idle / aim / throw / jump / hurt`、`gol_stand / throw / stomp / sword / fall`、`lion_walk / crouch / run / dizzy`、`bear_walk / roar / swipe / dizzy`、`sheep / sheep_run`、`bearer / bearer_up / bearer_run`、`bg_field / bg_elah`、追加のダビデ `david_win / pray / run / runjump / pick`、小物 `pot / log / rock / jav / bread / cheese / st_a / st_b / jag_a / jag_b / bush / lowrock`、`bro / bro_win / tent`(すべて .webp、Gemini で作成、2026年12月)
+- `assets/`:`david_idle / aim / throw / jump / hurt`、`gol_stand / throw / stomp / sword / fall`、`lion_walk / crouch / run / dizzy`、`bear_walk / roar / swipe / dizzy`、`sheep / sheep_run`、`bearer / bearer_up / bearer_run`、`bg_field / bg_elah`、追加のダビデ `david_win / pray / run / runjump / pick`、小物 `pot / log / rock / jav / bread / cheese / st_a / st_b / jag_a / jag_b / bush / lowrock`、`bro / bro_win / tent`、アニメ用 `david_whirl1 / whirl2 / joy / run2 / scared`、`gol_walk / laugh / hit / kneel`、`bear_hurt`、羊 `moko / chibi / nemu`(それぞれ `_jump` つき)(すべて .webp、Gemini で作成、2026年12月)
 - `assets/music/`:`bgm_field.mp3`(牧場・ステージ選び。原題 Hills of the Morning)、`bgm_boss.mp3`(ゴリヤテ戦。The Shepherd's Aim、2分に切ってフェードアウト)、`bgm_ending.mp3`(エンディング。Light Over the Valley、75秒)。Gemini で作成、96kbps。Gemini のチャット名「ダビデの牧場BGM制作」
-- 絵は表示の2倍の大きさ。大きさと足もとの位置は `index.html` の `AM`(幅・高さ・足の中心)、ゴリヤテのひたいの位置は `GF` に書いてある。絵を差しかえたら両方を直す
-- 元ファイル:新井さんのPC「ダウンロード › ゲーム素材_ダビデとゴリヤテ」(絵のシート10枚、曲の mp3 3つ)。Gemini のチャット名「ダビデのポーズ集生成」
+- 絵は表示の2倍の大きさ。大きさと足もとの位置は `index.html` の `AM`(幅・高さ・足の中心)、ゴリヤテのひたいの位置は `GF`(ポーズごと)に書いてある。`window.__game.dbg=true` で当たり判定を見ながら合わせる。絵を差しかえたら両方を直す
+- 元ファイル:新井さんのPC「ダウンロード › ゲーム素材_ダビデとゴリヤテ」(絵のシート14枚、曲の mp3 3つ)。Gemini のチャット名「ダビデのポーズ集生成」
 
 ## これからやりたいこと(メモ)
 - 他の言語のトップページへのカード追加、解説ページ
