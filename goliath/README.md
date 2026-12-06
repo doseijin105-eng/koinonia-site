@@ -1,6 +1,6 @@
 # ダビデとゴリヤテ 〜五つの石〜 ― 仕様メモ
 
-- 公開URL(予定):https://koinonia-nagoya.netlify.app/goliath/
+- 公開URL(予定):https://koinonia-nagoya.pages.dev/goliath/
 - 聖書箇所:サムエル記第一 17章(新改訳2017)
 - 対象:小中学生。画面の漢字はふりがな付き(`{漢字|よみ}` → `R()`)、ゲーム中の文字はひらがな
 - 作り:`index.html`(HTML5 canvas)+ `assets/`(Gemini で作ったキャラクターと背景の webp)。絵が読みこめないときは、コードで描いた絵に自動で切りかわる。BGM は Gemini で作った mp3(`assets/music/`)。鳴らせないときと効果音は、その場で作る音(Web Audio)
@@ -46,7 +46,7 @@
 
 ## 作り
 - セーブ:`localStorage` の `goliath5_save_v3`(星8つ分、ベストスコア、設定、ニックネーム、見たおはなし)。`_v2`(6ステージ)・`_v1`(5ステージ)があれば自動で移しかえる
-- ランキング:`/api/goliath-scores`(`netlify/functions/goliath-scores.mjs`、ボード `ch`=まとあてチャレンジのスコア)。「ふつう」以上だけ送れる。`/api` に届かないときは表示しない
+- ランキング:`/api/goliath-scores`(`functions/api/goliath-scores.js`、ボード `ch`=まとあてチャレンジのスコア)。「ふつう」以上だけ送れる。`/api` に届かないときは表示しない
 - 確認用:`window.__game`(`startStage(番号)` でステージを直接開ける。`dbg=true` で当たり判定を表示、`art=false` でコードの絵に切りかえ)
 
 ## 素材

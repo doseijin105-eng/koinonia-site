@@ -1,9 +1,9 @@
-// ゲームひろば「みんなの感想」(星1〜5と、ひとこと感想)。Netlify Blobs に保存
+// ゲームひろば「みんなの感想」(星1〜5と、ひとこと感想)。Cloudflare D1 に保存
 // GET  /api/reviews            → ゲームごとの平均と件数 { game: { avg, count } }
 // GET  /api/reviews?game=xxx   → { avg, count, items: 新しい順 30 件 }
 // POST /api/reviews            → { game, pid, name, stars, text, tags } 1人1ゲーム1件(書き直すと上書き)
 // DELETE /api/reviews?game=xxx&id=yyy  ヘッダー x-admin-key が環境変数 REVIEWS_ADMIN_KEY と同じときだけ消せる
-import { getStore } from "@netlify/blobs";
+import { getStore } from "../_lib/store.js";
 
 const GAMES = new Set(["typing", "bible-quiz", "usagi-quiz", "elah", "goliath", "shepherd", "ichido800", "sheep", "news"]);
 const TAGS = new Set(["たのしい", "むずかしい", "やさしい", "絵がすき", "音楽がすき", "聖書がわかった", "また遊びたい", "家族と遊んだ"]);
@@ -22,8 +22,9 @@ const summary = rows => {
 };
 const pub = r => ({ id: r.id, name: r.name, stars: r.stars, text: r.text, tags: r.tags, at: r.at });
 
-export default async (req, context) => {
-  const store = getStore({ name: "game-reviews", consistency: "strong" });
+export const onRequest = async ctx => {
+  const req = ctx.request;
+  const store = getStore(ctx.env, "game-reviews");
   const url = new URL(req.url);
 
   if (req.method === "GET") {
@@ -51,7 +52,7 @@ export default async (req, context) => {
     if (BAD.test(name) || BAD.test(text)) return json({ error: "words" }, 400);
 
     // 同じ所からの連続送信をふせぐ(10秒に1回)
-    const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "unknown";
+    const ip = req.headers.get("cf-connecting-ip") || "unknown";
     const rlKey = "rl:" + ip.replace(/[^0-9a-fA-F:.]/g, "");
     const last = await store.get(rlKey, { type: "json" });
     const now = Date.now();
@@ -67,7 +68,7 @@ export default async (req, context) => {
   }
 
   if (req.method === "DELETE") {
-    const admin = process.env.REVIEWS_ADMIN_KEY;
+    const admin = ctx.env.REVIEWS_ADMIN_KEY;
     if (!admin || req.headers.get("x-admin-key") !== admin) return json({ error: "forbidden" }, 403);
     const game = url.searchParams.get("game"), id = url.searchParams.get("id");
     if (!GAMES.has(game) || !id) return json({ error: "invalid" }, 400);
@@ -79,5 +80,3 @@ export default async (req, context) => {
 
   return json({ error: "method" }, 405);
 };
-
-export const config = { path: "/api/reviews" };

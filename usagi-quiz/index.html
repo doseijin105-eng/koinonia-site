@@ -1299,7 +1299,7 @@ function initBoard(){
       return Board;
     }
     if(!(window.claude && typeof window.claude.use==="function")){
-      /* ウェブサイト版: Netlify Functions(/api/usagi-scores) */
+      /* ウェブサイト版: サイトのランキング(/api/usagi-scores、Cloudflare Pages Functions) */
       if(!/^https?:$/.test(location.protocol)) return Board;
       const api = "/api/usagi-scores";
       const list = async b=>{

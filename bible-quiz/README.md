@@ -1,6 +1,6 @@
 # 聖書クイズ 〜クックと聖書の旅〜 ― 仕様メモ
 
-- 公開URL:https://koinonia-nagoya.netlify.app/bible-quiz/
+- 公開URL:https://koinonia-nagoya.pages.dev/bible-quiz/
 - 設計メモ:`docs/superpowers/specs/2026-12-06-bible-quiz-brushup-design.md`(3段階で作る。今は第1段階)
 - 案内役:土星うさぎの「クック」(タイピングクエストと同じキャラクター)
 - 聖書:**新改訳2017**の書名・人名に合わせる。問題は全535問(2026-12-06。新約27巻はすべて旅で遊べる。旧約の歴史・詩と知恵・預言は問題を足すまで「じゅんび中」)
@@ -51,4 +51,4 @@
 - claude.ai 版(https://claude.ai/artifact/2GGx9SHeXhhDWeE8GbKFer)の「問題を追加・編集する」画面は古い325問のまま。サイト版が正本
 
 ## みんなのランキング
-- `/api/bible-scores`(`netlify/functions/bible-scores.mjs`)。累計正解数で競う。端末ごとに1行、正解数は増える方向だけ、1回で10問より多くは増えない(どのモードも1回10問以下)
+- `/api/bible-scores`(`functions/api/bible-scores.js`)。累計正解数で競う。端末ごとに1行、正解数は増える方向だけ、1回で10問より多くは増えない(どのモードも1回10問以下)

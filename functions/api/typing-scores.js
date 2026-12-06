@@ -1,5 +1,5 @@
 // みことばタイピングクエスト「みんなのランキング」(時間チャレンジ 30/60/90秒、1分で打てた文字数)
-import { getStore } from "@netlify/blobs";
+import { getStore } from "../_lib/store.js";
 
 const BOARDS = new Set(["30", "60", "90"]);
 const KEEP = 300;
@@ -8,8 +8,9 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), { status
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f\u007f<>&"'`\\]/g, "").trim().slice(0, n);
 const cmp = (a, b) => b.wpm - a.wpm || a.created_at.localeCompare(b.created_at);
 
-export default async (req, context) => {
-  const store = getStore({ name: "typing-ranking", consistency: "strong" });
+export const onRequest = async ctx => {
+  const req = ctx.request;
+  const store = getStore(ctx.env, "typing-ranking");
   const url = new URL(req.url);
 
   if (req.method === "GET") {
@@ -29,7 +30,7 @@ export default async (req, context) => {
     if (!BOARDS.has(board) || !name || !Number.isFinite(wpm) || wpm < 1 || wpm > 1200) return json({ error: "invalid" }, 400);
     const title = clean(b && b.title, 20);
 
-    const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "unknown";
+    const ip = req.headers.get("cf-connecting-ip") || "unknown";
     const rlKey = "rl:" + ip.replace(/[^0-9a-fA-F:.]/g, "");
     const last = await store.get(rlKey, { type: "json" });
     const now = Date.now();
@@ -52,5 +53,3 @@ export default async (req, context) => {
 
   return json({ error: "method" }, 405);
 };
-
-export const config = { path: "/api/typing-scores" };
