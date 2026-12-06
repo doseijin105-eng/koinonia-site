@@ -65,13 +65,14 @@ document.addEventListener("click", e => { const b = e.target.closest("button"); 
 
 /* ---------- 画面の切りかえ ---------- */
 const SCREENS = ["home","journey","chapter","intro","start","play","result","shelf","titles","board","stickers"];
-const BGM_OF = { home:"menu", stickers:"menu", shelf:"menu", titles:"menu", board:"menu", start:"menu", journey:"journey", chapter:"journey", intro:"journey", play:"quiz" };
+const BGM_OF = { home:"menu", stickers:"shelf", shelf:"shelf", titles:"shelf", board:"menu", start:"menu", journey:"journey", chapter:"journey", intro:"journey", play:"quiz", result:"result" };
 let screenNow = "home";
 function show(name){
   screenNow = name;
   SCREENS.forEach(k => { $("#"+k).hidden = (k !== name); });
   $("#tbHome").hidden = (name === "home" || name === "play");
-  if (BGM_OF[name]) Snd.bgm(BGM_OF[name]);
+  if (name === "play" && ctx) Snd.bgm(ctx.kind === "gate" ? "gate" : ctx.theme === "クリスマス" ? "xmas" : "quiz");
+  else if (BGM_OF[name]) Snd.bgm(BGM_OF[name]);
   const ba = $("#bgArt");
   if (ART.bg_space){ ba.style.backgroundImage = `url(assets/${ART.bg_space})`; ba.classList.add("on"); ba.classList.toggle("dim", name !== "home"); }
   window.scrollTo(0,0);

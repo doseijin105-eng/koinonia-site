@@ -56,4 +56,4 @@ window.ART = {
  "st_tomb": "st_tomb.webp",
  "st_vine": "st_vine.webp"
 };
-window.SNDFILES = ["bgm_journey.mp3","bgm_menu.mp3","bgm_quiz.mp3"];
+window.SNDFILES = ["bgm_gate.mp3","bgm_journey.mp3","bgm_menu.mp3","bgm_quiz.mp3","bgm_result.mp3","bgm_shelf.mp3","bgm_xmas.mp3"];

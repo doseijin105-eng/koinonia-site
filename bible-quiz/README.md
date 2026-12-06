@@ -24,7 +24,7 @@
 | `questions.js` | 問題(id, q, answer, wrong[3], cat, theme, level, ref, note, book)。`{漢字|よみ}` でふりがな |
 | `books.js` | 66巻(名前・読み・章・紹介文)と9つの章 |
 | `core.js` | 記録(XP・旅・今日の5問)と出題。画面に触れない。`tests/core.test.mjs` でテスト |
-| `sound.js` | 効果音(合成音)とBGM(`assets/bgm_menu.mp3` `bgm_journey.mp3` `bgm_quiz.mp3` があれば鳴る) |
+| `sound.js` | 効果音(合成音)とBGM7曲。menu(ホーム・設定)、journey(旅の地図)、quiz(クイズ中)、gate(まとめの関門)、xmas(クリスマスクイズ)、result(結果)、shelf(本棚・シールちょう・称号)。gate/xmas/result/shelf はファイルが無ければ quiz か menu で代わりにする |
 | `app.js` `style.css` `index.html` | 画面 |
 | `assets/` `assets.js` | 絵と音。足したら `node tools/list-assets.mjs` で `assets.js` を作り直す。無い絵は絵文字、無い曲は無音で動く |
 
