@@ -80,3 +80,31 @@ test("記録は保存して読み直せる", () => {
   const s = mem(), c = Core.create(s, Q, BOOKS, GROUPS); c.bonus(70); c.setStage("創世記", 5); c.save();
   const c2 = Core.create(s, Q, BOOKS, GROUPS, { totalCorrect:999 }); assert.equal(c2.state.xp, 70); assert.equal(c2.state.stages["創世記"], 3);
 });
+
+test("シール: まだ持っていないものを先に。全部そろったら重なってもよい", () => {
+  const ids = ["a","b","c"], c = Core.create(mem(), Q, BOOKS, GROUPS, null, ids), got = new Set();
+  for (let i=0;i<3;i++){ const r = c.grantSticker(); assert.equal(r.isNew, true); got.add(r.id); }
+  assert.equal(got.size, 3); assert.equal(c.stickerCount(), 3); assert.equal(c.grantSticker().isNew, false);
+  assert.equal(Core.create(mem(), Q, BOOKS, GROUPS).grantSticker(), null);
+});
+test("ミッション: 1日3つ・同じ日は同じ・進み方・受け取り・3つでシール・日が変わると新しくなる", () => {
+  const s = mem(), c = Core.create(s, Q, BOOKS, GROUPS, null, ["a","b"]);
+  for (const day of ["2026-12-06","2026-12-07","2026-12-25","2027-01-01"]){
+    const m = c.missions(day); assert.equal(m.length, 3); assert.equal(new Set(m.map(x => x.ev)).size, 3); assert.ok(m.filter(x => Core.MISSION_POOL.find(p => p.id === x.id).easy).length >= 1);
+    assert.deepEqual(c.missions(day).map(x => x.id), m.map(x => x.id));
+  }
+  const key = "2026-12-06", m = c.missions(key); assert.ok(m.every(x => !x.done && x.prog === 0));
+  assert.equal(c.claim(key, m[0].id), null);                       // まだ達成していない
+  for (const x of m) c.track(key, x.ev, x.n + 3);
+  const m2 = c.missions(key); assert.ok(m2.every(x => x.done && x.prog === x.n));   // 目標より多くは数えない
+  const xp0 = c.state.xp, r1 = c.claim(key, m2[0].id); assert.equal(r1.xp, m2[0].xp); assert.equal(r1.sticker, null); assert.equal(c.state.xp, xp0 + m2[0].xp);
+  assert.equal(c.claim(key, m2[0].id), null);                      // 2回は受け取れない
+  assert.equal(c.claim(key, m2[1].id).sticker, null); const r3 = c.claim(key, m2[2].id); assert.ok(r3.sticker && r3.sticker.isNew); assert.equal(c.stickerCount(), 1);
+  c.save(); const c2 = Core.create(s, Q, BOOKS, GROUPS, null, ["a","b"]); assert.ok(c2.missions(key).every(x => x.claimed)); assert.equal(c2.stickerCount(), 1);
+  assert.ok(c2.missions("2026-12-07").every(x => !x.claimed && x.prog === 0));
+});
+test("ミッション: れんぞく正解は最大値、正解数は足し算", () => {
+  const c = Core.create(mem(), Q, BOOKS, GROUPS), k = "2026-12-06";
+  c.track(k, "streak", 4); c.track(k, "streak", 2); c.track(k, "correct", 3); c.track(k, "correct", 4);
+  assert.equal(c.state.mission.prog.streak, 4); assert.equal(c.state.mission.prog.correct, 7);
+});

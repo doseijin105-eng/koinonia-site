@@ -28,9 +28,15 @@
 | `app.js` `style.css` `index.html` | 画面 |
 | `assets/` `assets.js` | 絵と音。足したら `node tools/list-assets.mjs` で `assets.js` を作り直す。無い絵は絵文字、無い曲は無音で動く |
 
-素材の元:クックの追加表情(cheer/wow/sad/read)、`bg_space`、章の背景4枚(law/gospels/acts/paul)、BGM3曲は Gemini で作成(2026-12-06)。原画と元の曲はパソコンの「ダウンロード › ゲーム素材_聖書クイズ」。章のしるし・アイコン(SVG)は Claude が作成。
+素材の元:クックの追加表情(cheer/wow/sad/read)、`bg_space`、章の背景8枚(law/history/poetry/prophets/gospels/acts/paul/revelation。general はまだ無い)、シール24まい、BGM3曲は Gemini で作成(2026-12-06)。原画と元の曲はパソコンの「ダウンロード › ゲーム素材_聖書クイズ」。章のしるし・アイコン(SVG)は Claude が作成。
 
 絵の名前:`cook_*`(クック。wave/default/pray/rest/victory、追加予定 cheer/wow/sad/read/think)、`emblem_<章>`、`icon_<モード>`、`bg_space`(ホーム背景)、`bg_<章>`(章の背景)。
+
+## つづけたくなるしくみ(2026-12-06 追加)
+- なかよしランク:レベルで名前が変わる(Lv1 はじめましての ともだち → 3 → 5 → 8 → 12 → 16 → 20 → 25 いつまでも ともだち)
+- 今日のミッション:日付で決まる3つ(かんたん1つ+ちがう種類2つ。`core.js` の `MISSION_POOL`)。達成するとホームでXPを受け取る。3つ受け取るとシール1まい
+- シール(`stickers.js` の24まい、絵は `assets/st_<id>.webp`):レベルが上がるごとに1まい、まとめの関門をはじめて突破で1まい、今日の5問が3日つづくごとに1まい、ミッション3つ達成で1まい。まだ持っていないものが先に出る
+- 演出:紙ふぶき(動きを減らす設定の端末では出ない)、クイズ中のXPバーとれんぞく正解の表示
 
 ## 記録
 - `bible-quiz-progress-v1`(これまでの記録:累計正解数・称号など)はそのまま。新しい記録は `bible-quiz-journey-v1`

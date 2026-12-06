@@ -31,6 +31,7 @@
     </div>
     <div class="cook" id="cookHome"></div>
     <div class="win lvcard" id="lvCard"></div>
+    <div class="win missions" id="missions"></div>
     <div class="modes">
       <button class="mode m-journey" id="goJourney"><span class="art" data-art="icon_journey" data-emoji="🗺️"></span><span class="mt" data-r="{聖書|せいしょ}の{旅|たび}"></span><span class="ms" id="mJourneySub"></span></button>
       <button class="mode m-daily" id="goDaily"><span class="art" data-art="icon_daily" data-emoji="☀️"></span><span class="mt" data-r="{今日|きょう}の5{問|もん}"></span><span class="ms" id="mDailySub"></span></button>
@@ -39,6 +40,7 @@
     </div>
     <div class="subnav">
       <button class="chip" id="goShelf"><span aria-hidden="true">📚</span><span data-r="66{巻|かん}の{本棚|ほんだな}"></span></button>
+      <button class="chip" id="goStickers"></button>
       <button class="chip" id="titlesBtn"></button>
       <button class="chip xmas" id="xmasBtn" hidden>🎄 クリスマスクイズ</button>
       <button class="chip" id="reviewBtn" hidden></button>
@@ -131,6 +133,7 @@
       <span class="plabel" id="playLabel"></span>
       <span class="score" id="score"></span>
     </div>
+    <div class="playxp" id="playXp" aria-hidden="true"></div>
     <div class="dots" id="dots" aria-hidden="true"></div>
     <div class="timer" id="timer">
       <div class="track" aria-hidden="true"><div id="bar"></div></div>
@@ -180,6 +183,13 @@
     <div id="shelves"></div>
   </section>
 
+  <!-- シールちょう -->
+  <section id="stickers" hidden>
+    <h2 class="ribbon"><span>⭐ シールちょう</span></h2>
+    <p class="lead center" id="stLead"></p>
+    <div class="win stbook"><div class="stgrid" id="stGrid"></div></div>
+  </section>
+
   <!-- 称号 -->
   <section id="titles" hidden>
     <h2 class="ribbon"><span data-r="{称号|しょうごう}の{一覧|いちらん}"></span></h2>
@@ -203,10 +213,12 @@
 
 <div class="modal" id="modal" hidden><div class="win modalbox" role="dialog" aria-modal="true" id="modalBox"></div></div>
 <div class="toast" id="toast" hidden aria-live="polite"></div>
+<canvas id="fx" hidden aria-hidden="true"></canvas>
 
 <script src="assets.js"></script>
 <script src="questions.js"></script>
 <script src="books.js"></script>
+<script src="stickers.js"></script>
 <script src="core.js"></script>
 <script src="sound.js"></script>
 <script src="app.js"></script>

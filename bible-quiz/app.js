@@ -49,7 +49,8 @@ try {
   }
 } catch(e){}
 function saveProgress(){ store.setItem(LS_KEY, JSON.stringify(progress)); core.save(); }
-const core = Core.create(store, questions, BK, GR, progress);
+const STK = window.STICKERS || [];
+const core = Core.create(store, questions, BK, GR, progress, STK.map(x => x.id));
 window.__quiz = { core, progress };   // 確認用
 
 /* ---------- ふりがな・音 ---------- */
@@ -63,8 +64,8 @@ document.addEventListener("keydown", () => Snd.unlock(), { once:true, capture:tr
 document.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.classList.contains("choice") && !b.closest(".topbar")) Snd.se("tap"); });
 
 /* ---------- 画面の切りかえ ---------- */
-const SCREENS = ["home","journey","chapter","intro","start","play","result","shelf","titles","board"];
-const BGM_OF = { home:"menu", shelf:"menu", titles:"menu", board:"menu", start:"menu", journey:"journey", chapter:"journey", intro:"journey", play:"quiz" };
+const SCREENS = ["home","journey","chapter","intro","start","play","result","shelf","titles","board","stickers"];
+const BGM_OF = { home:"menu", stickers:"menu", shelf:"menu", titles:"menu", board:"menu", start:"menu", journey:"journey", chapter:"journey", intro:"journey", play:"quiz" };
 let screenNow = "home";
 function show(name){
   screenNow = name;
@@ -186,13 +187,68 @@ function renderTitles(){
 }
 
 /* ---------- ホーム ---------- */
+const LV_RANKS = [[1,"はじめましての ともだち"],[3,"{星空|ほしぞら}の なかま"],[5,"{旅|たび}の あいぼう"],[8,"{惑星|わくせい}の たんけんか"],[12,"{銀河|ぎんが}の {親友|しんゆう}"],[16,"{土星|どせい}の {名誉|めいよ}{市民|しみん}"],[20,"{星|ほし}の {博士|はかせ}"],[25,"いつまでも ともだち"]];
+function lvRank(lv){ let r = LV_RANKS[0][1]; LV_RANKS.forEach(x => { if (lv >= x[0]) r = x[1]; }); return r; }
+function nextRank(lv){ return LV_RANKS.find(x => x[0] > lv); }
+function stickerArt(id){ const x = STK.find(y => y.id === id); return artHTML("st_" + id, x ? x.e : "⭐"); }
+const MISSION_TEXT = { correct5:"5{問|もん} {正解|せいかい}する", correct10:"10{問|もん} {正解|せいかい}する", play2:"クイズを 2{回|かい} あそぶ", streak3:"3{問|もん} れんぞくで {正解|せいかい}する", streak5:"5{問|もん} れんぞくで {正解|せいかい}する",
+  stage1:"{旅|たび}の ステージを 1つ クリアする", stage2:"{旅|たび}の ステージを 2つ クリアする", daily:"「{今日|きょう}の5{問|もん}」を する", hard3:"むずかしい {問題|もんだい}に 3{問|もん} {正解|せいかい}する", perfect:"{全問|ぜんもん}{正解|せいかい}を 1{回|かい} とる", first5:"はじめての {問題|もんだい}に 5{問|もん} {正解|せいかい}する" };
+function renderMissions(){
+  const box = $("#missions"); if (!box) return; const list = core.missions(todayKey()), all = list.every(x => x.claimed);
+  box.innerHTML = `<h3 class="rl"><span>📋 ${R("{今日|きょう}の ミッション")}</span><small>${R(all ? "ぜんぶ たっせい!" : "3つ たっせいで シール 1まい")}</small></h3>` + list.map(x =>
+    `<div class="mis${x.claimed ? " got" : x.done ? " done" : ""}"><span class="mt rl">${R(MISSION_TEXT[x.id] || x.id)}</span><span class="mp">${x.prog}/${x.n}</span>
+      <span class="meter"><span style="width:${Math.round(x.prog/x.n*100)}%"></span></span>
+      ${x.claimed ? `<span class="mb">✓</span>` : x.done ? `<button class="mb claim" data-id="${x.id}">+${x.xp} XP</button>` : `<span class="mb muted">+${x.xp}</span>`}</div>`).join("");
+  box.querySelectorAll(".claim").forEach(b => b.addEventListener("click", () => {
+    const lv0 = core.level().lv, r = core.claim(todayKey(), b.dataset.id); if (!r) return;
+    saveProgress(); Snd.se("star"); confetti(40); toast(`ミッション たっせい! +${r.xp} XP`);
+    $("#lvCard").innerHTML = levelCardHTML(); renderMissions(); refreshChips();
+    const lv1 = core.level().lv;
+    if (lv1 > lv0) setTimeout(() => levelUp(lv1, lv0), 500);
+    else if (r.sticker) setTimeout(() => stickerGet([r.sticker], "ミッションを ぜんぶ たっせい!"), 500);
+    if (lv1 > lv0 && r.sticker) pendingStickers.push(r.sticker);
+  }));
+}
+let pendingStickers = [];
+function stickerGet(list, title){
+  if (!list.length) return; Snd.se("stamp"); confetti(60);
+  const cards = list.map(g => { const x = STK.find(y => y.id === g.id); return `<div class="stget"><span class="art big">${stickerArt(g.id)}</span><b class="rl">${R(x.name)}</b>${g.isNew ? `<i>NEW</i>` : ""}</div>`; }).join("");
+  modal(`<p class="rl" style="font-weight:800;color:var(--c1)">${R(title)}</p><h3 class="rl">${R("シールを ゲット!")}</h3><div class="rays">${cards}</div><button class="btn gold" data-close>${R("シールちょうに はる")}</button><button class="btn sub" id="mBook2">${R("シールちょうを {見|み}る")}</button>`);
+  const b = $("#mBook2"); if (b) b.addEventListener("click", () => { $("#modal").hidden = true; openStickers(); });
+}
+function refreshChips(){
+  const sb = $("#goStickers"); if (sb) setR(sb, `⭐ シールちょう ${core.stickerCount()} / ${STK.length}`);
+}
+function openStickers(){
+  show("stickers");
+  setR($("#stLead"), `${STK.length}まいの うち ${core.stickerCount()}まい あつめました。レベルアップ、ミッション、{関門|かんもん}で もらえます。`);
+  const g = $("#stGrid"); g.innerHTML = "";
+  STK.forEach(x => {
+    const n = core.state.stickers[x.id] || 0, b = el("button", "stk" + (n ? "" : " none"));
+    b.innerHTML = n ? `<span class="art">${stickerArt(x.id)}</span><span class="sn rl">${R(x.name)}</span>${n > 1 ? `<i>×${n}</i>` : ""}` : `<span class="art"><span class="emo">?</span></span><span class="sn">???</span>`;
+    b.addEventListener("click", () => { if (!n){ toast("まだ もっていない シールです"); return; }
+      modal(`<span class="art big">${stickerArt(x.id)}</span><h3 class="rl">${R(x.name)}</h3><p class="rl">${R(x.note)}</p><p class="ref rl">📖 ${R(x.ref)}</p><button class="btn sub" data-close>とじる</button>`); });
+    g.appendChild(b);
+  });
+}
+/* 紙ふぶき */
+function confetti(n){
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("#fx"); if (!cv) return; const c = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight, cols = ["#ffd34d","#ef6f61","#4a8fe8","#2faa74","#b05fd8","#fff"];
+  const ps = Array.from({ length:n || 50 }, () => ({ x:W/2 + (Math.random()-.5)*W*.5, y:H*.35, vx:(Math.random()-.5)*9, vy:-Math.random()*10-3, r:Math.random()*6+4, c:pick(cols), a:Math.random()*6, s:Math.random() < .3 }));
+  cv.hidden = false; const t0 = performance.now();
+  (function step(t){ const k = (t - t0)/1600; c.clearRect(0,0,W,H);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .32; p.a += .2; c.save(); c.translate(p.x,p.y); c.rotate(p.a); c.globalAlpha = Math.max(0, 1-k); c.fillStyle = p.c;
+      if (p.s){ c.beginPath(); for (let i=0;i<10;i++){ const rr = i%2 ? p.r*.45 : p.r, an = i*Math.PI/5; c.lineTo(Math.cos(an)*rr, Math.sin(an)*rr); } c.fill(); } else c.fillRect(-p.r/2,-p.r/3,p.r,p.r*.66); c.restore(); });
+    if (k < 1) requestAnimationFrame(step); else { c.clearRect(0,0,W,H); cv.hidden = true; } })(t0);
+}
 function levelCardHTML(){
   const lv = core.level(), r = currentRank(), next = RANKS.find(x => progress.totalCorrect < x.n);
   return `<div class="lvbadge"><span><small>なかよし</small><b>${lv.lv}</b></span></div>
-    <div><div class="lvname rl">${R(r ? `${r.ico} ${r.name}` : "🌱 {旅|たび}の はじまり")}</div>
+    <div><div class="lvname rl">${R(lvRank(lv.lv))}</div>
     <div class="lvsub rl">${R(`つぎの レベルまで あと ${lv.need - lv.cur} XP`)}</div></div>
     <div class="meter" style="grid-column:2"><span style="width:${Math.round(lv.cur/lv.need*100)}%"></span></div>
-    <div class="lvstats"><span class="pill rl">📕 ${R(`スタンプ ${core.stamps()} / 66`)}</span><span class="pill rl">✅ ${R(`{累計|るいけい} ${progress.totalCorrect}{問|もん}`)}</span>${next ? `<span class="pill rl">${R(`「${next.name}」まで あと${next.n - progress.totalCorrect}{問|もん}`)}</span>` : ""}</div>`;
+    <div class="lvstats"><span class="pill rl">${R(r ? `${r.ico} ${r.name}` : "🌱 {称号|しょうごう}は これから")}</span><span class="pill rl">📕 ${R(`スタンプ ${core.stamps()} / 66`)}</span><span class="pill rl">✅ ${R(`{累計|るいけい} ${progress.totalCorrect}{問|もん}`)}</span>${next ? `<span class="pill rl">${R(`「${next.name}」まで あと${next.n - progress.totalCorrect}{問|もん}`)}</span>` : ""}</div>`;
 }
 function todayKey(){ return Core.dateKey(new Date()); }
 function goHome(){
@@ -210,6 +266,7 @@ function goHome(){
   const md = $("#goDaily"), old = md.querySelector(".badge"); if (old) old.remove();
   if (!d.done) md.appendChild(el("span", "badge", "NEW"));
   setR($("#titlesBtn"), `🏅 {称号|しょうごう} ${progress.titles.length} / ${ALL_TITLES.length}`);
+  renderMissions(); refreshChips();
   $("#xmasBtn").hidden = !xmasSeason(new Date());
   const m = missedAvailable().length; $("#reviewBtn").hidden = m === 0; setR($("#reviewBtn"), `🔁 {復習|ふくしゅう}(${m}{問|もん})`);
 }
@@ -217,6 +274,7 @@ $("#goJourney").addEventListener("click", openJourney);
 $("#goDaily").addEventListener("click", startDaily);
 $("#goFree").addEventListener("click", () => { show("start"); updateStart(); });
 $("#goShelf").addEventListener("click", openShelf);
+$("#goStickers").addEventListener("click", openStickers);
 // アドベント〜公現日(11/25〜1/6)は、ホームにクリスマスクイズの入口を出す
 function xmasSeason(d){ const m = d.getMonth() + 1, day = d.getDate(); return (m === 11 && day >= 25) || m === 12 || (m === 1 && day <= 6); }
 $("#xmasBtn").addEventListener("click", () => startGame(questions.filter(q => q.xmas), { kind:"free", level:"mix", theme:"クリスマス", mode:"calm", label:"🎄 クリスマスクイズ" }));
@@ -369,11 +427,16 @@ function render(){
     b.innerHTML = `<span class="mark" aria-hidden="true">${SHAPES[i]}</span><span class="txt">${R(t)}</span>`;
     b.addEventListener("click", () => answer(i, b)); box.appendChild(b);
   });
+  renderPlayXp();
   $("#feedback").hidden = true; $("#cookPlay").hidden = false;
   cook("#cookPlay", "think", sayOf(q.level === 3 ? "askHard" : "ask"), hintButton());
   bindHint();
   $("#timer").hidden = !timed(); clearInterval(timerId);
   if (timed()) startTimer();
+}
+function renderPlayXp(){
+  const lv = core.level(), b = $("#playXp"); if (!b) return;
+  b.innerHTML = `<span class="pl">Lv ${lv.lv}</span><span class="meter"><span style="width:${Math.round(lv.cur/lv.need*100)}%"></span></span><span class="combo${streak >= 2 ? " on" : ""}">🔥${streak}</span>`;
 }
 function bindHint(){
   const h = $("#hintBtn"); if (!h) return;
@@ -399,6 +462,8 @@ function answer(i, btn){
   const q = deck[idx], ok = i >= 0 && q.opts[i] === q.right;
   if (ok){ score++; streak++; maxStreak = Math.max(maxStreak, streak); } else streak = 0;
   const aw = core.award(q, ok, streak); xpRun += aw.xp;
+  if (ok){ const k = todayKey(); core.track(k, "correct", 1); core.track(k, "streak", streak); if (q.level === 3) core.track(k, "hard", 1); if (aw.first) core.track(k, "first", 1); }
+  renderPlayXp(); if (ok && streak >= 5 && streak % 5 === 0) confetti(24);
   results.push({ q, ok }); renderDots();
   Snd.se(ok ? (streak >= 3 ? "combo" : "ok") : "ng");
   document.querySelectorAll(".choice").forEach(b => {
@@ -466,6 +531,14 @@ function finish(){
   } else if (reviewing) title = "{復習|ふくしゅう}";
   else if (c.kind === "book") title = bookByName(c.book).rname;
   if (bonus){ core.bonus(bonus); xpRun += bonus; }
+  { const k = todayKey(); core.track(k, "play", 1); if (perfect) core.track(k, "perfect", 1);
+    if (c.kind === "stage" && cleared) core.track(k, "stage", 1); if (c.kind === "daily") core.track(k, "daily", 1); }
+  // シール:レベルが上がるごとに1まい、関門をはじめて突破で1まい、今日の5問が3日つづくごとに1まい
+  const gotStickers = []; const lvNow = core.level().lv;
+  for (let i = lvStart; i < lvNow; i++){ const g = core.grantSticker(); if (g) gotStickers.push(g); }
+  if (c.kind === "gate" && cleared && core.state.gates[c.group] && !core.state.seen["gate_" + c.group]){ core.state.seen["gate_" + c.group] = 1; const g = core.grantSticker(); if (g) gotStickers.push(g); }
+  if (c.kind === "daily" && bonus && core.state.daily.streak % 3 === 0){ const g = core.grantSticker(); if (g) gotStickers.push(g); }
+  const misDone = core.missions(todayKey()).filter(x => x.done && !x.claimed).length;
   const got = checkTitles(); saveProgress();
   const lvAfter = core.level();
 
@@ -498,13 +571,22 @@ function finish(){
   setR($("#homeBtn"), c.kind === "stage" || c.kind === "gate" ? "{旅|たび}の{地図|ちず}へ" : "ホームへ");
   Snd.se(cleared && r >= .6 ? "clear" : "fail");
   if (stars) setTimeout(() => Snd.se("star"), 500);
-  if (lvAfter.lv > lvStart) setTimeout(() => levelUp(lvAfter.lv), 1300);
+  if (cleared && r >= .6) confetti(stars === 3 || r === 1 ? 90 : 45);
+  pendingStickers = gotStickers.slice(lvAfter.lv > lvStart ? lvAfter.lv - lvStart : 0);
+  if (lvAfter.lv > lvStart) setTimeout(() => levelUp(lvAfter.lv, lvStart, gotStickers.slice(0, lvAfter.lv - lvStart)), 1300);
+  else if (gotStickers.length) setTimeout(() => stickerGet(gotStickers, c.kind === "gate" ? "{関門|かんもん}を とっぱ!" : "{今日|きょう}の5{問|もん}が つづいているよ!"), 1300);
+  if (misDone) setTimeout(() => toast(`📋 ミッション ${misDone}つ たっせい!ホームで うけとろう`), 2600);
   boardAfterGame();
 }
-function levelUp(lv){
-  Snd.se("levelup");
-  const perk = lv === 5 ? "ヒントが 1{回|かい}の クイズで 2{回|かい} つかえるように なったよ!" : lv % 5 === 0 ? "ここまで {来|こ}られたのは、こつこつ つづけたからだね。" : "これからも いっしょに {学|まな}ぼうね!";
-  modal(`<div class="rays"><div class="art big">${artHTML(ART.cook_victory ? "cook_victory" : "cook_wave", "🐰")}</div></div><h3 class="rl">${R(`なかよしレベル ${lv} に なった!`)}</h3><p class="rl">${R(perk)}</p><button class="btn gold" data-close>やったー!</button>`);
+function levelUp(lv, from, stickers){
+  Snd.se("levelup"); confetti(110);
+  const newRank = from != null && lvRank(lv) !== lvRank(from), nx = nextRank(lv);
+  const perk = lv === 5 ? "ヒントが 1{回|かい}の クイズで 2{回|かい} つかえるように なったよ!" : newRank ? "{新|あたら}しい なかよしランクに なったよ!" : nx ? `Lv ${nx[0]}で「${nx[1]}」に なれるよ。` : "これからも いっしょに {学|まな}ぼうね!";
+  const st = (stickers || []).map(g => { const x = STK.find(y => y.id === g.id); return `<div class="stget"><span class="art big">${stickerArt(g.id)}</span><b class="rl">${R(x.name)}</b>${g.isNew ? "<i>NEW</i>" : ""}</div>`; }).join("");
+  modal(`<div class="rays"><div class="art big">${artHTML(ART.cook_cheer ? "cook_cheer" : ART.cook_victory ? "cook_victory" : "cook_wave", "🐰")}</div></div>
+    <p class="lvup">LEVEL UP!</p><h3 class="rl">${R(`なかよしレベル ${lv}`)}</h3><p class="rankname rl">${R(lvRank(lv))}</p><p class="rl">${R(perk)}</p>
+    ${st ? `<p class="rl" style="font-weight:800;margin-top:10px">${R("ごほうびの シール")}</p>${st}` : ""}<button class="btn gold" data-close>やったー!</button>`,
+    () => { const rest = pendingStickers; pendingStickers = []; if (rest.length) setTimeout(() => stickerGet(rest, "もう 1まい!"), 250); });
 }
 $("#againBtn").addEventListener("click", () => {
   const c = ctx;

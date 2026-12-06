@@ -13,11 +13,17 @@ function shuffled(a, rng){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const 
 function needFor(lv){ return 50*lv*(lv+1)/2; }           // レベル lv になるのに必要な累計XP
 function levelOf(xp){ let lv = 1; while (xp >= needFor(lv)) lv++; const base = lv === 1 ? 0 : needFor(lv-1); return { lv, xp, cur: xp-base, need: needFor(lv)-base }; }
 
-function create(storage, questions, books, groups, legacy){
+const MISSION_POOL = [
+  { id:"correct5",  ev:"correct", n:5,  xp:15, easy:true }, { id:"play2", ev:"play", n:2, xp:15, easy:true }, { id:"streak3", ev:"streak", n:3, xp:15, easy:true, max:true },
+  { id:"correct10", ev:"correct", n:10, xp:30 }, { id:"streak5", ev:"streak", n:5, xp:30, max:true }, { id:"stage1", ev:"stage", n:1, xp:30 }, { id:"stage2", ev:"stage", n:2, xp:45 },
+  { id:"daily", ev:"daily", n:1, xp:20 }, { id:"hard3", ev:"hard", n:3, xp:30 }, { id:"perfect", ev:"perfect", n:1, xp:40 }, { id:"first5", ev:"first", n:5, xp:30 }
+];
+function create(storage, questions, books, groups, legacy, stickerIds){
+  stickerIds = stickerIds || [];
   // legacy: これまでの記録 { totalCorrect, correctIds, missed }(参照だけ。書きかえは画面側)
   legacy = legacy || { totalCorrect:0, correctIds:[], missed:[] };
-  let st = { xp:null, stages:{}, gates:{}, daily:{ last:"", streak:0, best:0, count:0 }, seen:{}, sound:{ vol:0.6, mute:false } };
-  try { const s = storage && storage.getItem(JKEY); if (s){ const d = JSON.parse(s); if (d && typeof d === "object") st = Object.assign(st, d, { daily:Object.assign(st.daily, d.daily||{}), sound:Object.assign(st.sound, d.sound||{}) }); } } catch(e){}
+  let st = { xp:null, stages:{}, gates:{}, daily:{ last:"", streak:0, best:0, count:0 }, seen:{}, sound:{ vol:0.6, mute:false }, stickers:{}, mission:{ key:"", prog:{}, claimed:[], bonus:false } };
+  try { const s = storage && storage.getItem(JKEY); if (s){ const d = JSON.parse(s); if (d && typeof d === "object") st = Object.assign(st, d, { daily:Object.assign(st.daily, d.daily||{}), sound:Object.assign(st.sound, d.sound||{}), stickers:Object.assign({}, d.stickers||{}), mission:Object.assign(st.mission, d.mission||{}) }); } } catch(e){}
   if (typeof st.xp !== "number") st.xp = (legacy.totalCorrect||0) * XP.ok;   // 前から遊んでいた人は、累計正解数から始める
   function save(){ try { storage && storage.setItem(JKEY, JSON.stringify(st)); } catch(e){} }
   const byBook = {}; questions.forEach(q => { if (q.book) (byBook[q.book] = byBook[q.book] || []).push(q); });
@@ -70,10 +76,31 @@ function create(storage, questions, books, groups, legacy){
     d.streak = d.last === prevDay(key) ? d.streak + 1 : 1; d.last = key; d.count++; d.best = Math.max(d.best, d.streak); d.lastScore = correct;
     return { counted:true, streak:d.streak };
   }
+  // シール:まだ持っていないものを先にもらえる
+  function grantSticker(rng){
+    if (!stickerIds.length) return null; rng = rng || Math.random;
+    const fresh = stickerIds.filter(id => !st.stickers[id]), pool = fresh.length ? fresh : stickerIds, id = pool[Math.floor(rng()*pool.length)];
+    st.stickers[id] = (st.stickers[id]||0) + 1; return { id, isNew: fresh.length > 0 };
+  }
+  const stickerCount = () => stickerIds.filter(id => st.stickers[id]).length;
+  // 今日のミッション:日付で決まる3つ(かんたん1つ+ちがう種類2つ)
+  function missionDay(key){ const m = st.mission; if (m.key !== key){ m.key = key; m.prog = {}; m.claimed = []; m.bonus = false; } return m; }
+  function missions(key){
+    const m = missionDay(key), rng = seeded("mission-"+key), easy = shuffled(MISSION_POOL.filter(x => x.easy), rng)[0], picks = [easy];
+    for (const x of shuffled(MISSION_POOL.filter(x => !x.easy), rng)){ if (picks.length >= 3) break; if (!picks.some(p => p.ev === x.ev)) picks.push(x); }
+    return picks.map(x => { const p = Math.min(x.n, m.prog[x.ev]||0); return { id:x.id, ev:x.ev, n:x.n, xp:x.xp, prog:p, done:p >= x.n, claimed:m.claimed.includes(x.id) }; });
+  }
+  function track(key, ev, n){ const m = missionDay(key), def = MISSION_POOL.find(x => x.ev === ev); m.prog[ev] = def && def.max ? Math.max(m.prog[ev]||0, n) : (m.prog[ev]||0) + n; }
+  function claim(key, id, rng){
+    const list = missions(key), x = list.find(y => y.id === id); if (!x || !x.done || x.claimed) return null;
+    st.mission.claimed.push(id); const b = bonus(x.xp); let sticker = null;
+    if (!st.mission.bonus && list.every(y => y.id === id || y.claimed)){ st.mission.bonus = true; sticker = grantSticker(rng); }
+    return { xp:x.xp, levelUp:b.levelUp, sticker };
+  }
   const hintsPerPlay = () => levelOf(st.xp).lv >= 5 ? 2 : 1;
   const stamps = () => books.filter(b => (st.stages[b.name]||0) >= 1).length;
-  return { state:st, save, level:() => levelOf(st.xp), award, bonus, mastery, bookQs, stageReady, groupBooks, groupReady, stageOpen, gateOpen, setStage, setGate, pickStage, pickGate, pickDaily, fiftyFifty, daily, finishDaily, hintsPerPlay, stamps };
+  return { state:st, save, level:() => levelOf(st.xp), award, bonus, mastery, bookQs, stageReady, groupBooks, groupReady, stageOpen, gateOpen, setStage, setGate, pickStage, pickGate, pickDaily, fiftyFifty, daily, finishDaily, hintsPerPlay, stamps, grantSticker, stickerCount, missions, track, claim };
 }
-const api = { create, dateKey, prevDay, seeded, levelOf, needFor, XP, STAGE_N, STAGE_PASS, STAGE_MIN, GATE_N, GATE_PASS, DAILY_N, JKEY };
+const api = { create, MISSION_POOL, dateKey, prevDay, seeded, levelOf, needFor, XP, STAGE_N, STAGE_PASS, STAGE_MIN, GATE_N, GATE_PASS, DAILY_N, JKEY };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Core = api;
 })(typeof window !== "undefined" ? window : globalThis);
