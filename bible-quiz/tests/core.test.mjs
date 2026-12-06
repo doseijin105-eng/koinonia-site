@@ -18,6 +18,7 @@ test("データ: id が重ならない・選択肢4つが別・書が66巻にあ
     for (const f of [q.q, q.answer, ...q.wrong, q.ref||"", q.note||""]) assert.ok(!/[{}|]/.test(f.replace(/\{[^{}|]+\|[^{}|]+\}/g, "")), q.id + " " + f);
   }
   assert.ok(Q.filter(q => !q.book).length <= 6);
+  const xm = Q.filter(q => q.xmas); assert.ok(xm.length >= 30); [1,2,3].forEach(l => assert.ok(xm.filter(q => q.level === l).length >= 10, "xmas L" + l));
 });
 test("データ: 律法5巻は8問以上、パウロの手紙13巻は10問以上", () => {
   const n = b => Q.filter(q => q.book === b).length;

@@ -4,7 +4,7 @@
 const TIME = 20000, ROUND = 10;
 const SHAPES = ["●","▲","■","◆"];
 const LS_KEY = "bible-quiz-progress-v1", RUBY_KEY = "bible-quiz-ruby";
-const THEME_KEY = { "人物":"people", "たとえ話":"parable", "できごと":"events", "基本":"basics", "書簡":"letters" };
+const THEME_KEY = { "人物":"people", "たとえ話":"parable", "できごと":"events", "基本":"basics", "書簡":"letters", "クリスマス":"xmas" };
 const BK = window.BOOKS || [], GR = window.GROUPS || [], ART = window.ART || {};
 const OT_BOOKS = BK.filter(b => b.cat === "旧約").map(b => b.name);
 const LETTERS = BK.filter(b => b.group === "paul" || b.group === "general").map(b => b.name);
@@ -141,6 +141,8 @@ const SPECIALS = [
   { id:"parable", name:"たとえ{話|ばなし}の{名人|めいじん}",     ico:"🌾", desc:"テーマ「たとえ{話|ばなし}」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_parable") },
   { id:"events",  name:"{歴史|れきし}の{語|かた}り{部|べ}",       ico:"🏺", desc:"テーマ「できごと」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_events") },
   { id:"basics",  name:"みことばの{道|みち}しるべ", ico:"🧭", desc:"テーマ「{聖書|せいしょ}の{基本|きほん}」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_basics") },
+  { id:"xmas",    name:"ベツレヘムの{星|ほし}",     ico:"🌟", desc:"テーマ「クリスマス」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_xmas") },
+  { id:"xmasall", name:"クリスマスの{証人|しょうにん}",   ico:"🎄", desc:"クリスマスの{問題|もんだい}すべてに{一|いち}{度|ど}は{正解|せいかい}する", test:s => allCorrect(s, q => q.xmas) },
   { id:"return",  name:"{立|た}ち{返|かえ}る{人|ひと}",         ico:"🏠", desc:"{復習|ふくしゅう}ですべての{問題|もんだい}に{正解|せいかい}する", test:s => s.flags.includes("reviewDone") },
   { id:"job",     name:"{忍耐|にんたい}の{人|ひと}ヨブ",       ico:"⏳", desc:"10{回|かい}プレイする", test:s => s.plays >= 10 },
   { id:"wild",    name:"{荒野|あらの}の40{年|ねん}",         ico:"🏜️", desc:"40{回|かい}プレイする", test:s => s.plays >= 40 },
@@ -208,12 +210,16 @@ function goHome(){
   const md = $("#goDaily"), old = md.querySelector(".badge"); if (old) old.remove();
   if (!d.done) md.appendChild(el("span", "badge", "NEW"));
   setR($("#titlesBtn"), `🏅 {称号|しょうごう} ${progress.titles.length} / ${ALL_TITLES.length}`);
+  $("#xmasBtn").hidden = !xmasSeason(new Date());
   const m = missedAvailable().length; $("#reviewBtn").hidden = m === 0; setR($("#reviewBtn"), `🔁 {復習|ふくしゅう}(${m}{問|もん})`);
 }
 $("#goJourney").addEventListener("click", openJourney);
 $("#goDaily").addEventListener("click", startDaily);
 $("#goFree").addEventListener("click", () => { show("start"); updateStart(); });
 $("#goShelf").addEventListener("click", openShelf);
+// アドベント〜公現日(11/25〜1/6)は、ホームにクリスマスクイズの入口を出す
+function xmasSeason(d){ const m = d.getMonth() + 1, day = d.getDate(); return (m === 11 && day >= 25) || m === 12 || (m === 1 && day <= 6); }
+$("#xmasBtn").addEventListener("click", () => startGame(questions.filter(q => q.xmas), { kind:"free", level:"mix", theme:"クリスマス", mode:"calm", label:"🎄 クリスマスクイズ" }));
 $("#titlesBtn").addEventListener("click", () => { renderTitles(); show("titles"); });
 
 /* ---------- 旅 ---------- */
@@ -317,7 +323,7 @@ function refreshBookField(){
 }
 function pool(){
   if (book !== "all" && bookMode()) return questions.filter(q => q.book === book);
-  return questions.filter(q => (level === "mix" || String(q.level) === level) && (theme === "all" || q.theme === theme) && (cat === "all" || q.cat === cat || q.cat === "共通"));
+  return questions.filter(q => (level === "mix" || String(q.level) === level) && (theme === "all" || (theme === "クリスマス" ? !!q.xmas : q.theme === theme)) && (cat === "all" || q.cat === cat || q.cat === "共通"));
 }
 function missedAvailable(){ return progress.missed.filter(id => questions.some(q => q.id === id)); }
 function updateStart(){
@@ -507,6 +513,7 @@ $("#againBtn").addEventListener("click", () => {
   else if (c.kind === "daily") openShelf();
   else if (c.kind === "review"){ const p = reviewPool(); if (p.length) startGame(p, c); else goHome(); }
   else if (c.kind === "book") startGame(core.bookQs(c.book), c);
+  else if (c.theme === "クリスマス" && c.label && c.label.includes("🎄")) startGame(questions.filter(q => q.xmas), c);
   else startGame(pool(), c);
 });
 $("#homeBtn").addEventListener("click", () => { const c = ctx; if (c.kind === "stage") openChapter(bookByName(c.book).group); else if (c.kind === "gate") openChapter(c.group); else goHome(); });

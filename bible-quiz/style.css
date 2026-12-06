@@ -299,3 +299,5 @@ body.hasbg .logo-ring{display:none}
 body.hasbg .logo .l1{text-shadow:0 3px 0 var(--gold-dd),0 6px 0 #1a1140,0 0 22px #0c1236,0 0 38px #0c1236,0 0 54px #0c1236}
 body.hasbg .logo .l2{background:rgba(15,23,64,.72)}
 .bgart{background-position:center 34%}
+
+.chip.xmas{background:linear-gradient(180deg,#d8443c,#a82a2a);border-color:#ffe9a8;animation:glow 1.8s ease-in-out infinite}
