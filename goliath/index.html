@@ -12,7 +12,9 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#7ec8f2;font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;color:#3a2a1e;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 rt{font-size:.5em;font-weight:600}
-.scr{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;padding:12px;overflow:auto;touch-action:pan-y}
+/* まん中よせは .card の margin:auto で行う(justify-content:center だと、中身が画面より長いとき上が切れてスクロールできない) */
+.scr{position:fixed;inset:0;display:none;align-items:center;justify-content:flex-start;flex-direction:column;padding:12px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.scr>.card{margin:auto;flex:0 0 auto}
 .scr.on{display:flex}
 .dim{background:rgba(40,28,20,.55)}
 .card{background:#fff8e7;border:4px solid #3a2a1e;border-radius:22px;box-shadow:0 8px 0 rgba(58,42,30,.35);padding:16px 18px;max-width:560px;width:100%;text-align:center}
@@ -32,7 +34,9 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .foot{font-size:11px;color:#fff;text-shadow:0 1px 2px #000;margin-bottom:6px;text-align:center}
 .foot a{color:#fff}
 #map .card{max-width:640px}
-.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+@media(max-width:480px){.stages{grid-template-columns:1fr 1fr;gap:6px}.stg{padding:6px 7px;gap:5px}.stg .ic{font-size:22px}.stg b{font-size:13px}.card{padding:12px 10px}}
+@media(max-height:480px){.card{padding:10px 14px}h2{font-size:19px;margin-bottom:4px}p{line-height:1.7;font-size:15px}.btn{font-size:16px;padding:7px 18px}.big{font-size:40px}}
 .stg{font:inherit;text-align:left;background:#fff;border:3px solid #3a2a1e;border-radius:16px;padding:8px 10px;box-shadow:0 4px 0 #3a2a1e;cursor:pointer;display:flex;gap:8px;align-items:center;color:#3a2a1e}
 .stg:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2a1e}
 .stg.lock{opacity:.5;background:#ddd;cursor:default}
@@ -58,7 +62,8 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .vcard.lock{background:#e6dfd0;color:#8a7a66}
 .vcard b{color:#b06a00}
 #zukan,#cards{justify-content:flex-start}
-#scene{justify-content:flex-end;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#scene>.card{margin:auto auto 0}
+#scene{justify-content:flex-start;padding-bottom:max(10px,env(safe-area-inset-bottom))}
 #scBox{max-width:720px;text-align:left;cursor:pointer;padding:8px 16px 6px}#scBox p{min-height:3.9em;font-size:16px;margin:0;line-height:1.85}#scBox .btn{font-size:16px;padding:6px 18px;margin:2px;min-width:0}
 #scName{display:inline-block;background:#ffd84a;border:3px solid #3a2a1e;border-radius:999px;padding:0 14px;font-weight:800;font-size:15px;margin-top:-26px;position:relative;top:-12px}
 #stStar{font-size:13px;color:#7a5b3a;margin:2px 0}
