@@ -1,7 +1,7 @@
 {
   "name": "モフ博士のうさぎクイズ",
   "short_name": "うさぎクイズ",
-  "description": "うさぎの豆知識・品種あてクイズと、初級〜上級のうさぎ検定。",
+  "description": "うさぎの豆知識・品種あてクイズ、ストーリー、うさぎ検定。",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
@@ -16,8 +16,9 @@
     {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
+    {"name": "今日の5問", "url": "./#daily"},
+    {"name": "ストーリー", "url": "./#story"},
     {"name": "クイズで遊ぶ", "url": "./#quiz"},
-    {"name": "うさぎ検定", "url": "./#exam"},
-    {"name": "品種図鑑", "url": "./#zukan"}
+    {"name": "うさぎ検定", "url": "./#exam"}
   ]
 }
