@@ -20,6 +20,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `typing/` | みことばタイピングクエスト! | `typing/README.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
 | `netlify/functions/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.mjs`) | このファイルの 6 |
+| `functions/` | Cloudflare Pages へ引っ越すための、上と同じ中身のサーバー側(`functions/api/<名前>.js`、保存先は D1) | `docs/Cloudflare引っ越し手順.md` |
 | `docs/` | 運用ガイド、ゲームの仕様メモ、企画メモのひな形(`docs/games/_template.md`) | ― |
 | `.github/` | プルリクエストのひな形(確認項目) | ― |
 
@@ -63,6 +64,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
   - 名前はニックネームだけ(12文字まで、記号を取り除く)。本名を入れないよう画面で呼びかける
   - ありえないスコアは断る、同じ所からの連続送信(3秒以内)は断る、1人1行で自己ベストだけ残す
   - `GET` は上位100件まで、`cache-control: no-store`
+- 引っ越しが終わるまでは、`netlify/functions/<名前>.mjs` を直したら `functions/api/<名前>.js` も同じように直します(新しく作るときも両方)。
 - 画面側は、`/api/...` に届かないとき(claude.ai 上など)はランキングを隠し、端末の記録だけで遊べるようにします。
 - ランキングを付けたら、`games/index.html` の `GAMES` のそのゲームに `api` と `boards`(表示する値と単位)を書くと、ゲームひろばに出ます。
 - 「みんなの感想」(`reviews.mjs`):星1〜5・選択式のひとこと・120文字までの感想。1人1ゲーム1件、10秒に1回まで。リンク・連絡先・乱暴なことばは断ります。ふさわしくない感想は、Netlify の環境変数 `REVIEWS_ADMIN_KEY` を設定したうえで `DELETE /api/reviews?game=…&id=…`(ヘッダー `x-admin-key`)で消せます。
