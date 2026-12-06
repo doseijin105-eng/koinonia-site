@@ -1,13 +1,15 @@
 # コイノニアのサイトは Cloudflare Pages(https://koinonia-nagoya.pages.dev/)に引っ越しました。
-# Netlify(koinonia-nagoya.netlify.app)に来た人は、同じページの新しい URL へ自動で送ります。
+# Netlify(koinonia-nagoya.netlify.app)では netlify-old/ だけを公開します。
+# 古い URL のどのページを開いても netlify-old/index.html が出て、その端末にあるゲームの記録を
+# 新しいサイトの /hikkoshi/ に渡してから、同じページの新しい URL へ移ります。
 # 古いリンクや QR コードを生かすためのものなので、Netlify のプロジェクトは消さないでください。
 [build]
-  publish = "."
-  # このファイルを変えたときだけ Netlify で公開する(ほかの変更では Netlify のクレジットを使わない)
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml"
+  publish = "netlify-old"
+  # このファイルか netlify-old/ を変えたときだけ Netlify で公開する(ほかの変更では Netlify のクレジットを使わない)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml netlify-old/"
 
+# ファイルがある所(netlify-old/usagi-quiz/sw.js)はそのまま、ほかはすべて index.html を出す
 [[redirects]]
   from = "/*"
-  to = "https://koinonia-nagoya.pages.dev/:splat"
-  status = 301
-  force = true
+  to = "/index.html"
+  status = 200

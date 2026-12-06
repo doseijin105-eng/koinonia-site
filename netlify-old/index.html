@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>コイノニア ― あたらしいサイトへ</title>
+<link rel="icon" href="data:,">
+<noscript><meta http-equiv="refresh" content="0;url=https://koinonia-nagoya.pages.dev/"></noscript>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7FBFF;color:#1F3550;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;line-height:1.9;text-align:center;padding:24px;box-sizing:border-box}
+ruby{ruby-position:over}rt{font-size:.5em}
+a{color:#1E6CB8}
+</style>
+</head>
+<body>
+<main>
+  <p>コイノニアのサイトは、<ruby>新<rt>あたら</rt></ruby>しい<ruby>場所<rt>ばしょ</rt></ruby>にひっこしました。<br>ゲームの<ruby>記録<rt>きろく</rt></ruby>をもって、いま<ruby>移<rt>うつ</rt></ruby>っています…</p>
+  <p><a id="go" href="https://koinonia-nagoya.pages.dev/">うまく<ruby>移<rt>うつ</rt></ruby>らないときは、ここをおしてください</a></p>
+</main>
+<script>
+/*
+  古い URL(koinonia-nagoya.netlify.app)のどのページを開いても、このページが出ます(netlify.toml)。
+  この端末にゲームの記録(localStorage)があれば、それをまとめて新しいサイトの /hikkoshi/ へ渡し、
+  元のページへ移ります。記録はアドレスの # より後ろに入れるので、サーバーには送られません。
+*/
+(async function () {
+  "use strict";
+  var NEW = "https://koinonia-nagoya.pages.dev";
+  var OLD_HOST = "koinonia-nagoya.netlify.app";
+  var MAX = 1000000; // これより長いときは記録をあきらめて、ページだけ移る
+  var to = location.pathname + location.search + location.hash;
+  if (to.charAt(0) !== "/" || to.charAt(1) === "/") to = "/";
+  var plain = NEW + to;
+  document.getElementById("go").href = plain;
+
+  function b64url(bytes) {
+    var s = "";
+    for (var i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  async function pack(obj) {
+    var raw = new TextEncoder().encode(JSON.stringify(obj));
+    if (typeof CompressionStream === "function") {
+      try {
+        var z = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
+        return "z." + b64url(z);
+      } catch (e) {}
+    }
+    return "j." + b64url(raw);
+  }
+
+  // 古い URL 以外(試し公開など)で開いたときは、記録にはさわらず新しいサイトのトップへ
+  if (location.hostname !== OLD_HOST) { location.replace(NEW + "/"); return; }
+  var dest = plain;
+  try {
+    {
+      var items = {}, n = 0;
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k == null) continue;
+        items[k] = localStorage.getItem(k);
+        n++;
+      }
+      if (n > 0) {
+        var d = await pack({ v: 1, at: new Date().toISOString(), items: items });
+        if (d.length <= MAX) dest = NEW + "/hikkoshi/#to=" + encodeURIComponent(to) + "&d=" + d;
+      }
+    }
+  } catch (e) {}
+  location.replace(dest);
+})();
+</script>
+</body>
+</html>
