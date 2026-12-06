@@ -1,4 +1,5 @@
-// 迷子の羊をさがせ「みんなのランキング」(5ラウンドの合計タイム、少ないほど上位)
+// 迷子の羊をさがせ「みんなのランキング」(合計タイム、少ないほど上位)
+// ふつう(5ラウンド)は "board"、100匹モード(3ラウンド、?mode=100 / mode:"100")は "board100" に分けて保存
 import { getStore } from "@netlify/blobs";
 
 const KEEP = 300;
@@ -12,7 +13,8 @@ export default async (req, context) => {
   const store = getStore({ name: "sheep-ranking", consistency: "strong" });
 
   if (req.method === "GET") {
-    const rows = (await store.get("board", { type: "json" })) || [];
+    const key = new URL(req.url).searchParams.get("mode") === "100" ? "board100" : "board";
+    const rows = (await store.get(key, { type: "json" })) || [];
     return json(rows.slice(0, 100));
   }
 
@@ -23,6 +25,7 @@ export default async (req, context) => {
     const time = Math.round(Number(b && b.time) * 10) / 10;
     if (!name || !Number.isFinite(time) || time < 3 || time > 900) return json({ error: "invalid" }, 400);
     const lang = LANGS.has(b.lang) ? b.lang : "ja";
+    const key = b.mode === "100" ? "board100" : "board";
 
     const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "unknown";
     const rlKey = "rl:" + ip.replace(/[^0-9a-fA-F:.]/g, "");
@@ -32,7 +35,7 @@ export default async (req, context) => {
     await store.setJSON(rlKey, { t: now });
 
     const ent = { name, time, lang, created_at: new Date(now).toISOString() };
-    const rows = (await store.get("board", { type: "json" })) || [];
+    const rows = (await store.get(key, { type: "json" })) || [];
     const i = rows.findIndex(r => r.name === name);
     if (i >= 0) {
       if (rows[i].time <= time) return json({ ok: true, improved: false, rank: i + 1 });
@@ -41,7 +44,7 @@ export default async (req, context) => {
     rows.push(ent);
     rows.sort(cmp);
     const kept = rows.slice(0, KEEP);
-    await store.setJSON("board", kept);
+    await store.setJSON(key, kept);
     return json({ ok: true, improved: true, rank: kept.findIndex(r => r.name === name) + 1 });
   }
 

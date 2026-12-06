@@ -15,14 +15,24 @@
 - 各ラウンドの星:5秒未満 ★★★、10秒未満 ★★、それ以上 ★。最後に星の合計と鈴の数、羊飼いの絵を表示
 - 羊は動きに合わせて絵が変わる(立つ・草を食べる・走る2コマ・見つかると喜ぶ)
 
-| ラウンド | 背景 | ほかの羊 | 特徴 |
+### ふつう(5ラウンド)
+| ラウンド | 背景 | ほかの羊 | しかけ |
 |---|---|---|---|
-| 1 | 野原 | 2 | にた色は入れない |
-| 2 | 風車の丘 | 4 | 羊がふえる |
-| 3 | 森 | 5 | 草むらが多い |
-| 4 | 野原(夕方の色) | 6 | にた色のスカーフが2匹まざる |
+| 1 | 野原 | 2 | ちょうちょ。にた色は入れない |
+| 2 | 風車の丘 | 4 | 風:7秒ごとに約2.5秒ふく。草がゆれ、木の葉が飛び、羊は足を止めがち |
+| 3 | 森 | 5 | きり:白いもやがゆっくり流れて羊をかくす。草むらが多い |
+| 4 | 野原(夕方の色) | 6 | にた色のスカーフが2匹。クマがときどき横切り、近くの羊がにげる |
 | 5 | 月夜の谷 | 5 | 暗い。ランタンの明かりの中だけ見える。マウスを動かす/指でなぞると明かりが動き、なぞったときは選ばない |
 
+### 100匹モード(3ラウンド)
+- 羊100匹(さがす1匹+ほか99匹)。さがす羊のスカーフの色は、その場で1匹だけ。羊は小さめで、ほとんど草を食べている
+- 1:野原(ちょうちょ)/ 2:風車の丘・夕方(クマ)/ 3:月夜(ランタン・ライオン)
+- 星は 10秒未満 ★★★、20秒未満 ★★
+- ランキングとベスト記録は、ふつうとは別(`?mode=100`、`koinonia-sheep-best100`)
+
+### 共通
+- クマ・ライオンをタップしても減点しない(かわいい絵。こわい場面にはしない)
+- 最初の画面で、さがす羊を見てからモードをえらぶ。「もう一度あそぶ」でも最初の画面にもどる
 - スマホの幅では羊を大きめに表示(画面の幅 520px 未満で 1.4 倍)
 - 音:Web Audio で合成(音ファイルなし)。効果音とやさしい笛のBGM。🔊ボタンで消せる
 - 日本語ページだけ「ふりがな ON/OFF」ボタンあり
@@ -34,14 +44,15 @@
 ## 素材(`img/sheep/`)
 - Gemini 版「羊飼いの旅」(Googleドライブ「ゲーム素材 / 04_羊飼いの旅 / shepherd-journey-*.zip」)の素材を使用
   - `sheep_<色>_<idle|graze|run1|run2|happy>.webp`(red / yellow / purple / pink / teal の5色×5ポーズ)
-  - `bg_meadow` `bg_windmill` `bg_forest` `bg_moon`(背景)、`fg_grass`(手前の草)、`trough`(水おけ)、`lantern`、`ic_heart`、`sh_care` `sh_call`(羊飼い)
+  - `bg_meadow` `bg_windmill` `bg_forest` `bg_moon`(背景)、`fg_grass`(手前の草)、`trough`(水おけ)、`lantern`、`ic_heart`、`sh_care` `sh_call`(羊飼い)、`bear_walk/run` `lion_walk/run` `gate`(「羊飼いの旅」と同じ絵)
 - `grass_clump1/2.webp`:`fg_grass` から切り出して、ふちをぼかした草むら
 - `bell.webp`:Gemini 原画 collectible_jingle_bell から切り抜き
 - 画像はゲームの場所に近づいてから読み込む(トップページを重くしないため)。読めないときは図形でかいた羊で遊べる
 
 ## セーブ(localStorage)
-- `koinonia-sheep-best`(ベストの合計タイム)、`koinonia-sheep-nick`(ランキングのニックネーム)、`koinonia-sheep-sound`(音 on/off)、`koinonia-sheep-ruby`(ふりがな on/off)
+- `koinonia-sheep-best`(ベストの合計タイム)、`koinonia-sheep-best100`(100匹モードのベスト)、`koinonia-sheep-nick`(ランキングのニックネーム)、`koinonia-sheep-sound`(音 on/off)、`koinonia-sheep-ruby`(ふりがな on/off)
 
 ## みんなのランキング
 - `/api/sheep-scores`(`netlify/functions/sheep-scores.mjs`)。合計タイムが短い順。全言語で1つのランキング
+- 100匹モードは `/api/sheep-scores?mode=100`(POST は `mode:"100"`)。Blobs のキー `board100` に別に保存
 - v2 で中身が変わったが、記録はそのまま引きつぐ
