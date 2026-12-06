@@ -18,12 +18,13 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `usagi-quiz/` | モフ博士のうさぎクイズ | `usagi-quiz/README.md` |
 | `bible-quiz/` | 聖書クイズ | `bible-quiz/README.md` |
 | `typing/` | みことばタイピングクエスト! | `typing/README.md` |
-| `netlify/functions/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル) | このファイルの 6 |
+| `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
+| `netlify/functions/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.mjs`) | このファイルの 6 |
 | `docs/` | 運用ガイド、ゲームの仕様メモ、企画メモのひな形(`docs/games/_template.md`) | ― |
 | `.github/` | プルリクエストのひな形(確認項目) | ― |
 
 新しいゲームは、`ゲーム名(半角英小文字とハイフン)/` のフォルダを作り、中に `index.html` と `README.md`(仕様メモ。`docs/games/_template.md` を写して書く)を置きます。
-トップページの「あそぶ・まなぶ」にカードを足すのも忘れずに。
+トップページの「あそぶ・まなぶ」にカードを足し、`games/index.html` の `GAMES` に1件足すのも忘れずに(サムネイルは `img/games/<ゲーム>.webp`、800×500)。`netlify/functions/reviews.mjs` の `GAMES` にも同じ id を足すと感想が書けるようになります。
 
 ## 2. 変更の流れ(だれが・どこに)
 
@@ -63,6 +64,8 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
   - ありえないスコアは断る、同じ所からの連続送信(3秒以内)は断る、1人1行で自己ベストだけ残す
   - `GET` は上位100件まで、`cache-control: no-store`
 - 画面側は、`/api/...` に届かないとき(claude.ai 上など)はランキングを隠し、端末の記録だけで遊べるようにします。
+- ランキングを付けたら、`games/index.html` の `GAMES` のそのゲームに `api` と `boards`(表示する値と単位)を書くと、ゲームひろばに出ます。
+- 「みんなの感想」(`reviews.mjs`):星1〜5・選択式のひとこと・120文字までの感想。1人1ゲーム1件、10秒に1回まで。リンク・連絡先・乱暴なことばは断ります。ふさわしくない感想は、Netlify の環境変数 `REVIEWS_ADMIN_KEY` を設定したうえで `DELETE /api/reviews?game=…&id=…`(ヘッダー `x-admin-key`)で消せます。
 
 ## 7. 素材(絵・音楽)
 
