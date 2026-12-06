@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>記録のひっこし|コイノニア</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7FBFF;color:#1F3550;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;line-height:1.9;text-align:center;padding:24px;box-sizing:border-box}
+@media (prefers-color-scheme:dark){body{background:#121C27;color:#E7EEF5}}
+ruby{ruby-position:over}rt{font-size:.5em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6em 1.6em;border-radius:999px;background:#F59A3A;color:#1A2B40;font-weight:700;text-decoration:none;margin:4px}
+.btn:focus-visible{outline:3px solid #1E6CB8;outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <p id="busy"><ruby>記録<rt>きろく</rt></ruby>をうけとっています…</p>
+  <div id="manual" hidden>
+    <p>ここは、<ruby>前<rt>まえ</rt></ruby>のサイト(koinonia-nagoya.netlify.app)で<ruby>遊<rt>あそ</rt></ruby>んだゲームの<ruby>記録<rt>きろく</rt></ruby>を、このサイトにうつすためのページです。</p>
+    <p id="manual-go"><a class="btn" href="https://koinonia-nagoya.netlify.app/games/"><ruby>前<rt>まえ</rt></ruby>のサイトから<ruby>記録<rt>きろく</rt></ruby>をもってくる</a></p>
+    <p id="manual-done" hidden>この<ruby>端末<rt>たんまつ</rt></ruby>では、もう<ruby>記録<rt>きろく</rt></ruby>をうつしてあります。</p>
+    <p><a class="btn" href="/games/">ゲームひろばへ</a></p>
+  </div>
+</main>
+<script>
+/*
+  前のサイト(netlify-old/index.html)から、ゲームの記録(localStorage)を # の後ろに入れて渡してもらうページ。
+  1つの端末で1回だけうけとります(しるし: koinonia-hikkoshi)。2回目からは記録を変えずに、ページだけ移ります。
+  うけとった記録は、同じ名前の記録があっても前のサイトのほうで上書きします(ひっこしの直後で、こちらの記録はまだ少ないため)。
+*/
+(async function () {
+  "use strict";
+  var MARK = "koinonia-hikkoshi";
+  var p = new URLSearchParams(location.hash.slice(1));
+  var to = p.get("to") || "";
+  var d = p.get("d") || "";
+  if (to.charAt(0) !== "/" || to.charAt(1) === "/" || to.charAt(1) === "\\") to = "/";
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+
+  function unb64url(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  async function unpack(s) {
+    var kind = s.slice(0, 2), bytes = unb64url(s.slice(2));
+    if (kind === "z.") bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+    else if (kind !== "j.") throw new Error("kind");
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  var done = false;
+  try { done = !!localStorage.getItem(MARK); } catch (e) {}
+
+  if (!d) {
+    document.getElementById("busy").hidden = true;
+    document.getElementById("manual").hidden = false;
+    if (done) { document.getElementById("manual-go").hidden = true; document.getElementById("manual-done").hidden = false; }
+    return;
+  }
+
+  if (!done) {
+    try {
+      var data = await unpack(d);
+      if (data && data.v === 1 && data.items && typeof data.items === "object") {
+        var n = 0;
+        Object.keys(data.items).forEach(function (k) {
+          var v = data.items[k];
+          if (typeof k !== "string" || typeof v !== "string" || k === MARK) return;
+          try { localStorage.setItem(k, v); n++; } catch (e) {}
+        });
+        localStorage.setItem(MARK, JSON.stringify({ at: new Date().toISOString(), from: data.at || "", count: n }));
+      }
+    } catch (e) {}
+  }
+  location.replace(to);
+})();
+</script>
+</body>
+</html>

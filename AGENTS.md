@@ -4,7 +4,8 @@
 Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、まずこのファイルを読んでください。
 
 - 公開先:https://koinonia-nagoya.pages.dev/(Cloudflare Pages。`main` ブランチが自動で本番に公開されます)
-- 古い URL(koinonia-nagoya.netlify.app)は、`netlify.toml` の設定で新しい URL へ自動で送っています。`netlify.toml` は消さない・変えないでください
+- 古い URL(koinonia-nagoya.netlify.app)では `netlify-old/` だけを公開しています。どのページを開いても、その端末のゲームの記録(localStorage)を新しいサイトの `/hikkoshi/` に渡してから、同じページの新しい URL へ移ります。`netlify.toml`・`netlify-old/`・`hikkoshi/` は消さないでください
+- ゲームの記録(localStorage)はサイトの URL ごとに分かれています。キーの名前を変えるときは、`hikkoshi/` で写した古い名前の記録も読めるようにしてください
 - 運用ガイド(人向けの説明):`docs/運用ガイド.md`
 
 ## 1. フォルダ構成
