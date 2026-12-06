@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>羊飼いの旅｜ダビデとひつじの冒険</title>
-<meta name="description" content="羊飼いの少年ダビデになって、5頭のひつじを守り、緑の牧場へ導く横スクロールの冒険ゲーム。サムエル記第一16〜17章と詩篇23篇から着想。">
+<meta name="description" content="羊飼いの少年ダビデになって、5頭のひつじを守り、緑の牧場へ導く横スクロールの冒険ゲーム（全7章）。サムエル記第一16〜17章と詩篇23篇から着想。">
 <link rel="icon" href="assets/moko_face.webp">
 <style>
 *{box-sizing:border-box}
@@ -139,7 +139,7 @@ const tell=t=>{$('notice').innerHTML=R(t)};
 
 /* ---------- 素材 ---------- */
 const IMG={};
-const imgList=['sh_idle','sh_run1','sh_run2','sh_jump','sh_fall','sh_hurt','sh_call','sh_care','bg_meadow','bg_forest','bg_windmill','bg_moon','fg_grass','plat_grass','plat_wood','bridge','trough','gate','lantern','flag','bell','lever_base','lever_arm','ic_heart','ic_water','ic_moon','ic_care','ic_whistle','lion_walk','lion_run','bear_walk','bear_run','stone','sh_sling1','sh_sling2','sh_harp','sh_cheer','sh_carry','sh_pull'];
+const imgList=['sh_idle','sh_run1','sh_run2','sh_jump','sh_fall','sh_hurt','sh_call','sh_care','bg_meadow','bg_forest','bg_windmill','bg_moon','fg_grass','plat_grass','plat_wood','bridge','trough','gate','lantern','flag','bell','lever_base','lever_arm','ic_heart','ic_water','ic_moon','ic_care','ic_whistle','lion_walk','lion_run','bear_walk','bear_run','stone','sh_sling1','sh_sling2','sh_harp','sh_cheer','sh_carry','sh_pull','bg_river','bg_rocks'];
 const COLORS=[{k:'teal',hex:'#3aa597'},{k:'yellow',hex:'#e8c23a'},{k:'purple',hex:'#7b5ccc'},{k:'red',hex:'#e2633f'},{k:'pink',hex:'#d356a4'}];
 COLORS.forEach(cl=>['idle','run1','run2','happy','graze'].forEach(f=>imgList.push(`sheep_${cl.k}_${f}`)));
 imgList.forEach(k=>{const i=new Image();i.src='assets/'+k+'.webp';IMG[k]=i});
@@ -153,7 +153,7 @@ const WHO={d:{n:'ダビデ',img:D},m:{n:'モコ',img:M},n:{n:'',img:null},f:{n:'
 /* ---------- ステージ ---------- */
 const names=['モコ','ムギ','ルナ','ソラ','ユキ'];
 const stages=[
- {name:'はじまりの{草原|そうげん}',bg:'bg_meadow',width:3000,cp:1560,
+ {id:'meadow',amb:'petal',name:'はじまりの{草原|そうげん}',bg:'bg_meadow',width:3000,cp:1560,
   obstacles:[{x:730,w:65,h:35},{x:1300,w:85,h:48},{x:1970,w:72,h:42}],
   plats:[{x:880,y:345,w:190},{x:1460,y:340,w:200},{x:1560,y:262,w:150}],
   stations:[{x:470,type:'grass'},{x:1120,type:'water'},{x:1750,type:'rest'},{x:2490,type:'all'}],gaps:[],stray:[],preds:[],thorns:[],lamb:{x:1635,y:262},
@@ -163,7 +163,7 @@ const stages=[
    ['m','メェ〜！（ダビデのあとなら、どこへでも{行|い}くよ）']],
   outro:[['d','みんな、よく{食|た}べてよく{歩|ある}いたね。{明日|あした}は{森|もり}をこえよう。'],['m','メェ。（ダビデはぼくたちの{名前|なまえ}を、ひとりずつ{呼|よ}んでくれるね）']],
   fact:'{羊|ひつじ}は{仲間|なかま}といっしょにいると{安心|あんしん}しやすい{動物|どうぶつ}だよ。'},
- {name:'せせらぎの{森|もり}',bg:'bg_forest',width:3450,cp:1350,
+ {id:'forest',amb:'leaf',name:'せせらぎの{森|もり}',bg:'bg_forest',width:3450,cp:1350,
   obstacles:[{x:650,w:70,h:45},{x:1500,w:90,h:55},{x:2450,w:70,h:45}],
   plats:[{x:980,y:340,w:180},{x:1080,y:262,w:150},{x:2200,y:338,w:200}],
   stations:[{x:430,type:'grass'},{x:1150,type:'water'},{x:2040,type:'rest'},{x:2920,type:'all'}],gaps:[{x:1770,w:110}],stray:[],thorns:[{i:4,x:920}],lamb:{x:1155,y:262},
@@ -171,7 +171,15 @@ const stages=[
   intro:[['n','{森|もり}の{奥|おく}から、ガサガサという{音|おと}が{聞|き}こえます……。','','scene_bear'],['n','あっ、ユキが{いばら|いばら}に{引|ひ}っかかって{動|うご}けなくなっています！ {近|ちか}くで「おせわ」を{押|お}すと、{杖|つえ}で{助|たす}け{出|だ}せるよ。'],['d','{熊|くま}がいる！ {羊|ひつじ}はぼくが{守|まも}るんだ。{石投|いしな}げの{袋|ふくろ}を{用意|ようい}しよう。'],['n','<b>あたらしい わざ：</b>「いし」ボタン（X キー）で{石|いし}を{投|な}げられます。{熊|くま}に3{回|かい}あてると{逃|に}げていくよ。{遠|とお}くの{鈴|すず}にあてても{取|と}れるよ。']],
   outro:[['d','ふう、{熊|くま}は{逃|に}げていった。みんな、こわかったね。'],['m','メェ〜！（ダビデが{来|き}てくれたから、だいじょうぶだったよ）']],
   fact:'{羊|ひつじ}は、{仲間|なかま}やお{世話|せわ}をする{人|ひと}の{顔|かお}を{見分|みわ}ける{力|ちから}を{持|も}っているよ。'},
- {name:'{風|かぜ}の{丘|おか}',bg:'bg_windmill',width:3900,cp:1300,wind:true,
+ {id:'rain',amb:null,name:'{雨|あめ}の{川辺|かわべ}',bg:'bg_river',width:3700,cp:1500,rain:true,
+  obstacles:[{x:680,w:70,h:44},{x:1350,w:85,h:50},{x:2450,w:80,h:50}],
+  plats:[{x:880,y:340,w:170},{x:1180,y:280,w:130,mx:130,sp:.9},{x:2300,y:232,w:120},{x:2600,y:305,w:150,mx:110,sp:1.1}],
+  stations:[{x:450,type:'grass'},{x:1120,type:'water'},{x:2120,type:'rest'},{x:3250,type:'all'}],gaps:[{x:1800,w:110},{x:2900,w:100}],stray:[],thorns:[{i:1,x:1000}],lamb:{x:2360,y:232},
+  preds:[],
+  intro:[['n','{森|もり}をぬけると、ザーッと{雨|あめ}がふってきました。{川|かわ}の{水|みず}もふえています。','','scene_rain'],['m','メェ〜……（ゴロゴロって{音|おと}、こわいよう）'],['d','だいじょうぶ。かみなりが{来|く}る{前|まえ}に「まって」でみんなを{集|あつ}めて、そばにいてあげるからね。'],['n','<b>あたらしい しかけ：</b>「かみなりが くるよ！」が{出|で}たら「まって」。{集|あつ}まっていない{羊|ひつじ}は、びっくりして{逃|に}げてしまうよ。そのときは「よぶ」で{呼|よ}びもどそう。{動|うご}く{丸太|まるた}の{足場|あしば}にも{乗|の}れるよ。']],
+  outro:[['d','{見|み}て！ {雨|あめ}がやんで、{虹|にじ}が{出|で}たよ。','','scene_rainbow'],['n','{虹|にじ}は、{神|かみ}さまがノアとその{家族|かぞく}にしてくださった{約束|やくそく}のしるしです。','{創世記|そうせいき} 9{章|しょう}13{節|せつ}より'],['m','メェ〜！（ダビデがそばにいてくれたから、こわくなかったよ）']],
+  fact:'{羊|ひつじ}の{毛|け}には{油|あぶら}がふくまれていて、{少|すこ}しの{雨|あめ}ならはじいてくれるんだって。'},
+ {id:'wind',amb:'seed',name:'{風|かぜ}の{丘|おか}',bg:'bg_windmill',width:3900,cp:1300,wind:true,
   obstacles:[{x:700,w:85,h:45},{x:1420,w:90,h:58},{x:2200,w:70,h:50},{x:2990,w:90,h:55}],
   plats:[{x:880,y:340,w:170},{x:1560,y:262,w:160},{x:2620,y:338,w:180},{x:2740,y:258,w:150}],
   stations:[{x:470,type:'grass'},{x:1190,type:'water'},{x:1990,type:'rest'},{x:2700,type:'all'},{x:3430,type:'all'}],gaps:[{x:1700,w:100},{x:2450,w:110}],stray:[{i:4,x:1850}],thorns:[{i:3,x:940}],lamb:{x:2815,y:258},
@@ -179,7 +187,7 @@ const stages=[
   intro:[['n','{見晴|みは}らしのいい{丘|おか}。ときどき、ビューッと{強|つよ}い{風|かぜ}が{吹|ふ}きます。'],['d','{風|かぜ}が{来|く}る{前|まえ}に「まって」で{羊|ひつじ}たちを{集|あつ}めて{待|ま}たせよう。そうすれば{飛|と}ばされない！'],['n','<b>あたらしい しかけ：</b>「かぜが くるよ！」が{出|で}たら「まって」。{熊|くま}が{後|うし}ろからねらってくることも……。']],
   outro:[['d','{風|かぜ}の{日|ひ}も、みんなで{寄|よ}りそえばだいじょうぶだね。'],['m','メェ。（ダビデの{竪琴|たてごと}が{聞|き}きたいな）']],
   fact:'{羊|ひつじ}は{羊飼|ひつじか}いの{声|こえ}をよく{覚|おぼ}えて、{呼|よ}ばれるとついてくるよ。'},
- {name:'{月|つき}あかりの{谷|たに}',bg:'bg_moon',width:4300,cp:1700,night:true,
+ {id:'night',name:'{月|つき}あかりの{谷|たに}',bg:'bg_moon',width:4300,cp:1700,night:true,
   obstacles:[{x:640,w:70,h:42},{x:1250,w:90,h:55},{x:1995,w:75,h:50},{x:2900,w:95,h:58},{x:3550,w:75,h:46}],
   plats:[{x:820,y:338,w:170},{x:1480,y:300,w:150},{x:1610,y:240,w:140},{x:3150,y:336,w:200},{x:3260,y:258,w:150}],
   stations:[{x:420,type:'grass'},{x:1080,type:'water'},{x:1900,type:'rest'},{x:2700,type:'water'},{x:3800,type:'all'}],gaps:[{x:2300,w:110},{x:3330,w:105}],stray:[{i:2,x:1180},{i:3,x:2620},{i:4,x:3450}],thorns:[],lamb:{x:1680,y:240},
@@ -187,17 +195,26 @@ const stages=[
   intro:[['n','{夜|よる}になりました。{暗|くら}い{谷|たに}で、3{頭|とう}の{羊|ひつじ}がはぐれてしまいました。'],['d','{暗|くら}くてよく{見|み}えない……。「メェ〜」という{声|こえ}をたよりに{探|さが}そう。'],['d','「たてごと」の{看板|かんばん}では、{竪琴|たてごと}をひいてあげよう。みんな{安心|あんしん}するよ。','ダビデは{竪琴|たてごと}がじょうずでした（サムエル{記|き}{第一|だいいち} 16{章|しょう}23{節|せつ}）','scene_harp']],
   outro:[['d','みんな、{見|み}つかってよかった！ {一匹|いっぴき}も{失|うしな}いたくないんだ。'],['m','メェ〜……。（{竪琴|たてごと}の{音|おと}で、ぐっすり{眠|ねむ}れそう）']],
   fact:'{夜|よる}の{羊飼|ひつじか}いは、{羊|ひつじ}が{安心|あんしん}して{眠|ねむ}れるように{見張|みは}りをしたんだって。'},
- {name:'{緑|みどり}の{牧場|まきば}への{道|みち}',bg:'bg_meadow',width:4200,cp:1300,sunset:true,
+ {id:'rocks',amb:null,name:'{岩山|いわやま}の{細道|ほそみち}',bg:'bg_rocks',width:4000,cp:1600,rocks:true,
+  obstacles:[{x:650,w:75,h:46},{x:1300,w:90,h:56},{x:2300,w:80,h:52},{x:3200,w:90,h:56}],
+  plats:[{x:800,y:338,w:170},{x:1450,y:300,w:140,mx:100,sp:1},{x:3350,y:320,w:160},{x:3450,y:245,w:130}],
+  stations:[{x:430,type:'grass'},{x:1080,type:'water'},{x:2500,type:'rest'},{x:3650,type:'all'}],gaps:[{x:1900,w:110},{x:2800,w:100}],stray:[{i:3,x:2650}],thorns:[],lamb:{x:3515,y:245},
+  preds:[],
+  intro:[['n','{緑|みどり}の{牧場|まきば}へは、{岩山|いわやま}をこえて{行|い}かなければなりません。','','scene_rocks'],['n','ゴロゴロ……！ {山|やま}の{上|うえ}から、{岩|いわ}が{転|ころ}がってきます。'],['d','{石投|いしな}げで{岩|いわ}をくだけば、みんなを{守|まも}れる！ ジャンプでよけることもできるよ。'],['n','<b>あたらしい しかけ：</b>「{岩|いわ}が くるよ！」が{出|で}たら、{右|みぎ}から{来|く}る{岩|いわ}に「いし」をあててくだこう。{羊|ひつじ}にあたると、{元気|げんき}がへってしまうよ。']],
+  outro:[['d','{岩山|いわやま}をこえたぞ！ もうすぐ{緑|みどり}の{牧場|まきば}だ。'],['n','{羊飼|ひつじか}いは、{羊|ひつじ}が{安全|あんぜん}に{通|とお}れる{道|みち}を{選|えら}んで、{先|さき}に{立|た}って{歩|ある}きました。'],['m','メェ。（ダビデのうしろを{歩|ある}けば、{迷|まよ}わないね）']],
+  fact:'{羊|ひつじ}は{坂道|さかみち}をのぼるのがとくい。でも、こわがりなので{羊飼|ひつじか}いの{声|こえ}がたよりなんだ。'},
+ {id:'final',amb:'gold',name:'{緑|みどり}の{牧場|まきば}への{道|みち}',bg:'bg_meadow',width:4200,cp:1300,sunset:true,
   obstacles:[{x:620,w:70,h:42},{x:1150,w:85,h:52},{x:2250,w:80,h:50},{x:3050,w:90,h:56}],
   plats:[{x:760,y:338,w:170},{x:2400,y:330,w:180},{x:2520,y:252,w:150},{x:3500,y:336,w:200}],
   stations:[{x:420,type:'grass'},{x:1000,type:'water'},{x:2000,type:'rest'},{x:3700,type:'all'}],gaps:[{x:1500,w:110},{x:2750,w:110}],stray:[],thorns:[{i:2,x:2330}],lamb:{x:2595,y:252},
   preds:[{type:'lion',at:1650,from:'right',boss:true,target:0}],
   intro:[['n','いよいよ{最後|さいご}の{道|みち}。{夕日|ゆうひ}の{向|む}こうに、{緑|みどり}の{牧場|まきば}が{見|み}えてきました。'],['d','あと{少|すこ}しだ！ ……あれ？ {草|くさ}むらで{何|なに}かが{光|ひか}った。'],['n','{大|おお}きなライオンが、モコをねらっています！ {石|いし}を{投|な}げて、モコを{助|たす}け{出|だ}そう！']],
-  outro:[['d','モコ、もうだいじょうぶ！ さあ、みんなで{緑|みどり}の{牧場|まきば}へ！'],['n','ダビデは{羊|ひつじ}を{守|まも}るために、ライオンや{熊|くま}にも{立|た}ち{向|む}かいました。','サムエル{記|き}{第一|だいいち} 17{章|しょう}34〜35{節|せつ}より'],['n','この{羊飼|ひつじか}いの{少年|しょうねん}ダビデは、のちにイスラエルの{王|おう}になり、たくさんの{詩|し}を{作|つく}りました。そのひとつが{詩篇|しへん}23{篇|ぺん}です。','','scene_pasture']],
+  outro:[['d','モコ、もうだいじょうぶ！ さあ、みんなで{緑|みどり}の{牧場|まきば}へ！'],['n','ダビデは{羊|ひつじ}を{守|まも}るために、ライオンや{熊|くま}にも{立|た}ち{向|む}かいました。','サムエル{記|き}{第一|だいいち} 17{章|しょう}34〜35{節|せつ}より'],['f','ダビデ、すぐ{帰|かえ}っておいで！ {預言者|よげんしゃ}サムエルさまが、おまえを{待|ま}っておられる。'],['n','サムエルは、{羊|ひつじ}の{世話|せわ}をしていた{末|すえ}っ{子|こ}のダビデに{油|あぶら}を{注|そそ}ぎました。{神|かみ}さまがダビデを{選|えら}ばれたのです。','サムエル{記|き}{第一|だいいち} 16{章|しょう}12〜13{節|せつ}より','scene_anoint'],['n','{神|かみ}さまは、{人|ひと}の{見|み}た{目|め}ではなく、{心|こころ}を{見|み}てくださいます。{小|ちい}さな{羊飼|ひつじか}いの{少年|しょうねん}が、{羊|ひつじ}を{大切|たいせつ}にする{心|こころ}をごらんになったのです。','サムエル{記|き}{第一|だいいち} 16{章|しょう}7{節|せつ}より'],['n','この{羊飼|ひつじか}いの{少年|しょうねん}ダビデは、のちにイスラエルの{王|おう}になり、たくさんの{詩|し}を{作|つく}りました。そのひとつが{詩篇|しへん}23{篇|ぺん}です。','','scene_pasture']],
   fact:'{羊飼|ひつじか}いは、{一匹|いっぴき}の{羊|ひつじ}もいなくならないように、{毎日|まいにち}{数|かぞ}えて{見守|みまも}ったんだって。'}
 ];
 const NS=stages.length;
 let level=0,best={};
+try{if(!localStorage.getItem('shepherdVer')){const MV={0:0,1:1,2:3,3:4,4:6},mv=o=>{const n={};for(const k in o)n[MV[k]??k]=o[k];return n};const ob=JSON.parse(localStorage.getItem('shepherdBest')||'{}');localStorage.setItem('shepherdBest',JSON.stringify(mv(ob||{})));const os=JSON.parse(localStorage.getItem('shepherdStats')||'{}');if(os&&os.lambs){os.lambs=mv(os.lambs);localStorage.setItem('shepherdStats',JSON.stringify(os))}const ol=localStorage.getItem('shepherdActionStage');if(ol!=null)localStorage.setItem('shepherdActionStage',MV[ol]??0);localStorage.setItem('shepherdVer','2')}}catch(e){}
 try{level=Math.max(0,Math.min(NS-1,Number(localStorage.getItem('shepherdActionStage'))||0));best=JSON.parse(localStorage.getItem('shepherdBest')||'{}')||{}}catch(e){}
 const saveBest=()=>{try{localStorage.setItem('shepherdBest',JSON.stringify(best))}catch(e){}};
 
@@ -206,8 +223,8 @@ let cared=new Set(),careProgress=0;const held={left:false,right:false};const flo
 let waiting=false,waitX=0,checkpoint=false,mapWasRunning=false,bridgeOpen=false,airJump=true,hearts=[],notes=[];
 let preds=[],stones=[],slingCd=0,snatched=0,wind={t:6,phase:'calm',dur:0},flies=[],darkC=null;
 let diff='normal';try{diff=localStorage.getItem('shepherdDiff')||'normal'}catch(e){}const EASY=()=>diff==='easy';
-let thorns=[],lamb=null,bannerT=0,fadeT=0,finishing=0,amb=[],newTitles=[];
-let stats={hits:0,harp:0,freed:0,lambs:{}},titlesGot=[];
+let thorns=[],rocks=[],rockT=0,rockWarn=0,bumped=0,thunder={t:8,phase:'calm'},flashT=0,scattered=0,harpGame=null,lamb=null,bannerT=0,fadeT=0,finishing=0,amb=[],newTitles=[];
+let stats={hits:0,harp:0,freed:0,rocks:0,perfect:0,lambs:{}},titlesGot=[];
 try{stats=Object.assign(stats,JSON.parse(localStorage.getItem('shepherdStats')||'{}'));titlesGot=JSON.parse(localStorage.getItem('shepherdTitles')||'[]')}catch(e){}
 const saveStats=()=>{try{localStorage.setItem('shepherdStats',JSON.stringify(stats));localStorage.setItem('shepherdTitles',JSON.stringify(titlesGot))}catch(e){}};
 const TITLES=[
@@ -217,12 +234,16 @@ const TITLES=[
  {id:'harp',n:'{竪琴|たてごと}の{名手|めいしゅ}',d:'{竪琴|たてごと}を10{回|かい}ひく'},
  {id:'safe',n:'{一匹|いっぴき}も{失|うしな}わない',d:'{動物|どうぶつ}が{出|で}る{章|しょう}で、だれも{連|つ}れていかれずにクリア'},
  {id:'bells',n:'{鈴|すず}あつめ{名人|めいじん}',d:'1つの{章|しょう}で{鈴|すず}を{全部|ぜんぶ}あつめる'},
- {id:'wind',n:'{風|かぜ}に{負|ま}けない',d:'{第|だい}3{章|しょう}をクリア'},
- {id:'night',n:'{夜|よる}の{見張|みは}り{番|ばん}',d:'{第|だい}4{章|しょう}をクリア'},
- {id:'lion',n:'ライオンに{立|た}ち{向|む}かう{者|もの}',d:'{第|だい}5{章|しょう}でモコを{助|たす}けてクリア'},
- {id:'lamb',n:'{子羊|こひつじ}の{友|とも}',d:'{隠|かく}れた{子羊|こひつじ}を5{匹|ひき}{全部|ぜんぶ}{見|み}つける'},
- {id:'good',n:'よい{羊飼|ひつじか}い',d:'5{章|しょう}すべてクリア'},
- {id:'star',n:'{星|ほし}の{羊飼|ひつじか}い',d:'{★|ほし}を15こ{全部|ぜんぶ}あつめる'}];
+ {id:'rain',n:'{雨|あめ}にもまけず',d:'{第|だい}3{章|しょう}をクリア'},
+ {id:'wind',n:'{風|かぜ}に{負|ま}けない',d:'{第|だい}4{章|しょう}をクリア'},
+ {id:'night',n:'{夜|よる}の{見張|みは}り{番|ばん}',d:'{第|だい}5{章|しょう}をクリア'},
+ {id:'rock',n:'{岩山|いわやま}をこえて',d:'{第|だい}6{章|しょう}をクリア'},
+ {id:'breaker',n:'{岩|いわ}くだき',d:'{転|ころ}がる{岩|いわ}を10こくだく'},
+ {id:'rhythm',n:'{竪琴|たてごと}ぴったり',d:'{竪琴|たてごと}あそびで4{回|かい}とも「ぴったり」'},
+ {id:'lion',n:'ライオンに{立|た}ち{向|む}かう{者|もの}',d:'{第|だい}7{章|しょう}でモコを{助|たす}けてクリア'},
+ {id:'lamb',n:'{子羊|こひつじ}の{友|とも}',d:'{隠|かく}れた{子羊|こひつじ}を7{匹|ひき}{全部|ぜんぶ}{見|み}つける'},
+ {id:'good',n:'よい{羊飼|ひつじか}い',d:'7{章|しょう}すべてクリア'},
+ {id:'star',n:'{星|ほし}の{羊飼|ひつじか}い',d:'{★|ほし}を21こ{全部|ぜんぶ}あつめる'}];
 function award(id){if(!titlesGot.includes(id)){titlesGot.push(id);newTitles.push(id);saveStats()}}
 
 /* ---------- 音 ---------- */
@@ -244,6 +265,7 @@ function init(){stage=stages[level];waiting=false;checkpoint=false;bridgeOpen=fa
  cam=0;time=0;elapsed=0;collected=0;falls=0;careTimer=0;callTimer=0;callCooldown=0;sparks=[];hearts=[];notes=[];shake=0;
  preds=[];stones=[];slingCd=0;snatched=0;stage.preds.forEach(q=>q.spawned=false);wind={t:5,phase:'calm',dur:0};
  flies=Array.from({length:40},()=>({x:Math.random()*stage.width,y:120+Math.random()*280,ph:Math.random()*6}));
+ rocks=[];rockT=4;rockWarn=0;bumped=0;thunder={t:EASY()?10:7,phase:'calm'};flashT=0;scattered=0;harpGame=null;stage.plats.forEach(pl=>{if(pl.ox==null)pl.ox=pl.x;pl.x=pl.ox});sheep.forEach(s=>s.scatter=0);
  thorns=(stage.thorns||[]).map(t=>({...t,free:false}));thorns.forEach(t=>{const s=sheep[t.i];s.x=t.x;s.safe=t.x;s.active=false;s.stuck=t});
  lamb=stage.lamb?{x:stage.lamb.x,y:stage.lamb.y,found:false}:null;bannerT=3;fadeT=.7;finishing=0;newTitles=[];
  amb=Array.from({length:24},()=>({x:Math.random()*960,y:Math.random()*540,v:20+Math.random()*30,ph:Math.random()*6,r:2+Math.random()*3}));
@@ -251,7 +273,7 @@ function init(){stage=stages[level];waiting=false;checkpoint=false;bridgeOpen=fa
  stage.plats.forEach(pl=>{bells.push({x:pl.x+pl.w*.3,y:pl.y-40,taken:false});bells.push({x:pl.x+pl.w*.7,y:pl.y-40,taken:false})});
  held.left=held.right=false;paused=false;$('pause').textContent='Ⅱ とめる';
  $('stage').innerHTML=R(`{第|だい}${level+1}{章|しょう} / ${NS}　${stage.name}`);
- tell(level===0?'まずは ▶ で{進|すす}もう！ {倒木|たおれぎ}はジャンプ。{空中|くうちゅう}でもう{一回|いっかい}とべるよ。':stage.preds.length?'{羊|ひつじ}をねらう{動物|どうぶつ}に{気|き}をつけて！「いし」で{追|お}いはらおう。':'はぐれた{羊|ひつじ}をさがして「よぶ」で{仲間|なかま}にしよう。');ui()}
+ tell(level===0?'まずは ▶ で{進|すす}もう！ {倒木|たおれぎ}はジャンプ。{空中|くうちゅう}でもう{一回|いっかい}とべるよ。':stage.rain?'かみなりに{気|き}をつけて！「かみなりが くるよ」が{出|で}たら「まって」。':stage.rocks?'{転|ころ}がってくる{岩|いわ}は「いし」でくだこう！':stage.preds.length?'{羊|ひつじ}をねらう{動物|どうぶつ}に{気|き}をつけて！「いし」で{追|お}いはらおう。':'はぐれた{羊|ひつじ}をさがして「よぶ」で{仲間|なかま}にしよう。');ui()}
 
 function burst(x,y,color='#fff4bc',n=10){for(let i=0;i<n;i++)sparks.push({x,y,vx:(Math.random()-.5)*160,vy:-40-Math.random()*100,t:1,color})}
 function gapAt(x){return stage.gaps.find((a,i)=>!(i===0&&bridgeOpen)&&x>a.x&&x<a.x+a.w)}
@@ -272,11 +294,23 @@ function call(){if(!running||paused||callCooldown>0)return;waiting=false;$('wait
 function waitFlock(){if(!running||paused)return;if(waiting){waiting=false;$('waitLabel').textContent='まって';tell('みんなといっしょに{出発|しゅっぱつ}！');return}
  if(!p.ground||p.y<floor-5||gapAt(p.x)||stage.gaps.some(b=>Math.abs(p.x-b.x)<150||Math.abs(p.x-b.x-b.w)<150)){tell('{川|かわ}から{離|はな}れた{平|たい}らな{地面|じめん}で、みんなを{待|ま}たせよう。');return}
  waiting=true;waitX=p.x;$('waitLabel').textContent='ついてきて';tell('{旗|はた}のそばで{待|ま}っていてね。「よぶ」か「ついてきて」で{再出発|さいしゅっぱつ}！')}
-function care(){if(!running||paused)return;if(stage.gaps.length&&!bridgeOpen&&Math.abs(p.x-(stage.gaps[0].x-120))<85){bridgeOpen=true;shake=.25;burst(stage.gaps[0].x+stage.gaps[0].w/2,floor-10,'#ffe39a',20);tell('{橋|はし}がかかった！ みんなを{呼|よ}んで、{安全|あんぜん}に{渡|わた}ろう。');tone(650,.2);setTimeout(()=>tone(880,.2),150);return}
+function care(){if(!running||paused)return;if(harpGame&&harpJudge())return;if(stage.gaps.length&&!bridgeOpen&&Math.abs(p.x-(stage.gaps[0].x-120))<85){bridgeOpen=true;shake=.25;burst(stage.gaps[0].x+stage.gaps[0].w/2,floor-10,'#ffe39a',20);tell('{橋|はし}がかかった！ みんなを{呼|よ}んで、{安全|あんぜん}に{渡|わた}ろう。');tone(650,.2);setTimeout(()=>tone(880,.2),150);return}
  const th=thorns.find(t=>!t.free&&Math.abs(t.x-p.x)<90);if(th){th.free=true;p.pullT=1.1;const s=sheep[th.i];setTimeout(()=>{s.stuck=null;s.active=true;s.vy=-300;s.ground=false;hearts.push({x:s.x,y:s.y-70,t:1.6});burst(s.x,s.y-30,'#9fd37a',16);stats.freed++;if(stats.freed>=3)award('thorn');saveStats();tell(`${s.name}をいばらから{助|たす}け{出|だ}した！`);[600,800,1000].forEach((f,i)=>setTimeout(()=>tone(f,.15,'triangle'),i*90))},700);tell('{杖|つえ}で いばらをかきわけて……');noise(.5,.04);return}
  const st=stage.stations.find(s=>Math.abs(s.x-p.x)<120);if(!st){tell('{草|くさ}・{水|みず}・{休|やす}みの{看板|かんばん}の{近|ちか}くで「おせわ」を{押|お}そう。');return}
  careTimer=6;careProgress=0;p.vx=0;
- if(st.type==='rest'||st.type==='all'){harp();p.harpT=6;stats.harp++;if(stats.harp>=10)award('harp');saveStats();tell('ダビデは{竪琴|たてごと}をひいた♪ {羊|ひつじ}たちがほっとしているよ。')}else tell('おせわ{中|ちゅう} ♡ {近|ちか}くの{羊|ひつじ}の{元気|げんき}が{回復|かいふく}するよ。ここで{待|ま}ってあげよう！');tone(560,.25)}
+ if(st.type==='rest'||st.type==='all'){p.harpT=6;harpGame={t:0,beats:[1.1,1.9,2.7,3.5].map(b=>({b,res:null})),perfect:0,good:0};stats.harp++;if(stats.harp>=10)award('harp');saveStats();tell('♪ {竪琴|たてごと}あそび！ {輪|わ}が{小|ちい}さくなって{重|かさ}なったら「おせわ」（E）！')}else tell('おせわ{中|ちゅう} ♡ {近|ちか}くの{羊|ひつじ}の{元気|げんき}が{回復|かいふく}するよ。ここで{待|ま}ってあげよう！');tone(560,.25)}
+const HN=[392,494,587,784];
+function harpJudge(){const b=harpGame.beats.find(x=>x.res==null);if(!b)return true;const d=Math.abs(harpGame.t-b.b);if(d>.45)return true;
+ const i=harpGame.beats.indexOf(b);if(d<.13){b.res='perfect';harpGame.perfect++;tone(HN[i],.6,'triangle',.05);tone(HN[i]*1.5,.5,'sine',.02);burst(p.x,p.y-150,'#fff6a0',10)}else if(d<.28){b.res='good';harpGame.good++;tone(HN[i],.5,'triangle',.035)}else{b.res='miss';tone(180,.12,'square',.015)}b.at=harpGame.t;return true}
+function updateHarp(dt){if(!harpGame)return;harpGame.t+=dt;for(const b of harpGame.beats){if(b.res==null&&harpGame.t>b.b+.3){b.res='auto';tone(HN[harpGame.beats.indexOf(b)],.4,'triangle',.02);b.at=harpGame.t}}
+ if(Math.abs(p.vx)>30){harpGame=null;return}
+ if(harpGame.t>4.1){const pf=harpGame.perfect,gd=harpGame.good;stats.harp++;if(stats.harp>=10)award('harp');if(pf===4)award('rhythm');stats.perfect+=pf;saveStats();
+  const bonus=pf*6+gd*3;sheep.filter(s=>Math.abs(s.x-p.x)<260&&!s.done).forEach(s=>{s.energy=Math.min(100,s.energy+bonus);if(bonus)hearts.push({x:s.x,y:s.y-60,t:1.4})});
+  tell(pf===4?'すばらしい{演奏|えんそう}！ ぜんぶ ぴったり♪ {羊|ひつじ}たちは{大|おお}よろこび！':pf+gd>=2?`いい{音|おと}♪ ぴったり ${pf}　いいね ${gd}。{羊|ひつじ}たちが{元気|げんき}になったよ。`:'{羊|ひつじ}たちは{竪琴|たてごと}の{音|おと}でほっとしているよ。');if(pf===4){harp();for(let k=0;k<3;k++)setTimeout(()=>burst(p.x+(Math.random()-.5)*200,p.y-140,'#ffd36b',18),k*150)}harpGame=null}}
+function drawHarpGame(){if(!harpGame)return;const x=p.x-cam,y=p.y-158;g.save();ellipse(x,y,46,46,'#fffbe8dd');g.strokeStyle='#c9a24a';g.lineWidth=4;g.beginPath();g.arc(x,y,24,0,7);g.stroke();
+ for(const [i,b] of harpGame.beats.entries()){if(b.res!=null)continue;const dt=b.b-harpGame.t;if(dt>1.1)continue;const r=24+Math.max(0,dt)*70;g.strokeStyle=`rgba(232,120,160,${Math.min(1,1.2-dt)})`;g.lineWidth=5;g.beginPath();g.arc(x,y,r,0,7);g.stroke();break}
+ label('♪',x,y+9,24,'#a0742c');const last=harpGame.beats.filter(b=>b.res&&harpGame.t-b.at<.6).pop();if(last){label({perfect:'ぴったり！',good:'いいね！',miss:'おしい',auto:'♪'}[last.res],x,y-56,16,'#fff',last.res==='perfect'?'#e0789fcc':'#5a8f6ecc')}
+ g.restore()}
 function sling(){if(!running||paused||slingCd>0)return;slingCd=.38;p.slingT=.25;
  stones.push({x:p.x+p.face*18,y:p.y-70,vx:p.face*560+p.vx*.3,vy:-250,t:2.2});noise(.12,.05);tone(300,.08,'square',.02)}
 
@@ -284,6 +318,7 @@ function sling(){if(!running||paused||slingCd>0)return;slingCd=.38;p.slingT=.25;
 function spawnPred(def){const fromRight=def.from==='right';const q={type:def.type,boss:!!def.boss,target:def.target,x:fromRight?cam+1060:Math.max(-60,cam-100),y:floor,face:fromRight?-1:1,state:'enter',hp:(def.boss?6:def.type==='lion'?4:3)-(EASY()?(def.boss?2:1):0),carry:null,hit:0,t:0,run:0};q.maxhp=q.hp;preds.push(q);
  shake=.3;noise(.6,.07);tell(q.type==='lion'?'ガオーッ！ ライオンが{羊|ひつじ}をねらっている！ 「いし」で{追|お}いはらおう！':'グルル……{熊|くま}が{羊|ひつじ}をねらっている！ 「いし」で{追|お}いはらおう！')}
 function updatePreds(dt){
+ if(!stage.preds.length&&!stones.length)return;
  for(const def of stage.preds){if(!def.spawned&&p.x>def.at){def.spawned=true;spawnPred(def)}}
  for(const q of preds){q.t+=dt;q.hit=Math.max(0,q.hit-dt);const sp=(q.type==='lion'?(q.boss?(q.state==='carry'?(q.hp<=3?195:170):260):150):115)*(EASY()?.78:1);
   if(q.state==='flee'){q.x+=q.face*300*dt;q.run+=dt;continue}
@@ -305,6 +340,7 @@ function updatePreds(dt){
   for(const q of preds){if(q.state==='flee')continue;if(Math.abs(s.x-q.x)<(q.type==='lion'?60:55)&&s.y>floor-110&&s.y<floor+5){s.t=0;if(q.boss&&q.state!=='carry'){burst(s.x,s.y,'#ffffff',6);tell('ライオンはすばやくて、{石|いし}をよけた！');continue}q.hp--;q.hit=.5;stats.hits++;if(stats.hits>=20)award('sling');q.x+=Math.sign(s.vx)*22;burst(s.x,s.y,'#ffe39a',10);tone(220,.15,'square',.04);
     if(q.hp<=0){q.state='flee';q.face=Math.sign(s.vx)||1;if(q.carry){const sh=q.carry;sh.carried=null;sh.active=true;sh.y=floor-20;sh.vy=-200;sh.safe=sh.x;hearts.push({x:sh.x,y:sh.y-60,t:1.6});tell(`${sh.name}を{助|たす}け{出|だ}した！ {動物|どうぶつ}は{逃|に}げていったよ。`)}else tell('{追|お}いはらった！ みんな{無事|ぶじ}だよ。');q.carry=null;shake=.3;[660,880,1100].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle'),i*120))}
     else tell(`あたった！ あと ${q.hp} {回|かい}！`)}}
+  for(const k of rocks){if(!k.dead&&Math.abs(s.x-k.x)<k.r+10&&s.y>k.y-k.r*2-40&&s.y<k.y+6){s.t=0;breakRock(k);tell('{岩|いわ}をくだいた！')}}
   for(const l of bells){if(!l.taken&&Math.abs(s.x-l.x)<26&&Math.abs(s.y-l.y)<30){l.taken=true;collected++;s.t=0;tone(1300,.15,'triangle');burst(l.x,l.y,'#f5d66c',8)}}
   if(s.y>floor+4&&!gapAt(s.x))s.t=0}
  stones=stones.filter(s=>s.t>0&&s.x>cam-50&&s.x<cam+1010)}
@@ -313,13 +349,37 @@ function updateWind(dt){if(!stage.wind)return;wind.t-=dt;
  else if(wind.phase==='warn'&&wind.t<=0){wind.phase='gust';wind.t=2.6;noise(2.4,.05)}
  else if(wind.phase==='gust'){if(wind.t<=0){wind.phase='calm';wind.t=6+Math.random()*3}}}
 
+function updateThunder(dt){if(!stage.rain)return;flashT=Math.max(0,flashT-dt);if(p.x<380||p.x>stage.width-650){if(thunder.phase==='warn')thunder.phase='calm';return}thunder.t-=dt;
+ if(thunder.phase==='calm'&&thunder.t<=0){thunder.phase='warn';thunder.t=2.2;tell('ゴロゴロ…… かみなりが くるよ！「まって」でみんなを{集|あつ}めよう！');noise(1.4,.03)}
+ else if(thunder.phase==='warn'&&thunder.t<=0){thunder.phase='calm';thunder.t=(EASY()?13:9)+Math.random()*3;flashT=.6;shake=.35;noise(1.2,.09);let n=0;
+  for(const s of sheep){if(s.done||s.carried||s.stuck||!s.active)continue;if(waiting&&Math.abs(s.x-waitX)<200)continue;s.active=false;s.scatter=.9;s.face=-1;n++}
+  scattered+=n;tell(n?`ピカッ！ ${n}{頭|とう}がびっくりして{逃|に}げちゃった。「よぶ」で{呼|よ}びもどそう！`:'ピカッ！ ……みんな{集|あつ}まっていたから、だいじょうぶ！')}}
+function groundAt(x){const b=stage.obstacles.find(o=>x>o.x-10&&x<o.x+o.w+10);return b?floor-b.h:floor}
+function updateRocks(dt){if(!stage.rocks)return;if(p.x>500&&p.x<stage.width-500){rockT-=dt;if(rockT<=1.6&&!rockWarn){rockWarn=1;tell('ゴロゴロ…… {岩|いわ}が くるよ！「いし」でくだこう！');noise(1,.03)}
+  if(rockT<=0){rocks.push({x:cam+1010,y:floor,vx:-(EASY()?190:240),r:24,rot:0,vy:0});rockWarn=0;rockT=(EASY()?9:6.2)+Math.random()*2.5}}
+ for(const k of rocks){k.x+=k.vx*dt;k.rot+=k.vx*dt/k.r;const gy=gapAt(k.x)?900:groundAt(k.x);k.vy+=1200*dt;k.y+=k.vy*dt;if(k.y>=gy){k.y=gy;k.vy=k.vy>200?-k.vy*.35:0}
+  if(Math.abs(k.x-p.x)<k.r+12&&p.y>k.y-k.r*2-10&&p.flash<=0){p.flash=.8;p.x-=40;shake=.25;tone(160,.2,'square',.04);tell('ゴツン！ ジャンプでよけるか、「いし」でくだこう。')}
+  for(const s of sheep){if(s.done||s.carried)continue;if(Math.abs(k.x-s.x)<k.r+14&&s.y>k.y-k.r*2&&!(s.flash>0)){s.flash=1.2;s.energy=Math.max(15,s.energy-15);s.vy=-380;s.ground=false;bumped++;burst(s.x,s.y-30,'#d9d2c0',10);tell(`${s.name}に{岩|いわ}があたった！ {元気|げんき}がへったよ。`)}}}
+ rocks=rocks.filter(k=>k.x>cam-120&&k.y<800&&!k.dead)}
+function breakRock(k){k.dead=true;stats.rocks++;if(stats.rocks>=10)award('breaker');saveStats();burst(k.x,k.y-k.r,'#b9ad96',18);burst(k.x,k.y-k.r,'#8d826e',10);noise(.3,.06);tone(260,.12,'square',.03)}
+function drawRock(k){const x=k.x-cam;if(x<-60||x>1060)return;ellipse(x,floor+2,k.r,5,'#23402a44');g.save();g.translate(x,k.y-k.r);g.rotate(k.rot);
+ const gr=g.createRadialGradient(-8,-8,4,0,0,k.r);gr.addColorStop(0,'#d8cdb4');gr.addColorStop(1,'#8a7d66');g.fillStyle=gr;g.beginPath();for(let a=0;a<7;a++){const ang=a/7*Math.PI*2,rr2=k.r*(.88+.12*Math.sin(a*2.3));g.lineTo(Math.cos(ang)*rr2,Math.sin(ang)*rr2)}g.closePath();g.fill();
+ g.strokeStyle='#6d6250';g.lineWidth=2;g.stroke();g.beginPath();g.moveTo(-8,-4);g.lineTo(2,2);g.lineTo(-2,10);g.stroke();g.restore()}
+function drawRain(){if(!stage.rain)return;const amt=Math.max(0,Math.min(1,(stage.width-650-p.x)/500));
+ if(amt>0){g.fillStyle=`rgba(40,60,90,${.16*amt+(thunder.phase==='warn'?.12:0)})`;g.fillRect(0,0,960,540);g.strokeStyle=`rgba(220,235,255,${.55*amt})`;g.lineWidth=1.6;g.beginPath();
+  for(let i=0;i<Math.floor(110*amt);i++){const x=(i*97+time*120)%1060-50,y=(i*61+time*640)%600-40;g.moveTo(x,y);g.lineTo(x-7,y+20)}g.stroke()}
+
+ if(thunder.phase==='warn')label('ゴロゴロ… かみなりが くるよ！「まって」！',480,90,22,'#fff','#4b5d8acc');
+ if(flashT>0){g.fillStyle=`rgba(255,255,240,${flashT*1.3})`;g.fillRect(0,0,960,540)}}
 /* ---------- 更新 ---------- */
 function update(dt){time+=dt;elapsed+=dt;shake=Math.max(0,shake-dt);slingCd=Math.max(0,slingCd-dt);p.slingT=Math.max(0,(p.slingT||0)-dt);
  if(!checkpoint&&p.x>stage.cp&&p.ground){checkpoint=true;sheep.filter(s=>Math.abs(s.x-p.x)<400).forEach(s=>s.energy=Math.min(100,s.energy+15));burst(p.x,p.y-70,'#ffe39a',18);tell('ランタンに{到着|とうちゃく}！ {近|ちか}くの{羊|ひつじ}の{元気|げんき}が{回復|かいふく}したよ。');tone(900,.2)}
  callTimer=Math.max(0,callTimer-dt);callCooldown=Math.max(0,callCooldown-dt);careTimer=Math.max(0,careTimer-dt);
- updateWind(dt);const gust=wind.phase==='gust';
+ updateWind(dt);updateThunder(dt);updateRocks(dt);updateHarp(dt);
+ for(const pl of stage.plats){if(pl.mx==null)continue;const prev=pl.x;pl.x=pl.ox+Math.sin(time*pl.sp)*pl.mx;if(p.ground&&Math.abs(p.y-pl.y)<1&&p.x>pl.x-8&&p.x<pl.x+pl.w+8)p.x+=pl.x-prev}
+ const gust=wind.phase==='gust';
  let dir=(held.right?1:0)-(held.left?1:0);if(dir){careTimer=0;p.face=dir}p.vx=dir*235+(gust?-120:0);if(p.flash>.3&&p.vx)p.vx*=.5;physics(p,dt);
- for(let i=0;i<sheep.length;i++){const s=sheep[i];if(s.done||s.carried)continue;const dx=p.x-s.x;let following=!waiting&&s.active&&Math.abs(dx)<(callTimer>0?680:460);s.energy=Math.max(15,s.energy-dt*(EASY()?.06:.13));s.vx=0;
+ for(let i=0;i<sheep.length;i++){const s=sheep[i];if(s.done||s.carried)continue;const dx=p.x-s.x;if(s.scatter>0){s.scatter-=dt;s.vx=-250;s.face=-1;physics(s,dt,true);continue}let following=!waiting&&s.active&&Math.abs(dx)<(callTimer>0?680:460);s.energy=Math.max(15,s.energy-dt*(EASY()?.06:.13));s.vx=0;
   if(following&&Math.abs(dx)>55+i*18){s.face=Math.sign(dx);s.vx=Math.sign(dx)*(s.energy<35?135:205);if(s.ground){let near=stage.obstacles.some(b=>s.face>0?b.x-s.x>0&&b.x-s.x<80:s.x-b.x-b.w>0&&s.x-b.x-b.w<80);let edge=stage.gaps.some((b,gi)=>!(gi===0&&bridgeOpen)&&(s.face>0?b.x-s.x>0&&b.x-s.x<35:s.x-b.x-b.w>0&&s.x-b.x-b.w<35));if(near||edge){s.vy=-450;s.ground=false}}}
   else if(!s.active&&Math.random()<dt*.4){s.face=-s.face}
   const huddled=waiting&&Math.abs(s.x-waitX)<200;
@@ -354,10 +414,10 @@ function storyNext(skip){if(!story)return;if(!skip&&story.i<story.lines.length-1
 
 function finish(){running=false;modal='win';held.left=held.right=false;tell('{牧草地|ぼくそうち}に{到着|とうちゃく}しました！');
  const total=bells.length,avg=sheep.reduce((a,s)=>a+s.energy,0)/5;
- const third=stage.preds.length?snatched===0:avg>=70;
+ const third=stage.preds.length?snatched===0:stage.rocks?bumped===0:stage.rain?scattered<=1:avg>=70;
  const st=[true,collected>=Math.ceil(total*.7),third];const n=st.filter(Boolean).length;
  const b=best[level]||{stars:0,bells:0};best[level]={stars:Math.max(b.stars,n),bells:Math.max(b.bells,collected),lamb:b.lamb||!!(lamb&&lamb.found)};saveBest();
- if(level===0)award('first');if(level===2)award('wind');if(level===3)award('night');if(level===NS-1)award('lion');
+ const AW={meadow:'first',rain:'rain',wind:'wind',night:'night',rocks:'rock',final:'lion'};if(AW[stage.id])award(AW[stage.id]);
  if(stage.preds.length&&snatched===0)award('safe');if(collected>=total)award('bells');
  if(Object.keys(best).filter(k=>best[k]).length>=NS)award('good');if(Object.values(best).reduce((a,x)=>a+(x.stars||0),0)>=NS*3)award('star');
  try{localStorage.setItem('shepherdActionStage',level===NS-1?0:level+1)}catch(e){}
@@ -367,7 +427,7 @@ function finish(){running=false;modal='win';held.left=held.right=false;tell('{�
 function showResult(st,total,avg){const final=level===NS-1;modal='win';
  $('overlay').className='overlay plain';$('steps').hidden=true;$('cardImg').hidden=false;
  $('title').innerHTML=R(final?'みんなで、{緑|みどり}の{牧場|まきば}に{着|つ}いた！':'{第|だい}'+(level+1)+'{章|しょう} クリア！');
- const third=stage.preds.length?'だれも {連|つ}れていかれない':'みんなの{元気|げんき}{平均|へいきん}70{以上|いじょう}';
+ const third=stage.preds.length?'だれも {連|つ}れていかれない':stage.rocks?'{岩|いわ}にあたった{羊|ひつじ}なし':stage.rain?'かみなりで{逃|に}げた{羊|ひつじ}1{頭|とう}まで':'みんなの{元気|げんき}{平均|へいきん}70{以上|いじょう}';
  $('desc').innerHTML=`<div class="stars">${st.map(x=>x?'★':'<span class="off">★</span>').join('')}</div>
   <div class="result-row"><span><img src="assets/bell.webp" alt="">${collected} / ${total}</span><span><img src="assets/ic_heart.webp" alt="">${R('{元気|げんき}')} ${Math.round(avg)}</span><span>⏱ ${Math.floor(elapsed/60)}:${String(Math.floor(elapsed%60)).padStart(2,'0')}</span></div>
   <p style="font-size:13px;line-height:1.8;text-align:center">${R('★ 5{頭|とう}みんなで{到着|とうちゃく}　★ {鈴|すず}を7{割|わり}{以上|いじょう}　★ '+third)}</p>
@@ -388,7 +448,7 @@ function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.
 function drawBG(){const k=stage.bg;if(stage.sunset)g.filter='sepia(.35) saturate(1.35) hue-rotate(-12deg) brightness(.97)';if(ok(k)){const a=IMG[k],h=540*1.08,w=h*a.naturalWidth/a.naturalHeight;const t=cam/Math.max(1,stage.width-960);g.drawImage(a,-(w-960)*t,-20,w,h)}else{g.fillStyle='#bde4e3';g.fillRect(0,0,960,540)}g.filter='none';
  if(stage.sunset){const gr=g.createLinearGradient(0,0,0,540);gr.addColorStop(0,'#ff9a5a55');gr.addColorStop(.6,'#ffcf8022');gr.addColorStop(1,'#00000000');g.fillStyle=gr;g.fillRect(0,0,960,540)}
  if(stage.night){g.fillStyle='#0b1440';g.globalAlpha=.18;g.fillRect(0,0,960,540);g.globalAlpha=1}}
-function drawGround(){const tw=240;if(stage.night)g.filter='brightness(.62) saturate(.8)';else if(stage.sunset)g.filter='sepia(.2) saturate(1.2)';g.fillStyle=stage.night?'#3e3424':'#6b4a30';g.fillRect(0,floor+40,960,140);
+function drawGround(){const tw=240;if(stage.night)g.filter='brightness(.62) saturate(.8)';else if(stage.rain)g.filter='brightness(.88) saturate(.9)';else if(stage.sunset)g.filter='sepia(.2) saturate(1.2)';g.fillStyle=stage.night?'#3e3424':'#6b4a30';g.fillRect(0,floor+40,960,140);
  for(let x=Math.floor(cam/tw)*tw-tw;x<cam+960+tw;x+=tw){const ok2=!stage.gaps.some(b=>x+tw>b.x&&x<b.x+b.w);
   if(ok2)sprW('plat_grass',x-cam,floor-14,tw+2);else{for(const b of stage.gaps){if(x<b.x&&x+tw>b.x){g.save();g.beginPath();g.rect(x-cam,0,b.x-x,540);g.clip();sprW('plat_grass',x-cam,floor-14,tw+2);g.restore()}if(x<b.x+b.w&&x+tw>b.x+b.w){g.save();g.beginPath();g.rect(b.x+b.w-cam,0,x+tw-(b.x+b.w),540);g.clip();sprW('plat_grass',x-cam,floor-14,tw+2);g.restore()}}}}
  g.filter='none'}
@@ -438,7 +498,7 @@ function drawDark(){if(!stage.night)return;if(!darkC){darkC=document.createEleme
  for(const f of flies){const x=f.x-cam;if(x<-20||x>980)continue;hole(x,f.y+Math.sin(time+f.ph)*10,18,.5)}
  g.drawImage(darkC,0,0);
  for(const f of flies){const x=f.x-cam;if(x<-20||x>980)continue;ellipse(x,f.y+Math.sin(time+f.ph)*10,2.2,2.2,`rgba(255,240,150,${.5+.5*Math.sin(time*3+f.ph)})`)}}
-function drawAmb(){const kind=['petal','leaf','seed',null,'gold'][level];if(!kind)return;for(const a of amb){a.y+=a.v*.016;a.x+=Math.sin(time+a.ph)*.5-(kind==='seed'?.8:.2);if(a.y>560){a.y=-10;a.x=Math.random()*980}if(a.x<-10)a.x=970;
+function drawAmb(){const kind=stage.amb;if(!kind)return;for(const a of amb){a.y+=a.v*.016;a.x+=Math.sin(time+a.ph)*.5-(kind==='seed'?.8:.2);if(a.y>560){a.y=-10;a.x=Math.random()*980}if(a.x<-10)a.x=970;
  const col={petal:'#ffd1e0',leaf:'#8fc46a',seed:'#ffffff',gold:'#ffe3a0'}[kind];g.save();g.translate(a.x,a.y);g.rotate(time+a.ph);g.globalAlpha=.8;g.fillStyle=col;g.beginPath();g.ellipse(0,0,a.r*(kind==='seed'?.8:1.6),a.r*.8,0,0,7);g.fill();g.restore()}}
 function drawWind(){if(!stage.wind||wind.phase==='calm')return;const n=wind.phase==='gust'?30:8;g.strokeStyle=wind.phase==='gust'?'#4d7f8ccc':'#4d7f8c66';g.lineWidth=3;for(let i=0;i<n;i++){const y=(i*53)%420+40,x=960-((time*(wind.phase==='gust'?900:300)+i*137)%1100);g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+40,y-8,x+90,y);g.stroke()}
  if(wind.phase==='warn')label('かぜが くるよ！ 「まって」！',480,90,24,'#fff','#2f6e5ecc');else label('ビューーッ！',480,90,26,'#fff','#4d7f8ccc')}
@@ -446,22 +506,23 @@ function draw(){g.save();if(shake>0)g.translate((Math.random()-.5)*8*shake/.3,(M
  drawBG();drawGround();stage.gaps.forEach(drawGap);
  const gx=stage.width-230-cam;if(gx>-300&&gx<1200){spr('gate',gx-20,floor+6,150);spr('flag',gx+110,floor+4,140);label(level===NS-1?'みどりの まきば':'つぎの まきば',gx+40,floor-160,22,'#fff','#2f6e5ecc')}
  stage.stations.forEach(drawStation);stage.obstacles.forEach(drawLog);
- for(const pl of stage.plats){const x=pl.x-cam;if(x<-260||x>1100)continue;sprW('plat_wood',x-8,pl.y-6,pl.w+16)}
+ for(const pl of stage.plats){const x=pl.x-cam;if(x<-260||x>1100)continue;if(pl.mx!=null){g.strokeStyle='#ffffff99';g.setLineDash([4,6]);g.lineWidth=2;g.beginPath();g.moveTo(pl.ox-pl.mx-cam,pl.y+14);g.lineTo(pl.ox+pl.mx+pl.w-cam,pl.y+14);g.stroke();g.setLineDash([])}sprW('plat_wood',x-8,pl.y-6,pl.w+16)}
  const lx=stage.cp-cam;if(lx>-100&&lx<1060){if(checkpoint){const gl=g.createRadialGradient(lx,floor-60,5,lx,floor-60,90);gl.addColorStop(0,'#ffe9a0aa');gl.addColorStop(1,'#ffe9a000');g.fillStyle=gl;g.fillRect(lx-100,floor-160,200,200)}spr('lantern',lx,floor+6,96,false,checkpoint?1:.8)}
  if(stage.gaps.length){let vx=stage.gaps[0].x-120-cam;if(vx>-120&&vx<1080){g.save();g.translate(vx,floor-38);g.rotate(bridgeOpen?.7:-.7);spr('lever_arm',0,4,70);g.restore();spr('lever_base',vx,floor+6,52);if(!bridgeOpen)label('E で はしを かける',vx,floor-92,13,'#fff','#2f6e5ecc')}}
  if(waiting){spr('flag',waitX-cam,floor+6,110);if(stage.wind){g.strokeStyle='#ffffff55';g.lineWidth=3;g.beginPath();g.arc(waitX-cam,floor-20,200,Math.PI,0);g.stroke()}}
  for(const l of bells){if(l.taken)continue;const x=l.x-cam;if(x<-40||x>1000)continue;g.save();g.translate(x,l.y);g.rotate(Math.sin(time*3+l.x)*.18);spr('bell',0,20,40);g.restore()}
- sheep.forEach((s,i)=>{if(!s.carried)drawSheep(s,i)});thorns.forEach(drawThorn);drawLamb();preds.forEach(drawPred);sheep.forEach((s,i)=>{if(s.carried)drawSheep(s,i)});drawShepherd();
+ sheep.forEach((s,i)=>{if(!s.carried)drawSheep(s,i)});thorns.forEach(drawThorn);drawLamb();rocks.forEach(drawRock);preds.forEach(drawPred);sheep.forEach((s,i)=>{if(s.carried)drawSheep(s,i)});drawShepherd();
  for(const s of stones){const x=s.x-cam;spr('stone',x,s.y+8,16)}
  if(callTimer>0){g.strokeStyle='#ffffffaa';g.lineWidth=3;for(let k=0;k<2;k++){g.beginPath();g.arc(p.x-cam,p.y-40,40+((time*140+k*80)%200),0,7);g.stroke()}label('♪',p.x-cam+34,p.y-110,28,'#fff')}
  for(const h of hearts)spr('ic_heart',h.x-cam,h.y,22,false,Math.min(1,h.t));
  for(const h of notes){g.globalAlpha=Math.min(1,h.t);label(h.ch,h.x-cam,h.y,24,'#fff6c8');g.globalAlpha=1}
  for(const z of sparks){g.globalAlpha=Math.max(0,z.t);ellipse(z.x-cam,z.y,3.2,3.2,z.color)}g.globalAlpha=1;
  if(ok('fg_grass')){const a=IMG.fg_grass,w=960,h=w*a.naturalHeight/a.naturalWidth;const off=-((cam*1.25)%w);if(stage.night)g.filter='brightness(.5) saturate(.7)';else if(stage.sunset)g.filter='sepia(.25) saturate(1.2)';for(let k=-1;k<2;k++)g.drawImage(a,off+k*w,540-h*.72,w,h);g.filter='none'}
- drawAmb();drawDark();
+ drawAmb();drawDark();drawRain();drawHarpGame();
  if(stage.night)sheep.forEach(s=>{if(!s.active&&!s.carried&&s.baaT>0){const x=s.x-cam;if(x>-40&&x<1000)label('メェ〜',x,s.y-60-(1.2-s.baaT)*20,15,'#fff','#6a5acdcc')}});
  drawWind();
  g.restore();
+ if(stage.rocks&&rockWarn)label('いわが くるよ！ ▶',860,200,18,'#fff','#8a6d3bcc');
  const behind=sheep.filter(s=>!s.done&&s.x<cam-10),ahead=sheep.filter(s=>!s.done&&s.x>cam+970);
  if(behind.length)label('◀ '+behind.length+'とう',56,250,17,'#fff','#b06a2ccc');if(ahead.length)label(ahead.length+'とう ▶',900,250,17,'#fff','#b06a2ccc');
  for(const q of preds){if(q.state==='flee')continue;const x=q.x-cam;if(x<0)label('◀ '+(q.type==='lion'?'ライオン':'くま')+'！',70,300,16,'#fff','#c0473acc');else if(x>960)label((q.type==='lion'?'ライオン':'くま')+'！ ▶',890,300,16,'#fff','#c0473acc')}
@@ -475,12 +536,12 @@ function frame(t){const dt=Math.min(.033,(t-old)/1000||0);old=t;if(running&&!pau
 /* ---------- 画面 ---------- */
 function showIntro(){$('overlay').className='overlay';$('steps').hidden=false;$('cardImg').hidden=false;$('eyebrow').textContent='RUN · JUMP · CARE';
  $('title').innerHTML=`<span style="font-size:.82em">${R('{羊飼|ひつじか}いの{少年|しょうねん}ダビデと<br>5{頭|とう}の{羊|ひつじ}の{旅|たび}')}</span>`;
- $('desc').innerHTML=`<p>${R('{羊|ひつじ}たちを{緑|みどり}の{牧場|まきば}へ{連|つ}れて{行|い}こう！ ジャンプで{進|すす}み、はぐれた{羊|ひつじ}を{呼|よ}び、お{世話|せわ}をして、ライオンや{熊|くま}からは{石投|いしな}げで{守|まも}ろう。{全|ぜん}5{章|しょう}のお{話|はなし}です。')}</p><div class="legend"><button class="toggle secondary" id="introSound" style="width:auto;margin:0">${sound?'♪ おと ON':'♪ おとを ON にする'}</button><button class="toggle secondary" id="introDiff" style="width:auto;margin:0">${EASY()?'むずかしさ：やさしい':'むずかしさ：ふつう'}</button></div>`;$('introSound').onclick=()=>{$('sound').onclick();showIntro()};$('introDiff').onclick=()=>{$('diff').onclick();showIntro()};
+ $('desc').innerHTML=`<p>${R('{羊|ひつじ}たちを{緑|みどり}の{牧場|まきば}へ{連|つ}れて{行|い}こう！ ジャンプで{進|すす}み、はぐれた{羊|ひつじ}を{呼|よ}び、お{世話|せわ}をして、ライオンや{熊|くま}からは{石投|いしな}げで{守|まも}ろう。{全|ぜん}7{章|しょう}のお{話|はなし}です。{雨|あめ}やかみなり、{転|ころ}がる{岩|いわ}、{竪琴|たてごと}あそびもあるよ。')}</p><div class="legend"><button class="toggle secondary" id="introSound" style="width:auto;margin:0">${sound?'♪ おと ON':'♪ おとを ON にする'}</button><button class="toggle secondary" id="introDiff" style="width:auto;margin:0">${EASY()?'むずかしさ：やさしい':'むずかしさ：ふつう'}</button></div>`;$('introSound').onclick=()=>{$('sound').onclick();showIntro()};$('introDiff').onclick=()=>{$('diff').onclick();showIntro()};
  $('start').textContent=level>0?`第${level+1}章から つづける`:'ぼうけんを はじめる';$('fresh').textContent='はじめから あそぶ';$('overlay').hidden=false;modal='intro'}
 function play(){modal='play';running=true;paused=false;clear();$('pause').textContent='Ⅱ とめる';$('overlay').hidden=true;$('mapScreen').hidden=true;c.focus()}
 function begin(lv){level=lv;init();showStory(stages[level].intro,play,`{第|だい}${level+1}{章|しょう}　${stages[level].name}`)}
 function openMap(){mapWasRunning=running;running=false;clear();
- const pos=[[18,78],[24,40],[56,44],[44,16],[78,24]];
+ const pos=[[16,80],[20,42],[30,64],[56,50],[42,18],[70,34],[86,18]];
  $('mapNodes').innerHTML=stages.map((st,i)=>{const b=best[i]||{stars:0};return `<button class="map-node" data-level="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${R(st.name)}<small>{第|だい}${i+1}{章|しょう}</small><span class="st">${'★'.repeat(b.stars)}${'☆'.repeat(3-b.stars)}${stats.lambs[i]?' 🐑':''}</span></button>`.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')}).join('');
  $('mapNodes').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('mapScreen').hidden=true;begin(Number(b.dataset.level))});
  const tot=Object.values(best).reduce((a,b)=>a+(b.stars||0),0);
