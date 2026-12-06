@@ -1,14 +1,14 @@
 # Cloudflare Pages への引っ越し手順
 
-Netlify の無料プランでは、画面の右下に「Powered by Netlify」が出ます。これをなくすために、公開先を Cloudflare Pages(無料)に移します。
-引っ越しが終わるまで、Netlify の本番(koinonia-nagoya.netlify.app)はそのまま動きます。
+Netlify の無料プランでは、画面の右下に「Powered by Netlify」が出ます。これをなくすために、2026年12月6日に公開先を Cloudflare Pages(無料)に移しました。
+**引っ越しは終わっています。** 新しい URL は https://koinonia-nagoya.pages.dev/ 、古い URL は新しい URL へ自動で送ります。この手順は、やり直すときや別のサイトを移すときの記録として残しています。
 
 ## しくみ
 
-| | Netlify(今) | Cloudflare Pages(引っ越し先) |
+| | Netlify(前) | Cloudflare Pages(今) |
 |---|---|---|
 | ページ・絵・音 | リポジトリの一番上をそのまま公開 | 同じ(ビルドなし) |
-| ランキング・感想のサーバー側 | `netlify/functions/*.mjs` | `functions/api/*.js`(中身は同じ) |
+| ランキング・感想のサーバー側 | `netlify/functions/*.mjs`(消しました) | `functions/api/*.js`(中身のきまりは同じ) |
 | 保存先 | Netlify Blobs | D1(変数名 `DB`。表は最初のアクセスで自動で作られる) |
 | 感想を消すための鍵 | 環境変数 `REVIEWS_ADMIN_KEY` | 同じ名前の「シークレット」 |
 
@@ -43,8 +43,8 @@ Netlify の無料プランでは、画面の右下に「Powered by Netlify」が
 - ゲームを1つ遊び、ランキングに登録できる。
 - 右下に「Powered by Netlify」が出ない。
 
-### 5. 切りかえ(Claude に頼む)
-新しい URL が決まったら、Claude が次をまとめて行います。
+### 5. 切りかえ(2026年12月6日に済み)
+Claude が次をまとめて行いました。
 - サイトの中の `koinonia-nagoya.netlify.app` の表記(各言語ページのリンク、`og:image`、ゲームひろばの案内文)を新しい URL に直す
 - いまのランキングの記録(数件)を D1 に写す
 - Netlify 側を「新しい URL へ自動で送る」設定にする(古い URL や QR コードはそのまま使える)
@@ -52,5 +52,5 @@ Netlify の無料プランでは、画面の右下に「Powered by Netlify」が
 
 ## 知っておくこと
 - Cloudflare では、プルリクエストやブランチごとの試し公開も無料です。
-- 存在しないページを開くと、Cloudflare ではトップページが表示されます(Netlify では「見つかりません」)。気になる場合は、切りかえのときに `404.html` を足します。
+- 存在しないページを開くと `404.html`(「ページが見つかりません」)が出ます。
 - 手元で動かすとき:`npx wrangler pages dev . --d1 DB`

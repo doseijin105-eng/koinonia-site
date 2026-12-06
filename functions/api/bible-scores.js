@@ -1,5 +1,4 @@
 // 聖書クイズ「みんなのランキング」(累計正解数)
-// Cloudflare Pages 版。中身のきまりは netlify/functions/bible-scores.mjs と同じです(直すときは両方を直す)。
 // 端末ごとの id(ハッシュ化して保存)で1人1行。正解数は増える方向だけ受け付けます。
 import { getStore } from "../_lib/store.js";
 

@@ -1,5 +1,4 @@
 // みことばタイピングクエスト「みんなのランキング」(時間チャレンジ 30/60/90秒、1分で打てた文字数)
-// Cloudflare Pages 版。中身のきまりは netlify/functions/typing-scores.mjs と同じです(直すときは両方を直す)。
 import { getStore } from "../_lib/store.js";
 
 const BOARDS = new Set(["30", "60", "90"]);

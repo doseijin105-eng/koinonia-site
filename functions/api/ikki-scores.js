@@ -1,5 +1,4 @@
 // 一騎当八百「みんなのランキング」(タイムアタック・サバイバル・畑を守れ・ベツレヘムの水・勇士の試練)
-// Cloudflare Pages 版。中身のきまりは netlify/functions/ikki-scores.mjs と同じです(直すときは両方を直す)。
 // Cloudflare D1 にボードごとの記録を保存します。
 import { getStore } from "../_lib/store.js";
 

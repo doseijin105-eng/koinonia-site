@@ -1,5 +1,4 @@
 // 迷子の羊をさがせ「みんなのランキング」(合計タイム、少ないほど上位)
-// Cloudflare Pages 版。中身のきまりは netlify/functions/sheep-scores.mjs と同じです(直すときは両方を直す)。
 // ふつう(5ラウンド)は "board"、100匹モード(?mode=100 / mode:"100")は "board100"、
 // スマホの群れモード(10→20→30匹、?mode=flock / mode:"flock")は "boardflock" に分けて保存
 import { getStore } from "../_lib/store.js";

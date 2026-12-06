@@ -1,5 +1,4 @@
 // モフ博士のうさぎクイズ「みんなのランキング」
-// Cloudflare Pages 版。中身のきまりは netlify/functions/usagi-scores.mjs と同じです(直すときは両方を直す)。
 // Cloudflare D1 にボードごとのスコアを保存します。
 import { getStore } from "../_lib/store.js";
 

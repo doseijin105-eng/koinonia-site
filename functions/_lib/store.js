@@ -1,5 +1,5 @@
-// Cloudflare Pages 用の保存先(D1)。Netlify Blobs の getStore と同じ使い方ができるようにした小さな部品です。
-// Pages の「Settings > Bindings」で、D1 データベースを変数名 DB でつないでください(手順は docs/Cloudflare引っ越し手順.md)。
+// Cloudflare Pages 用の保存先(D1)。名前つきの入れ物(store)に、キーごとに JSON を出し入れする小さな部品です。
+// Pages の「Settings > Bindings」で、D1 データベースを変数名 DB でつないでください(手順は docs/Cloudflare引っ越し手順.md の 3)。
 // 表は最初のアクセスで自動的に作ります。1行 = 1つの保存データ(JSON)。
 let ready = null;
 

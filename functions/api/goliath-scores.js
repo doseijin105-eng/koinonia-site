@@ -1,5 +1,4 @@
 // ダビデとゴリヤテ 〜五つの石〜「みんなのランキング」(まとあてチャレンジ 60秒のスコア)
-// Cloudflare Pages 版。中身のきまりは netlify/functions/goliath-scores.mjs と同じです(直すときは両方を直す)。
 import { getStore } from "../_lib/store.js";
 
 const BOARDS = new Set(["ch"]);

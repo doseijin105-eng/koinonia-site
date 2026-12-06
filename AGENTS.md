@@ -3,7 +3,8 @@
 このリポジトリ(koinonia-site)は、新井智也の働き「コイノニア」のサイトと、聖書を題材にしたゲームの**正本**です。
 Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、まずこのファイルを読んでください。
 
-- 公開先:https://koinonia-nagoya.netlify.app/(Netlify。`main` ブランチが自動で本番に公開されます)
+- 公開先:https://koinonia-nagoya.pages.dev/(Cloudflare Pages。`main` ブランチが自動で本番に公開されます)
+- 古い URL(koinonia-nagoya.netlify.app)は、`netlify.toml` の設定で新しい URL へ自動で送っています。`netlify.toml` は消さない・変えないでください
 - 運用ガイド(人向けの説明):`docs/運用ガイド.md`
 
 ## 1. フォルダ構成
@@ -19,13 +20,12 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `bible-quiz/` | 聖書クイズ | `bible-quiz/README.md` |
 | `typing/` | みことばタイピングクエスト! | `typing/README.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
-| `netlify/functions/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.mjs`) | このファイルの 6 |
-| `functions/` | Cloudflare Pages へ引っ越すための、上と同じ中身のサーバー側(`functions/api/<名前>.js`、保存先は D1) | `docs/Cloudflare引っ越し手順.md` |
+| `functions/api/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.js`)。保存先は Cloudflare D1 | このファイルの 6 |
 | `docs/` | 運用ガイド、ゲームの仕様メモ、企画メモのひな形(`docs/games/_template.md`) | ― |
 | `.github/` | プルリクエストのひな形(確認項目) | ― |
 
 新しいゲームは、`ゲーム名(半角英小文字とハイフン)/` のフォルダを作り、中に `index.html` と `README.md`(仕様メモ。`docs/games/_template.md` を写して書く)を置きます。
-トップページの「あそぶ・まなぶ」にカードを足し、`games/index.html` の `GAMES` に1件足すのも忘れずに(サムネイルは `img/games/<ゲーム>.webp`、800×500)。`netlify/functions/reviews.mjs` の `GAMES` にも同じ id を足すと感想が書けるようになります。
+トップページの「あそぶ・まなぶ」にカードを足し、`games/index.html` の `GAMES` に1件足すのも忘れずに(サムネイルは `img/games/<ゲーム>.webp`、800×500)。`functions/api/reviews.js` の `GAMES` にも同じ id を足すと感想が書けるようになります。
 
 ## 2. 変更の流れ(だれが・どこに)
 
@@ -33,15 +33,14 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 - **ChatGPT(Codex)や他のAI**は、`main` に直接コミットせず、必ず**新しいブランチ**を作って**プルリクエスト**を出してください。
   - ブランチ名の例:`chatgpt/typing-new-stage`、`gemini/ichido800-assets`
   - プルリクエストの説明に「何を・なぜ変えたか」「確認したこと」を日本語で書く
-- プルリクエストには Netlify が**試し公開(デプロイプレビュー)**のURLを自動で付けます。これは無料です。そのURLで遊んで確かめてから取り込みます。
-- Netlify Drop(zip のドラッグ)では公開しないでください。GitHub の内容が上書きされてしまいます。
+- プルリクエストには Cloudflare が**試し公開(プレビュー)**のURLを自動で付けます。これは無料です。そのURLで遊んで確かめてから取り込みます。
+- Cloudflare の画面でファイルを直接アップロードして公開しないでください。GitHub の内容とずれてしまいます。
 
-## 3. 公開(Netlify のクレジット)
+## 3. 公開(Cloudflare Pages)
 
-- 無料プランは月300クレジット。**本番公開1回で15クレジット**かかります(試し公開は無料)。
-- 本番への公開は**公開日(週1回、土曜の夜が目安)にまとめて**行います。急ぎの直し(聖書の表記の誤り、遊べなくなる不具合)だけは例外です。
-- 1つのプルリクエストには1つの変更だけを入れます。
-- `*.md`・`docs/`・`.github/` だけを変えたときは、`netlify.toml` の設定でビルドしない(クレジットを使わない)ようにしてあります。
+- Cloudflare Pages の無料プランで公開しています。本番公開も試し公開も無料です(公開は月500回まで)。
+- それでも、本番には**遊んで確かめたものだけ**を入れます。1つのプルリクエストには1つの変更だけを入れます。
+- 「みんなのランキング」と「みんなの感想」の `/api/...` は1日10万回まで、保存先(D1)の書きこみは1日10万行まで無料です。
 
 ## 4. 聖書のきまり
 
@@ -59,15 +58,14 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 
 ## 6. 「みんなのランキング」
 
-- 各ゲームのランキングは `netlify/functions/<ゲーム>-scores.mjs` にあり、Netlify Blobs に保存します(外部サービスなし)。
-- 新しいゲームに付けるときは、既存のファイル(例:`typing-scores.mjs`)を写して作ります。必ず守ること:
+- 各ゲームのランキングは `functions/api/<ゲーム>-scores.js` にあり、Cloudflare D1(変数名 `DB`)に保存します。保存のしかたは `functions/_lib/store.js` にまとめてあります。
+- 新しいゲームに付けるときは、既存のファイル(例:`typing-scores.js`)を写して作ります。必ず守ること:
   - 名前はニックネームだけ(12文字まで、記号を取り除く)。本名を入れないよう画面で呼びかける
   - ありえないスコアは断る、同じ所からの連続送信(3秒以内)は断る、1人1行で自己ベストだけ残す
   - `GET` は上位100件まで、`cache-control: no-store`
-- 引っ越しが終わるまでは、`netlify/functions/<名前>.mjs` を直したら `functions/api/<名前>.js` も同じように直します(新しく作るときも両方)。
 - 画面側は、`/api/...` に届かないとき(claude.ai 上など)はランキングを隠し、端末の記録だけで遊べるようにします。
 - ランキングを付けたら、`games/index.html` の `GAMES` のそのゲームに `api` と `boards`(表示する値と単位)を書くと、ゲームひろばに出ます。
-- 「みんなの感想」(`reviews.mjs`):星1〜5・選択式のひとこと・120文字までの感想。1人1ゲーム1件、10秒に1回まで。リンク・連絡先・乱暴なことばは断ります。ふさわしくない感想は、Netlify の環境変数 `REVIEWS_ADMIN_KEY` を設定したうえで `DELETE /api/reviews?game=…&id=…`(ヘッダー `x-admin-key`)で消せます。
+- 「みんなの感想」(`reviews.js`):星1〜5・選択式のひとこと・120文字までの感想。1人1ゲーム1件、10秒に1回まで。リンク・連絡先・乱暴なことばは断ります。ふさわしくない感想は、Cloudflare のプロジェクト設定(変数とシークレット)に `REVIEWS_ADMIN_KEY` をシークレットとして足したうえで `DELETE /api/reviews?game=…&id=…`(ヘッダー `x-admin-key`)で消せます。
 
 ## 7. 素材(絵・音楽)
 
@@ -114,7 +112,7 @@ main には直接入れず、ブランチを作ってプルリクエストにし
 
 ### 公開リポジトリとしての安全
 - パスワード、APIキー、トークン、個人情報が入っていないか
-- `netlify/functions/` の変更で、入力のチェック・連続送信の制限・上位100件の上限が外れていないか
+- `functions/` の変更で、入力のチェック・連続送信の制限・上位100件の上限が外れていないか
 
 ### 動かなくなる変更
 - 既存のセーブデータ(`localStorage` のキー名や形)を、移しかえの処理なしに変えていないか

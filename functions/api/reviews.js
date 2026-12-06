@@ -1,5 +1,4 @@
 // ゲームひろば「みんなの感想」(星1〜5と、ひとこと感想)。Cloudflare D1 に保存
-// Cloudflare Pages 版。中身のきまりは netlify/functions/reviews.mjs と同じです(直すときは両方を直す)。
 // GET  /api/reviews            → ゲームごとの平均と件数 { game: { avg, count } }
 // GET  /api/reviews?game=xxx   → { avg, count, items: 新しい順 30 件 }
 // POST /api/reviews            → { game, pid, name, stars, text, tags } 1人1ゲーム1件(書き直すと上書き)
