@@ -1,6 +1,6 @@
 // モフ博士のうさぎクイズ「みんなのランキング」
-// Netlify Blobs にボードごとのスコアを保存します(外部サービス不要)。
-import { getStore } from "@netlify/blobs";
+// Cloudflare D1 にボードごとのスコアを保存します。
+import { getStore } from "../_lib/store.js";
 
 const BOARDS = new Set(["trivia", "photo", "peek", "survival", "exam-basic", "exam-mid", "exam-adv"]);
 const RANK_MAX = 1000;
@@ -9,8 +9,9 @@ const HDR = { "content-type": "application/json; charset=utf-8", "cache-control"
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: HDR });
 const cleanNick = s => String(s || "").replace(/[\u0000-\u001f\u007f<>&"'`\\]/g, "").trim().slice(0, 12);
 
-export default async (req, context) => {
-  const store = getStore({ name: "usagi-ranking", consistency: "strong" });
+export const onRequest = async ctx => {
+  const req = ctx.request;
+  const store = getStore(ctx.env, "usagi-ranking");
   const url = new URL(req.url);
 
   if (req.method === "GET") {
@@ -29,7 +30,7 @@ export default async (req, context) => {
     if (!BOARDS.has(board) || !name || !Number.isFinite(score) || score < 1 || score > RANK_MAX) return json({ error: "invalid" }, 400);
 
     // 同じ人の連続送信をふせぐ(3秒に1回)
-    const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "unknown";
+    const ip = req.headers.get("cf-connecting-ip") || "unknown";
     const rlKey = "rl:" + ip.replace(/[^0-9a-fA-F:.]/g, "");
     const last = await store.get(rlKey, { type: "json" });
     const now = Date.now();
@@ -51,5 +52,3 @@ export default async (req, context) => {
 
   return json({ error: "method" }, 405);
 };
-
-export const config = { path: "/api/usagi-scores" };

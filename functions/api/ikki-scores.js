@@ -1,6 +1,6 @@
 // 一騎当八百「みんなのランキング」(タイムアタック・サバイバル・畑を守れ・ベツレヘムの水・勇士の試練)
-// Netlify Blobs にボードごとの記録を保存します。
-import { getStore } from "@netlify/blobs";
+// Cloudflare D1 にボードごとの記録を保存します。
+import { getStore } from "../_lib/store.js";
 
 const KEEP = 300;
 const HDR = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
@@ -19,8 +19,9 @@ const ORDER = {
   trial: (a, b) => a.time - b.time || b.score - a.score,
 };
 
-export default async (req, context) => {
-  const store = getStore({ name: "ikki-ranking", consistency: "strong" });
+export const onRequest = async ctx => {
+  const req = ctx.request;
+  const store = getStore(ctx.env, "ikki-ranking");
   const url = new URL(req.url);
 
   if (req.method === "GET") {
@@ -46,7 +47,7 @@ export default async (req, context) => {
     if (Object.values(ent).some(v => v === null)) return json({ error: "invalid" }, 400);
 
     // 同じ所からの連続送信をふせぐ(3秒に1回)
-    const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "unknown";
+    const ip = req.headers.get("cf-connecting-ip") || "unknown";
     const rlKey = "rl:" + ip.replace(/[^0-9a-fA-F:.]/g, "");
     const last = await store.get(rlKey, { type: "json" });
     const now = Date.now();
@@ -74,5 +75,3 @@ export default async (req, context) => {
 
   return json({ error: "method" }, 405);
 };
-
-export const config = { path: "/api/ikki-scores" };

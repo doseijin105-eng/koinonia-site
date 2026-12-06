@@ -1,5 +1,5 @@
 // ダビデとゴリヤテ 〜五つの石〜「みんなのランキング」(まとあてチャレンジ 60秒のスコア)
-import { getStore } from "@netlify/blobs";
+import { getStore } from "../_lib/store.js";
 
 const BOARDS = new Set(["ch"]);
 const KEEP = 300;
@@ -8,8 +8,9 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), { status
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f\u007f<>&"'`\\]/g, "").trim().slice(0, n);
 const cmp = (a, b) => b.score - a.score || a.created_at.localeCompare(b.created_at);
 
-export default async (req, context) => {
-  const store = getStore({ name: "goliath-ranking", consistency: "strong" });
+export const onRequest = async ctx => {
+  const req = ctx.request;
+  const store = getStore(ctx.env, "goliath-ranking");
   const url = new URL(req.url);
 
   if (req.method === "GET") {
@@ -29,7 +30,7 @@ export default async (req, context) => {
     // 60秒で出せるのは、全部当ててコンボを続けても 6万点くらいまで
     if (!BOARDS.has(board) || !name || !Number.isFinite(score) || score < 1 || score > 60000) return json({ error: "invalid" }, 400);
 
-    const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "unknown";
+    const ip = req.headers.get("cf-connecting-ip") || "unknown";
     const rlKey = "rl:" + ip.replace(/[^0-9a-fA-F:.]/g, "");
     const last = await store.get(rlKey, { type: "json" });
     const now = Date.now();
@@ -52,5 +53,3 @@ export default async (req, context) => {
 
   return json({ error: "method" }, 405);
 };
-
-export const config = { path: "/api/goliath-scores" };

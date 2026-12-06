@@ -59,6 +59,6 @@
 - `koinonia-sheep-best`(ベストの合計タイム)、`koinonia-sheep-best100`(100匹モードのベスト)、`koinonia-sheep-bestflock`(群れモードのベスト)、`koinonia-sheep-nick`(ランキングのニックネーム)、`koinonia-sheep-sound`(音 on/off)、`koinonia-sheep-ruby`(ふりがな on/off)
 
 ## みんなのランキング
-- `/api/sheep-scores`(`netlify/functions/sheep-scores.mjs`)。合計タイムが短い順。全言語で1つのランキング
+- `/api/sheep-scores`(`functions/api/sheep-scores.js`)。合計タイムが短い順。全言語で1つのランキング
 - 100匹モードは `/api/sheep-scores?mode=100`(POST は `mode:"100"`)、群れモードは `?mode=flock`。Blobs のキー `board100` / `boardflock` に別に保存
 - v2 で中身が変わったが、記録はそのまま引きつぐ

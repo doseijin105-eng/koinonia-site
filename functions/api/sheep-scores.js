@@ -1,7 +1,7 @@
 // 迷子の羊をさがせ「みんなのランキング」(合計タイム、少ないほど上位)
 // ふつう(5ラウンド)は "board"、100匹モード(?mode=100 / mode:"100")は "board100"、
 // スマホの群れモード(10→20→30匹、?mode=flock / mode:"flock")は "boardflock" に分けて保存
-import { getStore } from "@netlify/blobs";
+import { getStore } from "../_lib/store.js";
 
 const KEEP = 300;
 const HDR = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
@@ -11,8 +11,9 @@ const LANGS = new Set(["ja", "en", "es", "id", "ko", "pt", "tl", "zh-hans", "zh-
 const boardKey = m => (m === "100" ? "board100" : m === "flock" ? "boardflock" : "board");
 const cmp = (a, b) => a.time - b.time || a.created_at.localeCompare(b.created_at);
 
-export default async (req, context) => {
-  const store = getStore({ name: "sheep-ranking", consistency: "strong" });
+export const onRequest = async ctx => {
+  const req = ctx.request;
+  const store = getStore(ctx.env, "sheep-ranking");
 
   if (req.method === "GET") {
     const key = boardKey(new URL(req.url).searchParams.get("mode"));
@@ -29,7 +30,7 @@ export default async (req, context) => {
     const lang = LANGS.has(b.lang) ? b.lang : "ja";
     const key = boardKey(b.mode);
 
-    const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "unknown";
+    const ip = req.headers.get("cf-connecting-ip") || "unknown";
     const rlKey = "rl:" + ip.replace(/[^0-9a-fA-F:.]/g, "");
     const last = await store.get(rlKey, { type: "json" });
     const now = Date.now();
@@ -52,5 +53,3 @@ export default async (req, context) => {
 
   return json({ error: "method" }, 405);
 };
-
-export const config = { path: "/api/sheep-scores" };

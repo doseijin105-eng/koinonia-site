@@ -1,6 +1,13 @@
-# コイノニアのサイト: ビルドなし、一番上のフォルダをそのまま公開
+# コイノニアのサイトは Cloudflare Pages(https://koinonia-nagoya.pages.dev/)に引っ越しました。
+# Netlify(koinonia-nagoya.netlify.app)に来た人は、同じページの新しい URL へ自動で送ります。
+# 古いリンクや QR コードを生かすためのものなので、Netlify のプロジェクトは消さないでください。
 [build]
   publish = "."
-  functions = "netlify/functions"
-  # .md・docs/・.github/ だけの変更なら、ビルド・公開しない(本番公開1回=15クレジットの節約)
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)*.md' ':(exclude)docs/' ':(exclude).github/'"
+  # このファイルを変えたときだけ Netlify で公開する(ほかの変更では Netlify のクレジットを使わない)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml"
+
+[[redirects]]
+  from = "/*"
+  to = "https://koinonia-nagoya.pages.dev/:splat"
+  status = 301
+  force = true

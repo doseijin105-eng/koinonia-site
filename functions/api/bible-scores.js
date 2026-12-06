@@ -1,6 +1,6 @@
 // 聖書クイズ「みんなのランキング」(累計正解数)
 // 端末ごとの id(ハッシュ化して保存)で1人1行。正解数は増える方向だけ受け付けます。
-import { getStore } from "@netlify/blobs";
+import { getStore } from "../_lib/store.js";
 
 const KEEP = 500;
 const HDR = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
@@ -11,8 +11,9 @@ async function pidOf(id) {
   return [...new Uint8Array(h)].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-export default async (req, context) => {
-  const store = getStore({ name: "bible-ranking", consistency: "strong" });
+export const onRequest = async ctx => {
+  const req = ctx.request;
+  const store = getStore(ctx.env, "bible-ranking");
 
   if (req.method === "GET") {
     const rows = (await store.get("board", { type: "json" })) || [];
@@ -27,7 +28,7 @@ export default async (req, context) => {
     const total = Math.round(Number(b && b.total));
     if (id.length < 8 || id.length > 80 || !name || !Number.isFinite(total) || total < 0 || total > 100000) return json({ error: "invalid" }, 400);
 
-    const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "unknown";
+    const ip = req.headers.get("cf-connecting-ip") || "unknown";
     const rlKey = "rl:" + ip.replace(/[^0-9a-fA-F:.]/g, "");
     const last = await store.get(rlKey, { type: "json" });
     const now = Date.now();
@@ -54,5 +55,3 @@ export default async (req, context) => {
 
   return json({ error: "method" }, 405);
 };
-
-export const config = { path: "/api/bible-scores" };

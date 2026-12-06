@@ -2,7 +2,7 @@
    - Cookie を使わず、IPアドレスも保存しない、個人を特定しない数え方です。
    - 数えるもの:ページを見た回数、どこから来たか(参照元)、画面の大きさ・言語・国(おおまか)、
      下の「できごと」(ゲームの開始・終了、ゲームひろばのクリック、外のサイトへのリンク)。
-   - 本番(koinonia-nagoya.netlify.app)だけで数えます。試し公開や手元では数えず、
+   - 本番(koinonia-nagoya.pages.dev)だけで数えます。試し公開や手元では数えず、
      開発者ツールのコンソールに [analytics] と出すだけです。
    - 自分のアクセスを数えないとき:一度 ?notrack を付けて開く(この端末では数えなくなる)。
      元に戻すときは ?track を付けて開く。
@@ -10,7 +10,7 @@
    仕様:docs/訪問者分析.md */
 (function(){
   var CODE = 'koinonia-nagoya'; // GoatCounter のサイトコード(https://<CODE>.goatcounter.com)
-  var HOSTS = ['koinonia-nagoya.netlify.app'];
+  var HOSTS = ['koinonia-nagoya.pages.dev'];
   var KEY = 'k-notrack';
 
   try {
