@@ -2,7 +2,7 @@
 // Cloudflare D1 にボードごとのスコアを保存します。
 import { getStore } from "../_lib/store.js";
 
-const BOARDS = new Set(["trivia", "photo", "peek", "survival", "exam-basic", "exam-mid", "exam-adv"]);
+const BOARDS = new Set(["trivia", "photo", "peek", "survival", "exam-intro", "exam-basic", "exam-mid", "exam-adv", "tf", "shigusa", "boss", "winter"]);
 const RANK_MAX = 1000;
 const KEEP = 300;
 const HDR = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
