@@ -18,48 +18,66 @@
     ja:{title:'{迷子|まいご}の{羊|ひつじ}が1{匹|ぴき}、いなくなった！',
         intro:'さがす{羊|ひつじ}は、{首|くび}のスカーフの{色|いろ}が{目印|めじるし}。ちがう{羊|ひつじ}や、なにもない{所|ところ}をタップすると1{秒|びょう}プラス。{金|きん}の{鈴|すず}を{見|み}つけると2{秒|びょう}マイナス！「メェ〜」の{声|こえ}も{手|て}がかりです。',
         look:'この{羊|ひつじ}をさがそう',
-        tips:['{昼|ひる}の{野原|のはら}。スカーフの{色|いろ}をよく{見|み}てね。','{風車|ふうしゃ}の{丘|おか}。{羊|ひつじ}がふえたよ。','{森|もり}の{中|なか}。{草|くさ}むらのかげにかくれているかも。','{夕方|ゆうがた}。にた{色|いろ}のスカーフにちゅうい！','{夜|よる}の{野原|のはら}。ランタンを{動|うご}かして{照|て}らそう(なぞる/マウスを{動|うご}かす)。'],
-        notMe:'ちがうよ〜', bells:'{金|きん}の{鈴|すず} {n} / {t}', stars:'{星|ほし} {n} / {t}', sound:'{音|おと}', start:'はじめる'},
+        tips:['{昼|ひる}の{野原|のはら}。スカーフの{色|いろ}をよく{見|み}てね。','{風車|ふうしゃ}の{丘|おか}。{風|かぜ}がふくと{草|くさ}がゆれて、{羊|ひつじ}が{見|み}えにくくなるよ。','{森|もり}の{中|なか}。きりが{流|なが}れてきて、{草|くさ}むらのかげにかくれるかも。','{夕方|ゆうがた}。にた{色|いろ}に{注意|ちゅうい}!クマが{来|く}ると{羊|ひつじ}がにげるよ。','{夜|よる}の{野原|のはら}。ランタンを{動|うご}かして{照|て}らそう(なぞる/マウスを{動|うご}かす)。'],
+        notMe:'ちがうよ〜', bells:'{金|きん}の{鈴|すず} {n} / {t}', stars:'{星|ほし} {n} / {t}', sound:'{音|おと}', start:'はじめる',
+        modeN:'ふつう(5ラウンド)', mode100:'100{匹|ぴき}モード(3ラウンド)', intro100:'100{匹|ぴき}モードでは、{大|おお}きな{群|む}れの{中|なか}から1{匹|ぴき}をさがします。', tips100:['100{匹|ぴき}の{羊|ひつじ}の{中|なか}に、1{匹|ぴき}だけちがう{色|いろ}のスカーフ。','{夕方|ゆうがた}の{丘|おか}。クマが{来|く}ると{羊|ひつじ}がにげるよ。','{月夜|つきよ}。ライオンにも{気|き}をつけて!'], b100:'100{匹|ぴき}モード',
+        modeS:'{群|む}れモード(10→20→30{匹|ぴき})', introS:'{群|む}れモードでは、10{匹|ぴき}・20{匹|ぴき}・30{匹|ぴき}の{群|む}れから1{匹|ぴき}をさがします。', tipsS:['10{匹|ぴき}の{群|む}れ。1{匹|ぴき}だけちがう{色|いろ}のスカーフ。','20{匹|ぴき}の{群|む}れ。クマが{来|く}ると{羊|ひつじ}がにげるよ。','30{匹|ぴき}の{群|む}れ、{月夜|つきよ}。ライオンにも{気|き}をつけて!'], bS:'{群|む}れモード'},
     en:{title:'One sheep has wandered away!',
         intro:'Look at the color of the scarf around its neck. Tapping the wrong sheep or an empty spot adds 1 sec. Find a golden bell to take off 2 sec! Listen for the “Baa!” too.',
         look:'Find this sheep',
-        tips:['A sunny field. Check the scarf color carefully.','The windmill hill. More sheep now.','In the forest. It may be hiding behind the tall grass.','Evening. Watch out for similar colors!','Night in the field. Move the lantern to search (drag, or move the mouse).'],
-        notMe:'Not me!', bells:'Golden bells {n} / {t}', stars:'Stars {n} / {t}', sound:'Sound', start:'Start'},
+        tips:['A sunny field. Check the scarf color carefully.','The windmill hill. When the wind blows, the grass sways and hides the sheep.','In the forest. Fog drifts by, and it may hide behind the tall grass.','Evening. Watch out for similar colors! When a bear comes, the sheep run away.','Night in the field. Move the lantern to search (drag, or move the mouse).'],
+        notMe:'Not me!', bells:'Golden bells {n} / {t}', stars:'Stars {n} / {t}', sound:'Sound', start:'Start',
+        modeN:'Normal (5 rounds)', mode100:'100 sheep mode (3 rounds)', intro100:'In 100 sheep mode, find the one sheep in a big flock.', tips100:['100 sheep, and only one has a different scarf color.','Evening on the hill. When a bear comes, the sheep run away.','A moonlit night. Watch out for the lion too!'], b100:'100 sheep mode',
+        modeS:'Flock mode (10→20→30 sheep)', introS:'In flock mode, find the one sheep in flocks of 10, 20, and 30.', tipsS:['A flock of 10. Only one has a different scarf color.','A flock of 20. When a bear comes, the sheep run away.','A flock of 30 on a moonlit night. Watch out for the lion too!'], bS:'Flock mode'},
     es:{title:'¡Una oveja se ha perdido!',
         intro:'Fíjate en el color del pañuelo de su cuello. Tocar otra oveja o un lugar vacío suma 1 s. ¡Encuentra una campanita dorada y resta 2 s! Escucha también su “¡Bee!”.',
         look:'Busca esta oveja',
-        tips:['Un campo soleado. Mira bien el color del pañuelo.','La colina del molino. Ahora hay más ovejas.','En el bosque. Puede esconderse tras la hierba alta.','Atardecer. ¡Cuidado con los colores parecidos!','Noche en el campo. Mueve la linterna para buscar (arrastra o mueve el ratón).'],
-        notMe:'¡No soy yo!', bells:'Campanitas {n} / {t}', stars:'Estrellas {n} / {t}', sound:'Sonido', start:'Empezar'},
+        tips:['Un campo soleado. Mira bien el color del pañuelo.','La colina del molino. Cuando sopla el viento, la hierba se mueve y oculta a las ovejas.','En el bosque. Pasa la niebla y puede esconderse tras la hierba alta.','Atardecer. ¡Cuidado con los colores parecidos! Si viene un oso, las ovejas huyen.','Noche en el campo. Mueve la linterna para buscar (arrastra o mueve el ratón).'],
+        notMe:'¡No soy yo!', bells:'Campanitas {n} / {t}', stars:'Estrellas {n} / {t}', sound:'Sonido', start:'Empezar',
+        modeN:'Normal (5 rondas)', mode100:'Modo 100 ovejas (3 rondas)', intro100:'En el modo 100 ovejas, busca a la oveja en un gran rebaño.', tips100:['100 ovejas, y solo una tiene el pañuelo de otro color.','Atardecer en la colina. Si viene un oso, las ovejas huyen.','Noche de luna. ¡Cuidado también con el león!'], b100:'Modo 100 ovejas',
+        modeS:'Modo rebaño (10→20→30 ovejas)', introS:'En el modo rebaño, busca a la oveja en rebaños de 10, 20 y 30.', tipsS:['Un rebaño de 10. Solo una tiene el pañuelo de otro color.','Un rebaño de 20. Si viene un oso, las ovejas huyen.','Un rebaño de 30 en noche de luna. ¡Cuidado también con el león!'], bS:'Modo rebaño'},
     id:{title:'Seekor domba hilang!',
         intro:'Perhatikan warna syal di lehernya. Salah ketuk domba lain atau tempat kosong: tambah 1 dtk. Temukan lonceng emas: kurang 2 dtk! Dengarkan juga suara “Mbeee!”.',
         look:'Cari domba ini',
-        tips:['Padang yang cerah. Lihat warna syalnya baik-baik.','Bukit kincir angin. Dombanya makin banyak.','Di hutan. Mungkin bersembunyi di balik rumput tinggi.','Sore hari. Hati-hati dengan warna yang mirip!','Malam di padang. Gerakkan lentera untuk mencari (geser, atau gerakkan mouse).'],
-        notMe:'Bukan aku!', bells:'Lonceng emas {n} / {t}', stars:'Bintang {n} / {t}', sound:'Suara', start:'Mulai'},
+        tips:['Padang yang cerah. Lihat warna syalnya baik-baik.','Bukit kincir angin. Saat angin bertiup, rumput bergoyang dan menutupi domba.','Di hutan. Kabut lewat, dan domba bisa bersembunyi di balik rumput tinggi.','Sore hari. Hati-hati dengan warna yang mirip! Kalau beruang datang, domba lari.','Malam di padang. Gerakkan lentera untuk mencari (geser, atau gerakkan mouse).'],
+        notMe:'Bukan aku!', bells:'Lonceng emas {n} / {t}', stars:'Bintang {n} / {t}', sound:'Suara', start:'Mulai',
+        modeN:'Biasa (5 ronde)', mode100:'Mode 100 domba (3 ronde)', intro100:'Di mode 100 domba, cari satu domba di tengah kawanan besar.', tips100:['100 domba, dan hanya satu yang syalnya berbeda warna.','Sore di bukit. Kalau beruang datang, domba lari.','Malam berbulan. Hati-hati juga dengan singa!'], b100:'Mode 100 domba',
+        modeS:'Mode kawanan (10→20→30 domba)', introS:'Di mode kawanan, cari satu domba di kawanan 10, 20, dan 30.', tipsS:['Kawanan 10 domba. Hanya satu yang syalnya berbeda warna.','Kawanan 20 domba. Kalau beruang datang, domba lari.','Kawanan 30 domba di malam berbulan. Hati-hati juga dengan singa!'], bS:'Mode kawanan'},
     ko:{title:'양 한 마리가 길을 잃었어요!',
         intro:'목에 두른 스카프 색깔이 단서예요. 다른 양이나 빈 곳을 누르면 1초 추가. 금방울을 찾으면 2초 빼 줘요! “메에~” 소리도 힌트예요.',
         look:'이 양을 찾아요',
-        tips:['햇살 가득한 들판. 스카프 색을 잘 보세요.','풍차 언덕. 양이 더 많아졌어요.','숲속이에요. 풀숲 뒤에 숨어 있을지도.','저녁이에요. 비슷한 색에 주의!','밤의 들판. 랜턴을 움직여 비춰 보세요(드래그 또는 마우스 이동).'],
-        notMe:'나 아니야~', bells:'금방울 {n} / {t}', stars:'별 {n} / {t}', sound:'소리', start:'시작'},
+        tips:['햇살 가득한 들판. 스카프 색을 잘 보세요.','풍차 언덕. 바람이 불면 풀이 흔들려 양이 잘 안 보여요.','숲속이에요. 안개가 흘러와요. 풀숲 뒤에 숨어 있을지도.','저녁이에요. 비슷한 색에 주의! 곰이 오면 양들이 도망가요.','밤의 들판. 랜턴을 움직여 비춰 보세요(드래그 또는 마우스 이동).'],
+        notMe:'나 아니야~', bells:'금방울 {n} / {t}', stars:'별 {n} / {t}', sound:'소리', start:'시작',
+        modeN:'보통 (5라운드)', mode100:'양 100마리 모드 (3라운드)', intro100:'양 100마리 모드에서는 큰 양 떼 속에서 한 마리를 찾아요.', tips100:['양 100마리 중 한 마리만 스카프 색이 달라요.','저녁 언덕. 곰이 오면 양들이 도망가요.','달밤이에요. 사자도 조심!'], b100:'양 100마리 모드',
+        modeS:'양 떼 모드 (10→20→30마리)', introS:'양 떼 모드에서는 10마리, 20마리, 30마리 양 떼 속에서 한 마리를 찾아요.', tipsS:['양 10마리. 한 마리만 스카프 색이 달라요.','양 20마리. 곰이 오면 양들이 도망가요.','양 30마리, 달밤이에요. 사자도 조심!'], bS:'양 떼 모드'},
     pt:{title:'Uma ovelha se perdeu!',
         intro:'Repare na cor do lenço no pescoço. Tocar outra ovelha ou um lugar vazio soma 1 s. Ache um sininho dourado e tire 2 s! Ouça também o “Béé!”.',
         look:'Ache esta ovelha',
-        tips:['Um campo ensolarado. Olhe bem a cor do lenço.','A colina do moinho. Agora há mais ovelhas.','Na floresta. Ela pode estar atrás do capim alto.','Fim de tarde. Cuidado com cores parecidas!','Noite no campo. Mova a lanterna para procurar (arraste ou mova o mouse).'],
-        notMe:'Não sou eu!', bells:'Sininhos {n} / {t}', stars:'Estrelas {n} / {t}', sound:'Som', start:'Começar'},
+        tips:['Um campo ensolarado. Olhe bem a cor do lenço.','A colina do moinho. Quando venta, o capim balança e esconde as ovelhas.','Na floresta. A neblina passa, e ela pode estar atrás do capim alto.','Fim de tarde. Cuidado com cores parecidas! Quando vem um urso, as ovelhas fogem.','Noite no campo. Mova a lanterna para procurar (arraste ou mova o mouse).'],
+        notMe:'Não sou eu!', bells:'Sininhos {n} / {t}', stars:'Estrelas {n} / {t}', sound:'Som', start:'Começar',
+        modeN:'Normal (5 rodadas)', mode100:'Modo 100 ovelhas (3 rodadas)', intro100:'No modo 100 ovelhas, ache a ovelha num grande rebanho.', tips100:['100 ovelhas, e só uma tem o lenço de outra cor.','Fim de tarde na colina. Quando vem um urso, as ovelhas fogem.','Noite de lua. Cuidado também com o leão!'], b100:'Modo 100 ovelhas',
+        modeS:'Modo rebanho (10→20→30 ovelhas)', introS:'No modo rebanho, ache a ovelha em rebanhos de 10, 20 e 30.', tipsS:['Um rebanho de 10. Só uma tem o lenço de outra cor.','Um rebanho de 20. Quando vem um urso, as ovelhas fogem.','Um rebanho de 30 em noite de lua. Cuidado também com o leão!'], bS:'Modo rebanho'},
     tl:{title:'May isang tupang nawawala!',
         intro:'Tingnan ang kulay ng bandana sa leeg nito. Kapag ibang tupa o bakanteng lugar ang na-tap mo, dagdag 1 seg. Kapag nakakita ng gintong kampanilya, bawas 2 seg! Pakinggan din ang “Meee!”.',
         look:'Hanapin ang tupang ito',
-        tips:['Maaraw na parang. Tingnang mabuti ang kulay ng bandana.','Ang burol ng windmill. Dumami ang mga tupa.','Sa gubat. Baka nagtatago sa likod ng matataas na damo.','Dapithapon. Mag-ingat sa magkakahawig na kulay!','Gabi sa parang. Igalaw ang parol para maghanap (i-drag o igalaw ang mouse).'],
-        notMe:'Hindi ako!', bells:'Gintong kampanilya {n} / {t}', stars:'Bituin {n} / {t}', sound:'Tunog', start:'Simulan'},
+        tips:['Maaraw na parang. Tingnang mabuti ang kulay ng bandana.','Ang burol ng windmill. Kapag umihip ang hangin, gumagalaw ang damo at natatago ang mga tupa.','Sa gubat. Dumaraan ang hamog, at baka nagtatago ito sa likod ng matataas na damo.','Dapithapon. Mag-ingat sa magkakahawig na kulay! Kapag may oso, tumatakbo ang mga tupa.','Gabi sa parang. Igalaw ang parol para maghanap (i-drag o igalaw ang mouse).'],
+        notMe:'Hindi ako!', bells:'Gintong kampanilya {n} / {t}', stars:'Bituin {n} / {t}', sound:'Tunog', start:'Simulan',
+        modeN:'Karaniwan (5 round)', mode100:'100 tupa mode (3 round)', intro100:'Sa 100 tupa mode, hanapin ang isang tupa sa malaking kawan.', tips100:['100 tupa, at isa lang ang may ibang kulay ng bandana.','Dapithapon sa burol. Kapag may oso, tumatakbo ang mga tupa.','Gabing may buwan. Mag-ingat din sa leon!'], b100:'100 tupa mode',
+        modeS:'Kawan mode (10→20→30 tupa)', introS:'Sa kawan mode, hanapin ang isang tupa sa kawan na 10, 20, at 30.', tipsS:['Kawan na 10. Isa lang ang may ibang kulay ng bandana.','Kawan na 20. Kapag may oso, tumatakbo ang mga tupa.','Kawan na 30 sa gabing may buwan. Mag-ingat din sa leon!'], bS:'Kawan mode'},
     'zh-hans':{title:'有一只羊走丢了！',
         intro:'看它脖子上围巾的颜色。点错羊或点到空地，加 1 秒。找到金铃铛，减 2 秒！也听听“咩～”的叫声。',
         look:'找到这只羊',
-        tips:['晴朗的草地。仔细看围巾的颜色。','风车山丘。羊变多了。','在森林里。它可能躲在草丛后面。','傍晚了。小心相似的颜色！','夜晚的草地。移动灯笼照亮来找（拖动，或移动鼠标）。'],
-        notMe:'不是我～', bells:'金铃铛 {n} / {t}', stars:'星星 {n} / {t}', sound:'声音', start:'开始'},
+        tips:['晴朗的草地。仔细看围巾的颜色。','风车山丘。起风时草会摇动，把羊挡住。','在森林里。雾飘过来，它可能躲在草丛后面。','傍晚了。小心相似的颜色！熊来了，羊会逃跑。','夜晚的草地。移动灯笼照亮来找（拖动，或移动鼠标）。'],
+        notMe:'不是我～', bells:'金铃铛 {n} / {t}', stars:'星星 {n} / {t}', sound:'声音', start:'开始',
+        modeN:'普通（5回合）', mode100:'100只羊模式（3回合）', intro100:'在100只羊模式里，要从一大群羊中找出那一只。', tips100:['100只羊里，只有一只的围巾颜色不一样。','傍晚的山丘。熊来了，羊会逃跑。','月夜。也要小心狮子！'], b100:'100只羊模式',
+        modeS:'羊群模式（10→20→30只）', introS:'在羊群模式里，要从10只、20只、30只的羊群中找出那一只。', tipsS:['10只羊。只有一只的围巾颜色不一样。','20只羊。熊来了，羊会逃跑。','30只羊，月夜。也要小心狮子！'], bS:'羊群模式'},
     'zh-hant':{title:'有一隻羊走丟了！',
         intro:'看牠脖子上圍巾的顏色。點錯羊或點到空地，加 1 秒。找到金鈴鐺，減 2 秒！也聽聽「咩～」的叫聲。',
         look:'找到這隻羊',
-        tips:['晴朗的草地。仔細看圍巾的顏色。','風車山丘。羊變多了。','在森林裡。牠可能躲在草叢後面。','傍晚了。小心相似的顏色！','夜晚的草地。移動燈籠照亮來找（拖動，或移動滑鼠）。'],
-        notMe:'不是我～', bells:'金鈴鐺 {n} / {t}', stars:'星星 {n} / {t}', sound:'聲音', start:'開始'}
+        tips:['晴朗的草地。仔細看圍巾的顏色。','風車山丘。起風時草會搖動，把羊擋住。','在森林裡。霧飄過來，牠可能躲在草叢後面。','傍晚了。小心相似的顏色！熊來了，羊會逃跑。','夜晚的草地。移動燈籠照亮來找（拖動，或移動滑鼠）。'],
+        notMe:'不是我～', bells:'金鈴鐺 {n} / {t}', stars:'星星 {n} / {t}', sound:'聲音', start:'開始',
+        modeN:'普通（5回合）', mode100:'100隻羊模式（3回合）', intro100:'在100隻羊模式裡，要從一大群羊中找出那一隻。', tips100:['100隻羊裡，只有一隻的圍巾顏色不一樣。','傍晚的山丘。熊來了，羊會逃跑。','月夜。也要小心獅子！'], b100:'100隻羊模式',
+        modeS:'羊群模式（10→20→30隻）', introS:'在羊群模式裡，要從10隻、20隻、30隻的羊群中找出那一隻。', tipsS:['10隻羊。只有一隻的圍巾顏色不一樣。','20隻羊。熊來了，羊會逃跑。','30隻羊，月夜。也要小心獅子！'], bS:'羊群模式'}
   };
   function rbHtml(s){return esc(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');}
   function rbKanji(s){return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,'$1');}
@@ -80,17 +98,17 @@
   function rkLang(){var l=(document.documentElement.lang||'ja').toLowerCase();if(l.indexOf('zh')===0)return /hant|tw|hk/.test(l)?'zh-hant':'zh-hans';l=l.split('-')[0];return RK[l]?l:'ja';}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function makeBoard(stage,secFmt){
-    var L=rkLang(),R=RK[L],API='/api/sheep-scores',nickKey='koinonia-sheep-nick';
+    var L=rkLang(),R=RK[L],API='/api/sheep-scores',mode='',nickKey='koinonia-sheep-nick';
     if(!/^https?:$/.test(location.protocol)) return null;
     var box=document.createElement('div');box.className='g-rank';
     box.style.cssText='margin:14px auto 0;max-width:640px;background:#fffdf6;border:1px solid #e6dcc4;border-radius:14px;padding:12px 14px;color:#1F3550;text-align:left';
-    box.innerHTML='<b style="display:block;margin-bottom:6px">🐑 '+esc(R.rank)+'</b><div class="g-rk-form" hidden></div><ol class="g-rk-list" style="margin:6px 0 0;padding-left:1.8em;font-size:.95rem;line-height:1.7"></ol><p class="g-rk-msg" style="margin:4px 0 0;font-size:.85rem;color:#2C4560"></p>';
+    box.innerHTML='<b class="g-rk-title" style="display:block;margin-bottom:6px">🐑 '+esc(R.rank)+'</b><div class="g-rk-form" hidden></div><ol class="g-rk-list" style="margin:6px 0 0;padding-left:1.8em;font-size:.95rem;line-height:1.7"></ol><p class="g-rk-msg" style="margin:4px 0 0;font-size:.85rem;color:#2C4560"></p>';
     stage.parentNode.insertBefore(box,stage.nextSibling);
     var list=box.querySelector('.g-rk-list'),form=box.querySelector('.g-rk-form'),msg=box.querySelector('.g-rk-msg'),me='';
     try{me=localStorage.getItem(nickKey)||'';}catch(e){}
     function load(){
       list.innerHTML='<li style="list-style:none;margin-left:-1.8em">'+esc(R.load)+'</li>';
-      return fetch(API,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(rows){
+      return fetch(API+(mode?'?mode='+mode:''),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(rows){
         if(!rows.length){list.innerHTML='<li style="list-style:none;margin-left:-1.8em">'+esc(R.empty)+'</li>';return;}
         list.innerHTML=rows.slice(0,10).map(function(x){var b=x.name===me;return '<li'+(b?' style="font-weight:bold;background:#FFF3C9;border-radius:6px"':'')+'>'+esc(x.name)+' — '+esc(secFmt(x.time))+'</li>';}).join('');
       }).catch(function(){list.innerHTML='<li style="list-style:none;margin-left:-1.8em">'+esc(R.off)+'</li>';});
@@ -104,7 +122,7 @@
         if(!nk){msg.textContent=R.need;inp.focus();return;}
         me=nk;try{localStorage.setItem(nickKey,nk);}catch(e){}
         go.disabled=true;
-        fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nk,time:Math.round(total*10)/10,lang:L})})
+        fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nk,time:Math.round(total*10)/10,lang:L,mode:mode})})
           .then(function(r){if(!r.ok)throw 0;return r.json();})
           .then(function(res){form.hidden=true;msg.textContent=f(res.improved?R.done:R.kept,{r:res.rank});load();})
           .catch(function(){go.disabled=false;msg.textContent=R.fail;});
@@ -112,7 +130,12 @@
     }
     function hideForm(){form.hidden=true;}
     load();
-    return {offer:offer,hide:hideForm};
+    function setMode(m,label){ // 100匹モードは別のランキング
+      if(m===mode) return; mode=m; hideForm(); msg.textContent='';
+      box.querySelector('.g-rk-title').innerHTML='🐑 '+esc(R.rank)+(label?' — '+label:'');
+      load();
+    }
+    return {offer:offer,hide:hideForm,setMode:setMode};
   }
 
   /* ---------- 効果音(Web Audio で合成。音ファイルなし) ---------- */
@@ -158,6 +181,21 @@
     bgmStep++; bgmNext=now+beat*1000;
   }
 
+  function sndWind(){
+    var a=ac(); if(!a) return; var t=a.currentTime, n=a.sampleRate*1.6, buf=a.createBuffer(1,n,a.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<n;i++) d[i]=Math.random()*2-1;
+    var src=a.createBufferSource(), fl=a.createBiquadFilter(), g=a.createGain();
+    src.buffer=buf; fl.type='bandpass'; fl.frequency.setValueAtTime(400,t); fl.frequency.linearRampToValueAtTime(900,t+0.8); fl.frequency.linearRampToValueAtTime(350,t+1.6); fl.Q.value=0.8;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.05,t+0.5); g.gain.exponentialRampToValueAtTime(0.0001,t+1.6);
+    src.connect(fl); fl.connect(g); g.connect(a.destination); src.start(t); src.stop(t+1.6);
+  }
+  function sndGrowl(pan){
+    var a=ac(); if(!a) return; var t=a.currentTime, o=a.createOscillator(), fl=a.createBiquadFilter(), g=a.createGain();
+    o.type='sawtooth'; o.frequency.setValueAtTime(85,t); o.frequency.linearRampToValueAtTime(70,t+0.7);
+    fl.type='lowpass'; fl.frequency.value=380; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.06,t+0.12); g.gain.exponentialRampToValueAtTime(0.0001,t+0.8);
+    o.connect(fl); fl.connect(g); g.connect(out(a,pan)); o.start(t); o.stop(t+0.82);
+  }
+
   function init(){
     var cv=document.getElementById('g-canvas'); if(!cv||cv.dataset.ready) return; cv.dataset.ready='1';
     var ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
@@ -165,13 +203,15 @@
     var tEl=document.getElementById('g-time'), rEl=document.getElementById('g-round'), bEl=document.getElementById('g-best');
     var title=document.getElementById('g-title'), msg=document.getElementById('g-msg');
     var L=rkLang(), XX=X[L]||X.ja;
-    var ROUNDS=5, round=0, total=0, start=0, playing=false, scene=null, marks=[], pops=[], lastBleat=0, bleatUntil=0, hintUntil=0;
+    var mode='normal', ROUNDS=5, round=0, total=0, start=0, playing=false, scene=null, marks=[], pops=[], lastBleat=0, bleatUntil=0, hintUntil=0;
     var bellsGot=0, starsGot=0, roundStars=[], nextColor=null, foundAt=0, lamp={x:W/2,y:H*0.75};
     cv.style.touchAction='manipulation';
-    var best=null; try{var v=localStorage.getItem('koinonia-sheep-best'); if(v) best=parseFloat(v);}catch(e){}
+    function bestKey(){return mode==='100'?'koinonia-sheep-best100':mode==='flock'?'koinonia-sheep-bestflock':'koinonia-sheep-best';}
+    function getBest(){try{var v=localStorage.getItem(bestKey()); return v?parseFloat(v):null;}catch(e){return null;}}
+    var best=getBest();
     var stageEl=document.getElementById('g-stage')||cv.parentNode;
     var board=makeBoard(stageEl,function(t){return rbKanji(f(T.sec,{s:Number(t).toFixed(1)}));});
-    function showBest(){bEl.innerHTML=rbHtml(f(T.best,{b:best?f(T.sec,{s:best.toFixed(1)}):T.none}));}
+    function showBest(){best=getBest(); bEl.innerHTML=rbHtml(f(T.best,{b:best?f(T.sec,{s:best.toFixed(1)}):T.none}));}
     showBest();
     function R(a,b){return a+Math.random()*(b-a);}
     function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
@@ -185,21 +225,35 @@
     function img(k,file){var im=new Image(); im.decoding='async'; im.src=BASE+'img/sheep/'+file+'.webp'; IMG[k]=im; return im;}
     function loadAll(){
       if(loaded) return; loaded=true;
-      ['bg_meadow','bg_windmill','bg_forest','bg_moon','fg_grass','grass_clump1','grass_clump2','trough','lantern','bell','ic_heart','sh_care','sh_call'].forEach(function(k){img(k,k);});
+      ['bg_meadow','bg_windmill','bg_forest','bg_moon','fg_grass','grass_clump1','grass_clump2','trough','gate','lantern','bell','ic_heart','sh_care','sh_call','bear_walk','bear_run','lion_walk','lion_run'].forEach(function(k){img(k,k);});
       COLORS.forEach(function(c){POSES.forEach(function(p){img(c+'_'+p,'sheep_'+c+'_'+p);});});
     }
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){loadAll(); io.disconnect();}},{rootMargin:'600px'}); io.observe(cv);} else loadAll();
     function ok(im){return im&&im.complete&&im.naturalWidth>0;}
 
     /* ---- ステージ ---- */
-    var STAGES=[
-      {decoys:2, clumps:3, props:1, speed:1.0, bg:'bg_meadow'},
-      {decoys:4, clumps:4, props:1, speed:1.2, bg:'bg_windmill'},
-      {decoys:5, clumps:7, props:1, speed:1.2, bg:'bg_forest'},
-      {decoys:6, clumps:5, props:2, speed:1.35,bg:'bg_meadow', dusk:true, similar:true},
-      {decoys:5, clumps:5, props:1, speed:1.1, bg:'bg_moon', night:true}
+    var STAGES_N=[
+      {decoys:2, clumps:3, props:['trough'], speed:1.0, bg:'bg_meadow', butterflies:true},
+      {decoys:4, clumps:5, props:['trough'], speed:1.2, bg:'bg_windmill', wind:true},
+      {decoys:5, clumps:7, props:['gate'], speed:1.2, bg:'bg_forest', fog:true},
+      {decoys:6, clumps:5, props:['trough'], speed:1.35,bg:'bg_meadow', dusk:true, similar:true, predator:'bear'},
+      {decoys:5, clumps:5, props:['trough'], speed:1.1, bg:'bg_moon', night:true}
     ];
-    var Y0=340, Y1=585; // 羊の足もとの範囲(奥〜手前)
+    var STAGES_100=[
+      {decoys:99, clumps:2, props:[], speed:0.7, bg:'bg_meadow', hundred:true, butterflies:true},
+      {decoys:99, clumps:2, props:[], speed:0.8, bg:'bg_windmill', hundred:true, dusk:true, predator:'bear'},
+      {decoys:99, clumps:2, props:[], speed:0.7, bg:'bg_moon', hundred:true, night:true, predator:'lion'}
+    ];
+    // スマホの幅では100匹は小さすぎるので、10→20→30匹の「群れモード」にする(ランキングも別)
+    var STAGES_FLOCK=[
+      {decoys:9,  clumps:2, props:[], speed:0.75, bg:'bg_meadow', hundred:true, size:0.9,  butterflies:true},
+      {decoys:19, clumps:2, props:[], speed:0.85, bg:'bg_windmill', hundred:true, size:0.78, dusk:true, predator:'bear'},
+      {decoys:29, clumps:2, props:[], speed:0.75, bg:'bg_moon', hundred:true, size:0.68, night:true, predator:'lion'}
+    ];
+    function small(){return (cv.clientWidth||W)<520;}
+    function stages(){return mode==='100'?STAGES_100:mode==='flock'?STAGES_FLOCK:STAGES_N;}
+    function tips(){return mode==='100'?XX.tips100:mode==='flock'?XX.tipsS:XX.tips;}
+    var Y0=340, Y1=585; // 羊の足もとの範囲(奥〜手前)。100匹モードは広げる
     function depth(y){return 0.5+0.62*(y-Y0)/(Y1-Y0);}
 
     /* ---- 画面の文字 ---- */
@@ -210,16 +264,33 @@
     card.appendChild(cardImg); card.appendChild(cardTx);
     var resultEl=document.createElement('div'); resultEl.style.cssText='font-size:1.3rem;letter-spacing:.12em;color:#E8A317';
     var shepImg=document.createElement('img'); shepImg.alt=''; shepImg.style.cssText='height:96px;width:auto;display:none';
+    var b100=document.createElement('button'); b100.type='button'; b100.className='btn'; b100.id='g-start100';
+    b100.style.cssText='background:#fff;color:#1F3550;border:2px solid #2E9C94';
+    var btnRow=document.createElement('div'); btnRow.style.cssText='display:flex;gap:10px;flex-wrap:wrap;justify-content:center';
     over.insertBefore(shepImg,title); over.insertBefore(resultEl,msg); over.insertBefore(card,btn);
-    function setTarget(i){
-      nextColor=pick(COLORS);
+    over.insertBefore(btnRow,btn); btnRow.appendChild(btn); btnRow.appendChild(b100);
+    function setTarget(i,keep){
+      if(!keep||!nextColor) nextColor=pick(COLORS);
       cardImg.src=BASE+'img/sheep/sheep_'+nextColor+'_idle.webp';
-      cardTx.innerHTML='<span style="display:block;font-size:.8rem;color:#5a6b80">'+rbHtml(f(T.round,{n:i+1,t:ROUNDS}))+'</span>'+rbHtml(XX.look)+'<span style="display:block;font-size:.85rem;font-weight:400;color:#2C4560">'+rbHtml(XX.tips[i])+'</span>';
+      var tip=i==null?'':'<span style="display:block;font-size:.85rem;font-weight:400;color:#2C4560">'+rbHtml(tips()[i])+'</span>';
+      var rd=i==null?'':'<span style="display:block;font-size:.8rem;color:#5a6b80">'+rbHtml(f(T.round,{n:i+1,t:ROUNDS}))+'</span>';
+      cardTx.innerHTML=rd+rbHtml(XX.look)+tip;
       card.style.borderColor=HEX[nextColor];
     }
-    title.innerHTML=rbHtml(XX.title); msg.innerHTML=rbHtml(XX.intro);
+    function showIntro(){ // 最初の画面:さがす羊と、モードをえらぶボタン
+      round=0;total=0;bellsGot=0;starsGot=0;roundStars=[];
+      setTarget(null); card.style.display='flex'; shepImg.style.display='none'; resultEl.textContent='';
+      title.innerHTML=rbHtml(XX.title); msg.hidden=false; introLabels(); b100.style.display='';
+      btn.innerHTML=rbHtml(XX.modeN);
+      if(board) board.hide();
+      over.hidden=false; over.style.display='';
+    }
+    function introLabels(){ // 画面の幅で「100匹」か「群れ」かを切りかえる
+      var sm=small(); msg.innerHTML=rbHtml(XX.intro)+'<br>'+rbHtml(sm?XX.introS:XX.intro100); b100.innerHTML=rbHtml(sm?XX.modeS:XX.mode100);
+    }
+    window.addEventListener('resize',function(){ if(round===0&&!playing&&b100.style.display!=='none') introLabels(); });
     over.style.overflowY='auto'; over.style.justifyContent='safe center';
-    setTarget(0);
+    showIntro();
 
     /* ---- 音・ふりがなボタン ---- */
     var bar=tEl.parentNode, sb=document.createElement('button');
@@ -240,30 +311,36 @@
     /* ---- 場面づくり ---- */
     function makeSheep(color,st,isTarget,avoid){
       var x,y,tries=0;
-      do{x=R(70,W-70); y=R(Y0,Y1); tries++;}while(avoid&&tries<40&&avoid.some(function(a){return Math.abs(a.x-x)<110&&Math.abs(a.y-y)<60;}));
-      return {x:x,y:y,tx:x,ty:y,color:color,target:isTarget,size:isTarget?1:R(0.94,1.06),
-        speed:st.speed*(isTarget?1:R(0.6,0.95)),wait:Math.floor(R(10,90)),dir:Math.random()<0.5?-1:1,phase:R(0,6),moving:false,graze:false,say:0,jump:0};
+      do{x=R(50,W-50); y=R(Y0,Y1); tries++;}while(avoid&&tries<40&&avoid.some(function(a){return Math.abs(a.x-x)<(st.hundred?60:110)&&Math.abs(a.y-y)<(st.hundred?30:60);}));
+      var hund=!!st.hundred;
+      return {x:x,y:y,tx:x,ty:y,color:color,target:isTarget,size:(hund?(st.size||0.56):1)*(isTarget?1:R(0.94,1.06)),
+        speed:st.speed*(isTarget?1:R(0.6,0.95)),wait:Math.floor(R(10,hund?400:90)),dir:Math.random()<0.5?-1:1,phase:R(0,6),moving:false,graze:hund&&Math.random()<0.6,say:0,jump:0,flee:0};
     }
     function makeScene(n){
-      var st=STAGES[n], s={st:st,clumps:[],props:[],sheep:[],bell:null,fireflies:[]};
+      var st=stages()[n], s={st:st,clumps:[],props:[],sheep:[],bell:null,fireflies:[],flies:[],fog:[],leaves:[],pred:null,gust:0};
+      if(st.hundred){Y0=300;Y1=590;}else{Y0=340;Y1=585;}
       for(var i=0;i<st.clumps;i++) s.clumps.push({x:R(40,W-40),y:R(Y0+20,Y1-10),n:1+(i%2),w:R(300,380)});
-      for(i=0;i<st.props;i++) s.props.push({x:R(120,W-120),y:R(Y0+40,Y1-40),k:'trough'});
+      st.props.forEach(function(k){s.props.push({x:R(120,W-120),y:R(Y0+40,Y1-40),k:k});});
       for(i=0;i<14;i++) s.fireflies.push({x:R(0,W),y:R(H*0.3,H),p:R(0,6)});
+      if(st.butterflies) for(i=0;i<3;i++) s.flies.push({x:R(0,W),y:R(Y0-60,Y1-60),p:R(0,6),c:['#FFD166','#FF9FB2','#B8A6FF'][i],vx:R(0.6,1.1)*(Math.random()<0.5?-1:1)});
+      if(st.fog) for(i=0;i<5;i++) s.fog.push({x:R(0,W),y:R(Y0-20,Y1-30),r:R(120,190),v:R(0.25,0.5)});
+      if(st.predator) s.pred={kind:st.predator,on:false,next:performance.now()+R(3500,5500),x:0,y:0,dir:1,growl:false};
       var tc=nextColor||pick(COLORS);
-      var pool=COLORS.filter(function(c){return c!==tc&&(st.similar||(SIMILAR[tc]!==c&&SIMILAR[c]!==tc));});
+      var pool=COLORS.filter(function(c){return c!==tc&&(st.similar||st.hundred||(SIMILAR[tc]!==c&&SIMILAR[c]!==tc));});
       var tgt=makeSheep(tc,st,true,null); s.sheep.push(tgt);
       for(i=0;i<st.decoys;i++){
         var c=(st.similar&&i<2)?SIMILAR[tc]:pick(pool);
-        s.sheep.push(makeSheep(c,st,false,[tgt]));
+        s.sheep.push(makeSheep(c,st,false,st.hundred?null:[tgt]));
       }
-      var cl=pick(s.clumps); s.bell={x:Math.min(W-30,Math.max(30,cl.x+R(-60,60))),y:cl.y-6,got:false,p:R(0,6)};
+      var cl=s.clumps.length?pick(s.clumps):{x:W/2,y:Y1-20}; s.bell={x:Math.min(W-30,Math.max(30,cl.x+R(-60,60))),y:cl.y-6,got:false,p:R(0,6)};
       s.target=tgt;
       return s;
     }
     function pickTarget(sh){
-      if(sh.target&&Math.random()<0.5&&scene.clumps.length){var c=pick(scene.clumps); sh.tx=c.x+R(-50,50); sh.ty=Math.max(Y0,c.y-R(4,20));}
-      else{sh.tx=R(70,W-70); sh.ty=Math.min(Y1,Math.max(Y0,sh.y+R(-70,70)));}
-      sh.tx=Math.min(W-50,Math.max(50,sh.tx));
+      var hund=scene.st.hundred;
+      if(sh.target&&!hund&&Math.random()<0.5&&scene.clumps.length){var c=pick(scene.clumps); sh.tx=c.x+R(-50,50); sh.ty=Math.max(Y0,c.y-R(4,20));}
+      else{var rx=hund?60:200; sh.tx=sh.x+R(-rx,rx); sh.ty=Math.min(Y1,Math.max(Y0,sh.y+R(-(hund?25:70),hund?25:70)));}
+      sh.tx=Math.min(W-40,Math.max(40,sh.tx));
     }
 
     /* ---- 描画 ---- */
@@ -272,16 +349,16 @@
       if(ok(im)){var s=Math.max(W/im.naturalWidth,H/im.naturalHeight), w=im.naturalWidth*s, h=im.naturalHeight*s; ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);}
       else{var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,st.night?'#1b2a4a':'#BFE3F2'); g.addColorStop(0.5,st.night?'#22384a':'#BFE6A8'); g.addColorStop(1,st.night?'#1e3a2e':'#8FCB7B'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);}
     }
-    var VS=1;
+    var VS=1, sway=0;
     function sheepBox(sh){var w=118*depth(sh.y)*sh.size*VS; return {w:w,h:w*0.98};}
     function sheepPose(sh,t){
       if(sh.jump) return 'happy';
-      if(sh.moving) return Math.floor(t/140+sh.phase)%2?'run1':'run2';
+      if(sh.moving) return Math.floor(t/(sh.flee>t?90:140)+sh.phase)%2?'run1':'run2';
       return sh.graze?'graze':'idle';
     }
     function drawSheep(sh,t){
       var b=sheepBox(sh), w=b.w, h=b.h;
-      var bob=sh.moving?-Math.abs(Math.sin(t/140+sh.phase))*3:0;
+      var bob=sh.moving?-Math.abs(Math.sin(t/140+sh.phase))*3*sh.size:0;
       var jy=0; if(sh.jump){var k=(t-sh.jump)/900; if(k<1) jy=-Math.abs(Math.sin(k*Math.PI*2))*Math.max(0,1-k)*30;}
       ctx.save(); ctx.translate(sh.x,sh.y);
       ctx.fillStyle='rgba(0,0,0,.16)'; ctx.beginPath(); ctx.ellipse(0,-2,w*0.34,w*0.06,0,0,Math.PI*2); ctx.fill();
@@ -297,14 +374,23 @@
       }
       ctx.restore();
     }
-    function drawClump(c){
+    function drawClump(c,t){
       var im=IMG['grass_clump'+c.n], d=depth(c.y)*VS, w=c.w*d;
-      if(ok(im)){var h=w*im.naturalHeight/im.naturalWidth; ctx.drawImage(im,c.x-w/2,c.y-h*0.86,w,h);}
-      else{ctx.fillStyle='rgba(70,150,80,.95)'; ctx.beginPath(); ctx.ellipse(c.x,c.y,w*0.4,26*d,0,Math.PI,0); ctx.fill();}
+      if(!ok(im)){ctx.fillStyle='rgba(70,150,80,.95)'; ctx.beginPath(); ctx.ellipse(c.x,c.y,w*0.4,26*d,0,Math.PI,0); ctx.fill(); return;}
+      var h=w*im.naturalHeight/im.naturalWidth, sk=(sway*0.35+Math.sin(t/900+c.x)*0.02); // 風でゆれる
+      ctx.save(); ctx.translate(c.x,c.y+h*0.14); ctx.transform(1,0,-sk,1,0,0); ctx.drawImage(im,-w/2,-h,w,h); ctx.restore();
     }
     function drawProp(p){
-      var im=IMG[p.k], d=depth(p.y)*VS, w=190*d;
+      var im=IMG[p.k], d=depth(p.y)*VS, w=(p.k==='gate'?120:190)*d;
       if(ok(im)){var h=w*im.naturalHeight/im.naturalWidth; ctx.drawImage(im,p.x-w/2,p.y-h,w,h);}
+    }
+    function drawPred(pr,t){
+      var d=depth(pr.y)*VS, w=(pr.kind==='lion'?190:180)*d, run=pr.state==='run';
+      var im=IMG[pr.kind+(run?'_run':'_walk')]; if(!ok(im)) return;
+      var h=w*im.naturalHeight/im.naturalWidth, bob=-Math.abs(Math.sin(t/(run?110:170)))*4*d;
+      ctx.save(); ctx.translate(pr.x,pr.y+bob); ctx.scale(pr.dir,1);
+      ctx.fillStyle='rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(0,-2-bob,w*0.36,w*0.06,0,0,Math.PI*2); ctx.fill();
+      ctx.drawImage(im,-w/2,-h,w,h); ctx.restore();
     }
     function drawBubble(x,y,text,alpha,color){
       ctx.save(); ctx.globalAlpha=alpha; ctx.font='bold 22px sans-serif'; ctx.textAlign='center';
@@ -320,6 +406,23 @@
       else{ctx.fillStyle='#F2C230'; ctx.beginPath(); ctx.arc(0,0,s*0.4,0,Math.PI*2); ctx.fill();}
       ctx.restore();
       if(Math.sin(t/500+bl.p)>0.93){ctx.fillStyle='rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(bl.x+s*0.35,bl.y-s,3,0,Math.PI*2); ctx.fill();}
+    }
+    function drawFlies(t){
+      scene.flies.forEach(function(b){
+        var fl=Math.abs(Math.sin(t/70+b.p)), x=b.x, y=b.y+Math.sin(t/500+b.p)*18;
+        ctx.save(); ctx.translate(x,y); ctx.fillStyle=b.c; ctx.strokeStyle='rgba(60,40,30,.6)'; ctx.lineWidth=1;
+        [-1,1].forEach(function(sd){ctx.beginPath(); ctx.ellipse(sd*6*fl,-2,7*fl+1,5,sd*0.4,0,Math.PI*2); ctx.fill(); ctx.stroke();});
+        ctx.fillStyle='#4a3428'; ctx.fillRect(-1,-6,2,10); ctx.restore();
+      });
+    }
+    function drawFog(){
+      scene.fog.forEach(function(fg){
+        var g=ctx.createRadialGradient(fg.x,fg.y,0,fg.x,fg.y,fg.r); g.addColorStop(0,'rgba(235,240,238,.62)'); g.addColorStop(1,'rgba(235,240,238,0)');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(fg.x,fg.y,fg.r*1.6,fg.r,0,0,Math.PI*2); ctx.fill();
+      });
+    }
+    function drawLeaves(){
+      scene.leaves.forEach(function(l){ctx.save(); ctx.translate(l.x,l.y); ctx.rotate(l.r); ctx.fillStyle=l.c; ctx.beginPath(); ctx.ellipse(0,0,7,3.5,0,0,Math.PI*2); ctx.fill(); ctx.restore();});
     }
     var dark=document.createElement('canvas'); dark.width=W; dark.height=H; var dctx=dark.getContext('2d');
     function drawNight(t){
@@ -342,6 +445,40 @@
       ctx.restore();
     }
 
+    /* ---- ステージのしかけ(風・きり・ちょうちょ・クマ/ライオン) ---- */
+    function updateStage(t,dt){
+      var st=scene.st, now=performance.now();
+      // 風:7秒ごとに約2.5秒ふく
+      if(st.wind){
+        var ph=((now-start)%7000)/7000, g=ph>0.62?Math.sin((ph-0.62)/0.38*Math.PI):0;
+        if(g>0&&!scene.gust){scene.gust=1; if(playing) sndWind();} if(g<=0) scene.gust=0;
+        sway+=((g*1.0)-sway)*0.12*dt;
+        if(g>0.2&&Math.random()<0.5*dt) scene.leaves.push({x:-10,y:R(Y0-120,H),vx:R(7,11),vy:R(-1,1.5),r:R(0,6),c:pick(['#7CB342','#C0CA33','#F9A825'])});
+      } else sway*=0.9;
+      scene.leaves.forEach(function(l){l.x+=l.vx*dt; l.y+=l.vy*dt+Math.sin(l.x/40); l.r+=0.2*dt;});
+      scene.leaves=scene.leaves.filter(function(l){return l.x<W+20;});
+      scene.fog.forEach(function(fg){fg.x+=fg.v*dt; if(fg.x-fg.r*1.6>W) fg.x=-fg.r*1.6;});
+      scene.flies.forEach(function(b){b.x+=b.vx*dt; if(b.x<-20) b.x=W+20; if(b.x>W+20) b.x=-20;});
+      // クマ・ライオン:ときどき横切り、近くの羊がにげる
+      var pr=scene.pred;
+      if(pr&&playing){
+        if(!pr.on&&now>pr.next){pr.on=true; pr.dir=Math.random()<0.5?1:-1; pr.x=pr.dir>0?-140:W+140; pr.y=R(Y0+40,Y1-20); pr.state='walk'; pr.growl=false;}
+        if(pr.on){
+          pr.state=Math.abs(pr.x-W/2)<W*0.3?'run':'walk';
+          pr.x+=pr.dir*(pr.state==='run'?4.2:2.6)*dt;
+          if(!pr.growl&&pr.x>40&&pr.x<W-40){pr.growl=true; sndGrowl(pr.x/W*2-1);}
+          scene.sheep.forEach(function(sh){
+            if(sh.jump) return;
+            if(Math.abs(sh.x-pr.x)<170&&Math.abs(sh.y-pr.y)<90&&sh.flee<t){
+              sh.flee=t+1400; sh.wait=0; sh.graze=false;
+              sh.tx=Math.min(W-40,Math.max(40,sh.x+(sh.x<pr.x?-1:1)*R(160,260))); sh.ty=Math.min(Y1,Math.max(Y0,sh.y+R(-40,40)));
+            }
+          });
+          if(pr.x<-160||pr.x>W+160){pr.on=false; pr.next=now+R(6000,9000);}
+        }
+      }
+    }
+
     /* ---- 毎フレーム ---- */
     var lastT=0;
     function frame(t){
@@ -352,13 +489,18 @@
       if(playing||foundAt){
         scene.sheep.forEach(function(sh){
           if(sh.jump){sh.moving=false; return;}
-          if(sh.wait>0){sh.wait-=dt; sh.moving=false;} else {
+          var fleeing=sh.flee>t;
+          if(sh.wait>0&&!fleeing){sh.wait-=dt; sh.moving=false;} else {
             var dx=sh.tx-sh.x, dy=sh.ty-sh.y, d=Math.hypot(dx,dy);
-            if(d<3){sh.wait=Math.floor(sh.target?R(30,90):R(50,170)); sh.graze=!sh.target?Math.random()<0.6:Math.random()<0.3; pickTarget(sh); sh.moving=false;}
-            else {var sp=sh.speed*dt*(0.6+0.5*depth(sh.y)); sh.x+=dx/d*Math.min(sp,d); sh.y+=dy/d*Math.min(sp*0.5,d); sh.moving=true; sh.graze=false; if(Math.abs(dx)>1) sh.dir=dx>0?1:-1;}
+            if(d<3){sh.wait=Math.floor(st.hundred?R(80,400):(sh.target?R(30,90):R(50,170))); sh.graze=!sh.target?Math.random()<0.6:Math.random()<0.3; pickTarget(sh); sh.moving=false;}
+            else {
+              var sp=sh.speed*dt*(0.6+0.5*depth(sh.y))*(fleeing?3.2:1)*(scene.gust&&!fleeing?0.35:1)*(st.hundred&&!fleeing?0.7:1);
+              sh.x+=dx/d*Math.min(sp,d); sh.y+=dy/d*Math.min(sp*0.5,d); sh.moving=true; sh.graze=false; if(Math.abs(dx)>1) sh.dir=dx>0?1:-1;
+            }
           }
         });
       }
+      updateStage(t,dt);
       if(playing){
         var now=performance.now();
         tEl.innerHTML=rbHtml(f(T.sec,{s:Math.max(0,(now-start)/1000).toFixed(1)}));
@@ -366,20 +508,24 @@
         bgmTick(now,!!st.night);
       }
       drawBg(st);
-      // 奥から手前へ:羊・草むら・水おけ・鈴を足もとの位置でならべてかく
+      // 奥から手前へ:羊・草むら・小物・鈴・クマを足もとの位置でならべてかく
       var items=[];
       scene.sheep.forEach(function(sh){items.push({y:sh.y,f:function(){drawSheep(sh,t);}});});
-      scene.clumps.forEach(function(c){items.push({y:c.y+0.5,f:function(){drawClump(c);}});});
+      scene.clumps.forEach(function(c){items.push({y:c.y+0.5,f:function(){drawClump(c,t);}});});
       scene.props.forEach(function(p){items.push({y:p.y+0.5,f:function(){drawProp(p);}});});
+      if(scene.pred&&scene.pred.on) items.push({y:scene.pred.y,f:function(){drawPred(scene.pred,t);}});
       items.push({y:scene.bell.y-1,f:function(){drawBell(scene.bell,t);}});
       items.sort(function(a,b){return a.y-b.y;}).forEach(function(it){it.f();});
-      if(ok(IMG.fg_grass)){var gi=IMG.fg_grass, gh=W*gi.naturalHeight/gi.naturalWidth*0.75; ctx.drawImage(gi,0,0,gi.naturalWidth,gi.naturalHeight,0,H-gh*0.62,W,gh);}
-      if(st.dusk){var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'rgba(255,140,60,.32)'); g.addColorStop(1,'rgba(150,70,120,.22)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);}
+      if(ok(IMG.fg_grass)){var gi=IMG.fg_grass, gh=W*gi.naturalHeight/gi.naturalWidth*0.75; ctx.save(); ctx.translate(0,H); ctx.transform(1,0,-sway*0.12,1,0,0); ctx.drawImage(gi,0,0,gi.naturalWidth,gi.naturalHeight,-10,-gh*0.62,W+20,gh); ctx.restore();}
+      if(st.fog) drawFog();
+      if(st.butterflies) drawFlies(t);
+      drawLeaves();
+      if(st.dusk){var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'rgba(255,130,50,.4)'); g.addColorStop(1,'rgba(150,70,120,.26)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);}
       if(st.night) drawNight(t);
       var tg=scene.target, tb=sheepBox(tg);
       if(playing && t<bleatUntil) drawBubble(tg.x,tg.y-tb.h-10,rbPlain(T.bleat),1);
       scene.sheep.forEach(function(sh){ if(sh.say>t){var b=sheepBox(sh); drawBubble(sh.x,sh.y-b.h-10,XX.notMe,Math.min(1,(sh.say-t)/300),HEX[sh.color]);} });
-      if(playing && t<hintUntil){ctx.save();ctx.strokeStyle='rgba(245,154,58,'+((hintUntil-t)/1500)+')';ctx.lineWidth=5;ctx.beginPath();ctx.arc(tg.x,tg.y-tb.h/2,tb.w*0.9,0,Math.PI*2);ctx.stroke();ctx.restore();}
+      if(playing && t<hintUntil){ctx.save();ctx.strokeStyle='rgba(245,154,58,'+((hintUntil-t)/1500)+')';ctx.lineWidth=5;ctx.beginPath();ctx.arc(tg.x,tg.y-tb.h/2,Math.max(50,tb.w*0.9),0,Math.PI*2);ctx.stroke();ctx.restore();}
       if(foundAt){
         var k=(t-foundAt)/900;
         for(var i=0;i<6;i++){var ang=i/6*Math.PI*2, rr=20+k*70; heart(tg.x+Math.cos(ang)*rr,tg.y-tb.h/2+Math.sin(ang)*rr*0.7-k*20,11,Math.max(0,1-k));}
@@ -392,18 +538,22 @@
     }
 
     /* ---- 進行 ---- */
-    function starsFor(sec){return sec<5?3:sec<10?2:1;}
+    function starsFor(sec){var k=mode==='100'?2:1; return sec<5*k?3:sec<10*k?2:1;}
     function starStr(n){return '★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);}
+    function setMode(m){
+      mode=m; ROUNDS=stages().length; showBest();
+      if(board) board.setMode(m==='normal'?'':m,m==='100'?rbKanji(XX.b100):m==='flock'?rbKanji(XX.bS):'');
+    }
     function startRound(){
       if(board&&round===0) board.hide();
       scene=makeScene(round); marks=[]; pops=[]; foundAt=0; playing=true; start=performance.now(); over.hidden=true; lastBleat=performance.now()-3000;
-      lamp={x:W/2,y:H*0.72}; bgmStep=0; bgmNext=0;
+      lamp={x:W/2,y:H*0.72}; bgmStep=0; bgmNext=0; sway=0;
       cv.style.touchAction=scene.st.night?'none':'manipulation';
       rEl.innerHTML=rbHtml(f(T.round,{n:round+1,t:ROUNDS}));
       ac();
     }
     function endRound(){
-      // 1ラウンド最低1秒(鈴のボーナスがあっても合計は5秒以上になり、ランキングの下限3秒にかからない)
+      // 1ラウンド最低1秒(鈴のボーナスがあっても合計はラウンド数以上になり、ランキングの下限3秒にかからない)
       var sec=Math.max(1,(performance.now()-start)/1000); total+=sec; playing=false; round++;
       var sN=starsFor(sec); starsGot+=sN; roundStars.push(sN);
       cv.style.touchAction='manipulation';
@@ -413,31 +563,31 @@
         foundAt=0;
         if(round<ROUNDS){
           title.innerHTML=rbHtml(f(T.found,{s:sec.toFixed(1)})); resultEl.textContent=starStr(sN);
-          msg.innerHTML=''; msg.hidden=true; setTarget(round); card.style.display='flex'; btn.innerHTML=rbHtml(T.nextBtn);
+          msg.innerHTML=''; msg.hidden=true; setTarget(round); card.style.display='flex'; btn.innerHTML=rbHtml(T.nextBtn); b100.style.display='none';
         } else {
-          var isBest=!best||total<best; if(isBest){best=total; try{localStorage.setItem('koinonia-sheep-best',String(best));}catch(err){} showBest();}
+          var isBest=!best||total<best; if(isBest){try{localStorage.setItem(bestKey(),String(total));}catch(err){} showBest();}
           shepImg.src=BASE+'img/sheep/sh_care.webp'; shepImg.style.display='block';
-          title.innerHTML=rbHtml(f(T.allFound,{s:total.toFixed(1)})+(isBest?T.newBest:''));
+          var allF=mode==='100'?rbHtml(XX.b100)+' ':mode==='flock'?rbHtml(XX.bS)+' ':'';
+          title.innerHTML=allF+rbHtml(f(T.allFound.replace(/5/,String(ROUNDS)),{s:total.toFixed(1)})+(isBest?T.newBest:''));
           resultEl.innerHTML='<span style="font-size:.95rem;letter-spacing:.02em">'+esc(roundStars.map(starStr).join(' '))+'</span>';
           msg.hidden=false;
           msg.innerHTML=rbHtml(f(XX.stars,{n:starsGot,t:ROUNDS*3}))+' ・ 🔔 '+rbHtml(f(XX.bells,{n:bellsGot,t:ROUNDS}))+'<br>'+rbHtml(T.finalMsg);
-          card.style.display='none'; btn.innerHTML=rbHtml(T.again);
+          card.style.display='none'; btn.innerHTML=rbHtml(T.again); b100.style.display='none';
           if(board) board.offer(total);
           rEl.innerHTML=rbHtml(f(T.round,{n:ROUNDS,t:ROUNDS}));
         }
         over.hidden=false; over.style.display='';
       },950);
     }
-    btn.addEventListener('click',function(){
-      if(round>=ROUNDS){ // もう一度:まず1ラウンド目にさがす羊を見せる
-        round=0;total=0;bellsGot=0;starsGot=0;roundStars=[];
-        setTarget(0); card.style.display='flex'; shepImg.style.display='none'; resultEl.textContent='';
-        title.innerHTML=rbHtml(XX.title); msg.hidden=false; msg.innerHTML=rbHtml(XX.intro); btn.innerHTML=rbHtml(XX.start);
-        if(board) board.hide();
-        return;
-      }
-      shepImg.style.display='none'; msg.hidden=false; resultEl.textContent=''; startRound();
-    });
+    function go(m){
+      if(round>=ROUNDS){showIntro(); return;} // もう一度:まず、さがす羊とモードをえらぶ画面へ
+      if(round===0&&m) setMode(m);
+      shepImg.style.display='none'; msg.hidden=false; resultEl.textContent=''; b100.style.display='none';
+      if(round===0) setTarget(0,true);
+      startRound();
+    }
+    btn.addEventListener('click',function(){go(round===0?'normal':null);});
+    b100.addEventListener('click',function(){go(small()?'flock':'100');});
     var hb=document.getElementById('g-hint');
     if(hb) hb.addEventListener('click',function(){ if(!playing) return; start-=2000; hintUntil=performance.now()+1500; });
 
@@ -465,13 +615,15 @@
       var x=p.x, y=p.y, now=performance.now(), touch=e.pointerType==='touch';
       var bl=scene.bell, bs=30*depth(bl.y)*VS;
       if(!bl.got&&Math.hypot(x-bl.x,y-(bl.y-bs/2))<bs*0.6+(touch?22:10)){bl.got=true; bellsGot++; start+=2000; sndBell(); pops.push({x:bl.x,y:bl.y-bs,s:'🔔 −2',c:'#C88A00',t:now}); return;}
-      var hit=null, hd=1e9, tol=(touch?16:6)*p.k;
+      var hit=null, hd=1e9, tol=(touch?(scene.st.hundred?8:16):6)*p.k;
       scene.sheep.forEach(function(sh){
         var b=sheepBox(sh), cx=sh.x, cy=sh.y-b.h*0.48, rx=b.w*0.46+tol, ry=b.h*0.46+tol;
         var nd=Math.pow((x-cx)/rx,2)+Math.pow((y-cy)/ry,2);
         if(nd<1&&nd<hd){hd=nd; hit=sh;}
       });
       if(hit&&hit.target){endRound(); return;}
+      var pr=scene.pred; // クマ・ライオンをタップしても減点しない
+      if(!hit&&pr&&pr.on){var pw=180*depth(pr.y)*VS; if(Math.abs(x-pr.x)<pw*0.5&&y<pr.y&&y>pr.y-pw*0.7) return;}
       start-=1000; sndMiss();
       if(hit){hit.say=now+1100; hit.wait=Math.max(hit.wait,40); hit.moving=false; sndBleat(hit.x/W*2-1,1.35); pops.push({x:x,y:y-10,s:'+1',c:'#C83C28',t:now});}
       else {marks.push({x:x,y:y,t:now}); pops.push({x:x,y:y-16,s:'+1',c:'#C83C28',t:now});}
