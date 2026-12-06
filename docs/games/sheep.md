@@ -30,6 +30,12 @@
 - 星は 10秒未満 ★★★、20秒未満 ★★
 - ランキングとベスト記録は、ふつうとは別(`?mode=100`、`koinonia-sheep-best100`)
 
+### 群れモード(スマホの幅、3ラウンド)
+- 画面の幅が 520px 未満のときは、100匹モードのかわりに「群れモード」になる(100匹ではスマホで小さすぎるため)
+- 1:10匹(野原・ちょうちょ)/ 2:20匹(夕方の丘・クマ)/ 3:30匹(月夜・ランタン・ライオン)。数が多いほど羊を小さく(0.9 → 0.78 → 0.68)
+- 星はふつうと同じ(5秒未満 ★★★、10秒未満 ★★)
+- ランキングとベスト記録は別(`?mode=flock` → Blobs の `boardflock`、`koinonia-sheep-bestflock`)
+
 ### 共通
 - クマ・ライオンをタップしても減点しない(かわいい絵。こわい場面にはしない)
 - 最初の画面で、さがす羊を見てからモードをえらぶ。「もう一度あそぶ」でも最初の画面にもどる
@@ -50,9 +56,9 @@
 - 画像はゲームの場所に近づいてから読み込む(トップページを重くしないため)。読めないときは図形でかいた羊で遊べる
 
 ## セーブ(localStorage)
-- `koinonia-sheep-best`(ベストの合計タイム)、`koinonia-sheep-best100`(100匹モードのベスト)、`koinonia-sheep-nick`(ランキングのニックネーム)、`koinonia-sheep-sound`(音 on/off)、`koinonia-sheep-ruby`(ふりがな on/off)
+- `koinonia-sheep-best`(ベストの合計タイム)、`koinonia-sheep-best100`(100匹モードのベスト)、`koinonia-sheep-bestflock`(群れモードのベスト)、`koinonia-sheep-nick`(ランキングのニックネーム)、`koinonia-sheep-sound`(音 on/off)、`koinonia-sheep-ruby`(ふりがな on/off)
 
 ## みんなのランキング
 - `/api/sheep-scores`(`netlify/functions/sheep-scores.mjs`)。合計タイムが短い順。全言語で1つのランキング
-- 100匹モードは `/api/sheep-scores?mode=100`(POST は `mode:"100"`)。Blobs のキー `board100` に別に保存
+- 100匹モードは `/api/sheep-scores?mode=100`(POST は `mode:"100"`)、群れモードは `?mode=flock`。Blobs のキー `board100` / `boardflock` に別に保存
 - v2 で中身が変わったが、記録はそのまま引きつぐ

@@ -20,55 +20,64 @@
         look:'この{羊|ひつじ}をさがそう',
         tips:['{昼|ひる}の{野原|のはら}。スカーフの{色|いろ}をよく{見|み}てね。','{風車|ふうしゃ}の{丘|おか}。{風|かぜ}がふくと{草|くさ}がゆれて、{羊|ひつじ}が{見|み}えにくくなるよ。','{森|もり}の{中|なか}。きりが{流|なが}れてきて、{草|くさ}むらのかげにかくれるかも。','{夕方|ゆうがた}。にた{色|いろ}に{注意|ちゅうい}!クマが{来|く}ると{羊|ひつじ}がにげるよ。','{夜|よる}の{野原|のはら}。ランタンを{動|うご}かして{照|て}らそう(なぞる/マウスを{動|うご}かす)。'],
         notMe:'ちがうよ〜', bells:'{金|きん}の{鈴|すず} {n} / {t}', stars:'{星|ほし} {n} / {t}', sound:'{音|おと}', start:'はじめる',
-        modeN:'ふつう(5ラウンド)', mode100:'100{匹|ぴき}モード(3ラウンド)', intro100:'100{匹|ぴき}モードでは、{大|おお}きな{群|む}れの{中|なか}から1{匹|ぴき}をさがします。', tips100:['100{匹|ぴき}の{羊|ひつじ}の{中|なか}に、1{匹|ぴき}だけちがう{色|いろ}のスカーフ。','{夕方|ゆうがた}の{丘|おか}。クマが{来|く}ると{羊|ひつじ}がにげるよ。','{月夜|つきよ}。ライオンにも{気|き}をつけて!'], b100:'100{匹|ぴき}モード'},
+        modeN:'ふつう(5ラウンド)', mode100:'100{匹|ぴき}モード(3ラウンド)', intro100:'100{匹|ぴき}モードでは、{大|おお}きな{群|む}れの{中|なか}から1{匹|ぴき}をさがします。', tips100:['100{匹|ぴき}の{羊|ひつじ}の{中|なか}に、1{匹|ぴき}だけちがう{色|いろ}のスカーフ。','{夕方|ゆうがた}の{丘|おか}。クマが{来|く}ると{羊|ひつじ}がにげるよ。','{月夜|つきよ}。ライオンにも{気|き}をつけて!'], b100:'100{匹|ぴき}モード',
+        modeS:'{群|む}れモード(10→20→30{匹|ぴき})', introS:'{群|む}れモードでは、10{匹|ぴき}・20{匹|ぴき}・30{匹|ぴき}の{群|む}れから1{匹|ぴき}をさがします。', tipsS:['10{匹|ぴき}の{群|む}れ。1{匹|ぴき}だけちがう{色|いろ}のスカーフ。','20{匹|ぴき}の{群|む}れ。クマが{来|く}ると{羊|ひつじ}がにげるよ。','30{匹|ぴき}の{群|む}れ、{月夜|つきよ}。ライオンにも{気|き}をつけて!'], bS:'{群|む}れモード'},
     en:{title:'One sheep has wandered away!',
         intro:'Look at the color of the scarf around its neck. Tapping the wrong sheep or an empty spot adds 1 sec. Find a golden bell to take off 2 sec! Listen for the “Baa!” too.',
         look:'Find this sheep',
         tips:['A sunny field. Check the scarf color carefully.','The windmill hill. When the wind blows, the grass sways and hides the sheep.','In the forest. Fog drifts by, and it may hide behind the tall grass.','Evening. Watch out for similar colors! When a bear comes, the sheep run away.','Night in the field. Move the lantern to search (drag, or move the mouse).'],
         notMe:'Not me!', bells:'Golden bells {n} / {t}', stars:'Stars {n} / {t}', sound:'Sound', start:'Start',
-        modeN:'Normal (5 rounds)', mode100:'100 sheep mode (3 rounds)', intro100:'In 100 sheep mode, find the one sheep in a big flock.', tips100:['100 sheep, and only one has a different scarf color.','Evening on the hill. When a bear comes, the sheep run away.','A moonlit night. Watch out for the lion too!'], b100:'100 sheep mode'},
+        modeN:'Normal (5 rounds)', mode100:'100 sheep mode (3 rounds)', intro100:'In 100 sheep mode, find the one sheep in a big flock.', tips100:['100 sheep, and only one has a different scarf color.','Evening on the hill. When a bear comes, the sheep run away.','A moonlit night. Watch out for the lion too!'], b100:'100 sheep mode',
+        modeS:'Flock mode (10→20→30 sheep)', introS:'In flock mode, find the one sheep in flocks of 10, 20, and 30.', tipsS:['A flock of 10. Only one has a different scarf color.','A flock of 20. When a bear comes, the sheep run away.','A flock of 30 on a moonlit night. Watch out for the lion too!'], bS:'Flock mode'},
     es:{title:'¡Una oveja se ha perdido!',
         intro:'Fíjate en el color del pañuelo de su cuello. Tocar otra oveja o un lugar vacío suma 1 s. ¡Encuentra una campanita dorada y resta 2 s! Escucha también su “¡Bee!”.',
         look:'Busca esta oveja',
         tips:['Un campo soleado. Mira bien el color del pañuelo.','La colina del molino. Cuando sopla el viento, la hierba se mueve y oculta a las ovejas.','En el bosque. Pasa la niebla y puede esconderse tras la hierba alta.','Atardecer. ¡Cuidado con los colores parecidos! Si viene un oso, las ovejas huyen.','Noche en el campo. Mueve la linterna para buscar (arrastra o mueve el ratón).'],
         notMe:'¡No soy yo!', bells:'Campanitas {n} / {t}', stars:'Estrellas {n} / {t}', sound:'Sonido', start:'Empezar',
-        modeN:'Normal (5 rondas)', mode100:'Modo 100 ovejas (3 rondas)', intro100:'En el modo 100 ovejas, busca a la oveja en un gran rebaño.', tips100:['100 ovejas, y solo una tiene el pañuelo de otro color.','Atardecer en la colina. Si viene un oso, las ovejas huyen.','Noche de luna. ¡Cuidado también con el león!'], b100:'Modo 100 ovejas'},
+        modeN:'Normal (5 rondas)', mode100:'Modo 100 ovejas (3 rondas)', intro100:'En el modo 100 ovejas, busca a la oveja en un gran rebaño.', tips100:['100 ovejas, y solo una tiene el pañuelo de otro color.','Atardecer en la colina. Si viene un oso, las ovejas huyen.','Noche de luna. ¡Cuidado también con el león!'], b100:'Modo 100 ovejas',
+        modeS:'Modo rebaño (10→20→30 ovejas)', introS:'En el modo rebaño, busca a la oveja en rebaños de 10, 20 y 30.', tipsS:['Un rebaño de 10. Solo una tiene el pañuelo de otro color.','Un rebaño de 20. Si viene un oso, las ovejas huyen.','Un rebaño de 30 en noche de luna. ¡Cuidado también con el león!'], bS:'Modo rebaño'},
     id:{title:'Seekor domba hilang!',
         intro:'Perhatikan warna syal di lehernya. Salah ketuk domba lain atau tempat kosong: tambah 1 dtk. Temukan lonceng emas: kurang 2 dtk! Dengarkan juga suara “Mbeee!”.',
         look:'Cari domba ini',
         tips:['Padang yang cerah. Lihat warna syalnya baik-baik.','Bukit kincir angin. Saat angin bertiup, rumput bergoyang dan menutupi domba.','Di hutan. Kabut lewat, dan domba bisa bersembunyi di balik rumput tinggi.','Sore hari. Hati-hati dengan warna yang mirip! Kalau beruang datang, domba lari.','Malam di padang. Gerakkan lentera untuk mencari (geser, atau gerakkan mouse).'],
         notMe:'Bukan aku!', bells:'Lonceng emas {n} / {t}', stars:'Bintang {n} / {t}', sound:'Suara', start:'Mulai',
-        modeN:'Biasa (5 ronde)', mode100:'Mode 100 domba (3 ronde)', intro100:'Di mode 100 domba, cari satu domba di tengah kawanan besar.', tips100:['100 domba, dan hanya satu yang syalnya berbeda warna.','Sore di bukit. Kalau beruang datang, domba lari.','Malam berbulan. Hati-hati juga dengan singa!'], b100:'Mode 100 domba'},
+        modeN:'Biasa (5 ronde)', mode100:'Mode 100 domba (3 ronde)', intro100:'Di mode 100 domba, cari satu domba di tengah kawanan besar.', tips100:['100 domba, dan hanya satu yang syalnya berbeda warna.','Sore di bukit. Kalau beruang datang, domba lari.','Malam berbulan. Hati-hati juga dengan singa!'], b100:'Mode 100 domba',
+        modeS:'Mode kawanan (10→20→30 domba)', introS:'Di mode kawanan, cari satu domba di kawanan 10, 20, dan 30.', tipsS:['Kawanan 10 domba. Hanya satu yang syalnya berbeda warna.','Kawanan 20 domba. Kalau beruang datang, domba lari.','Kawanan 30 domba di malam berbulan. Hati-hati juga dengan singa!'], bS:'Mode kawanan'},
     ko:{title:'양 한 마리가 길을 잃었어요!',
         intro:'목에 두른 스카프 색깔이 단서예요. 다른 양이나 빈 곳을 누르면 1초 추가. 금방울을 찾으면 2초 빼 줘요! “메에~” 소리도 힌트예요.',
         look:'이 양을 찾아요',
         tips:['햇살 가득한 들판. 스카프 색을 잘 보세요.','풍차 언덕. 바람이 불면 풀이 흔들려 양이 잘 안 보여요.','숲속이에요. 안개가 흘러와요. 풀숲 뒤에 숨어 있을지도.','저녁이에요. 비슷한 색에 주의! 곰이 오면 양들이 도망가요.','밤의 들판. 랜턴을 움직여 비춰 보세요(드래그 또는 마우스 이동).'],
         notMe:'나 아니야~', bells:'금방울 {n} / {t}', stars:'별 {n} / {t}', sound:'소리', start:'시작',
-        modeN:'보통 (5라운드)', mode100:'양 100마리 모드 (3라운드)', intro100:'양 100마리 모드에서는 큰 양 떼 속에서 한 마리를 찾아요.', tips100:['양 100마리 중 한 마리만 스카프 색이 달라요.','저녁 언덕. 곰이 오면 양들이 도망가요.','달밤이에요. 사자도 조심!'], b100:'양 100마리 모드'},
+        modeN:'보통 (5라운드)', mode100:'양 100마리 모드 (3라운드)', intro100:'양 100마리 모드에서는 큰 양 떼 속에서 한 마리를 찾아요.', tips100:['양 100마리 중 한 마리만 스카프 색이 달라요.','저녁 언덕. 곰이 오면 양들이 도망가요.','달밤이에요. 사자도 조심!'], b100:'양 100마리 모드',
+        modeS:'양 떼 모드 (10→20→30마리)', introS:'양 떼 모드에서는 10마리, 20마리, 30마리 양 떼 속에서 한 마리를 찾아요.', tipsS:['양 10마리. 한 마리만 스카프 색이 달라요.','양 20마리. 곰이 오면 양들이 도망가요.','양 30마리, 달밤이에요. 사자도 조심!'], bS:'양 떼 모드'},
     pt:{title:'Uma ovelha se perdeu!',
         intro:'Repare na cor do lenço no pescoço. Tocar outra ovelha ou um lugar vazio soma 1 s. Ache um sininho dourado e tire 2 s! Ouça também o “Béé!”.',
         look:'Ache esta ovelha',
         tips:['Um campo ensolarado. Olhe bem a cor do lenço.','A colina do moinho. Quando venta, o capim balança e esconde as ovelhas.','Na floresta. A neblina passa, e ela pode estar atrás do capim alto.','Fim de tarde. Cuidado com cores parecidas! Quando vem um urso, as ovelhas fogem.','Noite no campo. Mova a lanterna para procurar (arraste ou mova o mouse).'],
         notMe:'Não sou eu!', bells:'Sininhos {n} / {t}', stars:'Estrelas {n} / {t}', sound:'Som', start:'Começar',
-        modeN:'Normal (5 rodadas)', mode100:'Modo 100 ovelhas (3 rodadas)', intro100:'No modo 100 ovelhas, ache a ovelha num grande rebanho.', tips100:['100 ovelhas, e só uma tem o lenço de outra cor.','Fim de tarde na colina. Quando vem um urso, as ovelhas fogem.','Noite de lua. Cuidado também com o leão!'], b100:'Modo 100 ovelhas'},
+        modeN:'Normal (5 rodadas)', mode100:'Modo 100 ovelhas (3 rodadas)', intro100:'No modo 100 ovelhas, ache a ovelha num grande rebanho.', tips100:['100 ovelhas, e só uma tem o lenço de outra cor.','Fim de tarde na colina. Quando vem um urso, as ovelhas fogem.','Noite de lua. Cuidado também com o leão!'], b100:'Modo 100 ovelhas',
+        modeS:'Modo rebanho (10→20→30 ovelhas)', introS:'No modo rebanho, ache a ovelha em rebanhos de 10, 20 e 30.', tipsS:['Um rebanho de 10. Só uma tem o lenço de outra cor.','Um rebanho de 20. Quando vem um urso, as ovelhas fogem.','Um rebanho de 30 em noite de lua. Cuidado também com o leão!'], bS:'Modo rebanho'},
     tl:{title:'May isang tupang nawawala!',
         intro:'Tingnan ang kulay ng bandana sa leeg nito. Kapag ibang tupa o bakanteng lugar ang na-tap mo, dagdag 1 seg. Kapag nakakita ng gintong kampanilya, bawas 2 seg! Pakinggan din ang “Meee!”.',
         look:'Hanapin ang tupang ito',
         tips:['Maaraw na parang. Tingnang mabuti ang kulay ng bandana.','Ang burol ng windmill. Kapag umihip ang hangin, gumagalaw ang damo at natatago ang mga tupa.','Sa gubat. Dumaraan ang hamog, at baka nagtatago ito sa likod ng matataas na damo.','Dapithapon. Mag-ingat sa magkakahawig na kulay! Kapag may oso, tumatakbo ang mga tupa.','Gabi sa parang. Igalaw ang parol para maghanap (i-drag o igalaw ang mouse).'],
         notMe:'Hindi ako!', bells:'Gintong kampanilya {n} / {t}', stars:'Bituin {n} / {t}', sound:'Tunog', start:'Simulan',
-        modeN:'Karaniwan (5 round)', mode100:'100 tupa mode (3 round)', intro100:'Sa 100 tupa mode, hanapin ang isang tupa sa malaking kawan.', tips100:['100 tupa, at isa lang ang may ibang kulay ng bandana.','Dapithapon sa burol. Kapag may oso, tumatakbo ang mga tupa.','Gabing may buwan. Mag-ingat din sa leon!'], b100:'100 tupa mode'},
+        modeN:'Karaniwan (5 round)', mode100:'100 tupa mode (3 round)', intro100:'Sa 100 tupa mode, hanapin ang isang tupa sa malaking kawan.', tips100:['100 tupa, at isa lang ang may ibang kulay ng bandana.','Dapithapon sa burol. Kapag may oso, tumatakbo ang mga tupa.','Gabing may buwan. Mag-ingat din sa leon!'], b100:'100 tupa mode',
+        modeS:'Kawan mode (10→20→30 tupa)', introS:'Sa kawan mode, hanapin ang isang tupa sa kawan na 10, 20, at 30.', tipsS:['Kawan na 10. Isa lang ang may ibang kulay ng bandana.','Kawan na 20. Kapag may oso, tumatakbo ang mga tupa.','Kawan na 30 sa gabing may buwan. Mag-ingat din sa leon!'], bS:'Kawan mode'},
     'zh-hans':{title:'有一只羊走丢了！',
         intro:'看它脖子上围巾的颜色。点错羊或点到空地，加 1 秒。找到金铃铛，减 2 秒！也听听“咩～”的叫声。',
         look:'找到这只羊',
         tips:['晴朗的草地。仔细看围巾的颜色。','风车山丘。起风时草会摇动，把羊挡住。','在森林里。雾飘过来，它可能躲在草丛后面。','傍晚了。小心相似的颜色！熊来了，羊会逃跑。','夜晚的草地。移动灯笼照亮来找（拖动，或移动鼠标）。'],
         notMe:'不是我～', bells:'金铃铛 {n} / {t}', stars:'星星 {n} / {t}', sound:'声音', start:'开始',
-        modeN:'普通（5回合）', mode100:'100只羊模式（3回合）', intro100:'在100只羊模式里，要从一大群羊中找出那一只。', tips100:['100只羊里，只有一只的围巾颜色不一样。','傍晚的山丘。熊来了，羊会逃跑。','月夜。也要小心狮子！'], b100:'100只羊模式'},
+        modeN:'普通（5回合）', mode100:'100只羊模式（3回合）', intro100:'在100只羊模式里，要从一大群羊中找出那一只。', tips100:['100只羊里，只有一只的围巾颜色不一样。','傍晚的山丘。熊来了，羊会逃跑。','月夜。也要小心狮子！'], b100:'100只羊模式',
+        modeS:'羊群模式（10→20→30只）', introS:'在羊群模式里，要从10只、20只、30只的羊群中找出那一只。', tipsS:['10只羊。只有一只的围巾颜色不一样。','20只羊。熊来了，羊会逃跑。','30只羊，月夜。也要小心狮子！'], bS:'羊群模式'},
     'zh-hant':{title:'有一隻羊走丟了！',
         intro:'看牠脖子上圍巾的顏色。點錯羊或點到空地，加 1 秒。找到金鈴鐺，減 2 秒！也聽聽「咩～」的叫聲。',
         look:'找到這隻羊',
         tips:['晴朗的草地。仔細看圍巾的顏色。','風車山丘。起風時草會搖動，把羊擋住。','在森林裡。霧飄過來，牠可能躲在草叢後面。','傍晚了。小心相似的顏色！熊來了，羊會逃跑。','夜晚的草地。移動燈籠照亮來找（拖動，或移動滑鼠）。'],
         notMe:'不是我～', bells:'金鈴鐺 {n} / {t}', stars:'星星 {n} / {t}', sound:'聲音', start:'開始',
-        modeN:'普通（5回合）', mode100:'100隻羊模式（3回合）', intro100:'在100隻羊模式裡，要從一大群羊中找出那一隻。', tips100:['100隻羊裡，只有一隻的圍巾顏色不一樣。','傍晚的山丘。熊來了，羊會逃跑。','月夜。也要小心獅子！'], b100:'100隻羊模式'}
+        modeN:'普通（5回合）', mode100:'100隻羊模式（3回合）', intro100:'在100隻羊模式裡，要從一大群羊中找出那一隻。', tips100:['100隻羊裡，只有一隻的圍巾顏色不一樣。','傍晚的山丘。熊來了，羊會逃跑。','月夜。也要小心獅子！'], b100:'100隻羊模式',
+        modeS:'羊群模式（10→20→30隻）', introS:'在羊群模式裡，要從10隻、20隻、30隻的羊群中找出那一隻。', tipsS:['10隻羊。只有一隻的圍巾顏色不一樣。','20隻羊。熊來了，羊會逃跑。','30隻羊，月夜。也要小心獅子！'], bS:'羊群模式'}
   };
   function rbHtml(s){return esc(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');}
   function rbKanji(s){return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,'$1');}
@@ -197,7 +206,7 @@
     var mode='normal', ROUNDS=5, round=0, total=0, start=0, playing=false, scene=null, marks=[], pops=[], lastBleat=0, bleatUntil=0, hintUntil=0;
     var bellsGot=0, starsGot=0, roundStars=[], nextColor=null, foundAt=0, lamp={x:W/2,y:H*0.75};
     cv.style.touchAction='manipulation';
-    function bestKey(){return mode==='100'?'koinonia-sheep-best100':'koinonia-sheep-best';}
+    function bestKey(){return mode==='100'?'koinonia-sheep-best100':mode==='flock'?'koinonia-sheep-bestflock':'koinonia-sheep-best';}
     function getBest(){try{var v=localStorage.getItem(bestKey()); return v?parseFloat(v):null;}catch(e){return null;}}
     var best=getBest();
     var stageEl=document.getElementById('g-stage')||cv.parentNode;
@@ -235,8 +244,15 @@
       {decoys:99, clumps:2, props:[], speed:0.8, bg:'bg_windmill', hundred:true, dusk:true, predator:'bear'},
       {decoys:99, clumps:2, props:[], speed:0.7, bg:'bg_moon', hundred:true, night:true, predator:'lion'}
     ];
-    function stages(){return mode==='100'?STAGES_100:STAGES_N;}
-    function tips(){return mode==='100'?XX.tips100:XX.tips;}
+    // スマホの幅では100匹は小さすぎるので、10→20→30匹の「群れモード」にする(ランキングも別)
+    var STAGES_FLOCK=[
+      {decoys:9,  clumps:2, props:[], speed:0.75, bg:'bg_meadow', hundred:true, size:0.9,  butterflies:true},
+      {decoys:19, clumps:2, props:[], speed:0.85, bg:'bg_windmill', hundred:true, size:0.78, dusk:true, predator:'bear'},
+      {decoys:29, clumps:2, props:[], speed:0.75, bg:'bg_moon', hundred:true, size:0.68, night:true, predator:'lion'}
+    ];
+    function small(){return (cv.clientWidth||W)<520;}
+    function stages(){return mode==='100'?STAGES_100:mode==='flock'?STAGES_FLOCK:STAGES_N;}
+    function tips(){return mode==='100'?XX.tips100:mode==='flock'?XX.tipsS:XX.tips;}
     var Y0=340, Y1=585; // 羊の足もとの範囲(奥〜手前)。100匹モードは広げる
     function depth(y){return 0.5+0.62*(y-Y0)/(Y1-Y0);}
 
@@ -264,11 +280,15 @@
     function showIntro(){ // 最初の画面:さがす羊と、モードをえらぶボタン
       round=0;total=0;bellsGot=0;starsGot=0;roundStars=[];
       setTarget(null); card.style.display='flex'; shepImg.style.display='none'; resultEl.textContent='';
-      title.innerHTML=rbHtml(XX.title); msg.hidden=false; msg.innerHTML=rbHtml(XX.intro)+'<br>'+rbHtml(XX.intro100);
-      btn.innerHTML=rbHtml(XX.modeN); b100.innerHTML=rbHtml(XX.mode100); b100.style.display='';
+      title.innerHTML=rbHtml(XX.title); msg.hidden=false; introLabels(); b100.style.display='';
+      btn.innerHTML=rbHtml(XX.modeN);
       if(board) board.hide();
       over.hidden=false; over.style.display='';
     }
+    function introLabels(){ // 画面の幅で「100匹」か「群れ」かを切りかえる
+      var sm=small(); msg.innerHTML=rbHtml(XX.intro)+'<br>'+rbHtml(sm?XX.introS:XX.intro100); b100.innerHTML=rbHtml(sm?XX.modeS:XX.mode100);
+    }
+    window.addEventListener('resize',function(){ if(round===0&&!playing&&b100.style.display!=='none') introLabels(); });
     over.style.overflowY='auto'; over.style.justifyContent='safe center';
     showIntro();
 
@@ -293,7 +313,7 @@
       var x,y,tries=0;
       do{x=R(50,W-50); y=R(Y0,Y1); tries++;}while(avoid&&tries<40&&avoid.some(function(a){return Math.abs(a.x-x)<(st.hundred?60:110)&&Math.abs(a.y-y)<(st.hundred?30:60);}));
       var hund=!!st.hundred;
-      return {x:x,y:y,tx:x,ty:y,color:color,target:isTarget,size:(hund?0.56:1)*(isTarget?1:R(0.94,1.06)),
+      return {x:x,y:y,tx:x,ty:y,color:color,target:isTarget,size:(hund?(st.size||0.56):1)*(isTarget?1:R(0.94,1.06)),
         speed:st.speed*(isTarget?1:R(0.6,0.95)),wait:Math.floor(R(10,hund?400:90)),dir:Math.random()<0.5?-1:1,phase:R(0,6),moving:false,graze:hund&&Math.random()<0.6,say:0,jump:0,flee:0};
     }
     function makeScene(n){
@@ -522,7 +542,7 @@
     function starStr(n){return '★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);}
     function setMode(m){
       mode=m; ROUNDS=stages().length; showBest();
-      if(board) board.setMode(m==='100'?'100':'',m==='100'?rbKanji(XX.b100):'');
+      if(board) board.setMode(m==='normal'?'':m,m==='100'?rbKanji(XX.b100):m==='flock'?rbKanji(XX.bS):'');
     }
     function startRound(){
       if(board&&round===0) board.hide();
@@ -547,7 +567,7 @@
         } else {
           var isBest=!best||total<best; if(isBest){try{localStorage.setItem(bestKey(),String(total));}catch(err){} showBest();}
           shepImg.src=BASE+'img/sheep/sh_care.webp'; shepImg.style.display='block';
-          var allF=mode==='100'?rbHtml(XX.b100)+' ':'' ;
+          var allF=mode==='100'?rbHtml(XX.b100)+' ':mode==='flock'?rbHtml(XX.bS)+' ':'';
           title.innerHTML=allF+rbHtml(f(T.allFound.replace(/5/,String(ROUNDS)),{s:total.toFixed(1)})+(isBest?T.newBest:''));
           resultEl.innerHTML='<span style="font-size:.95rem;letter-spacing:.02em">'+esc(roundStars.map(starStr).join(' '))+'</span>';
           msg.hidden=false;
@@ -567,7 +587,7 @@
       startRound();
     }
     btn.addEventListener('click',function(){go(round===0?'normal':null);});
-    b100.addEventListener('click',function(){go('100');});
+    b100.addEventListener('click',function(){go(small()?'flock':'100');});
     var hb=document.getElementById('g-hint');
     if(hb) hb.addEventListener('click',function(){ if(!playing) return; start-=2000; hintUntil=performance.now()+1500; });
 
