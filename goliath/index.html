@@ -70,7 +70,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 #nick{font:inherit;font-size:16px;border:3px solid #3a2a1e;border-radius:999px;padding:7px 14px;width:11em;text-align:center}
 .quote{font-size:21px;font-weight:800;margin:8px 0 2px}
 </style>
-</head>
+<script src="/analytics.js" defer></script></head>
 <body>
 <canvas id="c"></canvas>
 <button id="pause" aria-label="ポーズ">Ⅱ</button>
@@ -300,6 +300,7 @@ const maxHp=()=>DF([6,4,3]);
 function cheer(){const d=g.d,n=DF([1,1,0]);if(n&&d.hp<maxHp()&&!g.over){d.hp=Math.min(maxHp(),d.hp+n);fl(d.x+10,d.y-130,'ゆうきが わいてきた! ♥+1','#ff9aa5',18);sfx.pick()}}
 
 function startStage(i,chal){
+  window.kTrack&&kTrack('game/goliath/start', 'stage:' + i + (chal ? ' challenge' : ''));
  S.cur=i;paused=false;ptr=null;
  g={i,id:chal?'challenge':ST[i].id,t:0,d:{x:130,y:G,vy:0,hp:maxHp(),inv:0,thr:0,face:0},
   stones:[],en:[],pr:[],pt:[],fl:[],sheep:[],shake:0,slowT:0,score:0,combo:0,maxCombo:0,shots:0,hits:0,dmg:0,lost:0,
@@ -638,7 +639,7 @@ function update(dt){
  $('pray').style.display=(g.faith>=100&&!g.power&&!g.over&&g.id!='brook'&&g.id!='errand'&&g.id!='armor')?'block':'none';
  if(g.over){g.endT-=dt;if(g.endT<=0)finish()}
 }
-function finish(){const won=g.over==1,i=g.i;let stars=0;paused=true;bgm(null);
+function finish(){const won=g.over==1,i=g.i;window.kTrack&&kTrack('game/goliath/' + (won ? 'win' : 'lose'), 'stage:' + i);let stars=0;paused=true;bgm(null);
  if(g.id=='challenge'){const nb=g.score>SV.ch;if(nb)SV.ch=g.score;save();sfx.win();
   return result('⏱ タイムアップ!',null,'スコア <b>'+g.score+'</b>'+(nb?' 🎉{新記録|しんきろく}!':'')+'<br>さいこうコンボ '+g.maxCombo+' / じぶんのベスト '+SV.ch,[['もういちど',()=>startStage(0,true),1],['ステージをえらぶ',openMap]]),showRank(g.score)}
  if(!won)return result('ざんねん…',null,(g.loseMsg||'')+'<br>だいじょうぶ、もういちど やってみよう!'+(SV.diff>0?'<br><small>むずかしいときは、タイトルの「せってい」で「やさしい」に できるよ</small>':''),[['もういちど',()=>startStage(i),1],['ステージをえらぶ',openMap]]);

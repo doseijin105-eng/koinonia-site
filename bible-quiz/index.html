@@ -185,7 +185,7 @@ body.noruby rt{display:none}
 /* スマホで押しやすく(44px以上) */
 button{min-height:44px;min-width:44px}
 </style>
-</head>
+<script src="/analytics.js" defer></script></head>
 <body>
 <main>
 
@@ -541,6 +541,7 @@ bindSeg("#rubySeg", "ruby", v => { ruby = v; try { localStorage.setItem(RUBY_KEY
 
 /* ---------- game ---------- */
 function startGame(list, isReview){
+  window.kTrack&&kTrack('game/bible-quiz/start', isReview ? 'review' : 'normal');
   reviewing = isReview;
   kids = !isReview && level === "1";
   gameLevel = level; gameTheme = theme; gameMode = mode;
@@ -608,6 +609,7 @@ function answer(i, btn){
   fb.scrollIntoView({ behavior:"smooth", block:"nearest" });
 }
 function finish(){
+  window.kTrack&&kTrack('game/bible-quiz/end');
   show("result");
   const total = deck.length;
   $("#finalScore").textContent = score;
@@ -687,7 +689,7 @@ function buildDoc(list){
     "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n" +
     "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n" +
     "<link href=\"https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap\" rel=\"stylesheet\">\n" +
-    "<style id=\"appStyle\">" + TPL.style + "</style>\n</head>\n<body>\n" + TPL.main + "\n" +
+    "<style id=\"appStyle\">" + TPL.style + "</style>\n<script src=\"/analytics.js\" defer><\/script>\n</head>\n<body>\n" + TPL.main + "\n" +
     "<script type=\"application/json\" id=\"qdata\">" + json + "<\/script>\n" +
     "<script id=\"app\">" + TPL.app + "<\/script>\n</body>\n</html>\n";
 }

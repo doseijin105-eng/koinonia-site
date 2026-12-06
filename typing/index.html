@@ -152,7 +152,7 @@
 <link rel="stylesheet" href="children.css">
 <link rel="stylesheet" href="word-book.css">
 <link rel="stylesheet" href="star-collect.css">
-</head>
+<script src="/analytics.js" defer></script></head>
 <body>
 
 <!-- 🔊 グローバルサウンドコントロール -->
@@ -711,6 +711,7 @@
   function startTimeAttack(seconds) { currentGameMode = 'time'; currentVerseList = [...versesData].sort(() => Math.random() - 0.5); playBGM('time'); startGame(seconds); }
 
   function startGame(timeLimit = 0) {
+    window.kTrack&&kTrack('game/typing/start', 'mode:' + currentGameMode);
     showScreen('screen-game');
     if (currentGameMode !== 'boss') { document.getElementById('boss-ui').style.display = 'none'; }
     if (currentGameMode !== 'multi') { document.getElementById('multi-ui').style.display = 'none'; }
@@ -796,6 +797,7 @@
   function quitGame() { clearInterval(timer); document.removeEventListener('keydown', handleKeydown); if(currentGameMode==='multi') disconnectPeer(); showScreen('screen-menu'); }
 
   function endGame(isMultiWinner = false) {
+    window.kTrack&&kTrack('game/typing/end', 'mode:' + currentGameMode);
     clearInterval(timer); document.removeEventListener('keydown', handleKeydown);
     document.getElementById('result-stamp').innerText = ''; document.getElementById('result-boss').innerText = '';
     playBGM('result'); playSE('clear');

@@ -271,7 +271,7 @@ h1 small{display:block;font-family:var(--f-body);font-size:13px;letter-spacing:.
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="config.js"></script>
-</head>
+<script src="/analytics.js" defer></script></head>
 <body>
 
 
@@ -595,6 +595,7 @@ function makeBreedQ(b){
   return {type:"breed",breed:b,c:[b.ja,...same.map(x=>x.ja),...rest.map(x=>x.ja)],a:b.note};
 }
 function start(mode){
+  window.kTrack&&kTrack('game/usagi-quiz/start', 'mode:' + mode);
   setRoute(mode);
   let qs;
   if(mode==="trivia") qs = shuffle(triviaPool()).slice(0,MODES.trivia.n);
@@ -711,6 +712,7 @@ function answer(btn){
 
 /* ---------- result ---------- */
 function result(){
+  window.kTrack&&kTrack('game/usagi-quiz/end');
   const m=S.mode, correct=S.log.filter(l=>l.ok).length, total=S.log.length;
   const value = m==="survival" ? correct : S.score;
   const prev=getBest(m), isBest = prev===null || value>prev;
@@ -1145,6 +1147,7 @@ function examIntro(lv){
 }
 
 function startExam(lv){
+  window.kTrack&&kTrack('game/usagi-quiz/exam', 'level:' + lv);
   const v=EX[lv], src=EXAM_Q[lv];
   const textN = EX_N - v.photo;
   const items = shuffle(src.map((_,i)=>i)).slice(0,textN).map(i=>({t:"x",i,opts:shuffle(src[i].slice(1,5))}));
