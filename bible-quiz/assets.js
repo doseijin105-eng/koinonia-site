@@ -49,6 +49,10 @@ window.ART = {
  "medal_10": "medal_10.webp",
  "medal_11": "medal_11.webp",
  "medal_12": "medal_12.webp",
+ "season_easter": "season_easter.webp",
+ "season_koyomi": "season_koyomi.webp",
+ "season_lent": "season_lent.webp",
+ "season_pent": "season_pent.webp",
  "st_ark": "st_ark.webp",
  "st_boat": "st_boat.webp",
  "st_bush": "st_bush.webp",
@@ -74,4 +78,4 @@ window.ART = {
  "st_tomb": "st_tomb.webp",
  "st_vine": "st_vine.webp"
 };
-window.SNDFILES = ["bgm_chal.mp3","bgm_exam.mp3","bgm_gate.mp3","bgm_journey.mp3","bgm_menu.mp3","bgm_quiz.mp3","bgm_result.mp3","bgm_shelf.mp3","bgm_xmas.mp3"];
+window.SNDFILES = ["bgm_chal.mp3","bgm_easter.mp3","bgm_exam.mp3","bgm_gate.mp3","bgm_journey.mp3","bgm_lent.mp3","bgm_menu.mp3","bgm_pent.mp3","bgm_quiz.mp3","bgm_result.mp3","bgm_shelf.mp3","bgm_xmas.mp3"];
