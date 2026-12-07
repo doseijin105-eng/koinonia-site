@@ -137,6 +137,15 @@ section.block{padding-block:72px 24px;scroll-margin-top:64px}
 .meta li{font-size:.78rem;padding:.15em .7em;border-radius:999px;background:var(--sky);border:1px solid var(--line);color:var(--muted)}
 .gact{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .gact .btn{flex:1 1 auto}
+.vbadge{position:absolute;left:10px;bottom:10px;padding:.2em .7em;border-radius:999px;background:rgba(31,53,80,.82);color:#fff;font:700 .78rem/1.6 var(--f-head)}
+
+/* 紹介動画 */
+.vdlg{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+.vdlg::backdrop{background:rgba(12,22,38,.82)}
+.vbox{display:flex;flex-direction:column;align-items:center;gap:10px}
+.vbox video{display:block;width:min(88vw,calc((100vh - 130px)*9/16),360px);aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.vbox h3{color:#fff;font-size:1rem;text-align:center;margin:0;max-width:88vw}
+.vbox .btn{background:#fff}
 
 /* ranking */
 .rank-wrap{background:var(--paper);border-radius:28px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
@@ -376,6 +385,14 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
   </section>
 </main>
 
+<dialog class="vdlg" id="vdlg" aria-labelledby="vtitle">
+  <div class="vbox">
+    <h3 id="vtitle"></h3>
+    <video id="vplayer" controls playsinline preload="none"></video>
+    <button class="btn small" type="button" id="vclose">とじる</button>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <p><ruby>聖書<rt>せいしょ</rt></ruby> <ruby>新改訳<rt>しんかいやく</rt></ruby>2017©2017<ruby>新日本聖書刊行会<rt>しんにほんせいしょかんこうかい</rt></ruby></p>
@@ -395,7 +412,7 @@ var plain=function(s){return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,"$1")};
 
 /* ===== ゲームの一覧(新しいゲームはここに1行足す) ===== */
 var GAMES=[
- {id:"ichido800",short:"{一騎当八百|いっきとうはっぴゃく}",name:"{一騎当八百|いっきとうはっぴゃく} 〜ダビデの{勇士伝|ゆうしでん}〜",url:"../ichido800/",ref:"サムエル{記|き}{第二|だいに}23{章|しょう}",img:"ichido800",tags:["action","rank"],meta:["アクション","{中学生|ちゅうがくせい}から"],badge:"{人気|にんき}",
+ {id:"ichido800",video:1,short:"{一騎当八百|いっきとうはっぴゃく}",name:"{一騎当八百|いっきとうはっぴゃく} 〜ダビデの{勇士伝|ゆうしでん}〜",url:"../ichido800/",ref:"サムエル{記|き}{第二|だいに}23{章|しょう}",img:"ichido800",tags:["action","rank"],meta:["アクション","{中学生|ちゅうがくせい}から"],badge:"{人気|にんき}",
   desc:"5{人|にん}の{勇士|ゆうし}で、おしよせる{大軍|たいぐん}に{立|た}ち{向|む}かおう。{回転斬|かいてんぎ}り・{投|な}げ{槍|やり}・{必殺技|ひっさつわざ}。ストーリーやサバイバルなどモードもいろいろ。",
   api:"/api/ikki-scores",boards:[
    {k:"ta",label:"タイムアタック",q:"board=ta",val:"time",unit:"{秒|びょう}",asc:true},
@@ -403,25 +420,25 @@ var GAMES=[
    {k:"field",label:"{畑|はたけ}を{守|まも}れ",q:"board=field",val:"wave",unit:"WAVE",sub:function(r){return r.score+"{点|てん}"}},
    {k:"water",label:"ベツレヘムの{水|みず}",q:"board=water",val:"time",unit:"{秒|びょう}",asc:true},
    {k:"trial",label:"{勇士|ゆうし}の{試練|しれん}",q:"board=trial",val:"time",unit:"{秒|びょう}",asc:true}]},
- {id:"typing",short:"タイピング",name:"みことばタイピングクエスト!",url:"../typing/",ref:"{使徒|しと}の{働|はたら}き(パウロの{旅|たび})ほか",img:"typing",tags:["learn","rank"],meta:["タイピング","パソコン・スマホ"],badge:"おすすめ",
+ {id:"typing",video:1,short:"タイピング",name:"みことばタイピングクエスト!",url:"../typing/",ref:"{使徒|しと}の{働|はたら}き(パウロの{旅|たび})ほか",img:"typing",tags:["learn","rank"],meta:["タイピング","パソコン・スマホ"],badge:"おすすめ",
   rec:"{遊|あそ}びながら、{学校|がっこう}や{仕事|しごと}で{困|こま}らない「{一般|いっぱん}レベル」のタイピング{力|りょく}が{身|み}につきます。パソコンを{使|つか}う{前|まえ}の{練習|れんしゅう}にもおすすめです。",
   desc:"{土星|どせい}うさぎのクックといっしょに、{聖書|せいしょ}のことばをローマ{字|じ}で{打|う}とう。パウロの{旅|たび}の5つの{町|まち}や、{聖書|せいしょ}のボスにちょうせん。",
   api:"/api/typing-scores",boards:[
    {k:"60",label:"60{秒|びょう}",q:"board=60",val:"wpm",unit:"{文字|もじ}/{分|ふん}"},
    {k:"30",label:"30{秒|びょう}",q:"board=30",val:"wpm",unit:"{文字|もじ}/{分|ふん}"},
    {k:"90",label:"90{秒|びょう}",q:"board=90",val:"wpm",unit:"{文字|もじ}/{分|ふん}"}]},
- {id:"shepherd",name:"{羊飼|ひつじか}いの{旅|たび} 〜ダビデとひつじの{冒険|ぼうけん}〜",url:"../shepherd/",ref:"サムエル{記|き}{第一|だいいち}16〜17{章|しょう}・{詩篇|しへん}23{篇|へん}",img:"shepherd",tags:["action","kids"],meta:["{冒険|ぼうけん}","{小学生|しょうがくせい}から"],badge:"NEW",
+ {id:"shepherd",video:1,name:"{羊飼|ひつじか}いの{旅|たび} 〜ダビデとひつじの{冒険|ぼうけん}〜",url:"../shepherd/",ref:"サムエル{記|き}{第一|だいいち}16〜17{章|しょう}・{詩篇|しへん}23{篇|へん}",img:"shepherd",tags:["action","kids"],meta:["{冒険|ぼうけん}","{小学生|しょうがくせい}から"],badge:"NEW",
   desc:"{羊飼|ひつじか}いの{少年|しょうねん}ダビデになって、{羊|ひつじ}を{緑|みどり}の{牧場|まきば}へ。ジャンプ、{羊|ひつじ}を{呼|よ}ぶ、お{世話|せわ}、{竪琴|たてごと}、{石投|いしな}げ。{隠|かく}れた{子羊|こひつじ}もさがしてね。"},
- {id:"goliath",short:"{五|いつ}つの{石|いし}",name:"ダビデとゴリヤテ 〜{五|いつ}つの{石|いし}〜",url:"../goliath/",ref:"サムエル{記|き}{第一|だいいち}17{章|しょう}",img:"goliath",tags:["action","kids","rank"],meta:["{指|ゆび}1{本|ぽん}で","{小中学生|しょうちゅうがくせい}"],
+ {id:"goliath",video:1,short:"{五|いつ}つの{石|いし}",name:"ダビデとゴリヤテ 〜{五|いつ}つの{石|いし}〜",url:"../goliath/",ref:"サムエル{記|き}{第一|だいいち}17{章|しょう}",img:"goliath",tags:["action","kids","rank"],meta:["{指|ゆび}1{本|ぽん}で","{小中学生|しょうちゅうがくせい}"],
   desc:"{石投|いしな}げで{獅子|しし}や{熊|くま}から{羊|ひつじ}を{守|まも}り、{川|かわ}で{石|いし}を{選|えら}んで、{巨人|きょじん}ゴリヤテの「ひたい」をねらおう。",
   api:"/api/goliath-scores",boards:[{k:"ch",label:"チャレンジ",q:"board=ch",val:"score",unit:"{点|てん}"}]},
- {id:"bible-quiz",name:"{聖書|せいしょ}クイズ",url:"../bible-quiz/",ref:"{聖書|せいしょ}ぜんたい",img:"bible-quiz",tags:["learn","kids","rank"],meta:["クイズ","{検定|けんてい}つき"],
+ {id:"bible-quiz",video:1,name:"{聖書|せいしょ}クイズ",url:"../bible-quiz/",ref:"{聖書|せいしょ}ぜんたい",img:"bible-quiz",tags:["learn","kids","rank"],meta:["クイズ","{検定|けんてい}つき"],
   desc:"{土星|どせい}うさぎの クックと、{聖書|せいしょ}66{巻|かん}を めぐる クイズの{旅|たび}(739{問|もん})。{聖書|せいしょ}{知識|ちしき}{検定|けんてい}と {合格証|ごうかくしょう}、れんぞくチャレンジ、{今日|きょう}の5{問|もん}、シール{集|あつ}めも。",
   api:"/api/bible-scores",boards:[{k:"total",label:"{累計|るいけい}{正解|せいかい}{数|すう}",q:"",val:"total",unit:"{問|もん}"}]},
- {id:"sheep",short:"{迷子|まいご}の{羊|ひつじ}",name:"{迷子|まいご}の{羊|ひつじ}をさがせ",url:"../#game",ref:"ルカの{福音書|ふくいんしょ}15{章|しょう}",img:"sheep",tags:["kids","rank"],meta:["さがしもの","すぐ{遊|あそ}べる"],
+ {id:"sheep",video:1,short:"{迷子|まいご}の{羊|ひつじ}",name:"{迷子|まいご}の{羊|ひつじ}をさがせ",url:"../#game",ref:"ルカの{福音書|ふくいんしょ}15{章|しょう}",img:"sheep",tags:["kids","rank"],meta:["さがしもの","すぐ{遊|あそ}べる"],
   desc:"スカーフの{色|いろ}を{手|て}がかりに、たくさんの{羊|ひつじ}の{中|なか}から{迷子|まいご}の1{匹|ぴき}をさがそう。{夜|よる}のランタンさがしまで{全|ぜん}5ラウンド。100{匹|ぴき}の{群|む}れからさがすモードも。",
   api:"/api/sheep-scores",boards:[{k:"board",label:"5ラウンドの{合計|ごうけい}",q:"",val:"time",unit:"{秒|びょう}",asc:true},{k:"100",label:"100{匹|ぴき}モード",q:"mode=100",val:"time",unit:"{秒|びょう}",asc:true},{k:"flock",label:"{群|む}れモード",q:"mode=flock",val:"time",unit:"{秒|びょう}",asc:true}]},
- {id:"usagi-quiz",short:"うさぎクイズ",name:"モフ{博士|はかせ}のうさぎクイズ",url:"../usagi-quiz/",ref:"{神|かみ}さまがつくった{生|い}きもの",img:"usagi-quiz",tags:["learn","kids","rank"],meta:["クイズ","{写真|しゃしん}つき"],
+ {id:"usagi-quiz",video:1,short:"うさぎクイズ",name:"モフ{博士|はかせ}のうさぎクイズ",url:"../usagi-quiz/",ref:"{神|かみ}さまがつくった{生|い}きもの",img:"usagi-quiz",tags:["learn","kids","rank"],meta:["クイズ","{写真|しゃしん}つき"],
   desc:"うさぎのからだのしくみや{気持|きも}ち、{品種|ひんしゅ}を、{本物|ほんもの}の{写真|しゃしん}つきクイズで。うさぎ{検定|けんてい}や{品種|ひんしゅ}{図鑑|ずかん}もあります。",
   api:"/api/usagi-scores",boards:[
    {k:"trivia",label:"{豆知識|まめちしき}",q:"board=trivia",val:"score",unit:"{点|てん}"},
@@ -433,7 +450,7 @@ var GAMES=[
    {k:"exam-adv",label:"{検定|けんてい} {上級|じょうきゅう}",q:"board=exam-adv",val:"score",unit:"{点|てん}"}]},
  {id:"news",name:"こどもクリスチャンニュース",url:"https://claude.ai/artifact/XKqeADZNgetL9HQr3uBxe7",ext:true,ref:"{毎朝|まいあさ}とどく{新聞|しんぶん}",img:"news",tags:["learn","kids"],meta:["{読|よ}みもの","{読|よ}み{上|あ}げつき"],
   desc:"{世界|せかい}・{日本|にほん}・{教会|きょうかい}・{聖書|せいしょ}のニュースを、ふりがなつきのやさしいことばで。スタンプカードやことばクイズも。"},
- {id:"elah",name:"ELAH ダビデとゴリヤテ",url:"https://elah-david-and-goliath.doseijin105.chatgpt.site",ext:true,ref:"サムエル{記|き}{第一|だいいち}17{章|しょう}",img:"elah",tags:["action"],meta:["アクション","8つの{試練|しれん}"],
+ {id:"elah",video:1,name:"ELAH ダビデとゴリヤテ",url:"https://elah-david-and-goliath.doseijin105.chatgpt.site",ext:true,ref:"サムエル{記|き}{第一|だいいち}17{章|しょう}",img:"elah",tags:["action"],meta:["アクション","8つの{試練|しれん}"],
   desc:"{羊飼|ひつじか}いダビデになって{石|いし}を{投|な}げ、{羊|ひつじ}の{群|む}れを{守|まも}ろう。8つの{試練|しれん}の{先|さき}に、{巨人|きょじん}ゴリヤテが{待|ま}っています。"},
 ];
 var TAGS=["たのしい","むずかしい","やさしい","{絵|え}がすき","{音楽|おんがく}がすき","{聖書|せいしょ}がわかった","また{遊|あそ}びたい","{家族|かぞく}と{遊|あそ}んだ"];
@@ -450,10 +467,11 @@ function cardHTML(g){
   var tgt=g.ext?' target="_blank" rel="noopener"':"";
   var badge=g.badge?'<span class="badge'+(g.badge==="NEW"?" new":g.badge==="おすすめ"?" rec":"")+'">'+R(g.badge)+"</span>":"";
   return '<article class="gcard" data-tags="'+g.tags.join(" ")+'" id="g-'+g.id+'">'+
-   '<a class="gthumb" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+' tabindex="-1" aria-hidden="true"><img src="../img/games/'+g.img+'.webp" alt="" width="800" height="500" loading="lazy">'+badge+'<span class="rate" hidden data-rate="'+g.id+'"></span></a>'+
+   '<a class="gthumb" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+' tabindex="-1" aria-hidden="true"><img src="../img/games/'+g.img+'.webp" alt="" width="800" height="500" loading="lazy">'+badge+(g.video?'<span class="vbadge">▶ '+R("{動画|どうが}")+'</span>':"")+'<span class="rate" hidden data-rate="'+g.id+'"></span></a>'+
    '<div class="gbody"><span class="ref">'+R(g.ref)+'</span><h3>'+R(g.name)+'</h3><p>'+R(g.desc)+'</p>'+(g.rec?'<p class="rec"><b>おすすめ</b>'+R(g.rec)+'</p>':'')+
    '<ul class="meta">'+g.meta.map(function(m){return "<li>"+R(m)+"</li>"}).join("")+(g.ext?"<li>"+R("{外|そと}のサイト")+"</li>":"")+'</ul>'+
    '<div class="gact"><a class="btn sun small" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+'>あそぶ →</a>'+
+   (g.video?'<button class="btn ghost small" type="button" data-track="hub/video/'+g.id+'" data-video="'+g.id+'">▶ '+R("{動画|どうが}")+'</button>':"")+
    (g.api?'<a class="btn ghost small" href="#ranking" data-track="hub/rank/'+g.id+'" data-rank="'+g.id+'">ランキング</a>':"")+
    '<a class="btn ghost small" href="#reviews" data-track="hub/review/'+g.id+'" data-review="'+g.id+'">'+R("{感想|かんそう}")+'</a></div></div></article>';
 }
@@ -464,7 +482,18 @@ document.querySelectorAll(".chips [data-f]").forEach(function(b){b.addEventListe
 })});
 $("#st-games").innerHTML=GAMES.length+"<small>本</small>";
 $("#st-boards").innerHTML=GAMES.filter(function(g){return g.api}).length+"<small>本</small>";
+/* ===== 紹介動画(1分) ===== */
+var vdlg=$("#vdlg"),vplayer=$("#vplayer");
+function openVideo(id){var g=byId[id];if(!g||!vdlg)return;
+  vplayer.poster="video/"+id+".webp";vplayer.src="video/"+id+".mp4";$("#vtitle").innerHTML=R(g.name)+" "+R("{紹介|しょうかい}{動画|どうが}");
+  if(vdlg.showModal)vdlg.showModal();else vdlg.setAttribute("open","");
+  var p=vplayer.play();if(p&&p.catch)p.catch(function(){});}
+function closeVideo(){try{vplayer.pause()}catch(e){}vplayer.removeAttribute("src");try{vplayer.load()}catch(e){}if(vdlg.close)vdlg.close();else vdlg.removeAttribute("open")}
+if(vdlg){$("#vclose").addEventListener("click",closeVideo);
+  vdlg.addEventListener("click",function(e){if(e.target===vdlg)closeVideo()});
+  vdlg.addEventListener("cancel",function(e){e.preventDefault();closeVideo()});}
 document.addEventListener("click",function(e){
+  var v=e.target.closest("[data-video]");if(v){openVideo(v.dataset.video);return}
   var a=e.target.closest("[data-rank]");if(a){pickRank(a.dataset.rank)}
   var b=e.target.closest("[data-review]");if(b){pickReview(b.dataset.review)}
 });
