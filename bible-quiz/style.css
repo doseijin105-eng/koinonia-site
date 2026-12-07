@@ -378,3 +378,10 @@ body.hasbg .logo .l2{background:rgba(15,23,64,.72)}
 .season:active{transform:translateY(3px);box-shadow:0 2px 0 #6e1717}
 @media (prefers-reduced-motion:reduce){.season,.season .sn-snow{animation:none}}
 .season .sn-s b{display:block;font-weight:800;color:#ffe9a8}
+.season.lent{background:radial-gradient(circle at 85% 15%,rgba(230,200,255,.3),transparent 45%),linear-gradient(160deg,#7b3fa8,#4a2172);box-shadow:0 5px 0 #2b0f45,0 8px 20px rgba(0,0,0,.35)}
+.season.easter{background:radial-gradient(circle at 80% 10%,rgba(255,250,220,.6),transparent 50%),linear-gradient(160deg,#f2b632,#e07a2a 55%,#7cb85a);box-shadow:0 5px 0 #8a4a10,0 8px 20px rgba(0,0,0,.35)}
+.season.pent{background:radial-gradient(circle at 85% 15%,rgba(255,220,150,.35),transparent 45%),linear-gradient(160deg,#e8462e,#a8201d);box-shadow:0 5px 0 #5e0f0c,0 8px 20px rgba(0,0,0,.35)}
+.season.koyomi{background:radial-gradient(circle at 85% 15%,rgba(200,240,255,.3),transparent 45%),linear-gradient(160deg,#2c8a8a,#1d5a78);box-shadow:0 5px 0 #0d3346,0 8px 20px rgba(0,0,0,.35)}
+.season:not(.xmas) .sn-snow{display:none}
+.season:not(.xmas){animation:none}
+.season.easter .sn-t,.season.easter .sn-s{text-shadow:0 1px 2px rgba(90,40,0,.7)} .season.easter .sn-s b{color:#fff}

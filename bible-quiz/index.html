@@ -29,11 +29,11 @@
       <span class="logo-ring" aria-hidden="true"></span>
       <h1><span class="l1" data-r="{聖書|せいしょ}クイズ"></span><span class="l2" data-r="クックと {聖書|せいしょ}の{旅|たび}"></span></h1>
     </div>
-    <!-- きせつの問題(アドベント〜公現日はクリスマス) -->
-    <button class="season xmas" id="xmasBtn" hidden>
+    <!-- きせつの問題(教会暦にあわせて、クリスマス・受難節・イースター・ペンテコステ・ふだんは教会暦クイズ) -->
+    <button class="season xmas" id="seasonBtn" hidden>
       <span class="sn-snow" aria-hidden="true"></span>
-      <span class="art sn-art" data-art="st_star" data-emoji="⭐"></span>
-      <span class="sn-tx"><span class="sn-tag" data-r="きせつの {問題|もんだい}"></span><b class="sn-t">🎄 クリスマスクイズ</b><span class="sn-s" id="xmasSub"></span></span>
+      <span class="art sn-art" id="seasonArt"></span>
+      <span class="sn-tx"><span class="sn-tag" data-r="きせつの {問題|もんだい}"></span><b class="sn-t" id="seasonTitle"></b><span class="sn-s" id="seasonSub"></span></span>
       <span class="sn-go" aria-hidden="true">▶</span>
     </button>
     <div class="cook" id="cookHome"></div>
@@ -106,6 +106,7 @@
           <button data-theme="基本" aria-pressed="false" data-r="{聖書|せいしょ}の{基本|きほん}"></button>
           <button data-theme="書簡" aria-pressed="false" data-r="{手紙|てがみ}({書簡|しょかん})"></button>
           <button data-theme="クリスマス" aria-pressed="false">🎄 クリスマス</button>
+          <button data-theme="教会暦" aria-pressed="false" data-r="📅 {教会暦|きょうかいれき}"></button>
         </div>
       </div>
       <div class="field" id="bookField" hidden>
