@@ -20,6 +20,9 @@ test("データ: id が重ならない・選択肢4つが別・書が66巻にあ
   assert.ok(Q.filter(q => !q.book).length <= 6);
   const xm = Q.filter(q => q.xmas); assert.ok(xm.length >= 30); [1,2,3].forEach(l => assert.ok(xm.filter(q => q.level === l).length >= 10, "xmas L" + l));
 });
+test("データ: 66巻すべてに5問以上(旅のステージが開く)", () => {
+  BOOKS.forEach(b => assert.ok(Q.filter(q => q.book === b.name).length >= 5, b.name));
+});
 test("データ: 律法5巻は8問以上、パウロの手紙13巻は10問以上", () => {
   const n = b => Q.filter(q => q.book === b).length;
   BOOKS.filter(b => b.group === "law").forEach(b => assert.ok(n(b.name) >= 8, b.name + n(b.name)));
@@ -54,12 +57,13 @@ test("旅: 5問・やさしい順・未正解を先に / 問題が足りない�
   const leg = { correctIds:[], missed:[] }, c = Core.create(mem(), Q, BOOKS, GROUPS, leg);
   const d = c.pickStage("レビ記"); assert.equal(d.length, 5); assert.deepEqual(d.map(q => q.level), d.map(q => q.level).slice().sort());
   leg.correctIds = d.map(q => q.id); const d2 = c.pickStage("レビ記"); assert.ok(d2.filter(q => !leg.correctIds.includes(q.id)).length >= 3);
-  assert.equal(c.pickStage("オバデヤ書"), null); assert.equal(c.stageReady("オバデヤ書"), false); assert.equal(c.stageOpen("オバデヤ書"), false);
+  const few = Core.create(mem(), Q.filter(q => q.book !== "オバデヤ書").concat(Q.filter(q => q.book === "オバデヤ書").slice(0, 3)), BOOKS, GROUPS);
+  assert.equal(few.pickStage("オバデヤ書"), null); assert.equal(few.stageReady("オバデヤ書"), false); assert.equal(few.stageOpen("オバデヤ書"), false); assert.equal(few.groupReady("prophets"), false);
   assert.equal(c.stageOpen("創世記"), true); assert.equal(c.stageOpen("出エジプト記"), false);
   assert.deepEqual(c.setStage("創世記", 2), { stars:0, firstClear:false }); assert.equal(c.stageOpen("出エジプト記"), false);
   assert.deepEqual(c.setStage("創世記", 4), { stars:2, firstClear:true }); assert.equal(c.stageOpen("出エジプト記"), true);
   assert.deepEqual(c.setStage("創世記", 3), { stars:1, firstClear:false }); assert.equal(c.state.stages["創世記"], 2);
-  assert.equal(c.groupReady("law"), true); assert.equal(c.groupReady("paul"), true); assert.equal(c.groupReady("history"), false);
+  GROUPS.forEach(g => assert.equal(c.groupReady(g.id), true, g.id));   // 9章すべて遊べる
   assert.equal(c.gateOpen("law"), false); assert.equal(c.pickGate("law").length, 10); assert.equal(c.stamps(), 1);
 });
 test("今日の5問: 同じ日は同じ5問、日が変われば変わる、連続日数", () => {
@@ -107,4 +111,33 @@ test("ミッション: れんぞく正解は最大値、正解数は足し算", 
   const c = Core.create(mem(), Q, BOOKS, GROUPS), k = "2026-12-06";
   c.track(k, "streak", 4); c.track(k, "streak", 2); c.track(k, "correct", 3); c.track(k, "correct", 4);
   assert.equal(c.state.mission.prog.streak, 4); assert.equal(c.state.mission.prog.correct, 7);
+});
+
+test("検定: どの級も問題が足りる・下の級に合格すると次が開く・合格ライン", () => {
+  const c = Core.create(mem(), Q, BOOKS, GROUPS, null, ["a"]);
+  for (const e of Core.EXAMS){
+    const d = c.pickExam(e.id); assert.ok(d, e.id); assert.equal(d.length, e.n, e.id); assert.equal(new Set(d.map(q => q.id)).size, e.n, e.id);
+    d.forEach(q => assert.ok(e.levels.includes(q.level) && (!e.cat || q.cat === e.cat), e.id + " " + q.id));
+    assert.ok(e.pass <= e.n && e.pass > e.n / 2, e.id);
+  }
+  const sp = c.pickExam("sp"); assert.ok(new Set(sp.map(q => q.book)).size >= 25, "特級は多くの書から");
+  assert.equal(c.examOpen("g10"), true); assert.equal(c.examOpen("g9"), false);
+  assert.deepEqual(c.setExam("g10", 6, "2026-12-07"), { passed:false, first:false, need:7, n:10 }); assert.equal(c.examOpen("g9"), false);
+  assert.deepEqual(c.setExam("g10", 7, "2026-12-07"), { passed:true, first:true, need:7, n:10 }); assert.equal(c.examOpen("g9"), true);
+  assert.equal(c.setExam("g10", 10).first, false); assert.equal(c.state.exam.best.g10, 10); assert.equal(c.state.exam.tries.g10, 3);
+  assert.equal(c.examPassedCount(), 1); assert.equal(c.examTop().id, "g10");
+});
+test("チャレンジ: はじめはやさしく、だんだんむずかしく・同じ問題は出ない・時間が短くなる", () => {
+  const c = Core.create(mem(), Q, BOOKS, GROUPS), used = new Set();
+  for (let i = 0; i < 40; i++){ const q = c.pickChallenge(i, used); assert.ok(q); assert.ok(!used.has(q.id)); used.add(q.id);
+    if (i < 5) assert.equal(q.level, 1); if (i >= 25) assert.equal(q.level, 3); }
+  assert.equal(c.challengeSec(0), 20); assert.equal(c.challengeSec(10), 16); assert.equal(c.challengeSec(99), 10);
+  assert.deepEqual(c.setChallenge(7), { newBest:true, best:7, prev:0 }); assert.deepEqual(c.setChallenge(5), { newBest:false, best:7, prev:7 });
+  const all = new Set(Q.map(q => q.id)); assert.equal(c.pickChallenge(0, all), null);
+});
+test("検定とチャレンジの記録は保存して読み直せる(古い記録にも足りない欄を足す)", () => {
+  const s = mem({ [Core.JKEY]: JSON.stringify({ xp:120, stages:{ "創世記":2 } }) }), c = Core.create(s, Q, BOOKS, GROUPS);
+  assert.equal(c.state.xp, 120); assert.deepEqual(c.state.exam.passed, {}); assert.equal(c.state.chal.best, 0);
+  c.setExam("g10", 9, "2026-12-07"); c.setChallenge(12); c.save();
+  const c2 = Core.create(s, Q, BOOKS, GROUPS); assert.equal(c2.state.exam.passed.g10.s, 9); assert.equal(c2.state.chal.best, 12); assert.equal(c2.state.stages["創世記"], 2);
 });

@@ -39,11 +39,12 @@ export const onRequest = async ctx => {
     const rows = (await store.get("board", { type: "json" })) || [];
     const i = rows.findIndex(r => r.pid === pid);
     const prev = i >= 0 ? rows[i] : null;
-    // 1回のクイズは10問。前回より大きく増えた記録は受け付けない(はじめての参加は 5000 問まで)
+    // 1回のクイズで増えるのは多くても30問ぶん(検定は最大30問)。それより大きく増えても、30問ぶんだけ受け付ける
+    // (れんぞくチャレンジで30問をこえても、次からの送信で少しずつ追いつきます。はじめての参加は 5000 問まで)
     let t = total;
     if (prev) {
       if (t < prev.total) t = prev.total;
-      if (t > prev.total + 10) return json({ error: "too many" }, 400);
+      if (t > prev.total + 30) t = prev.total + 30;
     } else if (t > 5000) return json({ error: "too many" }, 400);
     if (i >= 0) rows.splice(i, 1);
     rows.push({ pid, name, total: t, updated_at: new Date(now).toISOString(), since: prev ? prev.since : new Date(now).toISOString() });
