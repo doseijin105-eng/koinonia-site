@@ -105,6 +105,18 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
   <div class="row"><button class="btn sub" id="bCardsBack">← もどる</button></div>
 </div></div>
 
+<div class="scr dim" id="vsmenu"><div class="card">
+  <div class="big" id="vsPic"></div>
+  <h2>🏹 たいせん</h2>
+  <p>ダビデ({石投|いしな}げ)と ヨナタン({弓|ゆみ})で、まとあての {点数|てんすう}を きそうよ。60びょうで たくさん{当|あ}てたほうが かち! きんの つぼは 500{点|てん}。</p>
+  <div class="row"><button class="btn" id="bVs2">👫 ふたりで</button></div>
+  <div class="ref" style="margin-bottom:8px">1だいの スマホを よこにして、ひだりはんぶんで ダビデ、みぎはんぶんで ヨナタンを うごかすよ</div>
+  <div class="row"><span class="lbl">CPUと</span><button class="btn sub" data-l="0">よわい</button><button class="btn sub" data-l="1">ふつう</button><button class="btn sub" data-l="2">つよい</button></div>
+  <div class="ref" id="vsRec"></div>
+  <div class="ref" style="margin-top:6px">ヨナタンは サウル{王|おう}の{息子|むすこ}で、ダビデの いちばんの{友|とも}だち(サムエル{記|き}{第|だい}{一|いち} 18{章|しょう}1{節|せつ}より)。たいせんは ゲームの オリジナルです</div>
+  <div class="row"><button class="btn sub" id="bVsBack">← もどる</button></div>
+</div></div>
+
 <div class="scr dim" id="zukan"><div class="card" style="max-width:660px">
   <h2>🐑 キャラずかん</h2>
   <div id="zukanList" style="text-align:left"></div>
@@ -179,14 +191,14 @@ const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),
 if(!c.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this};
 
 /* ---------- セーブ ---------- */
-const SAVEKEY='goliath5_save_v3';
-let SV={stars:[0,0,0,0,0,0,0,0],best:[0,0,0,0,0,0,0,0],ch:0,diff:1,snd:1,blood:1,name:'',seen:{}};
-/* 古いセーブからの移しかえ:v1=5ステージ、v2=6ステージ、v3=8ステージ(オオカミと よろい が入った) */
-try{const v3=localStorage.getItem(SAVEKEY);if(v3)Object.assign(SV,JSON.parse(v3));
- else{const o2=JSON.parse(localStorage.getItem('goliath5_save_v2')||'null'),o1=JSON.parse(localStorage.getItem('goliath5_save_v1')||'null');
-  const put=(o,map)=>{Object.assign(SV,o);const mv=a=>{const r=[0,0,0,0,0,0,0,0];(a||[]).forEach((v,i)=>{if(map[i]!=null)r[map[i]]=v|0});return r};SV.stars=mv(o.stars);SV.best=mv(o.best);SV.seen={}};
-  if(o2)put(o2,[0,1,3,4,6,7]);else if(o1)put(o1,[0,1,3,6,7])}}catch(e){}
-while(SV.stars.length<8)SV.stars.push(0);while(SV.best.length<8)SV.best.push(0);if(!SV.seen)SV.seen={};
+const SAVEKEY='goliath5_save_v4';
+let SV={stars:[0,0,0,0,0,0,0,0,0,0],best:[0,0,0,0,0,0,0,0,0,0],ch:0,diff:1,snd:1,blood:1,name:'',seen:{},vs:[0,0,0]};
+/* 古いセーブからの移しかえ:v1=5ステージ、v2=6、v3=8、v4=10ステージ(ワシ と ペリシテ軍 が入った) */
+try{const v4=localStorage.getItem(SAVEKEY);if(v4)Object.assign(SV,JSON.parse(v4));
+ else{const L=k=>JSON.parse(localStorage.getItem(k)||'null'),o3=L('goliath5_save_v3'),o2=L('goliath5_save_v2'),o1=L('goliath5_save_v1');
+  const put=(o,map)=>{const seen=o.seen||{};Object.assign(SV,o);const mv=a=>{const r=[0,0,0,0,0,0,0,0,0,0];(a||[]).forEach((v,i)=>{if(map[i]!=null)r[map[i]]=v|0});return r};SV.stars=mv(o.stars);SV.best=mv(o.best);SV.seen=seen};
+  if(o3)put(o3,[0,1,2,4,5,6,7,8]);else if(o2)put(o2,[0,1,4,5,7,8]);else if(o1)put(o1,[0,1,4,7,8])}}catch(e){}
+while(SV.stars.length<10)SV.stars.push(0);while(SV.best.length<10)SV.best.push(0);if(!SV.seen)SV.seen={};if(!Array.isArray(SV.vs))SV.vs=[0,0,0];
 const save=()=>{try{localStorage.setItem(SAVEKEY,JSON.stringify(SV))}catch(e){}};
 const DF=k=>k[SV.diff];
 
@@ -204,6 +216,10 @@ const ST=[
  story:'{夜|よる}になりました。{羊飼|ひつじか}いは、{夜|よる}も{群|む}れの{番|ばん}をします。くらやみの{中|なか}から、オオカミの{群|む}れが しのびよって{来|き}ます。',
  ref:'このステージは ゲームのオリジナルです',
  how:'オオカミは {何|なん}びきも{来|く}るよ。{石|いし}を{当|あ}てて、ぜんぶ おいはらおう。{羊|ひつじ}を くわえたら、すぐ{当|あ}てて{助|たす}けよう!'},
+{id:'eagle',ic:'🦅',name:'{空|そら}から ねらう ワシ',
+ story:'{晴|は}れた{日|ひ}、{空|そら}の{高|たか}いところから、{大|おお}きなワシが {子羊|こひつじ}を ねらっていました。{羊飼|ひつじか}いは、{空|そら}にも{気|き}をつけなければ なりません。',
+ ref:'このステージは ゲームのオリジナルです',
+ how:'{上|うえ}に ひっぱるように ねらうと、{石|いし}が{高|たか}く とぶよ。ワシが{羊|ひつじ}を つかんだら、すぐ{当|あ}てて{助|たす}けよう!'},
 {id:'bear',ic:'🐻',name:'{熊|くま}をおいはらえ',
  story:'こんどは{大|おお}きな{熊|くま}です。ダビデは、{獅子|しし}や{熊|くま}の{爪|つめ}から{救|すく}い{出|だ}してくださるのは{主|しゅ}だと{知|し}っていました。',
  ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}36〜37{節|せつ}より',
@@ -223,19 +239,25 @@ const ST=[
 {id:'goliath',ic:'⚔️',name:'{巨人|きょじん}ゴリヤテ',boss:1,
  story:'ゴリヤテは{盾持|たても}ちを{先|さき}に{立|た}てて{近|ちか}づいて{来|き}ます。{剣|つるぎ}と{槍|やり}と{投|な}げ{槍|やり}の{大男|おおおとこ}に、ダビデは{万軍|ばんぐん}の{主|しゅ}の{御名|みな}によって{立|た}ち{向|む}かいます。',
  ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}41〜45{節|せつ}より',
- how:'よろいと かぶとは かたい! ねらうのは「ひたい」。{石|いし}は5つ{投|な}げると ひろい{直|なお}すよ。'}
+ how:'よろいと かぶとは かたい! ねらうのは「ひたい」。{石|いし}は5つ{投|な}げると ひろい{直|なお}すよ。'},
+{id:'pursuit',ic:'🏃',name:'ペリシテ{軍|ぐん}を おえ',boss:1,
+ story:'ゴリヤテが たおれたのを{見|み}て、ペリシテ{人|じん}たちは{逃|に}げ{出|だ}しました。イスラエルとユダの{人々|ひとびと}は ときの{声|こえ}をあげて、ガテやエクロンまで おいかけました。',
+ ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}51〜52{節|せつ}より({兵士|へいし}の しゅるいは ゲームのオリジナル)',
+ how:'{兵士|へいし}・{弓兵|ゆみへい}・{盾兵|たてへい}が つぎつぎ くるよ。{弓兵|ゆみへい}の{矢|や}は{石|いし}で うちおとせる。{盾兵|たてへい}は{盾|たて}の{上|うえ}から{頭|あたま}を ねらおう。さいごは{隊長|たいちょう}!'}
 ];
 /* みことばカード(聖書本文の言いかえ)。ステージをクリアすると1枚もらえる */
 const CARDS=[
  ['ダビデはベツレヘムのエッサイの{末|すえ}の{子|こ}で、お{父|とう}さんの{羊|ひつじ}の{世話|せわ}をしていました。','サムエル{記|き}{第|だい}{一|いち} 16{章|しょう}11{節|せつ}、17{章|しょう}15{節|せつ}より'],
  ['{獅子|しし}や{熊|くま}が{来|き}て{群|む}れの{羊|ひつじ}を{取|と}って{行|い}くと、ダビデは{追|お}いかけて{打|う}ち、その{口|くち}から{羊|ひつじ}を{救|すく}い{出|だ}しました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}34〜35{節|せつ}より'],
  ['{雇|やと}い{人|にん}は、{狼|おおかみ}が{来|く}るのを{見|み}ると、{羊|ひつじ}を{置|お}いて{逃|に}げてしまう。けれども、{良|よ}い{牧者|ぼくしゃ}は {羊|ひつじ}のために いのちを{捨|す}てる、とイエスさまは{言|い}われました。','ヨハネの{福音書|ふくいんしょ} 10{章|しょう}11〜12{節|せつ}より'],
+ ['ダビデは うたいました。「{主|しゅ}は わたしの{羊飼|ひつじか}い。わたしは なにも こまることが ない。」','{詩篇|しへん} 23{篇|ぺん}1{節|せつ}より'],
  ['{獅子|しし}や{熊|くま}の{爪|つめ}から{救|すく}い{出|だ}してくださった{主|しゅ}は、このペリシテ{人|じん}の{手|て}からも{救|すく}い{出|だ}してくださる、とダビデは{言|い}いました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}37{節|せつ}より'],
  ['ダビデは{朝|あさ}{早|はや}く{起|お}きて、{羊|ひつじ}を{番人|ばんにん}に{預|あず}け、お{父|とう}さんに{言|い}われたとおりに{出|で}かけて{行|い}きました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}20{節|せつ}より'],
  ['サウルは じぶんの よろいと かぶとを ダビデに{着|き}せました。けれども ダビデは「{慣|な}れていませんから、これでは{歩|ある}けません」と{言|い}って、それを{脱|ぬ}ぎました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}38〜39{節|せつ}より'],
  ['ダビデは{杖|つえ}を{手|て}に{取|と}り、{川|かわ}から{五|いつ}つのなめらかな{石|いし}を{選|えら}んで、{羊飼|ひつじか}いの{袋|ふくろ}に{入|い}れました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}40{節|せつ}より'],
- ['{剣|つるぎ}や{槍|やり}がなくても、{主|しゅ}は{救|すく}ってくださる。{戦|たたか}いは{主|しゅ}の{戦|たたか}いだからです、とダビデは{言|い}いました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}47{節|せつ}より']];
-const TITLES=[[0,'{羊飼|ひつじか}いの みならい'],[4,'{牧場|まきば}の{守|まも}り{手|て}'],[8,'{羊|ひつじ}を{助|たす}ける{少年|しょうねん}'],[12,'いさましい{羊飼|ひつじか}い'],[16,'{五|いつ}つの{石|いし}の{持|も}ち{主|ぬし}'],[20,'{巨人|きょじん}に{立|た}ち{向|む}かう{者|もの}'],[24,'{主|しゅ}に{信頼|しんらい}する{勇士|ゆうし}']];
+ ['{剣|つるぎ}や{槍|やり}がなくても、{主|しゅ}は{救|すく}ってくださる。{戦|たたか}いは{主|しゅ}の{戦|たたか}いだからです、とダビデは{言|い}いました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}47{節|せつ}より'],
+ ['ペリシテ{人|じん}たちは、じぶんたちの{勇士|ゆうし}が{死|し}んだのを{見|み}て{逃|に}げました。イスラエルとユダの{人々|ひとびと}は ときの{声|こえ}をあげて、ガテとエクロンの{門|もん}まで おいかけました。','サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}51〜52{節|せつ}より']];
+const TITLES=[[0,'{羊飼|ひつじか}いの みならい'],[5,'{牧場|まきば}の{守|まも}り{手|て}'],[10,'{羊|ひつじ}を{助|たす}ける{少年|しょうねん}'],[15,'いさましい{羊飼|ひつじか}い'],[20,'{五|いつ}つの{石|いし}の{持|も}ち{主|ぬし}'],[25,'{巨人|きょじん}に{立|た}ち{向|む}かう{者|もの}'],[30,'{主|しゅ}に{信頼|しんらい}する{勇士|ゆうし}']];
 const myTitle=()=>{const t=SV.stars.reduce((a,b)=>a+b,0);return TITLES.filter(x=>t>=x[0]).pop()[1]};
 const TAGS=['{小|ちい}さな{石|いし}に、{大|おお}きな{信頼|しんらい}を。','{羊飼|ひつじか}いの{少年|しょうねん}、{巨人|きょじん}に{立|た}ち{向|む}かう!'];
 
@@ -306,14 +328,14 @@ function cheer(){const d=g.d,n=DF([1,1,0]);if(n&&d.hp<maxHp()&&!g.over){d.hp=Mat
 
 function startStage(i,chal){
  S.cur=i;paused=false;ptr=null;
- g={i,id:chal?'challenge':ST[i].id,t:0,d:{x:130,y:G,vy:0,hp:maxHp(),inv:0,thr:0,face:0},
+ g={i,id:chal===true?'challenge':(chal||ST[i].id),t:0,d:{x:130,y:G,vy:0,hp:maxHp(),inv:0,thr:0,face:0},
   stones:[],en:[],pr:[],pt:[],fl:[],sheep:[],shake:0,slowT:0,score:0,combo:0,maxCombo:0,shots:0,hits:0,dmg:0,lost:0,
   faith:0,power:false,ammo:5,reload:0,cd:0,over:0,endT:0,hint:'',tut:false,bub:null,flee:0,jumps:0,fly:[],wOut:0,wTot:0,em:[],zoom:0,kz:0,flash:0,red:0,fxT:0};
  SETUP[g.id]();
- const ln={practice:'よーし、れんしゅうだ!',wolf:'よるも しっかり みはるぞ',lion:'ひつじは ぼくが まもる!',bear:'こんどは くまか…!',errand:'いってきまーす!',brook:'なめらかな いしは どれだ?',challenge:'ぜんぶ あてるぞ!'}[g.id];if(ln)emote(g.d,ln,2.2,128);
- show('game');bgm(g.id=='goliath'?'boss':'field');
+ const ln={practice:'よーし、れんしゅうだ!',eagle:'そらにも ちゅういだ!',pursuit:'ペリシテぐんを おえ!',wolf:'よるも しっかり みはるぞ',lion:'ひつじは ぼくが まもる!',bear:'こんどは くまか…!',errand:'いってきまーす!',brook:'なめらかな いしは どれだ?',challenge:'ぜんぶ あてるぞ!'}[g.id];if(ln)emote(g.d,ln,2.2,128);
+ show('game');bgm(g.id=='goliath'||g.id=='pursuit'?'boss':'field');if(g.id=='vs')$('rot').style.display=(ch>cw*1.15)?'block':'none';
 }
-function addFaith(n){if(!g||g.id=='brook'||g.id=='errand'||g.id=='armor')return;const b=g.faith;g.faith=clamp(g.faith+n,0,100);if(b<100&&g.faith>=100){sfx.full();fl(g.d.x+40,G-140,'いのりゲージ MAX!','#fff3a0',22)}}
+function addFaith(n){if(!g||g.id=='brook'||g.id=='errand'||g.id=='armor'||g.id=='vs')return;const b=g.faith;g.faith=clamp(g.faith+n,0,100);if(b<100&&g.faith>=100){sfx.full();fl(g.d.x+40,G-140,'いのりゲージ MAX!','#fff3a0',22)}}
 function fl(x,y,txt,col,size){g.fl.push({x,y,txt,col:col||'#fff',life:1.1,size:size||20})}
 function puff(x,y,n,col,sp,r,grav){for(let i=0;i<n;i++){const a=rnd(0,PI*2),v=rnd(.3,1)*(sp||160);g.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(sp||160)*.3,life:rnd(.3,.7),col,r:rnd(.5,1)*(r||5),grav:grav==null?500:grav})}}
 /* こうか(エフェクト):わっか・ひばな・ほし・すなぼこり・かけら・紙ふぶき */
@@ -325,6 +347,7 @@ function hitFx(x,y,big,col){fx('ring',x,y,{r:big?16:9,life:big?.42:.28,col:'#fff
 function clangFx(x,y){fx('ring',x,y,{r:6,life:.22,col:'#ffe9a0',w:4,grow:34});for(let i=0;i<7;i++){const a=rnd(PI*.6,PI*1.4),v=rnd(260,520);fx('spark',x,y,{vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,life:rnd(.12,.25),col:'#ffe9a0',r:3,grav:900})}}
 function dustFx(x,y,n,col){for(let i=0;i<n;i++)fx('dust',x+rnd(-10,10),y-rnd(0,6),{vx:rnd(-70,70),vy:rnd(-55,-8),life:rnd(.35,.7),r:rnd(5,10),col:col||'#efe3c4'})}
 function shards(x,y,n,col){for(let i=0;i<n;i++){const a=rnd(0,PI*2),v=rnd(150,380);fx('shard',x,y,{vx:Math.cos(a)*v,vy:Math.sin(a)*v-200,life:rnd(.5,.9),r:rnd(5,10),col,grav:1200})}}
+function confettiAt(x,y){for(let i=0;i<18;i++)fx('conf',x,y,{vx:rnd(-220,220),vy:rnd(-380,-120),life:rnd(.8,1.3),r:rnd(6,9),col:pick(['#ffd84a','#fff3a0','#ffb84a']),grav:600})}
 function confetti(){for(let i=0;i<80;i++)fx('conf',rnd(0,W),rnd(-260,-10),{vx:rnd(-40,40),vy:rnd(120,260),life:rnd(2,3.2),r:rnd(6,10),col:pick(['#ffd84a','#ff8a6b','#7cc4ff','#9df09d','#ffa8d8','#fff']),grav:30})}
 function emote(o,txt,t,dy){if(!g||g.over==2)return;g.em=g.em.filter(e=>e.o!==o);g.em.push({o,txt,t:t||1.4,T:t||1.4,dy:dy||60})}
 function fxTick(dt){const d=g.d;g.zoom*=Math.pow(.0005,dt);g.flash=Math.max(0,g.flash-dt*1.6);g.red=Math.max(0,g.red-dt*1.4);
@@ -340,7 +363,7 @@ function fxTick(dt){const d=g.d;g.zoom*=Math.pow(.0005,dt);g.flash=Math.max(0,g.
   if(e.k=='bear'&&tick&&e.st=='wind'&&Math.random()<.4)fx('ring',e.x-6,e.y-120,{r:8,life:.4,col:'rgba(255,255,255,.85)',w:5,grow:70});
   if((e.k=='lion'||e.k=='bear')&&e.rage&&!e.dead&&tick&&Math.random()<.35)fx('dust',e.x+rnd(-20,20),e.y-(e.k=='bear'?120:90),{vx:rnd(-20,20),vy:-rnd(40,90),life:.5,r:5,col:'rgba(255,150,120,.9)'});
   if(e.k=='bearer'&&e.run&&tick&&Math.random()<.5)fx('spark',e.x-20,e.y-90,{vx:-rnd(60,140),vy:-rnd(60,160),life:.3,col:'#9fd8ff',r:3,grav:700})}
- for(const s of g.sheep){if(s.taken||s.lost)continue;const sc_=g.en.some(e=>((e.k=='lion'||e.k=='wolf')&&(e.st=='wind'||e.st=='dash'||e.st=='carry'))||(e.k=='bear'&&(e.st=='wind'||e.x<d.x+230)));
+ for(const s of g.sheep){if(s.taken||s.lost)continue;const sc_=g.en.some(e=>(e.k=='eagle'&&(e.st=='wind'||e.st=='dive'||e.st=='carry'))||((e.k=='lion'||e.k=='wolf')&&(e.st=='wind'||e.st=='dash'||e.st=='carry'))||(e.k=='bear'&&(e.st=='wind'||e.x<d.x+230)));
   if(sc_&&!s.scared&&g.t-(g.baaT||-9)>1.5){g.baaT=g.t;emote(s,'メェ!!',1,62)}s.scared=sc_;s.sayT-=dt;if(s.sayT<=0){s.sayT=rnd(6,12);if(!sc_&&!g.over&&s.c&&!g.em.some(e=>e.o.c)){emote(s,pick(s.c.say),1.6,62)}}}}
 function drawPt(p){const q=1-p.life/(p.L||1),a=clamp(p.life/(p.L||.4)*1.8,0,1);
  if(!p.type){c.globalAlpha=clamp(p.life*2.5,0,1);dot(p.x,p.y,p.r,p.col)}
@@ -378,10 +401,11 @@ cv.addEventListener('pointerdown',e=>{au();if(S.scr!='game'||paused||!g||g.over)
  if(g.id=='brook'){brookTap(p);return}
  if(g.id=='armor'){armorTap(p);return}
  if(g.id=='errand'){jump();return}
+ if(g.id=='vs'){vsDown(e,p);return}
  ptr={id:e.pointerId,sx:p.x,sy:p.y,x:p.x,y:p.y,drag:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-cv.addEventListener('pointermove',e=>{if(!ptr||e.pointerId!=ptr.id)return;const p=wp(e);ptr.x=p.x;ptr.y=p.y;if(Math.hypot(p.x-ptr.sx,p.y-ptr.sy)>16)ptr.drag=true});
-function pup(e){if(!ptr||e.pointerId!=ptr.id)return;if(g&&S.scr=='game'&&!paused){if(ptr.drag)fire();else jump()}ptr=null}
-cv.addEventListener('pointerup',pup);cv.addEventListener('pointercancel',()=>{ptr=null});
+cv.addEventListener('pointermove',e=>{if(g&&g.vs){vsMove(e);return}if(!ptr||e.pointerId!=ptr.id)return;const p=wp(e);ptr.x=p.x;ptr.y=p.y;if(Math.hypot(p.x-ptr.sx,p.y-ptr.sy)>16)ptr.drag=true});
+function pup(e){if(g&&g.vs){vsUp(e);return}if(!ptr||e.pointerId!=ptr.id)return;if(g&&S.scr=='game'&&!paused){if(ptr.drag)fire();else jump()}ptr=null}
+cv.addEventListener('pointerup',pup);cv.addEventListener('pointercancel',()=>{ptr=null;if(g&&g.vs)g.vs.ptr=[null,null]});
 addEventListener('keydown',e=>{if(S.scr!='game'||!g)return;if(e.code=='Space'||e.code=='ArrowUp'){e.preventDefault();if(!paused){if(g.id=='armor')armorTap();else if(g.id!='brook')jump()}}
  if(e.code=='KeyF'||e.code=='Enter')pray();if(e.code=='KeyP'||e.code=='Escape')togglePause()});
 function pray(){if(!g||g.over||g.faith<100||g.power)return;g.power=true;g.d.prayT=.8;g.slowT=.5;sfx.full();fl(g.d.x+30,g.d.y-130,'主の みなによって!','#fff3a0',22)}
@@ -390,7 +414,9 @@ $('pray').onclick=e=>{au();pray()};
 /* ---------- 当たり判定 ---------- */
 function hitBox(s,b){if(b.r!=null)return Math.hypot(s.x-b.x,s.y-b.y)<s.r+b.r;
  const nx=clamp(s.x,b.x,b.x+b.w),ny=clamp(s.y,b.y,b.y+b.h);return Math.hypot(s.x-nx,s.y-ny)<s.r}
-function scoreHit(base,x,y,txt,col){g.combo++;g.maxCombo=Math.max(g.maxCombo,g.combo);const m=1+Math.min(g.combo-1,9)*.2;const p=Math.round(base*m);g.score+=p;
+function scoreHit(base,x,y,txt,col){if(g.vs){const V=g.vs,o=g.curOwn|0;V.cb[o]++;V.mc[o]=Math.max(V.mc[o],V.cb[o]);const p=Math.round(base*(1+Math.min(V.cb[o]-1,9)*.2));V.sc[o]+=p;
+  fl(x,y-10,(txt?txt+' ':'')+'+'+p,o?'#9fd8ff':'#ffe27a',txt?22:18);hitFx(x,y+14,base>=200);if(V.cb[o]>=3)fl(x,y-36,V.cb[o]+'コンボ!',o?'#9fd8ff':'#ffd84a',18);return}
+ g.combo++;g.maxCombo=Math.max(g.maxCombo,g.combo);const m=1+Math.min(g.combo-1,9)*.2;const p=Math.round(base*m);g.score+=p;
  fl(x,y-10,(txt?txt+' ':'')+'+'+p,col||'#fff',txt?22:18);hitFx(x,y+14,base>=200);if(g.combo==5||g.combo==10||g.combo==15)banner(g.combo+'コンボ! すごい!','#ffd84a');if(g.combo>=3){fl(x,y-36,g.combo+'コンボ!','#ffd84a',18);sfx.combo(g.combo)}}
 
 /* ---------- 敵:的(つぼ) ---------- */
@@ -400,11 +426,12 @@ function mkPot(o){return Object.assign({k:'pot',r:19,t:rnd(0,6),bx:o.x,by:o.y,sw
   this.life-=dt;if(this.life<0){this.gone=true;puff(this.x,this.y,5,'#fff',80,4,0)}},
  boxes(){return[{x:this.x,y:this.y,r:this.r,k:'pot'}]},
  onHit(s){this.gone=true;sfx.pot();shards(this.x,this.y,9,'#c9793f');shards(this.x,this.y,4,'#f1d3a0');dustFx(this.x,this.y,4,'#e8c9a0');g.shake=4;
-  const far=this.x-g.d.x>W*.5||this.toss||this.sw;scoreHit(far?200:100,this.x,this.y-20,far?'ナイス!':'');addFaith(s.pow?0:9)},
+  const far=this.x-g.d.x>W*.5||this.toss||this.sw;if(this.gold){sfx.full();confettiAt(this.x,this.y)}scoreHit(this.gold?500:far?200:100,this.x,this.y-20,this.gold?'きんの つぼ!':far?'ナイス!':'');addFaith(s.pow?0:9)},
  draw(){c.save();c.lineWidth=3;c.strokeStyle=OL;
   if(this.sw){c.beginPath();c.moveTo(this.bx,this.by-150);c.lineTo(this.x,this.y-18);c.strokeStyle='#8a6a45';c.lineWidth=3;c.stroke();c.strokeStyle=OL}
   else if(!this.toss){c.fillStyle='#9a744a';c.beginPath();c.roundRect(this.x-7,this.y+16,14,G-this.y-16,3);c.fill();c.stroke()}
-  if(ok('pot')){c.restore();sprc('pot',this.x,this.y,this.toss?this.t*5:0,1);return}
+  if(this.gold){const a=.45+Math.sin(TT*10)*.2,gr=c.createRadialGradient(this.x,this.y,4,this.x,this.y,38);gr.addColorStop(0,'rgba(255,240,140,'+a+')');gr.addColorStop(1,'rgba(255,220,80,0)');c.fillStyle=gr;c.beginPath();c.arc(this.x,this.y,38,0,7);c.fill()}
+  if(ok('pot')){c.restore();sprc('pot',this.x,this.y,this.toss?this.t*5:0,this.gold?1.15:1);if(this.gold){c.save();c.globalAlpha=.55;c.globalCompositeOperation='source-atop';c.restore();txt('★',this.x,this.y+6,18,'#ffd84a')}return}
   c.translate(this.x,this.y);if(this.toss)c.rotate(this.t*5);
   c.fillStyle='#d98a4e';c.beginPath();c.ellipse(0,2,17,18,0,0,7);c.fill();c.stroke();
   c.fillStyle='#b96a34';c.beginPath();c.roundRect(-9,-21,18,8,3);c.fill();c.stroke();
@@ -470,9 +497,128 @@ function drawWolf(e){const t=g.t,st=e.st;shadow(e.x,36);
  else{k='wolf_run';const p=Math.sin(t*20+e.ph);sx=1+p*.08;sy=1-p*.07;oy=Math.abs(p)*-9;rot=p*.05}
  if(e.hurtT>0){const q=e.hurtT/.25;ox-=e.face*8*q;sy*=1-.06*q}
  if(st=='dash'){c.strokeStyle='rgba(255,255,255,.7)';c.lineCap='round';c.lineWidth=3;for(let i=0;i<4;i++){const y=e.y-16-i*16,x0=e.x-e.face*(42+((i*37+Math.floor(t*30)*13)%28));c.beginPath();c.moveTo(x0,y);c.lineTo(x0-e.face*rnd(22,44),y);c.stroke()}}
- spr(k,e.x+ox,e.y+4+oy,{flip,fl:e.fl>0,rot:flip?-rot:rot,sx,sy});
+ aspr(e,k,e.x,e.y+4,{dx:ox,dy:oy,flip,fl:e.fl>0,rot:flip?-rot:rot,sx,sy,fade:k=='wolf_run'?.07:.1});
  if(e.carry){const ck=(e.carry.c?e.carry.c.k:'moko')+'_jump';spr(ok(ck)?ck:'sheep',e.x+e.face*50,e.y-28+oy,{s:.8,rot:.5})}
  if(st=='wind')mark(e.x-20,e.y-112,e.tgt=='sheep'?'🐑':'!',e.tgt=='sheep'?'#ffb14a':'#ff5a4a')}
+/* ---------- 敵:ワシ(空から。ゲームのオリジナル)。vs=たいせんの まと ---------- */
+function mkEagle(vs){const dir=vs?(Math.random()<.5?1:-1):-1;return{k:'eagle',x:vs?(dir>0?-60:W+60):W+80,y:vs?rnd(80,170):rnd(110,190),hp:vs?1:DF([1,2,2]),st:vs?'cross':'enter',t:0,face:vs?dir:-1,
+ tgt:'sheep',carry:null,hx:W*rnd(.5,.8),hy:rnd(95,170),ph:rnd(0,6),fl:0,vs:!!vs,name:'ワシ',vx:vs?dir*rnd(150,200):0,vy:0,tx:0,ty:0,
+ boxes(){if(this.st=='flee'||this.st=='stun')return[];return[{x:this.x-this.face*12,y:this.y+4,r:30,k:'body'}]},
+ go(st,t){this.st=st;this.t=t||0},
+ drop(){const sh=this.carry;if(!sh)return null;sh.taken=false;sh.x=clamp(this.x,30,W-30);sh.fy=Math.min(G,this.y+36);sh.vy=0;sh.back=true;this.carry=null;return sh},
+ mv(tx,ty,sp,dt){const dx=tx-this.x,dy=ty-this.y,L=Math.hypot(dx,dy)||1,st=Math.min(L,sp*dt);this.vx=dx/L*sp;this.vy=dy/L*sp;this.x+=dx/L*st;this.y+=dy/L*st;if(Math.abs(dx)>4)this.face=dx>0?1:-1;return L<=sp*dt+1},
+ upd(dt){this.fl=Math.max(0,this.fl-dt);this.hurtT=Math.max(0,(this.hurtT||0)-dt);const d=g.d;this.t-=dt;
+  if(this.st=='cross'){this.x+=this.vx*dt;this.y+=Math.sin(g.t*3+this.ph)*40*dt;if(this.x<-90||this.x>W+90)this.gone=true;return}
+  if(this.st=='flee'){this.face=1;this.x+=380*dt;this.y-=260*dt;if(this.x>W+90||this.y<-120)this.gone=true;return}
+  if(this.st=='stun'){this.vy+=900*dt;this.y=Math.min(G-30,this.y+this.vy*dt);this.x+=40*dt;if(this.t<=0)this.go('flee');return}
+  if(this.st=='enter'){if(this.mv(this.hx,this.hy,260,dt))this.go('circle',rnd(1,2)*DF([1.5,1,.7]))}
+  else if(this.st=='circle'||this.st=='rise'){const cx=this.hx+Math.sin(g.t*1.6+this.ph)*60,cy=this.hy+Math.cos(g.t*2.1+this.ph)*22;
+   if(this.st=='rise'){if(this.mv(cx,cy,300,dt))this.go('circle',rnd(1,2)*DF([1.5,1,.7]))}
+   else{this.face=Math.cos(g.t*1.6+this.ph)>0?1:-1;this.x=cx;this.y=cy;if(this.t<=0){const free=g.sheep.filter(s=>!s.taken&&!s.lost&&s.fy==null);this.tgt=(free.length&&Math.random()<.72)?'sheep':'david';this.go('wind',DF([1.05,.85,.65]));emote(this,this.tgt=='sheep'?'{子羊|こひつじ}、みーつけた'.replace(/\{([^|]+)\|[^}]+\}/g,'$1'):'キーッ!',.8,70)}}}
+  else if(this.st=='wind'){this.face=-1;if(this.t<=0){this.go('dive');if(this.tgt=='sheep'){const sh=g.sheep.filter(s=>!s.taken&&!s.lost&&s.fy==null).sort((a,b)=>b.x-a.x)[0];if(sh){this.sh=sh;this.tx=sh.x;this.ty=G-34}else this.tgt='david'}if(this.tgt=='david'){this.tx=d.x;this.ty=d.y-62}sfx.thr()}}
+  else if(this.st=='dive'){if(this.tgt=='sheep'&&this.sh&&!this.sh.taken&&!this.sh.lost){this.tx=this.sh.x}
+   const arr=this.mv(this.tx,this.ty,DF([400,460,540]),dt);
+   if(this.tgt=='david'&&Math.hypot(this.x-d.x,this.y-(d.y-60))<44)hurt(1);
+   if(arr){if(this.tgt=='sheep'&&this.sh&&!this.sh.taken&&!this.sh.lost){const sh=this.sh;sh.taken=true;this.carry=sh;this.go('carry');fl(this.x,this.y-50,sh.c.n+'が さらわれる!','#ffb0a0');sfx.baa()}else this.go('rise')}}
+  else if(this.st=='carry'){this.face=1;this.x+=DF([120,145,170])*dt;this.y-=DF([70,85,100])*dt;
+   if(this.x>W+70||this.y<-60){const sh=this.carry;sh.lost=true;sh.taken=false;this.carry=null;g.lost++;g.combo=0;fl(W-120,G-120,sh.c.n+'を とられた…','#ffb0a0',20);if(g.sheep.every(s=>s.lost))lose('ひつじを まもれなかった…');this.gone=true;g.wOut++}}},
+ onHit(s,b){let dm=s.pow?9:1,txt='',col;
+  if(this.vs){this.hp=0;this.go('stun',.5);this.vy=-120;this.fl=.15;sfx.crit();scoreHit(300,this.x,this.y-20,'ワシ!','#ffd84a');for(let i=0;i<6;i++)fx('shard',this.x,this.y,{vx:rnd(-200,200),vy:rnd(-260,-40),life:rnd(.5,.9),r:rnd(5,8),col:'#7a4a24',grav:500});return}
+  if(this.st=='carry'){const sh=this.drop();txt=sh.c.n+'を たすけた!';col='#9df09d';dm=9;sfx.baa();addFaith(14)}
+  else if(this.st=='wind'||this.st=='dive'){dm=9;txt='カウンター!';col='#ffd84a';addFaith(14)}
+  else addFaith(8);
+  this.hp-=dm;this.fl=.15;this.hurtT=.25;g.shake=5;sfx.crit();scoreHit(dm>=9?250:150,this.x,this.y-24,txt,col);
+  for(let i=0;i<5;i++)fx('shard',this.x,this.y,{vx:rnd(-200,200),vy:rnd(-260,-40),life:rnd(.5,.9),r:rnd(5,8),col:'#7a4a24',grav:500});
+  if(this.hp<=0){this.drop();this.hp=0;this.vy=-100;this.go('stun',.6);g.wOut++;g.score+=150;emote(this,pick(['ギャーッ!','おぼえてろ〜!','はねが〜!']),1,70);
+   if(g.wOut>=g.wTot&&!g.over){banner('ワシを ぜんぶ おいはらった!','#ffd84a');g.slowT=.4;win(1.8)}}else{this.go('rise')}},
+ draw(){drawEagle(this)}}}
+function drawEagle(e){const t=g.t,st=e.st;c.fillStyle='rgba(40,60,20,.12)';c.beginPath();c.ellipse(e.x,G+3,26*(1-Math.min(.7,(G-e.y)/500)),5,0,0,7);c.fill();
+ if(!ok('eagle_up')){c.lineWidth=3;c.strokeStyle=OL;el(e.x,e.y,30,16,'#7a4a24');el(e.x+e.face*26,e.y-8,12,11,'#fff');return}
+ let k,rot=0,flip=e.face>0,sy=1;const flap=Math.floor((t+e.ph)*(st=='carry'?9:6))%2;
+ if(st=='stun'){k='eagle_dizzy';rot=Math.sin(t*12)*.2}else if(st=='flee'){k='eagle_flee';flip=false;rot=-.25}
+ else if(st=='dive'){k='eagle_dive';rot=Math.atan2(e.vy,Math.abs(e.vx)||1)*.6*(flip?-1:1)}
+ else if(st=='wind'){k=flap?'eagle_up':'eagle_down';rot=Math.sin(t*30)*.05}
+ else{k=flap?'eagle_up':'eagle_down';sy=1+(flap?.03:-.03)}
+ if(e.hurtT>0)rot+=Math.sin(e.hurtT*60)*.15;
+ const h=AM[k][1]*.25;aspr(e,k,e.x,e.y+h,{flip,fl:e.fl>0,rot,sy,fade:.07});
+ if(e.carry){const ck=(e.carry.c?e.carry.c.k:'moko')+'_jump';spr(ok(ck)?ck:'sheep',e.x+6,e.y+64,{s:.8,rot:Math.sin(t*6)*.15})}
+ if(st=='wind')mark(e.x,e.y-70,e.tgt=='sheep'?'🐑':'!',e.tgt=='sheep'?'#ffb14a':'#ff5a4a')}
+
+/* ---------- 敵:ペリシテ軍(17:51-53 のあと。兵士の しゅるいは ゲームのオリジナル) ---------- */
+const PH={sol:{name:'ペリシテ{兵|へい}',w:44},arc:{name:'{弓兵|ゆみへい}',w:40},shd:{name:'{盾兵|たてへい}',w:40},cap:{name:'{隊長|たいちょう}',w:60}};
+function mkPh(kind){const d=g.d,hp={sol:DF([2,2,3]),arc:2,shd:DF([2,3,3]),cap:DF([10,14,18])}[kind];
+ return{k:'ph',kind,x:W+70+rnd(0,40),y:G,hp,max:kind=='cap'?hp:0,name:PH[kind].name.replace(/\{([^|]+)\|[^}]+\}/g,'$1'),st:'enter',t:0,fl:0,ph:rnd(0,6),
+  hx:kind=='arc'?W*rnd(.74,.9):kind=='cap'?W*.8:0,sp:{sol:DF([60,75,90]),arc:110,shd:DF([38,48,58]),cap:90}[kind],
+ boxes(){const x=this.x,st=this.st;if(st=='stun'||st=='flee'||st=='hit')return[];
+  if(this.kind=='sol')return[{x:x-4,y:G-90,r:21,k:'head'},{x:x-24,y:G-72,w:44,h:68,k:'body'}];
+  if(this.kind=='arc')return[{x:x+4,y:G-88,r:21,k:'head'},{x:x-18,y:G-68,w:40,h:64,k:'body'}];
+  if(this.kind=='shd')return[{x:x-50,y:G-112,w:26,h:110,k:'shield'},{x:x+4,y:G-96,r:19,k:'head'},{x:x-18,y:G-72,w:40,h:66,k:'body'}];
+  return[{x:x-4,y:G-120,r:24,k:'head'},{x:x-32,y:G-96,w:62,h:92,k:'body'}]},
+ go(st,t){this.st=st;this.t=t||0},
+ upd(dt){const d=g.d;this.fl=Math.max(0,this.fl-dt);this.hurtT=Math.max(0,(this.hurtT||0)-dt);this.t-=dt;const K=this.kind;
+  if(this.st=='flee'){this.x+=(K=='sol'||K=='cap'?300:200)*dt;if(this.x>W+100)this.gone=true;return}
+  if(this.st=='stun'){if(this.t<=0)this.go('flee');return}
+  if(this.st=='hit'){if(this.t<=0){this.go('flee');emote(this,'にげろ〜っ!',1.4,170)}return}
+  if(K=='sol'){
+   if(this.st=='enter'){this.x-=this.sp*dt;if(this.x<=d.x+108){this.go('wind',DF([1.05,.88,.6]));emote(this,pick(['えいっ!','かくごー!','やーっ!']),.7,130)}}
+   else if(this.st=='wind'){if(this.t<=0){this.go('thrust',.35);sfx.thr();if(Math.abs(this.x-d.x)<125&&d.y>G-58)hurt(1)}}
+   else if(this.st=='thrust'){if(this.t<=0)this.go('back',.5)}
+   else if(this.st=='back'){this.x+=90*dt;if(this.t<=0)this.go('enter')}}
+  else if(K=='shd'){
+   if(this.st=='enter'){this.x-=this.sp*dt;if(this.x<=d.x+118){this.go('push',DF([.9,.7,.55]));emote(this,'どけどけー!',.8,140)}}
+   else if(this.st=='push'){if(this.t<=0){if(Math.abs(this.x-d.x)<135&&d.y>G-58)hurt(1);dustFx(this.x-50,G,5);this.go('back',.6)}}
+   else if(this.st=='back'){this.x+=70*dt;if(this.t<=0)this.go('enter')}}
+  else if(K=='arc'){
+   if(this.st=='enter'){this.x-=this.sp*dt;if(this.x<=this.hx)this.go('aim',DF([1.9,1.55,1.1]))}
+   else if(this.st=='aim'){if(this.t<=0){this.go('shot',.45);const x0=this.x-40,y0=G-84,T=rnd(.95,1.2),gv=500,tx=d.x+rnd(-1,1)*DF([46,30,14]),ty=d.y-58;
+     g.pr.push({k:'arrow',x:x0,y:y0,vx:(tx-x0)/T,vy:(ty-y0)/T-.5*gv*T,gv,r:16,w:0});sfx.thr()}}
+   else if(this.st=='shot'){if(this.t<=0)this.go('aim',DF([2.5,2,1.35])*rnd(.85,1.15))}}
+  else if(K=='cap'){
+   if(this.st=='enter'){this.x-=this.sp*dt;if(this.x<=this.hx){this.go('idle',1.4);say(this,'ええい、ひるむな!\nかかれー!',2.2)}}
+   else if(this.st=='idle'){if(this.t<=0){const mins=g.en.filter(e=>e.k=='ph'&&e.kind!='cap'&&e.st!='flee'&&e.st!='stun').length;
+     if(mins<DF([1,2,2])&&Math.random()<.65){this.go('order',.9);emote(this,'かかれーっ!',1,170);sfx.roar()}else{this.go('raise',DF([1.1,.9,.75]));emote(this,'{矢|や}を はなてーっ!'.replace(/\{([^|]+)\|[^}]+\}/g,'$1'),1,170)}}}
+   else if(this.st=='order'){if(this.t<=0){g.en.push(mkPh(Math.random()<.6?'sol':Math.random()<.5?'arc':'shd'));this.go('idle',rnd(2.2,3.2)*DF([1.3,1,.8])*(this.hp<this.max*.5?.7:1))}}
+   else if(this.st=='raise'){if(this.t<=0){const n=DF([2,2,4]);for(let i=0;i<n;i++){const x0=W+30+i*40,y0=rnd(40,90),T=rnd(1.1,1.5),gv=500,tx=d.x+rnd(-90,90),ty=G-30;g.pr.push({k:'arrow',x:x0,y:y0,vx:(tx-x0)/T,vy:(ty-y0)/T-.5*gv*T,gv,r:16,w:0})}
+     g.rain=1.2;this.go('idle',rnd(2.2,3.2)*DF([1.3,1,.8])*(this.hp<this.max*.5?.7:1))}}}},
+ onHit(s,b){const K=this.kind;
+  if(b.k=='shield'){if(s.pow){this.hp=0}else{sfx.clang();clangFx(s.x,s.y);fl(s.x,s.y-20,'たてで ふせがれた!','#ddd',16);g.combo=0;s.blocked=true;this.hurtT=.2;return}}
+  let dm=s.pow?(K=='cap'?6:9):(b.k=='head'?2:1),txt='',col;
+  if((this.st=='wind'||this.st=='push'||this.st=='aim')&&K!='cap'){dm=9;txt='カウンター!';col='#ffd84a';addFaith(14)}else addFaith(b.k=='head'?10:6);
+  if(b.k=='head'&&!txt)txt='あたま!';
+  this.hp-=dm;this.fl=.15;this.hurtT=.28;blood(b.x||s.x,b.y||s.y,3);g.shake=5;(b.k=='head'?sfx.crit:sfx.hit)();scoreHit(b.k=='head'?200:100,s.x,s.y-20,txt,col);
+  if(K!='cap'&&this.st!='aim')this.x+=14;
+  if(this.hp<=0){this.hp=0;
+   if(K=='cap'){this.go('hit',1.3);g.slowT=.6;g.flash=.4;sfx.boom();g.shake=16;banner('{隊長|たいちょう}を たおした!'.replace(/\{([^|]+)\|[^}]+\}/g,'$1'),'#ffd84a');for(const e of g.en)if(e!==this&&e.k=='ph'&&e.st!='flee'){e.go('flee');emote(e,'ひえ〜!',1,140)}g.pr.forEach(p=>{if(p.k=='arrow')p.dead=true});g.score+=1000;win(2.6)}
+   else{this.go('stun',.7);g.score+=150;emote(this,pick(['まいった〜!','ひ〜ん!','にげろ〜!']),1,140)}}
+  else if(K=='cap'&&!this.rage&&this.hp<=this.max*.5){this.rage=true;emote(this,'おのれ〜!',1.2,170);sfx.roar();g.shake=8}},
+ draw(){drawPh(this)}}}
+function drawPh(e){const t=g.t,st=e.st,K=e.kind;shadow(e.x,K=='cap'?42:32);
+ if(!ok('sol_walk1')){c.lineWidth=3;c.strokeStyle=OL;rr(e.x-20,G-90,40,90,10,K=='cap'?'#c43b2e':'#8b3a62');return}
+ let k,dx=0,dy=0,rot=0,sx=1,sy=1,fade=.1,al=1;const wk=Math.sin(t*9+e.ph);
+ if(K=='sol'){
+  if(st=='flee'){k='sol_flee';dy=Math.abs(Math.sin(t*20))*-7;rot=Math.sin(t*20)*.06}
+  else if(st=='stun'){k='sol_dizzy';rot=Math.sin(t*8)*.06}
+  else if(st=='thrust'){k='sol_thrust';dx=-8}
+  else if(st=='wind'){k='sol_walk1';rot=.1;dx=6+Math.sin(t*40)*2}
+  else{k=Math.floor((t+e.ph)*5)%2?'sol_walk2':'sol_walk1';dy=Math.abs(wk)*-3;rot=wk*.025;fade=.09}}
+ else if(K=='arc'){
+  if(st=='flee'||st=='stun'){k='arc_dizzy';if(st=='flee'){al=clamp((W+100-e.x)/120,0,1);rot=Math.sin(t*8)*.05}}
+  else if(st=='shot'){k='arc_shot';dx=4}
+  else if(st=='aim'){k='arc_draw';const q=clamp(1-e.t/1.3,0,1);dx=q*5;rot=-q*.04+Math.sin(t*30)*q*.01}
+  else{k='arc_draw';dy=Math.abs(wk)*-3}}
+ else if(K=='shd'){
+  if(st=='flee'||st=='stun'){k='shd_dizzy';if(st=='flee')al=clamp((W+100-e.x)/120,0,1)}
+  else{k='shd_walk';if(st=='push'){const q=clamp(1-e.t/.9,0,1);dx=-q*16;rot=-q*.08}else{dy=Math.abs(wk)*-2.5;rot=wk*.02}}}
+ else{
+  if(st=='flee'){k='cap_flee';dy=Math.abs(Math.sin(t*18))*-7}
+  else if(st=='hit'){k='cap_hit';dx=Math.sin(e.t*40)*5;rot=Math.sin(e.t*20)*.06}
+  else if(st=='order'){k='cap_order';dx=-6}
+  else if(st=='raise'){k='cap_raise';sy=1+Math.sin(t*30)*.015}
+  else if(st=='enter'){k='cap_stand';dy=Math.abs(wk)*-4;rot=wk*.03}
+  else{k='cap_stand';sy=1+Math.sin(t*2.4)*.012}}
+ if(e.hurtT>0){const q=e.hurtT/.28;dx+=7*q;sy*=1-.05*q}
+ aspr(e,k,e.x,e.y+4,{dx,dy,rot,sx,sy,fl:e.fl>0,alpha:al,fade});
+ if(st=='wind'||st=='push')mark(e.x-10,e.y-150,'!');if(st=='aim'&&e.t<.6)mark(e.x,e.y-150,'!');if(st=='raise')mark(e.x-20,e.y-190,'↓','#ff8a4a')}
 function killBeast(e){e.hp=0;e.dead=true;e.t=0;if(e.carry){e.carry.taken=false;e.carry.x=e.x;e.carry.back=true;e.carry=null}
  puff(e.x,e.y-30,26,'#fff',300,8,100);puff(e.x,e.y-30,14,'#ffd84a',260,5,100);sfx.boom();g.shake=14;g.slowT=.5;fl(e.x,e.y-100,e.name+'を たおした!','#ffd84a',26);win(1.6)}
 
@@ -542,6 +688,8 @@ const SETUP={
  lion(){mkSheep(3);g.en.push(mkLion());g.hint='「!」のときに あてると カウンター!'},
  wolf(){mkSheep(3);g.wTot=DF([8,11,14]);g.wSp=0;g.wOut=0;g.wT=1.2;g.hint='オオカミを ぜんぶ おいはらおう!'},
  armor(){const d=g.d;d.x=W*.36;g.ga=0;g.tl=DF([22,18,15]);g.taps=0;g.done=false;g.ms=0;g.hint='れんぞく タップで よろいを ぬごう!'},
+ eagle(){mkSheep(3);g.wTot=DF([6,8,10]);g.wSp=0;g.wOut=0;g.wT=1.4;g.hint='そらの ワシを ねらおう! ひつじを つかんだら すぐ あてて!'},
+ pursuit(){g.wave=0;g.wt=1.2;g.wq=[];g.hint='へいしの「!」は チャンス! たては うえから あたまを ねらおう';g.rain=0},
  bear(){mkSheep(3);g.en.push(mkBear());g.hint='いしを あてて くまを おしかえそう'},
  errand(){const d=g.d;d.x=150;g.dist=0;g.spd=DF([225,262,300]);g.goal=6800;g.obs=[];g.its=[];g.bread=0;g.cheese=0;g.arr=false;g.hint='タップで ジャンプ! つづけて 2かい とべるよ';
   const kinds=[];for(let i=0;i<10;i++)kinds.push('bread','cheese');kinds.sort(()=>Math.random()-.5);let ki=0,x=760;
@@ -571,8 +719,57 @@ const SCRIPT={
   if(g.dist>=g.goal){g.dist=g.goal;g.arr=true;banner('じんえいに とうちゃく!','#ffd84a');g.score+=Math.round((g.bread+g.cheese)*100);win(2)}},
  wolf(dt){g.wT-=dt;const act=g.en.filter(e=>e.st!='flee'&&e.st!='stun').length;if(g.wSp<g.wTot&&g.wT<=0&&act<DF([2,3,3])){g.en.push(mkWolf(0));g.wSp++;g.wT=rnd(1.6,2.8)*DF([1.4,1,.8])}
   if(g.wSp>=g.wTot&&!g.en.length&&!g.over)win(1.2)},
+ eagle(dt){g.wT-=dt;const act=g.en.filter(e=>e.st!='flee'&&e.st!='stun').length;if(g.wSp<g.wTot&&g.wT<=0&&act<DF([1,2,2])){g.en.push(mkEagle());g.wSp++;g.wT=rnd(1.8,3)*DF([1.4,1,.8])}
+  if(g.wSp>=g.wTot&&!g.en.length&&!g.over)win(1.2)},
+ pursuit(dt){g.rain=Math.max(0,(g.rain||0)-dt);const W_=[['sol','sol'],['sol','arc','sol'],['shd','arc','sol'],['cap']];if(SV.diff==2)W_[1].push('shd');
+  const act=g.en.filter(e=>e.k=='ph'&&e.st!='flee'&&e.st!='stun'&&e.st!='hit').length;
+  if(g.wq.length){g.wt-=dt;if(g.wt<=0){g.en.push(mkPh(g.wq.shift()));g.wt=rnd(.9,1.6)}}
+  else if(g.wave<W_.length&&act==0){g.wt-=dt;if(g.wt<=0){g.wq=W_[g.wave].slice();g.wave++;g.wt=.3;banner(g.wave<W_.length?'ペリシテ{軍|ぐん} だい'.replace(/\{([^|]+)\|[^}]+\}/g,'$1')+g.wave+'じん!':'たいちょうが きた!','#fff3a0');if(g.wave==W_.length){sfx.roar();cheer()}}}
+  else if(act==0&&!g.wq.length)g.wt=1.4},
  lion(){},bear(){},goliath(dt){if(g.intro>0)g.intro-=dt;if(g.flee)g.flee+=dt}
 };
+
+/* ---------- たいせん:ダビデ(石投げ) と ヨナタン(弓) の まとあて。ゲームのオリジナル ---------- */
+const VSL=[{n:'よわい',int:1.55,sig:58},{n:'ふつう',int:1.05,sig:30},{n:'つよい',int:.72,sig:14}];
+let VSCPU=-1;
+const gauss=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*Math.random())};
+function startVs(cpu){VSCPU=cpu;startStage(0,'vs')}
+SETUP.vs=function(){g.d.x=110;g.vs={cpu:VSCPU,sc:[0,0],cb:[0,0],mc:[0,0],ptr:[null,null],cd:[0,0],cpuT:2.2,aim:null,win:-1};g.j={x:W-110,y:G,thr:0};g.tl=60;g.sp=.8;
+ g.hint=VSCPU<0?'ひだりがわは ダビデ、みぎがわは ヨナタン! まとに あてて てんすうを きそおう':'CPUの ヨナタンより たくさん あてよう!';emote(g.j,VSCPU<0?'まけないぞ!':'さあ、しょうぶだ!',2,128)};
+SCRIPT.vs=function(dt){const V=g.vs,pt=Math.ceil(g.tl);g.d.x=110;g.j.x=W-110;g.tl-=dt;if(g.tl<6&&g.tl>0&&Math.ceil(g.tl)!=pt)sfx.tick();
+ V.cd[0]=Math.max(0,V.cd[0]-dt);V.cd[1]=Math.max(0,V.cd[1]-dt);g.j.thr=Math.max(0,g.j.thr-dt);
+ g.sp-=dt;if(g.sp<=0&&g.tl>1.2){g.sp=rnd(.55,.85);const r=Math.random(),cx=W/2;
+  if(r<.07)g.en.push(mkPot({x:cx+rnd(-50,50),y:G+10,toss:true,vx:rnd(-70,70),vy:rnd(-610,-540),gold:true}));
+  else if(r<.15&&!g.en.some(e=>e.k=='eagle'))g.en.push(mkEagle(true));
+  else if(r<.45)g.en.push(mkPot({x:cx+rnd(-W*.12,W*.12),y:G+10,toss:true,vx:rnd(-120,120),vy:rnd(-560,-430)}));
+  else{const o={x:cx+rnd(-W*.17,W*.17),y:G-rnd(70,260),life:rnd(3,4.2)};if(Math.random()<.4)o.sw=rnd(25,60);g.en.push(mkPot(o))}}
+ if(V.cpu>=0)vsCpu(dt);
+ if(g.tl<=0&&!g.over){g.tl=0;V.win=V.sc[0]>V.sc[1]?0:V.sc[1]>V.sc[0]?1:2;banner(V.win==2?'ひきわけ!':V.win==0?'ダビデの かち!':'ヨナタンの かち!','#ffd84a');
+  emote(V.win==1?g.j:g.d,'やったー!',1.8,128);emote(V.win==1?g.d:g.j,V.win==2?'いい しょうぶ だったね!':'つぎは まけないよ!',1.8,128);win(2.4)}};
+function vsSide(p){return g.vs.cpu>=0?0:(p.x<W/2?0:1)}
+function vsDown(e,p){const sd=vsSide(p);if(g.vs.ptr[sd])return;g.vs.ptr[sd]={id:e.pointerId,sx:p.x,sy:p.y,x:p.x,y:p.y,drag:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}}
+function vsMove(e){for(const q of g.vs.ptr)if(q&&q.id==e.pointerId){const p=wp(e);q.x=p.x;q.y=p.y;if(Math.hypot(p.x-q.sx,p.y-q.sy)>16)q.drag=true}}
+function vsUp(e){g.vs.ptr.forEach((q,i)=>{if(q&&q.id==e.pointerId){if(q.drag&&!paused)vsFire(i,vsAim(i));g.vs.ptr[i]=null}})}
+function vsAim(i){const q=g.vs&&g.vs.ptr[i];if(!q||!q.drag)return null;let dx=q.sx-q.x,dy=q.sy-q.y;const L=Math.hypot(dx,dy);if(L<24)return null;
+ const l=Math.min(L,170),sp=280+l/170*820;dx/=L;dy/=L;if(i==0?dx<.12:dx>-.12)return null;return{vx:dx*sp,vy:dy*sp,l}}
+function vsHand(i){return i?{x:g.j.x-16,y:g.j.y-62}:{x:g.d.x+16,y:g.d.y-62}}
+function vsFire(i,a){const V=g.vs;if(!a||V.cd[i]>0||g.over)return;const h=vsHand(i);
+ g.stones.push({x:h.x,y:h.y,vx:a.vx,vy:a.vy,r:i?6:7,own:i,arrow:!!i,pow:false,alive:true,done:new Set(),hitAny:false,tr:[]});V.cd[i]=.26;if(i){g.j.thr=.22;tone(520,.1,'triangle',.06,900)}else{g.d.thr=.22;sfx.thr()}g.shots++}
+function vsCpu(dt){const V=g.vs,L=VSL[V.cpu];if(V.aim){V.aim.t-=dt;if(V.aim.t<=0){vsFire(1,V.aim);V.aim=null}return}
+ V.cpuT-=dt;if(V.cpuT>0)return;V.cpuT=L.int*rnd(.8,1.2);const h=vsHand(1);let best=null,bs=-1e9;
+ for(const e of g.en){if(e.dead||e.gone||e.st=='stun'||e.st=='flee'||(e.life!=null&&e.life<.6))continue;const v=(e.gold?500:e.k=='eagle'?300:(e.toss||e.sw)?200:100)-Math.abs(e.x-W/2)*.3+rnd(0,120);if(v>bs){bs=v;best=e}}
+ if(!best)return;const T=clamp(Math.hypot(best.x-h.x,best.y-h.y)/750,.45,.9);let tx=best.x,ty=best.y;
+ if(best.toss){tx+=best.vx*T;ty+=best.vy*T+.5*520*T*T}else if(best.k=='eagle')tx+=best.vx*T;
+ tx+=gauss()*L.sig;ty+=gauss()*L.sig;let vx=(tx-h.x)/T,vy=(ty-h.y)/T-.5*900*T;const sp=Math.hypot(vx,vy);if(sp>1100){vx*=1100/sp;vy*=1100/sp}
+ V.aim={vx,vy,l:clamp(sp/1100*170,40,170),t:.32}}
+function drawJon(j,t,aim){const V=g.vs;let k='jon_idle',rot=0,dy=0,sy=1;
+ if(g.over&&V.win==1){k='jon_win';dy=Math.abs(Math.sin(t*8))*-13}else if(g.over&&V.win==0)k='jon_lose';
+ else if(aim){k='jon_aim';rot=(aim.l/170)*.08}else if(j.thr>0)k='jon_shot';else sy=1+Math.sin(t*4+1)*.014;
+ if(!ok(k)){c.lineWidth=3;c.strokeStyle=OL;rr(j.x-18,j.y-100,36,100,12,'#3f6fb5');el(j.x,j.y-112,18,18,SKIN);return}
+ aspr(j,k,j.x,j.y+3,{s:1.15,rot,dy,sy})}
+function guide(h,aim,q,pw,col){const n=DF([18,12,7]),m=pw?1.15:1;let x=h.x,y=h.y,vx=aim.vx*m,vy=aim.vy*m;
+ for(let i=0;i<n;i++){for(let k=0;k<3;k++){vy+=900*.02;x+=vx*.02;y+=vy*.02}if(y>G)break;c.globalAlpha=1-i/n*.7;dot(x,y,6.5-i/n*2.5,'rgba(58,42,30,.75)');dot(x,y,5-i/n*2.5,col||(pw?'#fff3a0':'#fff'));c.globalAlpha=1}
+ if(q){c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=4;c.setLineDash([6,8]);c.beginPath();c.moveTo(q.sx,q.sy);c.lineTo(q.x,q.y);c.stroke();c.setLineDash([]);dot(q.x,q.y,9,'rgba(255,255,255,.6)')}}
 
 /* ---------- 川で石えらび ---------- */
 function updBrook(dt){const pt=Math.ceil(g.tl);g.tl-=dt;if(g.tl<6&&g.tl>0&&Math.ceil(g.tl)!=pt)sfx.tick();g.sp-=dt;if(g.sp<=0){g.sp=DF([.62,.5,.4]);const sm=Math.random()<DF([.45,.38,.32]);
@@ -616,23 +813,25 @@ function update(dt){
   for(const s of g.stones){s.tr.push(s.x,s.y);if(s.tr.length>16)s.tr.splice(0,2);
   for(let sub=0;sub<3&&s.alive;sub++){const h=dt/3;s.vy+=900*h;s.x+=s.vx*h;s.y+=s.vy*h;
    for(const e of g.en){if(e.dead||e.gone||s.done.has(e))continue;let hit=null;for(const b of e.boxes())if(hitBox(s,b)){hit=b;break}
-    if(hit){s.done.add(e);e.onHit(s,hit);if(!s.blocked)s.hitAny=true;if(!s.pow||hit.k=='shield'||hit.k=='fore'||hit.k=='helm'||hit.k=='body'&&e.k=='gol')s.alive=false;if(!s.alive)break}}
+    if(hit){s.done.add(e);g.curOwn=s.own|0;e.onHit(s,hit);if(!s.blocked)s.hitAny=true;if(!s.pow||hit.k=='shield'||hit.k=='fore'||hit.k=='helm'||hit.k=='body'&&e.k=='gol')s.alive=false;if(!s.alive)break}}
    if(s.alive)for(const p of g.pr){if(p.dead||p.k=='wave')continue;const b=p.k=='jav'?{x:p.x,y:p.y-p.h/2-5,w:p.w,h:p.h+10}:{x:p.x,y:p.y,r:p.r};
-    if(hitBox(s,b)){p.dead=true;s.hitAny=true;if(!s.pow)s.alive=false;sfx.pot();puff(s.x,s.y,10,p.k=='jav'?'#c9a05a':'#9a8a78',220,5);scoreHit(250,s.x,s.y-10,'うちおとした!','#9df09d');addFaith(10);if(p.tutor)g.logs--;break}}
+    if(hitBox(s,b)){p.dead=true;s.hitAny=true;if(!s.pow)s.alive=false;sfx.pot();puff(s.x,s.y,10,p.k=='jav'||p.k=='arrow'?'#c9a05a':'#9a8a78',220,5);scoreHit(250,s.x,s.y-10,'うちおとした!','#9df09d');addFaith(10);if(p.tutor)g.logs--;break}}
    if(s.alive&&s.y>G+4){s.alive=false;dustFx(s.x,G,5)}
    if(s.x>W+60||s.x<-60||s.y<-900)s.alive=false}
-   if(!s.alive&&!s.hitAny&&!s.blocked)g.combo=0;if(!s.alive&&s.hitAny)g.hits++}
+   if(!s.alive&&!s.hitAny&&!s.blocked){if(g.vs)g.vs.cb[s.own|0]=0;else g.combo=0}if(!s.alive&&s.hitAny)g.hits++}
   g.stones=g.stones.filter(s=>s.alive);
   for(const e of g.en)e.upd(dt);g.en=g.en.filter(e=>!e.gone);
-  for(const p of g.pr){p.x+=p.vx*dt;if(p.rot!=null)p.rot+=p.vx*dt/(p.r||17);
+  for(const p of g.pr){p.x+=p.vx*dt;if(p.gv){p.vy+=p.gv*dt;p.y+=p.vy*dt;if(p.y>=G-4){p.dead=true;dustFx(p.x,G,3);continue}}if(p.rot!=null)p.rot+=p.vx*dt/(p.r||17);
    const db={x:d.x-13,y:d.y-88,w:26,h:86};let hitD=false;
-   if(p.k=='jav'||p.k=='wave')hitD=p.x<db.x+db.w&&p.x+p.w>db.x&&p.y-(p.k=='jav'?6:0)<db.y+db.h&&p.y+p.h>db.y;
+   if(p.k=='arrow')hitD=Math.hypot(clamp(p.x,db.x,db.x+db.w)-p.x,clamp(p.y,db.y,db.y+db.h)-p.y)<9;
+   else if(p.k=='jav'||p.k=='wave')hitD=p.x<db.x+db.w&&p.x+p.w>db.x&&p.y-(p.k=='jav'?6:0)<db.y+db.h&&p.y+p.h>db.y;
    else hitD=Math.hypot(clamp(p.x,db.x,db.x+db.w)-p.x,clamp(p.y,db.y,db.y+db.h)-p.y)<p.r-2;
    if(hitD&&d.inv<=0&&!g.over){hurt(1);if(p.k!='wave'){p.dead=true;puff(p.x,p.y,8,'#9a8a78',200,5)}}
-   else if(!p.passed&&p.x+(p.w||p.r)<d.x-16){p.passed=true;if(!hitD&&d.inv<=0||p.tutor&&!p.hitT){g.score+=50;fl(d.x,d.y-120,'よけた! +50','#bfe9ff',16);addFaith(5);if(p.tutor)g.logs--}}
+   else if(p.k=='arrow'){}
+   else if(!p.passed&&p.k!='arrow'&&p.x+(p.w||p.r)<d.x-16){p.passed=true;if(!hitD&&d.inv<=0||p.tutor&&!p.hitT){g.score+=50;fl(d.x,d.y-120,'よけた! +50','#bfe9ff',16);addFaith(5);if(p.tutor)g.logs--}}
    if(p.x<-120)p.dead=true}
   g.pr=g.pr.filter(p=>!p.dead);
-  for(const s of g.sheep){s.t+=dt;if(s.back){s.x-=170*dt;if(s.x<=s.hx){s.x=s.hx;s.back=false}}}
+  for(const s of g.sheep){s.t+=dt;if(s.fy!=null){s.vy=(s.vy||0)+900*dt;s.fy+=s.vy*dt;if(s.fy>=G){s.fy=null;s.vy=0;dustFx(s.x,G,4);sfx.baa()}}if(s.back){s.x-=170*dt;if(s.x<=s.hx){s.x=s.hx;s.back=false}}}
   if(!g.over)SCRIPT[g.id](dt);else if(g.id=='goliath')SCRIPT.goliath(dt);
  }
  fxTick(dt);
@@ -640,10 +839,12 @@ function update(dt){
  for(const f of g.fl){f.y-=38*dt;f.life-=dt}g.fl=g.fl.filter(f=>f.life>0);
  if(g.bub){g.bub.t-=dt;if(g.bub.t<=0)g.bub=null}
  if(g.ban){g.ban.t-=dt;if(g.ban.t<=0)g.ban=null}
- $('pray').style.display=(g.faith>=100&&!g.power&&!g.over&&g.id!='brook'&&g.id!='errand'&&g.id!='armor')?'block':'none';
+ $('pray').style.display=(g.faith>=100&&!g.power&&!g.over&&g.id!='brook'&&g.id!='errand'&&g.id!='armor'&&g.id!='vs')?'block':'none';
  if(g.over){g.endT-=dt;if(g.endT<=0)finish()}
 }
 function finish(){const won=g.over==1,i=g.i;let stars=0;paused=true;bgm(null);
+ if(g.id=='vs'){const V=g.vs;sfx.win();if(V.cpu>=0&&V.win==0){SV.vs[V.cpu]=(SV.vs[V.cpu]|0)+1;save()}
+  return result('🏹 '+(V.win==2?'ひきわけ!':V.win==0?'ダビデの かち!':'ヨナタンの かち!'),null,'ダビデ <b>'+V.sc[0]+'</b> − <b>'+V.sc[1]+'</b> ヨナタン'+(V.cpu>=0?'(CPU '+VSL[V.cpu].n+')':'')+'<br>さいこうコンボ '+V.mc[0]+' / '+V.mc[1]+(V.cpu>=0&&V.win==0?'<br>🎉 CPU('+VSL[V.cpu].n+')に かった!':''),[['もういちど',()=>startVs(V.cpu),1],['たいせんを えらぶ',openVs],['ステージをえらぶ',openMap]])}
  if(g.id=='challenge'){const nb=g.score>SV.ch;if(nb)SV.ch=g.score;save();sfx.win();
   return result('⏱ タイムアップ!',null,'スコア <b>'+g.score+'</b>'+(nb?' 🎉{新記録|しんきろく}!':'')+'<br>さいこうコンボ '+g.maxCombo+' / じぶんのベスト '+SV.ch,[['もういちど',()=>startStage(0,true),1],['ステージをえらぶ',openMap]]),showRank(g.score)}
  if(!won)return result('ざんねん…',null,(g.loseMsg||'')+'<br>だいじょうぶ、もういちど やってみよう!'+(SV.diff>0?'<br><small>むずかしいときは、タイトルの「せってい」で「やさしい」に できるよ</small>':''),[['もういちど',()=>startStage(i),1],['ステージをえらぶ',openMap]]);
@@ -653,13 +854,13 @@ function finish(){const won=g.over==1,i=g.i;let stars=0;paused=true;bgm(null);
  else if(g.id=='practice')stars=1+(acc>=.5?1:0)+(acc>=.75?1:0);
  else if(g.id=='errand')stars=1+(g.bread+g.cheese>=13?1:0)+(g.bread+g.cheese>=18?1:0);
  else{stars=1+((g.dmg<=1&&g.lost==0)?1:0)+(acc>=.5?1:0);g.score+=g.d.hp*200+(3-g.lost)*0}
- if(g.id=='lion'||g.id=='bear'||g.id=='wolf')g.score+=(g.sheep.filter(s=>!s.lost).length)*300;
+ if(g.id=='lion'||g.id=='bear'||g.id=='wolf'||g.id=='eagle')g.score+=(g.sheep.filter(s=>!s.lost).length)*300;
  const first=SV.stars[i]==0;SV.stars[i]=Math.max(SV.stars[i],stars);const nb=g.score>SV.best[i];if(nb)SV.best[i]=g.score;save();sfx.win();
  const tips=[];if(g.id=='armor')tips.push('のこり '+Math.ceil(g.tl)+'びょう','タップ '+g.taps+'かい');else if(g.id=='errand')tips.push('パン '+g.bread+'/10','チーズ '+g.cheese+'/10','つまずいた かず '+g.dmg);else if(g.id!='brook'&&g.id!='practice'){tips.push('めいちゅう '+Math.round(acc*100)+'%');tips.push('うけたダメージ '+g.dmg)}
  if(g.id=='brook')tips.push('まちがい '+g.miss+'かい');
  const txt='スコア <b>'+g.score+'</b>'+(nb?' 🎉{新記録|しんきろく}!':'')+'<br>'+tips.join(' / ');
  const btns=[];if(i<ST.length-1)btns.push(['つぎへ ▶',()=>openStory(i+1),1]);btns.push(['もういちど',()=>startStage(i),i==ST.length-1]);btns.push(['ステージをえらぶ',openMap]);
- const go=()=>result('ステージクリア!',stars,txt,btns,[CARDS[i][0],CARDS[i][1],first]);
+ const allc=g.id=='pursuit'&&SV.stars.every(v=>v>0);const go=()=>result(g.id=='pursuit'?'🎉 ペリシテ{軍|ぐん}は にげていった!'+(allc?'<br>ぜんステージ クリア!':''):'ステージクリア!',stars,txt,btns,[CARDS[i][0],CARDS[i][1],first]);
  if(g.id=='goliath'){$('eH').innerHTML=R('{主|しゅ}が{勝利|しょうり}をくださった!');
   $('eT').innerHTML=R('{石|いし}はゴリヤテの{額|ひたい}に{当|あ}たり、{大男|おおおとこ}は うつぶせに{倒|たお}れました。ペリシテ{人|じん}たちは、それを{見|み}て{逃|に}げ{出|だ}しました。ダビデの{手|て}に{剣|つるぎ}はありませんでした。');
   $('eQ').innerHTML=R('「{戦|たたか}いは{主|しゅ}の{戦|たたか}い」');$('eR').innerHTML=R('サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}47{節|せつ}より');
@@ -683,12 +884,24 @@ function showRank(score){if(!rankOK)return;const el=$('rR');el.style.display='bl
    $('rkM').textContent=j.ok?(j.improved?'のせたよ! いま '+j.rank+'い':'まえの きろくの ほうが 上だったよ('+j.rank+'い)'):'のせられませんでした。すこし まってから ためしてね';if(!j.ok)$('bSend').disabled=false;loadRank(name)}).catch(()=>{$('rkM').textContent='のせられませんでした';$('bSend').disabled=false})}}
 
 /* ---------- 絵:Gemini で作った絵(assets/)。読みこめないときはコードの絵で代用 ---------- */
-const AM={"david_idle":[91,194,40],"david_aim":[153,192,89],"david_throw":[163,185,42],"david_jump":[117,187,38],"david_hurt":[110,187,70],"gol_stand":[389,662,185],"gol_throw":[511,636,308],"gol_stomp":[433,642,279],"gol_sword":[384,696,199],"lion_walk":[246,212,116],"lion_crouch":[215,187,110],"lion_run":[274,182,104],"lion_dizzy":[200,228,97],"bear_walk":[337,238,190],"bear_roar":[306,336,138],"bear_swipe":[314,307,180],"bear_dizzy":[288,323,151],"sheep":[98,86,43],"sheep_run":[105,81,54],"bearer":[152,244,80],"bearer_up":[208,270,100],"bearer_run":[206,237,121],"gol_fall":[644,334,221],"pot":[76,92,38],"log":[113,80,28],"rock":[104,92,51],"jav":[168,25,84],"bread":[91,52,46],"cheese":[73,52,36],"st_a":[100,68,46],"st_b":[96,68,44],"jag_a":[99,84,50],"jag_b":[97,84,48],"bush":[128,88,63],"lowrock":[124,72,60],"david_win":[118,194,62],"david_pray":[96,161,38],"david_run":[132,185,55],"david_runjump":[108,176,34],"david_pick":[118,153,67],"bro":[130,245,62],"bro_win":[167,245,83],"tent":[309,239,168],"david_whirl1":[155,191,96],"david_whirl2":[124,193,76],"david_joy":[99,197,42],"david_run2":[110,191,48],"david_scared":[109,188,70],"gol_walk":[526,634,338],"gol_laugh":[466,660,174],"gol_hit":[265,634,135],"gol_kneel":[284,612,142],"bear_hurt":[310,238,157],"moko":[106,104,51],"moko_jump":[101,101,43],"chibi":[74,86,30],"chibi_jump":[72,95,14],"nemu":[101,102,44],"nemu_jump":[97,107,48],"wolf_walk":[194,164,94],"wolf_crouch":[149,146,74],"wolf_run":[181,145,90],"wolf_dizzy":[145,180,70],"wolf_flee":[140,166,70],"jesse":[146,250,74],"david_armor":[113,215,53],"david_armor2":[166,213,68],"helmet":[99,110,62],"mail":[98,120,48],"saul":[157,249,88]};
+const AM={"david_idle":[91,194,40],"david_aim":[153,192,89],"david_throw":[163,185,42],"david_jump":[117,187,38],"david_hurt":[110,187,70],"gol_stand":[389,662,185],"gol_throw":[511,636,308],"gol_stomp":[433,642,279],"gol_sword":[384,696,199],"lion_walk":[246,212,116],"lion_crouch":[215,187,110],"lion_run":[274,182,104],"lion_dizzy":[200,228,97],"bear_walk":[337,238,190],"bear_roar":[306,336,138],"bear_swipe":[314,307,180],"bear_dizzy":[288,323,151],"sheep":[98,86,43],"sheep_run":[105,81,54],"bearer":[152,244,80],"bearer_up":[208,270,100],"bearer_run":[206,237,121],"gol_fall":[644,334,221],"pot":[76,92,38],"log":[113,80,28],"rock":[104,92,51],"jav":[168,25,84],"bread":[91,52,46],"cheese":[73,52,36],"st_a":[100,68,46],"st_b":[96,68,44],"jag_a":[99,84,50],"jag_b":[97,84,48],"bush":[128,88,63],"lowrock":[124,72,60],"david_win":[118,194,62],"david_pray":[96,161,38],"david_run":[132,185,55],"david_runjump":[108,176,34],"david_pick":[118,153,67],"bro":[130,245,62],"bro_win":[167,245,83],"tent":[309,239,168],"david_whirl1":[155,191,96],"david_whirl2":[124,193,76],"david_joy":[99,197,42],"david_run2":[110,191,48],"david_scared":[109,188,70],"gol_walk":[526,634,338],"gol_laugh":[466,660,174],"gol_hit":[265,634,135],"gol_kneel":[284,612,142],"bear_hurt":[310,238,157],"moko":[106,104,51],"moko_jump":[101,101,43],"chibi":[74,86,30],"chibi_jump":[72,95,14],"nemu":[101,102,44],"nemu_jump":[97,107,48],"wolf_walk":[194,164,94],"wolf_crouch":[149,146,74],"wolf_run":[181,145,90],"wolf_dizzy":[145,180,70],"wolf_flee":[140,166,70],"jesse":[146,250,74],"david_armor":[113,215,53],"david_armor2":[166,213,68],"helmet":[99,110,62],"mail":[98,120,48],"saul":[157,249,88],"eagle_up":[210,242,136],"eagle_down":[195,226,128],"eagle_dive":[184,224,64],"eagle_dizzy":[172,204,91],"eagle_flee":[185,209,104],"sol_walk1":[138,230,55],"sol_walk2":[134,227,52],"sol_thrust":[182,222,131],"sol_dizzy":[167,213,84],"sol_flee":[134,210,61],"arc_draw":[163,230,92],"arc_shot":[144,228,77],"arc_dizzy":[157,214,88],"shd_walk":[157,233,90],"shd_dizzy":[178,235,92],"arrow":[90,17,52],"cap_stand":[184,300,102],"cap_order":[230,296,152],"cap_raise":[209,296,128],"cap_hit":[195,302,82],"cap_flee":[222,285,125],"jon_idle":[139,215,74],"jon_aim":[153,209,90],"jon_shot":[142,209,84],"jon_win":[131,211,84],"jon_lose":[132,210,44]};
 const IM={};let ART=true,DBG=false;
 [...Object.keys(AM),'bg_field','bg_elah','bg_night'].forEach(k=>{const i=new Image();i.src='assets/'+k+'.webp';IM[k]=i});
 const ok=k=>ART&&IM[k]&&IM[k].complete&&IM[k].naturalWidth>0;
 function spr(k,x,y,o){o=o||{};const m=AM[k],s=(o.s||1)*.5;c.save();c.translate(x,y);if(o.rot)c.rotate(o.rot);c.scale((o.flip?-1:1)*s*(o.sx||1),s*(o.sy||1));if(o.alpha!=null)c.globalAlpha*=o.alpha;if(o.fl)c.filter='brightness(1.45)';c.drawImage(IM[k],-m[2],-m[1]);c.restore()}
 function sprc(k,x,y,rot,q,flip){const m=AM[k],z=(q||1)*.5;c.save();c.translate(x,y);if(rot)c.rotate(rot);c.scale((flip?-1:1)*z,z);c.drawImage(IM[k],-m[0]/2,-m[1]/2);c.restore()}
+/* なめらかな うごき:ポーズが かわるときは前のポーズと重ねて うつし、
+   かたむき・のびちぢみ・ずれ が急にとぶときは、すこしずつ おいつく(ゆれのような 小さな うごきは そのまま) */
+let FDT=1/60;
+function aspr(o,k,x,y,op){op=op||{};if(!ok(k))return;let A=o._a;
+ if(!A)A=o._a={k,pk:null,f:1,fd:.1,rot:op.rot||0,sx:op.sx||1,sy:op.sy||1,dx:op.dx||0,dy:op.dy||0};
+ if(A.k!==k){A.pk=A.k;A.k=k;A.f=0;A.fd=op.fade||.1}
+ A.f=Math.min(1,A.f+FDT/A.fd);const q=1-Math.exp(-16*FDT);
+ const ease=(n,tg,th)=>{const dl=tg-A[n];A[n]+=Math.abs(dl)>th?dl*q:dl};
+ ease('rot',op.rot||0,.05);ease('sx',op.sx||1,.03);ease('sy',op.sy||1,.03);ease('dx',op.dx||0,3);ease('dy',op.dy||0,3);
+ const al=op.alpha==null?1:op.alpha,o2=Object.assign({},op,{rot:A.rot,sx:A.sx,sy:A.sy});
+ if(A.pk&&A.f<1&&ok(A.pk))spr(A.pk,x+A.dx,y+A.dy,Object.assign({},o2,{alpha:al*(1-A.f)}));
+ spr(k,x+A.dx,y+A.dy,Object.assign({},o2,{alpha:al*Math.min(1,Math.sqrt(A.f)*1.2)}))}
 const GF={gol_stand:[5,-236],gol_throw:[7,-223],gol_stomp:[-23,-228],gol_sword:[-9,-237],gol_hit:[-6,-233],gol_laugh:[25,-249],gol_walk:[-8,-246]};
 const golSpr=e=>e.st=='wind'?'gol_throw':e.st=='stompw'?'gol_stomp':e.st=='slam'?'gol_sword':(e.flinch>0&&ok('gol_hit'))?'gol_hit':(e.ph==3&&ok('gol_walk'))?'gol_walk':(e.laughT>0&&ok('gol_laugh'))?'gol_laugh':'gol_stand';
 
@@ -707,8 +920,9 @@ function stoneShape(x,y,r,pow){if(pow){const gr=c.createRadialGradient(x,y,2,x,y
 const fr=(a,b,fps,t)=>ok(b)&&Math.floor(t*fps)%2?b:a;
 const SHEEP=[{k:'moko',n:'もこ',hop:3,amp:2,say:['メェ〜','もぐもぐ…','おなか すいた']},{k:'chibi',n:'ちび',hop:8,amp:7,say:['メェ!メェ!','あそぼ!','ぴょん!']},{k:'nemu',n:'ねむ',hop:1.5,amp:1.5,say:['Zzz…','ふわぁ…','ねむい…']}];
 function drawDavidS(d,t,aim){const air=d.y<G-2,er=g&&g.id=='errand',won=g&&g.over==1&&!air&&!(er&&!g.arr);let k,ox=0,oy=0,sx=1,sy=1,rot=0;
- const threat=g&&!g.over&&g.en&&g.en.some(e=>((e.k=='lion'||e.k=='wolf')&&e.st=='wind'&&e.tgt=='david')||(e.k=='bear'&&e.st=='swipe')||(e.k=='gol'&&e.st=='slam'));
+ const threat=g&&!g.over&&g.en&&g.en.some(e=>(e.k=='ph'&&(e.st=='wind'||e.st=='push'))||(e.k=='eagle'&&e.st=='wind'&&e.tgt=='david')||((e.k=='lion'||e.k=='wolf')&&e.st=='wind'&&e.tgt=='david')||(e.k=='bear'&&e.st=='swipe')||(e.k=='gol'&&e.st=='slam'));
  if(d.hurtT>0){k='david_hurt';rot=-.14*d.hurtT/.5;ox=-9*d.hurtT/.5}
+ else if(g&&g.vs&&g.over&&g.vs.win==1){k='david_scared'}
  else if(won){k=fr('david_win','david_joy',3,t);oy=Math.abs(Math.sin(t*8))*-13}
  else if(er){if(g.arr)k='david_idle';else if(air){k='david_runjump';rot=clamp(d.vy/2600,-.2,.2)}else{k=fr('david_run','david_run2',9,t);oy=Math.abs(Math.sin(t*9*PI))*-4}}
  else if(d.prayT>0)k='david_pray';
@@ -721,12 +935,12 @@ function drawDavidS(d,t,aim){const air=d.y<G-2,er=g&&g.id=='errand',won=g&&g.ove
  if(d.landT>0){const q=d.landT/.14;sy*=1-.17*q;sx*=1+.13*q}
  if(!ok(k))k='david_idle';
  if(g&&g.faith>=100&&!g.over&&!er&&g.id!='demo'){const a=.35+Math.sin(TT*7)*.15,gr=c.createRadialGradient(d.x,d.y-50,6,d.x,d.y-50,74);gr.addColorStop(0,'rgba(255,245,170,'+a+')');gr.addColorStop(1,'rgba(255,230,120,0)');c.fillStyle=gr;c.beginPath();c.arc(d.x,d.y-50,74,0,7);c.fill()}
- spr(k,d.x+ox,d.y+3+oy,{s:1.15,sx,sy,rot,alpha:d.inv>0&&Math.floor(t*18)%2?.45:1});
+ aspr(d,k,d.x,d.y+3,{dx:ox,dy:oy,s:1.15,sx,sy,rot,alpha:d.inv>0&&Math.floor(t*18)%2?.45:1,fade:/whirl|run/.test(k)?.07:.1});
  if(d.prayT>0){c.globalAlpha=d.prayT;const gr=c.createRadialGradient(d.x,d.y-60,5,d.x,d.y-60,95);gr.addColorStop(0,'rgba(255,250,200,.9)');gr.addColorStop(1,'rgba(255,230,120,0)');c.fillStyle=gr;c.beginPath();c.arc(d.x,d.y-60,95,0,7);c.fill();c.globalAlpha=1}
  if(aim&&g&&g.power)stoneShape(d.x-20+Math.cos(t*22)*26,d.y-112+Math.sin(t*22)*8,9,true)}
 function drawSheepS(s,t){const cc=s.c||SHEEP[0],jmp=s.scared||s.back;let k=cc.k+(jmp?'_jump':'');if(!ok(k))k=s.back?'sheep_run':'sheep';
  const oy=s.back?Math.abs(Math.sin(t*10+s.t))*-13:s.scared?Math.abs(Math.sin(t*13+s.t))*-5:Math.abs(Math.sin(t*cc.hop+s.t))*-cc.amp;
- shadow(s.x,15,.18);spr(k,s.x+(s.scared?Math.sin(t*44+s.t)*1.4:0),G+4+oy,{rot:cc.k=='nemu'&&!jmp?Math.sin(t*1.3)*.06:0,sy:1+Math.sin(t*cc.hop*2+s.t)*.02});
+ const sy0=s.fy!=null?s.fy:G;shadow(s.x,15,s.fy!=null?.08:.18);aspr(s,k,s.x+(s.scared?Math.sin(t*44+s.t)*1.4:0),sy0+4,{dy:oy,rot:cc.k=='nemu'&&!jmp?Math.sin(t*1.3)*.06:0,sy:1+Math.sin(t*cc.hop*2+s.t)*.02});
  if(g&&g.t<3.2&&g.id!='demo'){c.globalAlpha=clamp((3.2-g.t)*2,0,1);txt(cc.n,s.x,G+26,13,'#fff');c.globalAlpha=1}}
 function drawLionS(e){const t=g.t,st=e.st;shadow(e.x,46);
  if(e.dead){spr('lion_dizzy',e.x,e.y+4,{flip:e.face>0,alpha:Math.max(0,1-e.t),rot:-e.t*1.2});return}
@@ -737,7 +951,7 @@ function drawLionS(e){const t=g.t,st=e.st;shadow(e.x,46);
  else{k='lion_run';const p=Math.sin(t*19);sx=1+p*.08;sy=1-p*.07;oy=Math.abs(p)*-10;rot=p*.05}
  if(e.hurtT>0){const q=e.hurtT/.28;ox-=e.face*9*q;rot+=e.face*.1*q;sy*=1-.06*q}
  if(st=='dash'){c.strokeStyle='rgba(255,255,255,.75)';c.lineCap='round';for(let i=0;i<5;i++){const y=e.y-18-i*17,x0=e.x-e.face*(48+((i*37+Math.floor(t*30)*13)%30));c.lineWidth=3;c.beginPath();c.moveTo(x0,y);c.lineTo(x0-e.face*rnd(26,50),y);c.stroke()}}
- spr(k,e.x+ox,e.y+4+oy,{flip:e.face>0,fl:e.fl>0,rot:e.face>0?-rot:rot,sx,sy});
+ aspr(e,k,e.x,e.y+4,{dx:ox,dy:oy,flip:e.face>0,fl:e.fl>0,rot:e.face>0?-rot:rot,sx,sy});
  if(e.carry){const ck=(e.carry.c?e.carry.c.k:'moko')+'_jump';spr(ok(ck)?ck:'sheep',e.x+e.face*62,e.y-30+oy,{s:.8,rot:.5})}
  if(st=='wind')mark(e.x-30,e.y-128,e.tgt=='sheep'?'🐑':'!',e.tgt=='sheep'?'#ffb14a':'#ff5a4a')}
 function drawBearS(e){const t=g.t,st=e.st;shadow(e.x,60);
@@ -748,14 +962,14 @@ function drawBearS(e){const t=g.t,st=e.st;shadow(e.x,60);
  else if(st=='stun'){k='bear_dizzy';rot=Math.sin(t*5)*.05}
  else if(e.hurtT>0&&ok('bear_hurt')){k='bear_hurt';const q=e.hurtT/.28;ox=8*q;sy=1-.07*q;sx=1+.05*q}
  else{k='bear_walk';const p=Math.sin(t*5);oy=Math.abs(p)*-4;rot=p*.045;sx=1+Math.sin(t*10)*.015}
- spr(k,e.x+ox,e.y+5+oy,{fl:e.fl>0,rot,sx,sy});
+ aspr(e,k,e.x,e.y+5,{dx:ox,dy:oy,fl:e.fl>0,rot,sx,sy});
  if(st=='swipe'&&e.t<.22){c.save();c.globalAlpha=e.t/.22;c.strokeStyle='#fff';c.lineWidth=9;c.lineCap='round';c.beginPath();c.arc(e.x-60,e.y-80,70,PI*.75,PI*1.35);c.stroke();c.restore()}
  if(st=='wind')mark(e.x-10,e.y-212,'!');if(st=='swipe')mark(e.x-70,e.y-180,'!')}
 function drawBearerS(e){const t=g.t;shadow(e.x,30);
- if(e.run){spr('bearer_run',e.x,e.y+3+Math.abs(Math.sin(t*20))*-7,{flip:true,rot:Math.sin(t*20)*.08});return}
+ if(e.run){aspr(e,'bearer_run',e.x,e.y+3+Math.abs(Math.sin(t*20))*-7,{flip:true,rot:Math.sin(t*20)*.08});return}
  const sh=(e.hitT>0?Math.sin(t*60)*3:0)+(e.gol&&e.gol.flinch>0?Math.sin(t*50)*2:0);
- if(e.up>0){const gnd=1-Math.min(1,Math.abs(e.yo)/40);spr('bearer_up',e.x+sh,e.y+3+e.yo,{sy:1-gnd*.1,sx:1+gnd*.07})}
- else spr('bearer',e.x+sh+(e.t<.5?Math.sin(t*40)*3:0)-(e.hitT>0?6*e.hitT/.4:0),e.y+3,{sy:1+Math.sin(t*3)*.012,rot:Math.sin(t*1.7)*.015})}
+ if(e.up>0){const gnd=1-Math.min(1,Math.abs(e.yo)/40);aspr(e,'bearer_up',e.x+sh,e.y+3+e.yo,{sy:1-gnd*.1,sx:1+gnd*.07})}
+ else aspr(e,'bearer',e.x+sh+(e.t<.5?Math.sin(t*40)*3:0)-(e.hitT>0?6*e.hitT/.4:0),e.y+3,{sy:1+Math.sin(t*3)*.012,rot:Math.sin(t*1.7)*.015})}
 function drawGoliathS(e){const t=g.t,st=e.st;
  if(st=='fall'){const k=e.fall;
   if(k>=1)spr('gol_fall',e.x-215,e.y+8);
@@ -770,7 +984,7 @@ function drawGoliathS(e){const t=g.t,st=e.st;
  else if(st=='wind'){const q=clamp(1-e.t/.9,0,1);rot=.07*q;ox=6*q}
  else if(st=='stompw'){oy=-12*Math.sin(clamp(1-e.t/.75,0,1)*PI)}
  else if(st=='slam'){const q=clamp(1-e.t/.8,0,1);rot=.08-q*.2;ox=-10*q}
- spr(k,e.x+ox,e.y+4+oy,{fl:e.fl>0,sy,rot});
+ aspr(e,k,e.x,e.y+4,{dx:ox,dy:oy,fl:e.fl>0,sy,rot});
  if(g.id=='goliath'&&S.scr=='game'){const f=e.fore(),a=.45+Math.sin(TT*6)*.3;c.strokeStyle='rgba(255,60,40,'+a+')';c.lineWidth=3.5;c.beginPath();c.arc(f.x,f.y,f.r+Math.sin(TT*6)*1.5,0,7);c.stroke()}
  if(st=='wind'){const y=e.y-(e.hi?128:36);c.save();c.setLineDash([10,10]);c.lineDashOffset=-TT*60;c.strokeStyle='rgba(255,60,40,.8)';c.lineWidth=5;c.beginPath();c.moveTo(e.x-100,y);c.lineTo(0,y);c.stroke();c.restore();mark(e.x-120,e.y-(e.hi?190:110),e.hi?'↑':'!')}
  if(st=='stompw')mark(e.x-110,e.y-70,'!');if(st=='slam')mark(e.x-140,e.y-200,'!')}
@@ -931,23 +1145,23 @@ function brookItems(){for(const it of g.items){c.save();c.translate(it.x,it.y+Ma
 
 /* ---------- 描画 ---------- */
 function draw(){c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,cw,ch);
- let shx=0,shy=0;if(g&&g.shake>0&&S.scr=='game'){shx=rnd(-1,1)*g.shake*.5;shy=rnd(-1,1)*g.shake*.5}
+ let shx=0,shy=0;if(g&&g.shake>0&&S.scr=='game'){shx=(Math.sin(TT*47)+Math.sin(TT*83)*.5)*g.shake*.34;shy=(Math.cos(TT*59)+Math.sin(TT*71)*.5)*g.shake*.3}
  {let z=1,zx=W/2,zy=G*.6;if(g&&S.scr!='title'&&g.zoom!=null){z=1+g.zoom+g.kz;const go=g.kz>0&&g.en.find(e=>e.k=='gol');if(go){zx=go.x-60;zy=G-170}}
   c.setTransform(sc*dpr*z,0,0,sc*dpr*z,(shx*sc-(z-1)*zx*sc)*dpr,(offY+shy*sc-(z-1)*zy*sc)*dpr)}
  if(S.scr=='scene'&&SC){sceneDraw();return}
  if(!g||S.scr=='title'||S.scr=='settings'||S.scr=='map'&&!g){demo();return}
- const d=g.d,kind=(g.id=='goliath'||g.id=='armor')?'boss':g.id=='brook'?'brook':g.id=='wolf'?'night':'field';bgDraw(kind);
+ const d=g.d,kind=(g.id=='goliath'||g.id=='armor'||g.id=='pursuit')?'boss':g.id=='brook'?'brook':g.id=='wolf'?'night':'field';bgDraw(kind);
  if(g.id=='brook'){brookItems();shadow(d.x,24);drawDavid(d,g.t,null);for(let i=0;i<5;i++)stoneSlot(W/2-80+i*40,60,i<g.got)}
  else if(g.id=='armor'){drawArmor()}
  else if(g.id=='errand'){errandDraw();shadow(d.x,24*(1-(G-d.y)/260));drawDavid(d,g.t,null)}
  else{
   for(const s of g.sheep)drawSheep(s,g.t);
+  if(g.id=='pursuit'&&ok('bro'))for(let i=0;i<2;i++){const won=g.over==1;spr(won?'bro_win':'bro',34+i*40,G+2+(won?Math.abs(Math.sin(TT*9+i))*-10:Math.sin(TT*2+i)*1.5),{s:.85})}
   for(const e of g.en)e.draw();
-  shadow(d.x,24*(1-(G-d.y)/260));const aim=g.over?null:aimVec();drawDavid(d,g.t,aim);
-  if(aim&&!(g.id=='goliath'&&(g.ammo<=0||g.reload>0))){const h=HAND(),n=DF([18,12,7]),pw=g.power?1.15:1;let x=h.x,y=h.y,vx=aim.vx*pw,vy=aim.vy*pw;
-   for(let i=0;i<n;i++){for(let k=0;k<3;k++){vy+=900*.02;x+=vx*.02;y+=vy*.02}if(y>G)break;c.globalAlpha=1-i/n*.7;dot(x,y,6.5-i/n*2.5,'rgba(58,42,30,.75)');dot(x,y,5-i/n*2.5,g.power?'#fff3a0':'#fff');c.globalAlpha=1}
-   c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=4;c.setLineDash([6,8]);c.beginPath();c.moveTo(ptr.sx,ptr.sy);c.lineTo(ptr.x,ptr.y);c.stroke();c.setLineDash([]);dot(ptr.x,ptr.y,9,'rgba(255,255,255,.6)')}
-  for(const s of g.stones){const n=s.tr.length;c.lineCap='round';c.strokeStyle=s.pow?'#fff3a0':'#fff';for(let i=2;i<n;i+=2){c.globalAlpha=i/n*(s.pow?.8:.55);c.lineWidth=s.r*1.6*i/n;c.beginPath();c.moveTo(s.tr[i-2],s.tr[i-1]);c.lineTo(s.tr[i],s.tr[i+1]);c.stroke()}if(n>1){c.globalAlpha=s.pow?.8:.55;c.lineWidth=s.r*1.6;c.beginPath();c.moveTo(s.tr[n-2],s.tr[n-1]);c.lineTo(s.x,s.y);c.stroke()}c.globalAlpha=1;stoneShape(s.x,s.y,s.r,s.pow)}
+  shadow(d.x,24*(1-(G-d.y)/260));const aim=g.over?null:(g.vs?vsAim(0):aimVec());drawDavid(d,g.t,aim);
+  if(g.vs){shadow(g.j.x,24);const a1=g.over?null:vsAim(1);drawJon(g.j,g.t,g.over?null:(a1||g.vs.aim));if(a1)guide(vsHand(1),a1,g.vs.ptr[1],false,'#bfe3ff')}
+  if(aim&&!(g.id=='goliath'&&(g.ammo<=0||g.reload>0)))guide(HAND(),aim,g.vs?g.vs.ptr[0]:ptr,g.power);
+  for(const s of g.stones){const n=s.tr.length;c.lineCap='round';c.strokeStyle=s.pow?'#fff3a0':s.arrow?'#cfe9ff':'#fff';for(let i=2;i<n;i+=2){c.globalAlpha=i/n*(s.pow?.8:.55);c.lineWidth=s.r*1.6*i/n;c.beginPath();c.moveTo(s.tr[i-2],s.tr[i-1]);c.lineTo(s.tr[i],s.tr[i+1]);c.stroke()}if(n>1){c.globalAlpha=s.pow?.8:.55;c.lineWidth=s.r*1.6;c.beginPath();c.moveTo(s.tr[n-2],s.tr[n-1]);c.lineTo(s.x,s.y);c.stroke()}c.globalAlpha=1;if(s.arrow){const an=Math.atan2(s.vy,s.vx);if(ok('arrow'))sprc('arrow',s.x,s.y,an+PI,1);else stoneShape(s.x,s.y,5)}else stoneShape(s.x,s.y,s.r,s.pow)}
   for(const p of g.pr)drawProj(p)}
  if(DBG){c.strokeStyle='#0ff';c.lineWidth=2;for(const e of g.en)for(const b of e.boxes()){c.beginPath();if(b.r!=null)c.arc(b.x,b.y,b.r,0,7);else c.rect(b.x,b.y,b.w,b.h);c.stroke()}c.strokeRect(g.d.x-13,g.d.y-88,26,86)}
  for(const p of g.pt)drawPt(p);
@@ -974,7 +1188,8 @@ function finger(){const d=g.d;c.save();const hand=(x,y,r)=>{c.lineWidth=4;c.stro
  else{const p=(TT%1)/1,x=W/2,y=G-190;c.globalAlpha=.9;hand(x,y+(p<.3?6:0),16+(p<.3?8:0));txt('タップ!',x+72,y+6,22,'#ffd84a')}
  c.restore()}
 function stoneSlot(x,y,on){c.lineWidth=3;c.strokeStyle=OL;if(on)stoneShape(x,y,13);else{c.setLineDash([5,5]);c.beginPath();c.ellipse(x,y,13,11,0,0,7);c.strokeStyle='rgba(58,42,30,.6)';c.stroke();c.setLineDash([])}}
-function drawProj(p){if(ok('rock')&&p.k!='wave'){if(p.k=='jav')sprc('jav',p.x+p.w/2,p.y,0,1);else sprc(p.k=='log'?'log':'rock',p.x,p.y,p.rot,p.k=='log'?.9:.95);return}
+function drawProj(p){if(p.k=='arrow'){const a=Math.atan2(p.vy,p.vx);if(ok('arrow'))sprc('arrow',p.x,p.y,a+PI,1);else{c.save();c.translate(p.x,p.y);c.rotate(a);c.lineWidth=3;c.strokeStyle='#7a5530';c.beginPath();c.moveTo(-30,0);c.lineTo(0,0);c.stroke();c.restore()}return}
+ if(ok('rock')&&p.k!='wave'){if(p.k=='jav')sprc('jav',p.x+p.w/2,p.y,0,1);else sprc(p.k=='log'?'log':'rock',p.x,p.y,p.rot,p.k=='log'?.9:.95);return}
  c.save();c.lineWidth=3;c.strokeStyle=OL;
  if(p.k=='jav'){spear(p.x+26,p.y,p.w-26)}
  else if(p.k=='wave'){c.fillStyle='#e9dcb8';c.beginPath();c.moveTo(p.x-10,G);c.quadraticCurveTo(p.x+4,G-48,p.x+22,G-30);c.quadraticCurveTo(p.x+30,G-52,p.x+44,G);c.closePath();c.fill();c.stroke()}
@@ -985,6 +1200,13 @@ function bubble(b){const w=b.who,isD=w===g.d,x=isD?w.x+110:clamp(w.x-150,150,W-1
  c.fillStyle='#fff';c.beginPath();if(isD){c.moveTo(x-bw/2+20,y+bh/2-2);c.lineTo(x-bw/2+6,y+bh/2+16);c.lineTo(x-bw/2+40,y+bh/2-2)}else{c.moveTo(x+bw/2-40,y+bh/2-2);c.lineTo(x+bw/2-10,y+bh/2+18);c.lineTo(x+bw/2-18,y+bh/2-2)}c.fill();c.stroke();c.fillRect(x-bw/2+8,y+bh/2-6,bw-16,5);
  c.fillStyle=OL;c.textAlign='center';c.font='900 17px "Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif';lines.forEach((l,i)=>c.fillText(l,x,y-bh/2+28+i*24))}
 function hud(){const d=g.d;
+ if(g.id=='vs'){const V=g.vs;txt('ダビデ',20,30,16,'#ffe27a','left');txt(String(V.sc[0]),20,62,30,'#fff','left');if(V.cb[0]>=2)txt(V.cb[0]+' コンボ',20,88,15,'#ffd84a','left');
+  txt('ヨナタン'+(V.cpu>=0?'(CPU)':''),W-64,30,16,'#9fd8ff','right');txt(String(V.sc[1]),W-64,62,30,'#fff','right');if(V.cb[1]>=2)txt(V.cb[1]+' コンボ',W-64,88,15,'#9fd8ff','right');
+  txt(String(Math.ceil(g.tl)),W/2,46,32,g.tl<10?'#ff8a6b':'#fff');
+  if(g.t<4&&V.cpu<0){c.globalAlpha=clamp(4-g.t,0,1)*.7;c.setLineDash([10,10]);c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(W/2,70);c.lineTo(W/2,G);c.stroke();c.setLineDash([]);
+   txt('← ダビデの がわ',W/4,G+62,18,'#ffe27a');txt('ヨナタンの がわ →',W*.75,G+62,18,'#9fd8ff');c.globalAlpha=1}
+  if(g.ban){const k=Math.min(1,(2.4-g.ban.t)*6);c.globalAlpha=clamp(g.ban.t*2,0,1);txt(g.ban.txt,W/2,118,(W<800?26:34)*(.6+.4*k),g.ban.col);c.globalAlpha=1}
+  if(g.hint&&g.t<5&&!g.over)txt(g.hint,W/2,G+98,W<800?15:18,'#fff');return}
  if(g.id=='brook'){txt('のこり '+Math.ceil(g.tl)+' びょう',W/2,112,24,g.tl<8?'#ff8a6b':'#fff');txt('なめらかな いしを 5つ えらぼう',W/2,26,18,'#fff3a0')}
  else if(g.id=='armor'){txt('のこり '+Math.ceil(g.tl)+' びょう',W/2,40,24,g.tl<6?'#ff8a6b':'#fff')}
  else if(g.id=='errand'){
@@ -997,10 +1219,11 @@ function hud(){const d=g.d;
   txt(String(g.score),W-64,36,24,'#fff','right');
   if(g.combo>=2)txt(g.combo+' コンボ',W-64,62,17,'#ffd84a','right');
   if(g.id=='challenge')txt('のこり '+Math.ceil(g.tl),W/2,40,28,g.tl<10?'#ff8a6b':'#fff');
-  if(g.id=='lion'||g.id=='bear'||g.id=='goliath'){const e=g.en.find(e=>e.max);if(e){const bw=Math.min(300,W*.36),x=W/2-bw/2;txt(e.name,W/2,26,16,'#fff');rr(x,34,bw,16,8,'rgba(255,255,255,.55)');if(e.hp>0){c.fillStyle=e.k=='gol'?(e.ph==3?'#ff5a4a':e.ph==2?'#ff9a4a':'#e8a400'):'#ff8a4a';c.beginPath();c.roundRect(x+2,36,(bw-4)*e.hp/e.max,12,6);c.fill()}}}
+  if(g.id=='pursuit'&&!g.en.some(e=>e.max))txt('ペリシテぐん '+Math.min(g.wave,4)+' / 4',W/2,36,20,'#fff');
+  if(g.id=='lion'||g.id=='bear'||g.id=='goliath'||g.id=='pursuit'){const e=g.en.find(e=>e.max&&e.hp>0||e.kind=='cap');if(e){const bw=Math.min(300,W*.36),x=W/2-bw/2;txt(e.name,W/2,26,16,'#fff');rr(x,34,bw,16,8,'rgba(255,255,255,.55)');if(e.hp>0){c.fillStyle=e.k=='gol'?(e.ph==3?'#ff5a4a':e.ph==2?'#ff9a4a':'#e8a400'):'#ff8a4a';c.beginPath();c.roundRect(x+2,36,(bw-4)*e.hp/e.max,12,6);c.fill()}}}
   if(g.id=='goliath'){for(let i=0;i<5;i++)stoneSlot(d.x-52+i*26,G+34,i<g.ammo);if(g.reload>0)txt('いしを ひろっている…',d.x+10,G+70,14,'#fff')}
-  if(g.id=='wolf'){const left=g.wTot-g.wOut;txt('オオカミ のこり '+left,W/2,36,20,'#fff');for(let i=0;i<g.wTot;i++)dot(W/2-(g.wTot-1)*9+i*18,54,6,i<g.wOut?'rgba(255,255,255,.35)':'#c9d2e0')}
-  if(g.id=='lion'||g.id=='bear'||g.id=='wolf'){const n=g.sheep.filter(s=>!s.lost).length;txt('🐑×'+n,26,112,18,'#fff','left')}}
+  if(g.id=='wolf'||g.id=='eagle'){const left=g.wTot-g.wOut;txt((g.id=='wolf'?'オオカミ':'ワシ')+' のこり '+left,W/2,36,20,'#fff');for(let i=0;i<g.wTot;i++)dot(W/2-(g.wTot-1)*9+i*18,54,6,i<g.wOut?'rgba(255,255,255,.35)':'#c9d2e0')}
+  if(g.id=='lion'||g.id=='bear'||g.id=='wolf'||g.id=='eagle'){const n=g.sheep.filter(s=>!s.lost).length;txt('🐑×'+n,26,112,18,'#fff','left')}}
  if(g.ban){const k=Math.min(1,(2.4-g.ban.t)*6);c.globalAlpha=clamp(g.ban.t*2,0,1);txt(g.ban.txt,W/2,118,(W<800?24:32)*(.6+.4*k),g.ban.col);c.globalAlpha=1}
  if(g.hint&&g.t<7&&!g.over||g.tut&&!g.over)txt(g.hint,W/2,G+98,W<800?17:20,'#fff')}
 /* タイトルのうしろの絵 */
@@ -1010,36 +1233,46 @@ function demo(){bgDraw('boss');const save_=g;g={t:TT,flee:0,id:'demo',over:0};DG
 
 /* ---------- 画面のボタン ---------- */
 function openMap(){paused=false;g=null;bgm('field');
- const tot=SV.stars.reduce((a,b)=>a+b,0);$('mapH').innerHTML=R('ステージをえらぼう <span style="color:#e8a400">★'+tot+'/24</span>');$('mapT').innerHTML=R((tot>=24?'🎉 ぜんぶ ★3つ! ':'')+'しょうごう:'+myTitle());
+ const tot=SV.stars.reduce((a,b)=>a+b,0);$('mapH').innerHTML=R('ステージをえらぼう <span style="color:#e8a400">★'+tot+'/30</span>');$('mapT').innerHTML=R((tot>=30?'🎉 ぜんぶ ★3つ! ':'')+'しょうごう:'+myTitle());
  const box=$('stages');box.innerHTML='';
  ST.forEach((s,i)=>{const open=i==0||SV.stars[i-1]>0||SV.stars.slice(i).some(v=>v>0),b=document.createElement('button');b.className='stg'+(open?'':' lock')+(s.boss?' boss':'');
   b.innerHTML='<span class="ic">'+(open?s.ic:'🔒')+'</span><span><b>'+(i+1)+'. '+R(s.name)+'</b><span class="st">'+'★'.repeat(SV.stars[i])+'<span style="color:#cfc4ad">'+'★'.repeat(3-SV.stars[i])+'</span></span></span>';
   if(open)b.onclick=()=>{au();sfx.ui();openStory(i)};box.appendChild(b)});
  const cb=document.createElement('button'),co=SV.stars[0]>0;cb.className='stg'+(co?'':' lock');
  cb.innerHTML='<span class="ic">'+(co?'⏱':'🔒')+'</span><span><b>'+R('まとあてチャレンジ')+'</b><span class="st" style="color:#7a5b3a;letter-spacing:0">ベスト '+SV.ch+'</span></span>';
- if(co)cb.onclick=()=>{au();sfx.ui();startStage(0,true)};box.appendChild(cb);show('map')}
+ if(co)cb.onclick=()=>{au();sfx.ui();startStage(0,true)};box.appendChild(cb);
+ const vb=document.createElement('button');vb.className='stg';vb.innerHTML='<span class="ic">🏹</span><span><b>'+R('たいせん')+'</b><span class="st" style="color:#7a5b3a;letter-spacing:0">'+R('ふたりで / CPUと')+'</span></span>';vb.onclick=()=>{au();sfx.ui();openVs()};box.appendChild(vb);show('map')}
+function openVs(){paused=false;g=null;bgm('field');$('vsPic').innerHTML=ok('jon_idle')?'<img src="assets/david_idle.webp" alt="" style="height:86px"> <img src="assets/jon_idle.webp" alt="" style="height:90px">':'🏹';
+ $('vsRec').innerHTML=R('CPUに かった かず:よわい '+(SV.vs[0]|0)+' / ふつう '+(SV.vs[1]|0)+' / つよい '+(SV.vs[2]|0));show('vsmenu')}
+$('vsmenu').innerHTML=R($('vsmenu').innerHTML);
+$('bVs2').onclick=()=>{au();sfx.ui();startVs(-1)};$('bVsBack').onclick=()=>{sfx.ui();openMap()};
+document.querySelectorAll('#vsmenu [data-l]').forEach(b=>b.onclick=()=>{au();sfx.ui();startVs(+b.dataset.l)});
 function openCards(){const box=$('cardList');box.innerHTML='';CARDS.forEach((cd,i)=>{const got=SV.stars[i]>0,d=document.createElement('div');d.className='vcard'+(got?'':' lock');
   d.innerHTML=got?R('<b>'+(i+1)+'. '+ST[i].name+'</b><br>'+cd[0]+'<div class="ref">'+cd[1]+'</div>'):R('🔒 '+(i+1)+'. ステージをクリアすると もらえるよ');box.appendChild(d)});show('cards');$('cards').scrollTop=0}
 $('bCards').onclick=()=>{au();sfx.ui();openCards()};$('bCardsBack').onclick=()=>{sfx.ui();show('map')};
-const STIMG=['david_aim','lion_crouch','wolf_crouch','bear_roar','david_run','david_armor','david_pick','gol_stand'];
+const STIMG=['david_aim','lion_crouch','wolf_crouch','eagle_dive','bear_roar','david_run','david_armor','david_pick','gol_stand','cap_order'];
 /* キャラずかん:聖書に出てくること(〜より)と、このゲームだけの せってい を分けて書く */
 const ZUKAN=[
  {need:-1,img:['david_idle'],name:'ダビデ',say:'ひつじは ぼくが まもる!',txt:'エッサイの{末|すえ}の{子|こ}で、{羊飼|ひつじか}いの{少年|しょうねん}。{顔色|かおいろ}がよく、{目|め}が{美|うつく}しい。{竪琴|たてごと}をひくのも じょうず。',ref:'サムエル{記|き}{第|だい}{一|いち} 16{章|しょう}11〜12、18{節|せつ}より',game:'{石投|いしな}げひもを ぐるぐる{回|まわ}すのが とくい。'},
  {need:0,img:['moko','chibi','nemu'],name:'もこ・ちび・ねむ',say:'メェ〜!',txt:'ダビデが{世話|せわ}をしている{羊|ひつじ}たち。',ref:'',game:'{名前|なまえ}と せいかくは このゲームの オリジナル。もこは くいしんぼう、ちびは げんきな{子羊|こひつじ}、ねむは いつも ねむい。'},
  {need:1,img:['lion_crouch'],name:'{獅子|しし}',say:'ガルル…!',txt:'{群|む}れの{羊|ひつじ}を{取|と}って{行|い}こうとする。ダビデは{追|お}いかけて{打|う}ち、その{口|くち}から{羊|ひつじ}を{救|すく}い{出|だ}した。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}34〜35{節|せつ}より',game:'とびかかる{前|まえ}に、おしりを ふるふる する くせがある。'},
  {need:2,img:['wolf_walk'],name:'オオカミ',say:'しめしめ…',txt:'{夜|よる}に{群|む}れで しのびよって、{羊|ひつじ}を ねらう。',ref:'{狼|おおかみ}が{羊|ひつじ}を おそう{話|はなし}は ヨハネの{福音書|ふくいんしょ} 10{章|しょう}12{節|せつ}に{出|で}てくる',game:'ダビデの{話|はなし}(サムエル{記|き})には{出|で}てこない、このゲームの オリジナルの{敵|てき}。{石|いし}が{当|あ}たると しっぽをまいて にげる。'},
- {need:3,img:['bear_roar'],name:'{熊|くま}',say:'グオオー!',txt:'{獅子|しし}と{同|おな}じように、{羊|ひつじ}を ねらって{来|く}る。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}34〜37{節|せつ}より',game:'{力|ちから}もちだけど、{石|いし}が{当|あ}たると すぐ あとずさり。'},
- {need:4,img:['jesse'],name:'{父|ちち}エッサイ',say:'{兄|にい}さんたちに{届|とど}けておくれ',txt:'ベツレヘムに{住|す}む、ダビデの お{父|とう}さん。{息子|むすこ}が{八人|はちにん}いる。{戦場|せんじょう}の{兄|あに}たちに{食|た}べ{物|もの}を{届|とど}けるよう、ダビデに{言|い}った。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}12、17〜18{節|せつ}より',game:''},
- {need:4,img:['bro'],name:'{兄|あに}エリアブ',say:'なぜ やって{来|き}たんだ!',txt:'ダビデの いちばん{上|うえ}の{兄|あに}。{戦場|せんじょう}に{来|き}たダビデを{見|み}て、{怒|おこ}った。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}13、28{節|せつ}より',game:''},
- {need:5,img:['saul'],name:'サウル{王|おう}',say:'おまえは まだ{若|わか}い',txt:'イスラエルの{王|おう}。ゴリヤテを おそれていた。ダビデに じぶんの よろいを{着|き}せた。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}11、33、38{節|せつ}より',game:''},
- {need:6,img:['bearer'],name:'{盾持|たても}ち',say:'こ、こわくないぞ!',txt:'ゴリヤテの{前|まえ}を{歩|ある}いて、{大|おお}きな{盾|たて}を{持|も}つ{人|ひと}。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}7、41{節|せつ}より',game:'こわがりで、{盾|たて}をかかげて ぴょんぴょん はねる(このゲームの せってい)。'},
- {need:6,img:['gol_stand'],name:'ゴリヤテ',say:'さあ{来|こ}い!',txt:'ガテ{出身|しゅっしん}のペリシテ{人|じん}の{代表戦士|だいひょうせんし}。{背|せ}の{高|たか}さは{六|ろく}キュビト{半|はん}。{青銅|せいどう}のかぶとと、うろことじの よろいを{着|き}ている。{四十日|よんじゅうにち}、{朝|あさ}と{夕|ゆう}に イスラエルを ばかにした。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}4〜7、16{節|せつ}より',game:'{大|おお}わらいが とくい。でも「ひたい」は がらあき。'}];
+ {need:4,img:['bear_roar'],name:'{熊|くま}',say:'グオオー!',txt:'{獅子|しし}と{同|おな}じように、{羊|ひつじ}を ねらって{来|く}る。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}34〜37{節|せつ}より',game:'{力|ちから}もちだけど、{石|いし}が{当|あ}たると すぐ あとずさり。'},
+ {need:5,img:['jesse'],name:'{父|ちち}エッサイ',say:'{兄|にい}さんたちに{届|とど}けておくれ',txt:'ベツレヘムに{住|す}む、ダビデの お{父|とう}さん。{息子|むすこ}が{八人|はちにん}いる。{戦場|せんじょう}の{兄|あに}たちに{食|た}べ{物|もの}を{届|とど}けるよう、ダビデに{言|い}った。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}12、17〜18{節|せつ}より',game:''},
+ {need:5,img:['bro'],name:'{兄|あに}エリアブ',say:'なぜ やって{来|き}たんだ!',txt:'ダビデの いちばん{上|うえ}の{兄|あに}。{戦場|せんじょう}に{来|き}たダビデを{見|み}て、{怒|おこ}った。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}13、28{節|せつ}より',game:''},
+ {need:6,img:['saul'],name:'サウル{王|おう}',say:'おまえは まだ{若|わか}い',txt:'イスラエルの{王|おう}。ゴリヤテを おそれていた。ダビデに じぶんの よろいを{着|き}せた。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}11、33、38{節|せつ}より',game:''},
+ {need:7,img:['bearer'],name:'{盾持|たても}ち',say:'こ、こわくないぞ!',txt:'ゴリヤテの{前|まえ}を{歩|ある}いて、{大|おお}きな{盾|たて}を{持|も}つ{人|ひと}。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}7、41{節|せつ}より',game:'こわがりで、{盾|たて}をかかげて ぴょんぴょん はねる(このゲームの せってい)。'},
+ {need:7,img:['gol_stand'],name:'ゴリヤテ',say:'さあ{来|こ}い!',txt:'ガテ{出身|しゅっしん}のペリシテ{人|じん}の{代表戦士|だいひょうせんし}。{背|せ}の{高|たか}さは{六|ろく}キュビト{半|はん}。{青銅|せいどう}のかぶとと、うろことじの よろいを{着|き}ている。{四十日|よんじゅうにち}、{朝|あさ}と{夕|ゆう}に イスラエルを ばかにした。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}4〜7、16{節|せつ}より',game:'{大|おお}わらいが とくい。でも「ひたい」は がらあき。'},
+ {need:3,img:['eagle_up'],name:'ワシ',say:'{子羊|こひつじ}は いただきだ!',txt:'{空|そら}の{高|たか}いところから、{子羊|こひつじ}を ねらう{大|おお}きな{鳥|とり}。',ref:'',game:'このゲームの オリジナルの{敵|てき}。{石|いし}が{当|あ}たると、{羽|はね}を ちらして にげていく。'},
+ {need:9,img:['sol_walk1','arc_draw','shd_walk'],name:'ペリシテの{兵士|へいし}たち',say:'に、にげろ〜!',txt:'ゴリヤテが たおれたのを{見|み}て、{逃|に}げていった ペリシテ{人|じん}たち。',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}51〜52{節|せつ}より',game:'{槍|やり}の{兵士|へいし}・{弓兵|ゆみへい}・{盾兵|たてへい}の しゅるいは このゲームの せってい。'},
+ {need:9,img:['cap_stand'],name:'ペリシテの{隊長|たいちょう}',say:'ひるむな! かかれー!',txt:'',ref:'',game:'このゲームの オリジナル。{号令|ごうれい}で{兵士|へいし}を よぶ。ひげが じまん。'},
+ {need:-1,img:['jon_idle'],name:'ヨナタン',say:'いっしょに あそぼう!',txt:'サウル{王|おう}の{息子|むすこ}。ダビデの いちばんの{友|とも}だち。',ref:'サムエル{記|き}{第|だい}{一|いち} 18{章|しょう}1{節|せつ}より',game:'「たいせん」で、{弓|ゆみ}を{持|も}って ダビデと{点数|てんすう}を きそう(このゲームの オリジナル)。'}];
 function openZukan(){const box=$('zukanList');box.innerHTML='';ZUKAN.forEach(z=>{const got=z.need<0||SV.stars[z.need]>0,d=document.createElement('div');d.className='vcard zk'+(got?'':' lock');
   const pics=z.img.map(k=>'<img src="assets/'+k+'.webp" alt="">').join('');
   d.innerHTML='<div class="pic'+(got?'':' lock')+(z.img.length>1?' n3':'')+'">'+pics+'</div><div>'+(got?R('<b>'+z.name+'</b> <i>「'+z.say+'」</i><br>'+z.txt+(z.ref?'<div class="ref">'+z.ref+'</div>':'')+(z.game?'<div class="ref">🎮 '+z.game+'</div>':'')):R('<b>???</b><br>ステージを すすめると {会|あ}えるよ'))+'</div>';box.appendChild(d)});show('zukan');$('zukan').scrollTop=0}
 $('bZukan').onclick=()=>{au();sfx.ui();openZukan()};$('bZukanBack').onclick=()=>{sfx.ui();show('map')};
 /* ---------- おはなしの場面(ストーリーモード)。せりふは聖書本文の言いかえ ---------- */
-const WHO={n:['',null],david:['ダビデ','david_idle','R'],moko:['もこ','moko','R'],lion:['{獅子|しし}','lion_crouch','L'],wolf:['オオカミ','wolf_walk','L'],bear:['{熊|くま}','bear_roar','L'],jesse:['{父|ちち}エッサイ','jesse','R'],
+const WHO={n:['',null],eagle:['ワシ','eagle_up','L',-120],cap:['ペリシテの{隊長|たいちょう}','cap_order','L'],sol2:['ペリシテの{兵士|へいし}','sol_flee','L'],david:['ダビデ','david_idle','R'],moko:['もこ','moko','R'],lion:['{獅子|しし}','lion_crouch','L'],wolf:['オオカミ','wolf_walk','L'],bear:['{熊|くま}','bear_roar','L'],jesse:['{父|ちち}エッサイ','jesse','R'],
  gol:['ゴリヤテ','gol_laugh','L'],sol:['イスラエルの{兵士|へいし}','bro','L'],eliab:['{兄|あに}エリアブ','bro','L'],saul:['サウル{王|おう}','saul','L']};
 const SCENES={
  practice:{bg:'field',ref:'サムエル{記|き}{第|だい}{一|いち} 16{章|しょう}11{節|せつ}、17{章|しょう}12〜15{節|せつ}より({羊|ひつじ}の{名前|なまえ}は ゲームのオリジナル)',l:[
@@ -1066,6 +1299,14 @@ const SCENES={
   ['saul','{行|い}きなさい。{主|しゅ}が おまえと ともに おられるように。さあ、わたしの よろいを{着|き}なさい。','R']]},
  brook:{bg:'boss',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}39〜40{節|せつ}より',l:[
   ['david','よろいには{慣|な}れていません。いつもの{杖|つえ}と{石投|いしな}げで{行|い}きます。','L'],['n','ダビデは{川|かわ}へ{行|い}って、なめらかな{石|いし}を{選|えら}びます。']]},
+ eagle:{bg:'field',ref:'このステージは ゲームのオリジナルです。ダビデの{詩|し}は {詩篇|しへん} 23{篇|ぺん}より',l:[
+  ['n','{晴|は}れた{日|ひ}、{空|そら}の{高|たか}いところに、{大|おお}きな ワシが まっていました。'],['eagle','おいしそうな{子羊|こひつじ}が いるぞ…','R'],
+  ['david','{空|そら}からも ねらってくるのか! もこ、ちび、ねむ、ぼくの そばに いて!','L'],['moko','メェ〜…','L'],
+  ['david','だいじょうぶ。「{主|しゅ}は わたしの{羊飼|ひつじか}い」。ぼくも みんなを{守|まも}るよ!','L']]},
+ pursuit:{bg:'boss',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}51〜52{節|せつ}より({隊長|たいちょう}・{弓兵|ゆみへい}・{盾兵|たてへい}と せりふは ゲームの そうさく)',l:[
+  ['n','ゴリヤテが たおれたのを{見|み}て、ペリシテ{人|じん}たちは{逃|に}げ{出|だ}しました。'],['sol2','た、{大将|たいしょう}が やられた! にげろ〜!','R'],
+  ['sol','ペリシテ{人|じん}を おえーっ!','L'],['n','イスラエルとユダの{人々|ひとびと}は、ときの{声|こえ}をあげて おいかけました。'],
+  ['cap','ええい、ひるむな! {弓兵|ゆみへい}、{盾兵|たてへい}、かかれー!','R'],['david','{主|しゅ}が ともに いてくださる。さあ、{行|い}こう!','L']]},
  goliath:{bg:'boss',ref:'サムエル{記|き}{第|だい}{一|いち} 17{章|しょう}41〜45{節|せつ}より',l:[
   ['gol','{杖|つえ}を{持|も}って{向|む}かって{来|く}るとは。おれは{犬|いぬ}か!','R'],
   ['david','おまえは{剣|つるぎ}と{槍|やり}と{投|な}げ{槍|やり}を{持|も}って{向|む}かって{来|く}る。でも{私|わたし}は、{万軍|ばんぐん}の{主|しゅ}の{御名|みな}によって{立|た}ち{向|む}かう!','L']]}};
@@ -1077,13 +1318,13 @@ function scStep(dv){SC.i+=dv;if(SC.i>=SC.sd.l.length){const t=SC.then;SC=null;t(
  $('bScNext').innerHTML=SC.i==SC.sd.l.length-1?'はじめる ▶':'つぎへ ▶';sfx.ui()}
 function sceneDraw(){const up=Math.min(175,Math.max(120,(ch-offY)/sc-G-40));c.fillStyle=SC.sd.bg=='boss'?'#dcb277':SC.sd.bg=='night'?'#2f7f72':'#93c653';c.fillRect(-200,-2000,W+400,6000);c.save();c.translate(0,-up);bgDraw(SC.sd.bg);c.fillStyle='rgba(20,14,10,.14)';c.fillRect(-200,-2000,W+400,6000);
  for(const side of['L','R']){const id=SC[side];if(!id)continue;const w=WHO[id],k=w[1];if(!ok(k))continue;const act=SC.act==side,x=side=='L'?W*.24:W*.76,big=id=='gol'?1:(id=='moko'?1.6:1.5);
-  c.globalAlpha=act?1:.55;shadow(x,40*big*.6);spr(k,x,G+6+(act?Math.abs(Math.sin(TT*6))*-5:0),{s:big,flip:(w[2]=='R')!=(side=='L'),sy:1+Math.sin(TT*3)*.01});c.globalAlpha=1}c.restore()}
+  c.globalAlpha=act?1:.55;shadow(x,40*big*.6);spr(k,x,G+6+(w[3]||0)+(act?Math.abs(Math.sin(TT*6))*-5:0),{s:big,flip:(w[2]=='R')!=(side=='L'),sy:1+Math.sin(TT*3)*.01});c.globalAlpha=1}c.restore()}
 $('bScNext').onclick=e=>{e.stopPropagation();au();scStep(1)};$('scBox').onclick=()=>{au();scStep(1)};
 $('bScSkip').onclick=e=>{e.stopPropagation();au();sfx.ui();const t=SC.then;SC=null;t()};
-const STARS={practice:'★★ めいちゅう 50%{以上|いじょう} / ★★★ 75%{以上|いじょう}',lion:'★★ ダメージ1{以下|いか}で {羊|ひつじ}を{全員|ぜんいん}{守|まも}る / ★★★ めいちゅう 50%{以上|いじょう}',errand:'★★ 13こ{以上|いじょう}{届|とど}ける / ★★★ 18こ{以上|いじょう}',armor:'のこり{時間|じかん}が{多|おお}いほど ★がふえる',brook:'★★ まちがい 0 / ★★★ すばやく{選|えら}ぶ',goliath:'★★ ダメージ1{以下|いか} / ★★★ めいちゅう 50%{以上|いじょう}'};STARS.wolf=STARS.bear=STARS.lion;
+const STARS={pursuit:'★★ ダメージ1{以下|いか} / ★★★ めいちゅう 50%{以上|いじょう}',practice:'★★ めいちゅう 50%{以上|いじょう} / ★★★ 75%{以上|いじょう}',lion:'★★ ダメージ1{以下|いか}で {羊|ひつじ}を{全員|ぜんいん}{守|まも}る / ★★★ めいちゅう 50%{以上|いじょう}',errand:'★★ 13こ{以上|いじょう}{届|とど}ける / ★★★ 18こ{以上|いじょう}',armor:'のこり{時間|じかん}が{多|おお}いほど ★がふえる',brook:'★★ まちがい 0 / ★★★ すばやく{選|えら}ぶ',goliath:'★★ ダメージ1{以下|いか} / ★★★ めいちゅう 50%{以上|いじょう}'};STARS.wolf=STARS.bear=STARS.eagle=STARS.lion;
 function openStory(i,skip){const id0=ST[i].id;if(!skip&&SCENES[id0]&&!SV.seen[id0]){playScene(id0,()=>{SV.seen[id0]=1;save();openStory(i,true)});return}
  $('stStar').innerHTML=R('★ クリア / '+(STARS[id0]||''));$('bStScene').style.display=SCENES[id0]?'':'none';$('bStScene').onclick=()=>{au();playScene(id0,()=>openStory(i,true))};
- const s=ST[i];S.cur=i;const im=STIMG[i];if(ok(im))$('stIc').innerHTML='<img src="assets/'+im+'.webp" alt="" style="height:'+(i==7?120:96)+'px;vertical-align:bottom">';else $('stIc').textContent=s.ic;$('stH').innerHTML=R((i+1)+'. '+s.name);$('stT').innerHTML=R(s.story);$('stR').innerHTML=R(s.ref);$('stHow').innerHTML='💡 '+R(s.how);show('story')}
+ const s=ST[i];S.cur=i;const im=STIMG[i];if(ok(im))$('stIc').innerHTML='<img src="assets/'+im+'.webp" alt="" style="height:'+(i>=8?120:96)+'px;vertical-align:bottom">';else $('stIc').textContent=s.ic;$('stH').innerHTML=R((i+1)+'. '+s.name);$('stT').innerHTML=R(s.story);$('stR').innerHTML=R(s.ref);$('stHow').innerHTML='💡 '+R(s.how);show('story')}
 function togglePause(){if(S.scr=='game'&&g&&!g.over){paused=true;show('pausescr')}else if(S.scr=='pausescr'){paused=false;show('game')}syncAudio()}
 $('bPlay').onclick=()=>{au();sfx.ui();openMap()};
 $('bBack').onclick=()=>{sfx.ui();show('title')};
@@ -1091,7 +1332,7 @@ $('bStBack').onclick=()=>{sfx.ui();openMap()};
 $('bGo').onclick=()=>{au();sfx.ui();startStage(S.cur)};
 $('pause').onclick=()=>{au();togglePause()};
 $('bResume').onclick=()=>{sfx.ui();togglePause()};
-$('bRetry').onclick=()=>{sfx.ui();startStage(g.i,g.id=='challenge')};
+$('bRetry').onclick=()=>{sfx.ui();if(g.id=='vs')startVs(g.vs.cpu);else startStage(g.i,g.id=='challenge')};
 $('bQuit').onclick=()=>{sfx.ui();openMap()};
 const sndLbl=()=>{$('bSndP').innerHTML=R(SV.snd?'🔊 {音|おと}:あり':'🔇 {音|おと}:なし')};sndLbl();
 $('bSndP').onclick=()=>{au();SV.snd=SV.snd?0:1;save();sndLbl();sfx.ui();syncAudio()};
@@ -1106,7 +1347,7 @@ addEventListener('resize',resize);addEventListener('orientationchange',()=>setTi
 document.addEventListener('contextmenu',e=>e.preventDefault());
 
 /* ---------- ループ ---------- */
-function loop(now){const raw=Math.min(.033,(now-last)/1000||0);last=now;TT+=raw;
+function loop(now){const raw=Math.min(.033,(now-last)/1000||0);last=now;TT+=raw;FDT=raw||1/60;
  if(S.scr=='game'&&g&&!paused){let dt=raw;if(g.slowT>0){g.slowT-=raw;dt*=.25}update(dt)}
  try{draw()}catch(e){console.error(e)}
  requestAnimationFrame(loop)}
