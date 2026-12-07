@@ -16,11 +16,12 @@ function ensureDaily() {
 window.loadData = function () {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem('typingQuestSaveV3') || localStorage.getItem('typingQuestSaveV2') || 'null'); } catch (_) {}
-  progress = { mapCleared:0, bossCleared:0, stamps:{}, rankings:{30:[],60:[],90:[]}, adventure:freshAdventure() };
+  progress = { mapCleared:0, bossCleared:0, stamps:{}, rankings:{30:[],60:[],90:[]}, adventure:freshAdventure(), finaleSeen:false };
   if (saved && typeof saved === 'object') {
     progress.mapCleared = Math.min(mapStages.length, Math.max(0, Number(saved.mapCleared) || 0));
     progress.bossCleared = Math.min(bossStages.length, Math.max(0, Number(saved.bossCleared) || 0));
     if (saved.stamps && typeof saved.stamps === 'object') progress.stamps = saved.stamps;
+    progress.finaleSeen = saved.finaleSeen === true;
     for (const seconds of [30,60,90]) if (Array.isArray(saved.rankings?.[seconds])) progress.rankings[seconds] = saved.rankings[seconds].filter(r => Number.isFinite(r.wpm)).slice(0,5);
     if (saved.adventure && typeof saved.adventure === 'object') {
       const a = saved.adventure;
@@ -75,6 +76,7 @@ window.showScreen = function (id) {
   if (questState.playing && id !== 'screen-game' && id !== 'screen-result') stopRound();
   originalShowScreen(id);
   if (id === 'screen-menu') refreshJournal();
+  if (id === 'screen-map') { const done=progress.mapCleared>=mapStages.length; el('finale-again').hidden=!done; if(done&&!progress.finaleSeen) setTimeout(()=>showJourneyFinale(true),600); }
   window.scrollTo({top:0,behavior:'instant'});
   syncInteractiveCards();
 };
@@ -371,8 +373,36 @@ window.endGame=function (isMultiWinner=false) {
   const hasNext=won&&((mode==='map'&&currentStageIndex+1<mapStages.length)||(mode==='boss'&&currentStageIndex+1<bossStages.length));
   el('next-adventure').hidden=!hasNext;
   showScreen('screen-result');playBGM('result');if(won){playSE('clear');celebrateStars(true);}
+  if(mode==='map'&&won&&progress.mapCleared>=mapStages.length&&!progress.finaleSeen)setTimeout(()=>showJourneyFinale(true),1400);
   showMascotMessage(won?'やったね！ きみのがんばりで ぼくの星もキラキラ✦':'またいっしょに あそぼう。少しずつで だいじょうぶ！',3500,won?'victory':'rest',won?'bounce':'');
   if(reward.bonus)notifyQuest(`きょうの めあてができた！ +${reward.bonus} ポイント`);
+};
+// たびのゴール(ローマ)まで ぜんぶクリアしたときの 大きな おいわい(/finale.js)
+window.showJourneyFinale=function (first) {
+  if(!window.KFinale||questState.playing)return;
+  if(first){progress.finaleSeen=true;saveData();}
+  const stars=mapStages.reduce((n,s)=>n+(progress.adventure.stars[s.id]||0),0);
+  const stamps=Object.values(progress.stamps).filter(Boolean).length;
+  const level=Core.levelInfo(progress.adventure.xp).level;
+  const bgm=currentBgm;if(bgm)bgm.pause();
+  KFinale.show({
+    badge:'ALL CLEAR',
+    image:'assets/cook_victory.webp',imageAlt:'よろこぶ クック',background:'assets/finale_bg.webp',medal:'/finale/medal.webp',music:'/finale/bgm_finale.mp3',
+    title:'{旅|たび}の ゴール、ローマに {到着|とうちゃく}!',
+    sub:'エルサレムから ローマまで、パウロの {旅|たび}を ぜんぶ クリアしたよ! さいごまで {打|う}ちつづけた きみは、ほんものの みことば{旅人|たびびと}だ!',
+    stats:[
+      {label:'たびした {町|まち}',value:Math.min(progress.mapCleared,mapStages.length),max:mapStages.length},
+      {label:'あつめた ★',value:stars,max:mapStages.length*3},
+      {label:'スタンプ',value:stamps,unit:'こ'},
+      {label:'レベル',value:level}
+    ],
+    verse:'パウロは、{走|はし}るべき {道|みち}のりを さいごまで {走|はし}りぬき、{神|かみ}さまを しんじつづけました。きみも みことばと いっしょに、これからも {歩|ある}いていこう!',
+    ref:'テモテへの{手紙|てがみ}{第二|だいに} 4{章|しょう}7{節|せつ}より',
+    buttons:[{label:'やったー!',primary:true},{label:'ボスにも ちょうせん',onClick:()=>{showScreen('screen-boss-select');initBossSelect();}}],
+    sound:isSoundOn&&globalVolume>0,volume:Math.max(.3,globalVolume),
+    onClose:()=>{if(bgm&&isSoundOn&&currentBgm===bgm&&!questState.playing)bgm.play().catch(()=>{});}
+  });
+  window.kTrack&&kTrack('game/typing/finale');
 };
 window.retryQuest=function () {
   const r=questState.replay;if(!r){showScreen('screen-multi-lobby');return;}
@@ -437,3 +467,4 @@ syncInteractiveCards();
 Object.values(bgms).forEach(audio=>{audio.preload='none';});
 window.onload=null;
 loadData();
+if(/[?&]finale\b/.test(location.search))setTimeout(()=>showJourneyFinale(false),500);   // おためし:URLに ?finale で演出だけ見られる

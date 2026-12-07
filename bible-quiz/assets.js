@@ -33,6 +33,7 @@ window.ART = {
  "emblem_poetry": "emblem_poetry.svg",
  "emblem_prophets": "emblem_prophets.svg",
  "emblem_revelation": "emblem_revelation.svg",
+ "finale_bg": "finale_bg.webp",
  "icon_chal": "icon_chal.svg",
  "icon_daily": "icon_daily.svg",
  "icon_exam": "icon_exam.svg",

@@ -385,3 +385,4 @@ body.hasbg .logo .l2{background:rgba(15,23,64,.72)}
 .season:not(.xmas) .sn-snow{display:none}
 .season:not(.xmas){animation:none}
 .season.easter .sn-t,.season.easter .sn-s{text-shadow:0 1px 2px rgba(90,40,0,.7)} .season.easter .sn-s b{color:#fff}
+.finale-again{display:block;width:100%;margin-top:14px;position:relative;z-index:1}.finale-again[hidden]{display:none}
