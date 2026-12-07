@@ -156,8 +156,8 @@ window.USAGI_ASSETS = {
     // ストーリーの背景(季節ごと) 16:9
     bg_spring: "assets/bg_spring.jpg",
     bg_early:  "assets/bg_early.jpg",
-    bg_summer: "assets/bg_summer.jpg",
-    bg_autumn: "assets/bg_autumn.jpg",
+    bg_summer: "assets/bg_summer.webp",
+    bg_autumn: "assets/bg_autumn.webp",
     bg_winter: "assets/bg_winter.jpg",
     bg_night:  "assets/bg_night.jpg",
     // 成長アルバムの1枚絵(章ごと) 16:9
