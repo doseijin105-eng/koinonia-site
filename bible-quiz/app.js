@@ -64,17 +64,19 @@ document.addEventListener("keydown", () => Snd.unlock(), { once:true, capture:tr
 document.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.classList.contains("choice") && !b.closest(".topbar")) Snd.se("tap"); });
 
 /* ---------- 画面の切りかえ ---------- */
-const SCREENS = ["home","journey","chapter","intro","start","play","result","shelf","titles","board","stickers"];
-const BGM_OF = { home:"menu", stickers:"shelf", shelf:"shelf", titles:"shelf", board:"menu", start:"menu", journey:"journey", chapter:"journey", intro:"journey", play:"quiz", result:"result" };
+const SCREENS = ["home","journey","chapter","intro","start","play","result","shelf","titles","board","stickers","exams"];
+const BGM_OF = { home:"menu", stickers:"shelf", shelf:"shelf", titles:"shelf", exams:"exam", board:"menu", start:"menu", journey:"journey", chapter:"journey", intro:"journey", play:"quiz", result:"result" };
 let screenNow = "home";
 function show(name){
   screenNow = name;
   SCREENS.forEach(k => { $("#"+k).hidden = (k !== name); });
   $("#tbHome").hidden = (name === "home" || name === "play");
-  if (name === "play" && ctx) Snd.bgm(ctx.kind === "gate" ? "gate" : ctx.theme === "クリスマス" ? "xmas" : "quiz");
+  if (name === "play" && ctx) Snd.bgm(ctx.kind === "gate" ? "gate" : ctx.kind === "exam" ? "exam" : ctx.kind === "chal" ? "chal" : ctx.theme === "クリスマス" ? "xmas" : "quiz");
   else if (BGM_OF[name]) Snd.bgm(BGM_OF[name]);
   const ba = $("#bgArt");
-  if (ART.bg_space){ ba.style.backgroundImage = `url(assets/${ART.bg_space})`; ba.classList.add("on"); ba.classList.toggle("dim", name !== "home"); }
+  const hr = new Date().getHours(), k = name === "exams" || (name === "play" && ctx && ctx.kind === "exam") ? "bg_exam" : name === "play" && ctx && ctx.kind === "chal" ? "bg_challenge" : name === "home" && hr >= 5 && hr < 9 && ART.bg_dawn ? "bg_dawn" : "bg_space";
+  const bk = ART[k] ? k : "bg_space";
+  if (ART[bk]){ ba.style.backgroundImage = `url(assets/${ART[bk]})`; ba.classList.add("on"); ba.classList.toggle("dim", name !== "home" && bk === "bg_space"); ba.classList.toggle("scene", bk !== "bg_space"); }
   window.scrollTo(0,0);
 }
 $("#tbHome").addEventListener("click", goHome);
@@ -144,6 +146,12 @@ const SPECIALS = [
   { id:"events",  name:"{歴史|れきし}の{語|かた}り{部|べ}",       ico:"🏺", desc:"テーマ「できごと」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_events") },
   { id:"basics",  name:"みことばの{道|みち}しるべ", ico:"🧭", desc:"テーマ「{聖書|せいしょ}の{基本|きほん}」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_basics") },
   { id:"xmas",    name:"ベツレヘムの{星|ほし}",     ico:"🌟", desc:"テーマ「クリスマス」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_xmas") },
+  { id:"ex10",    name:"{検定|けんてい}デビュー",       ico:"🎓", desc:"{聖書|せいしょ}{知識|ちしき}{検定|けんてい} 10{級|きゅう}に{合格|ごうかく}する", test:s => s.flags.includes("exam_g10") },
+  { id:"ex5",     name:"みことばの{学|まな}び{手|て}",   ico:"📜", desc:"{聖書|せいしょ}{知識|ちしき}{検定|けんてい} 5{級|きゅう}に{合格|ごうかく}する", test:s => s.flags.includes("exam_g5") },
+  { id:"ex1",     name:"{律法|りっぽう}の{教師|きょうし}",       ico:"🏛️", desc:"{聖書|せいしょ}{知識|ちしき}{検定|けんてい} 1{級|きゅう}に{合格|ごうかく}する", test:s => s.flags.includes("exam_g1") },
+  { id:"exdr",    name:"{聖書|せいしょ}{博士|はかせ}",           ico:"🌈", desc:"{聖書|せいしょ}{知識|ちしき}{検定|けんてい}「{聖書|せいしょ}{博士|はかせ}」に{合格|ごうかく}する", test:s => s.flags.includes("exam_dr") },
+  { id:"ch10",    name:"{走|はし}りぬく{者|もの}",         ico:"🏃", desc:"れんぞくチャレンジで 10{問|もん}{正解|せいかい}する", test:s => s.flags.includes("chal10") },
+  { id:"ch30",    name:"{信仰|しんこう}の{勇者|ゆうしゃ}",       ico:"🛡️", desc:"れんぞくチャレンジで 30{問|もん}{正解|せいかい}する", test:s => s.flags.includes("chal30") },
   { id:"xmasall", name:"クリスマスの{証人|しょうにん}",   ico:"🎄", desc:"クリスマスの{問題|もんだい}すべてに{一|いち}{度|ど}は{正解|せいかい}する", test:s => allCorrect(s, q => q.xmas) },
   { id:"return",  name:"{立|た}ち{返|かえ}る{人|ひと}",         ico:"🏠", desc:"{復習|ふくしゅう}ですべての{問題|もんだい}に{正解|せいかい}する", test:s => s.flags.includes("reviewDone") },
   { id:"job",     name:"{忍耐|にんたい}の{人|ひと}ヨブ",       ico:"⏳", desc:"10{回|かい}プレイする", test:s => s.plays >= 10 },
@@ -193,7 +201,7 @@ function lvRank(lv){ let r = LV_RANKS[0][1]; LV_RANKS.forEach(x => { if (lv >= x
 function nextRank(lv){ return LV_RANKS.find(x => x[0] > lv); }
 function stickerArt(id){ const x = STK.find(y => y.id === id); return artHTML("st_" + id, x ? x.e : "⭐"); }
 const MISSION_TEXT = { correct5:"5{問|もん} {正解|せいかい}する", correct10:"10{問|もん} {正解|せいかい}する", play2:"クイズを 2{回|かい} あそぶ", streak3:"3{問|もん} れんぞくで {正解|せいかい}する", streak5:"5{問|もん} れんぞくで {正解|せいかい}する",
-  stage1:"{旅|たび}の ステージを 1つ クリアする", stage2:"{旅|たび}の ステージを 2つ クリアする", daily:"「{今日|きょう}の5{問|もん}」を する", hard3:"むずかしい {問題|もんだい}に 3{問|もん} {正解|せいかい}する", perfect:"{全問|ぜんもん}{正解|せいかい}を 1{回|かい} とる", first5:"はじめての {問題|もんだい}に 5{問|もん} {正解|せいかい}する" };
+  stage1:"{旅|たび}の ステージを 1つ クリアする", stage2:"{旅|たび}の ステージを 2つ クリアする", daily:"「{今日|きょう}の5{問|もん}」を する", hard3:"むずかしい {問題|もんだい}に 3{問|もん} {正解|せいかい}する", perfect:"{全問|ぜんもん}{正解|せいかい}を 1{回|かい} とる", exam1:"{聖書|せいしょ}{知識|ちしき}{検定|けんてい}を 1{回|かい} うける", chal8:"れんぞくチャレンジで 8{問|もん} {正解|せいかい}する", first5:"はじめての {問題|もんだい}に 5{問|もん} {正解|せいかい}する" };
 function renderMissions(){
   const box = $("#missions"); if (!box) return; const list = core.missions(todayKey()), all = list.every(x => x.claimed);
   box.innerHTML = `<h3 class="rl"><span>📋 ${R("{今日|きょう}の ミッション")}</span><small>${R(all ? "ぜんぶ たっせい!" : "3つ たっせいで シール 1まい")}</small></h3>` + list.map(x =>
@@ -267,6 +275,9 @@ function goHome(){
   const md = $("#goDaily"), old = md.querySelector(".badge"); if (old) old.remove();
   if (!d.done) md.appendChild(el("span", "badge", "NEW"));
   setR($("#titlesBtn"), `🏅 {称号|しょうごう} ${progress.titles.length} / ${ALL_TITLES.length}`);
+  const et = core.examTop(), eo = Core.EXAMS.find(e => !core.state.exam.passed[e.id]);
+  setR($("#mExamSub"), et ? `${et.name} {合格|ごうかく}!` + (eo ? ` つぎは ${eo.name}` : "") : "10{級|きゅう}から ちょうせん");
+  setR($("#mChalSub"), core.state.chal.best ? `さいこう ${core.state.chal.best}{問|もん}` : "3{回|かい} まちがえるまで");
   renderMissions(); refreshChips();
   $("#xmasBtn").hidden = !xmasSeason(new Date());
   const m = missedAvailable().length; $("#reviewBtn").hidden = m === 0; setR($("#reviewBtn"), `🔁 {復習|ふくしゅう}(${m}{問|もん})`);
@@ -276,6 +287,8 @@ $("#goDaily").addEventListener("click", startDaily);
 $("#goFree").addEventListener("click", () => { show("start"); updateStart(); });
 $("#goShelf").addEventListener("click", openShelf);
 $("#goStickers").addEventListener("click", openStickers);
+$("#goExam").addEventListener("click", openExams);
+$("#goChal").addEventListener("click", startChallenge);
 // アドベント〜公現日(11/25〜1/6)は、ホームにクリスマスクイズの入口を出す
 function xmasSeason(d){ const m = d.getMonth() + 1, day = d.getDate(); return (m === 11 && day >= 25) || m === 12 || (m === 1 && day <= 6); }
 $("#xmasBtn").addEventListener("click", () => startGame(questions.filter(q => q.xmas), { kind:"free", level:"mix", theme:"クリスマス", mode:"calm", label:"🎄 クリスマスクイズ" }));
@@ -404,23 +417,28 @@ $("#reviewBtn").addEventListener("click", () => startGame(reviewPool(), { kind:"
 function reviewPool(){ const ids = new Set(missedAvailable()); return questions.filter(q => ids.has(q.id)); }
 
 /* ---------- クイズ ---------- */
+let lives = 3, chalUsed = new Set();
 let ctx = null, deck=[], idx=0, score=0, streak=0, maxStreak=0, timerId=null, deadline=0, locked=false, results=[], kids=false, hintsLeft=0, xpRun=0, lvStart=1, quitArmed=false;
 function startGame(list, c){
   ctx = c; kids = c.kind === "free" && c.level === "1";
   document.body.classList.toggle("kids", kids);
-  const n = c.kind === "stage" || c.kind === "daily" ? list.length : Math.min(ROUND, list.length);
+  const n = c.kind === "stage" || c.kind === "daily" || c.kind === "exam" || c.kind === "chal" ? list.length : Math.min(ROUND, list.length);
   deck = (c.keepOrder ? list.slice(0, n) : shuffle(list).slice(0, n)).map(q => ({ ...q, opts: shuffle([q.answer, ...(q.wrong||[])]), right: q.answer }));
-  idx=0; score=0; streak=0; maxStreak=0; results=[]; xpRun=0; lvStart = core.level().lv; hintsLeft = core.hintsPerPlay(); quitArmed = false;
+  idx=0; score=0; streak=0; maxStreak=0; results=[]; xpRun=0; lvStart = core.level().lv; hintsLeft = c.hints != null ? c.hints : core.hintsPerPlay(); quitArmed = false; lives = Core.CHAL_LIVES; chalUsed = new Set(deck.map(q => q.id));
+  if (c.kind === "free" && c.mode === "timed") c.sec = TIME / 1000;
+  document.body.classList.toggle("chal", c.kind === "chal"); renderLives();
   setR($("#playLabel"), c.label || ""); setR($("#quitBtn"), "やめる");
   show("play"); render();
 }
-const timed = () => ctx.kind === "free" && ctx.mode === "timed";
+const timed = () => !!(ctx && ctx.sec > 0);
+function renderLives(){ const l = $("#lives"), on = ctx && ctx.kind === "chal"; l.hidden = !on; if (on) l.innerHTML = Array.from({ length:Core.CHAL_LIVES }, (_, i) => `<i class="${i < lives ? "" : "lost"}">❤️</i>`).join(""); }
 function scoreText(){ return kids ? `${score}もん せいかい` : `${score}{問|もん}{正解|せいかい}`; }
-function renderDots(){ const d = $("#dots"); d.innerHTML = deck.map((_, i) => `<i class="${i < results.length ? (results[i].ok ? "ok" : "ng") : i === idx ? "cur" : ""}"></i>`).join(""); }
+function renderDots(){ const d = $("#dots"); d.hidden = ctx.kind === "chal" || deck.length > 15; if (d.hidden) return; d.innerHTML = deck.map((_, i) => `<i class="${i < results.length ? (results[i].ok ? "ok" : "ng") : i === idx ? "cur" : ""}"></i>`).join(""); }
 function hintButton(){ return `<br><button class="hintbtn" id="hintBtn" ${hintsLeft > 0 ? "" : "disabled"}>💡 ${R(`ヒント(のこり${hintsLeft}{回|かい})`)}</button>`; }
 function render(){
   const q = deck[idx]; locked = false;
-  setR($("#count"), kids ? `だい${idx+1}もん` : `{第|だい}${idx+1}{問|もん} / ${deck.length}`);
+  if (ctx.kind === "chal") ctx.sec = core.challengeSec(idx);
+  setR($("#count"), kids ? `だい${idx+1}もん` : ctx.kind === "chal" ? `{第|だい}${idx+1}{問|もん}` : `{第|だい}${idx+1}{問|もん} / ${deck.length}`);
   setR($("#score"), scoreText()); setR($("#question"), q.q); renderDots();
   const box = $("#choices"); box.innerHTML = "";
   q.opts.forEach((t,i) => {
@@ -448,11 +466,11 @@ function bindHint(){
     cook("#cookPlay", "wow", SAY.hint);
   });
 }
-function startTimer(){ deadline = performance.now() + TIME; tick(); timerId = setInterval(tick, 100); }
+function startTimer(){ deadline = performance.now() + ctx.sec * 1000; tick(); timerId = setInterval(tick, 100); }
 let lastSec = 99;
 function tick(){
   const left = Math.max(0, deadline - performance.now());
-  $("#bar").style.transform = `scaleX(${left/TIME})`;
+  $("#bar").style.transform = `scaleX(${left/(ctx.sec*1000)})`;
   const s = Math.ceil(left/1000); $("#sec").textContent = s; if (s <= 5 && s !== lastSec && s > 0) Snd.se("tick"); lastSec = s;
   $("#timer").classList.toggle("hurry", left < 5000);
   if (left <= 0) answer(-1, null);
@@ -462,6 +480,7 @@ function answer(i, btn){
   locked = true; clearInterval(timerId);
   const q = deck[idx], ok = i >= 0 && q.opts[i] === q.right;
   if (ok){ score++; streak++; maxStreak = Math.max(maxStreak, streak); } else streak = 0;
+  if (!ok && ctx.kind === "chal"){ lives--; renderLives(); const l = $("#lives i.lost"); if (l) l.classList.add("pop"); }
   const aw = core.award(q, ok, streak); xpRun += aw.xp;
   if (ok){ const k = todayKey(); core.track(k, "correct", 1); core.track(k, "streak", streak); if (q.level === 3) core.track(k, "hard", 1); if (aw.first) core.track(k, "first", 1); }
   renderPlayXp(); if (ok && streak >= 5 && streak % 5 === 0) confetti(24);
@@ -480,12 +499,19 @@ function answer(i, btn){
   setR($("#score"), scoreText());
   cook("#cookPlay", ok ? (streak >= 3 ? "wow" : "happy") : "sad",
     ok ? (streak >= 3 ? `${streak}{問|もん} れんぞく!{耳|みみ}が ぴょんぴょん はねちゃう!` : aw.first && Math.random() < 0.4 ? SAY.first : sayOf("ok")) : (i < 0 ? SAY.timeup : sayOf("ng")));
-  const last = idx+1 >= deck.length;
+  const last = ctx.kind === "chal" ? (lives <= 0 || idx + 1 >= Core.CHAL_MAX) : idx+1 >= deck.length;
   setR($("#next"), kids ? (last ? "けっかを みる" : "つぎの もんだい") : (last ? "{結果|けっか}を{見|み}る" : "{次|つぎ}の{問題|もんだい}へ"));
   $("#next").focus({ preventScroll:true });
   fb.scrollIntoView({ behavior:"smooth", block:"nearest" });
 }
-$("#next").addEventListener("click", () => { idx++; if (idx < deck.length) render(); else finish(); });
+$("#next").addEventListener("click", () => {
+  if (ctx.kind === "chal"){
+    if (lives <= 0 || idx + 1 >= Core.CHAL_MAX) return finish();
+    const q = core.pickChallenge(idx + 1, chalUsed); if (!q) return finish();
+    chalUsed.add(q.id); deck.push({ ...q, opts: shuffle([q.answer, ...(q.wrong||[])]), right: q.answer });
+  }
+  idx++; if (idx < deck.length) render(); else finish();
+});
 $("#quitBtn").addEventListener("click", () => {
   if (!quitArmed){ quitArmed = true; setR($("#quitBtn"), "もう{一度|いちど} おすと やめます"); setTimeout(() => { quitArmed = false; setR($("#quitBtn"), "やめる"); }, 2500); return; }
   clearInterval(timerId); core.save(); goHome();
@@ -494,7 +520,7 @@ $("#quitBtn").addEventListener("click", () => {
 /* ---------- けっか ---------- */
 function finish(){
   const total = deck.length, c = ctx, free = c.kind === "free", reviewing = c.kind === "review";
-  const prevBest = progress.best, lvBefore = core.level();
+  const prevBest = progress.best, lvBefore = core.level(); examResult = null; chalResult = null;
   const missed = new Set(progress.missed); results.forEach(x => x.ok ? missed.delete(x.q.id) : missed.add(x.q.id));
   const cids = new Set(progress.correctIds); results.forEach(x => { if (x.ok) cids.add(x.q.id); });
   const flags = new Set(progress.flags);
@@ -529,16 +555,32 @@ function finish(){
   } else if (c.kind === "daily"){
     const r = core.finishDaily(c.key, score); title = "{今日|きょう}の5{問|もん}"; if (r.counted) bonus = Core.XP.daily;
     cookPose = "rest"; cookLine = SAY.dailyDone + (r.streak >= 2 ? ` ${r.streak}{日|にち} れんぞくだよ!` : "");
+  } else if (c.kind === "exam"){
+    const e = c.exam, r = core.setExam(e.id, score, todayKey()); cleared = r.passed; title = cleared ? `${e.name} {合格|ごうかく}!` : "{不合格|ふごうかく}…";
+    examResult = { e, ...r }; if (r.first){ bonus = 40 + 10 * Core.EXAMS.indexOf(e); flags.add("exam_" + e.id); progress.flags = [...flags]; }
+    cookPose = cleared ? "win" : "sad"; cookLine = cleared ? "{合格|ごうかく} おめでとう!{合格証|ごうかくしょう}を うけとってね!" : `あと すこし!${r.need}{問|もん}{正解|せいかい}で {合格|ごうかく}だよ。また ちょうせんしよう!`;
+    const nx = Core.EXAMS[Core.EXAMS.indexOf(e) + 1];
+    if (cleared) nextStep = { label:"{合格証|ごうかくしょう}を {見|み}る", go:() => showCert(e.id) };
+    else if (nx && core.examOpen(nx.id)) nextStep = null;
+  } else if (c.kind === "chal"){
+    const r = core.setChallenge(score); chalResult = r; title = "れんぞくチャレンジ";
+    if (r.newBest && score >= 3) bonus = Math.min(60, score * 2);
+    [10,20,30,50].forEach(m => { if (score >= m) flags.add("chal" + m); }); progress.flags = [...flags];
+    cookPose = r.newBest ? "win" : score >= 5 ? "happy" : "sad";
+    cookLine = r.newBest && r.prev ? `{自己|じこ}ベスト {更新|こうしん}!${score}{問|もん}も {正解|せいかい}したよ!` : score >= 10 ? "すごい しゅうちゅう{力|りょく}!" : "つぎは もっと とおくまで いけるよ!";
   } else if (reviewing) title = "{復習|ふくしゅう}";
   else if (c.kind === "book") title = bookByName(c.book).rname;
   if (bonus){ core.bonus(bonus); xpRun += bonus; }
   { const k = todayKey(); core.track(k, "play", 1); if (perfect) core.track(k, "perfect", 1);
-    if (c.kind === "stage" && cleared) core.track(k, "stage", 1); if (c.kind === "daily") core.track(k, "daily", 1); }
+    if (c.kind === "stage" && cleared) core.track(k, "stage", 1); if (c.kind === "daily") core.track(k, "daily", 1);
+    if (c.kind === "exam") core.track(k, "exam", 1); if (c.kind === "chal") core.track(k, "chal", score); }
   // シール:レベルが上がるごとに1まい、関門をはじめて突破で1まい、今日の5問が3日つづくごとに1まい
   const gotStickers = []; const lvNow = core.level().lv;
   for (let i = lvStart; i < lvNow; i++){ const g = core.grantSticker(); if (g) gotStickers.push(g); }
   if (c.kind === "gate" && cleared && core.state.gates[c.group] && !core.state.seen["gate_" + c.group]){ core.state.seen["gate_" + c.group] = 1; const g = core.grantSticker(); if (g) gotStickers.push(g); }
   if (c.kind === "daily" && bonus && core.state.daily.streak % 3 === 0){ const g = core.grantSticker(); if (g) gotStickers.push(g); }
+  if (c.kind === "exam" && examResult.first){ const g = core.grantSticker(); if (g) gotStickers.push(g); }
+  if (c.kind === "chal") [10,20,30].forEach(m => { if (score >= m && !core.state.seen["chal_" + m]){ core.state.seen["chal_" + m] = 1; const g = core.grantSticker(); if (g) gotStickers.push(g); } });
   const misDone = core.missions(todayKey()).filter(x => x.done && !x.claimed).length;
   const got = checkTitles(); saveProgress();
   const lvAfter = core.level();
@@ -546,14 +588,16 @@ function finish(){
   show("result");
   setR($("#resultTitle"), title);
   const s3 = $("#stars3"); s3.hidden = stars === null; s3.querySelectorAll("i").forEach((x, i) => x.classList.toggle("on", stars !== null && i < stars));
-  $("#finalScore").textContent = score; $("#finalTotal").textContent = `/ ${total}`;
-  const r = score / total;
+  $("#finalScore").textContent = score; $("#finalTotal").textContent = c.kind === "chal" ? "もん" : `/ ${total}`;
+  const r = c.kind === "chal" ? Math.min(1, score / 15) : score / total;
   setR($("#resultMsg"), kids
     ? (r === 1 ? "ぜんもん せいかい!すごい!" : r >= .7 ? "よく できました!" : r >= .4 ? "がんばったね!" : "せいしょを よんで、また ちょうせんしよう")
     : (r === 1 ? "{全問|ぜんもん}{正解|せいかい}です。すばらしい!" : r >= .7 ? "お{見事|みごと}!よく{学|まな}んでいますね" : r >= .4 ? "なかなかの{好成績|こうせいせき}です" : "{聖書|せいしょ}を{読|よ}んで、また{挑戦|ちょうせん}してみましょう"));
   let sub = maxStreak >= 2 ? `{最大|さいだい}${maxStreak}{問|もん}{連続|れんぞく}で{正解|せいかい}しました。` : "";
   if (free && score > prevBest && progress.plays > 1) sub += " {最高|さいこう}{記録|きろく}を{更新|こうしん}しました!";
   if (reviewing && missed.size === 0) sub += " {復習|ふくしゅう}が{全部|ぜんぶ}{終|お}わりました。";
+  if (c.kind === "exam") sub = examResult.passed ? `${examResult.need}{問|もん}{正解|せいかい}で {合格|ごうかく}です。` + (examResult.first ? " {合格証|ごうかくしょう}と シールを もらいました!" : "") : `${examResult.need}{問|もん}{正解|せいかい}で {合格|ごうかく}です。`;
+  if (c.kind === "chal") sub = chalResult.newBest && chalResult.prev ? `{自己|じこ}ベストを {更新|こうしん}しました!(まえは ${chalResult.prev}{問|もん})` : `{自己|じこ}ベストは ${chalResult.best}{問|もん}です。`;
   if ((c.kind === "stage" || c.kind === "gate") && !cleared) sub = c.kind === "stage" ? `${Core.STAGE_PASS}{問|もん}{正解|せいかい}で クリアです。` : `${Core.GATE_PASS}{問|もん}{正解|せいかい}で とっぱです。`;
   setR($("#resultSub"), sub.trim());
   const sg = $("#stampGet"); sg.hidden = !stampBook;
@@ -569,10 +613,12 @@ function finish(){
   $("#readlist").hidden = wrong.length === 0;
   const ns = $("#nextStepBtn"); ns.hidden = !nextStep; if (nextStep){ setR(ns, nextStep.label); ns.onclick = nextStep.go; }
   setR($("#againBtn"), c.kind === "daily" ? "{本棚|ほんだな}を {見|み}る" : "もう{一度|いちど} あそぶ");
-  setR($("#homeBtn"), c.kind === "stage" || c.kind === "gate" ? "{旅|たび}の{地図|ちず}へ" : "ホームへ");
+  setR($("#homeBtn"), c.kind === "stage" || c.kind === "gate" ? "{旅|たび}の{地図|ちず}へ" : c.kind === "exam" ? "{検定|けんてい}の {一覧|いちらん}へ" : "ホームへ");
+  if (c.kind === "exam") setR($("#againBtn"), examResult.passed ? "つぎの {級|きゅう}へ" : "もう{一度|いちど} うける");
   Snd.se(cleared && r >= .6 ? "clear" : "fail");
   if (stars) setTimeout(() => Snd.se("star"), 500);
   if (cleared && r >= .6) confetti(stars === 3 || r === 1 ? 90 : 45);
+  if (c.kind === "exam" && examResult.first && !(lvAfter.lv > lvStart) && !gotStickers.length) setTimeout(() => showCert(c.exam.id), 1500);
   pendingStickers = gotStickers.slice(lvAfter.lv > lvStart ? lvAfter.lv - lvStart : 0);
   if (lvAfter.lv > lvStart) setTimeout(() => levelUp(lvAfter.lv, lvStart, gotStickers.slice(0, lvAfter.lv - lvStart)), 1300);
   else if (gotStickers.length) setTimeout(() => stickerGet(gotStickers, c.kind === "gate" ? "{関門|かんもん}を とっぱ!" : "{今日|きょう}の5{問|もん}が つづいているよ!"), 1300);
@@ -594,12 +640,115 @@ $("#againBtn").addEventListener("click", () => {
   if (c.kind === "stage") startStage(c.book);
   else if (c.kind === "gate") startGate(c.group);
   else if (c.kind === "daily") openShelf();
+  else if (c.kind === "exam"){ const nx = Core.EXAMS[Core.EXAMS.indexOf(c.exam) + 1]; startExam(examResult && examResult.passed && nx ? nx.id : c.exam.id); }
+  else if (c.kind === "chal") startChallenge();
   else if (c.kind === "review"){ const p = reviewPool(); if (p.length) startGame(p, c); else goHome(); }
   else if (c.kind === "book") startGame(core.bookQs(c.book), c);
   else if (c.theme === "クリスマス" && c.label && c.label.includes("🎄")) startGame(questions.filter(q => q.xmas), c);
   else startGame(pool(), c);
 });
-$("#homeBtn").addEventListener("click", () => { const c = ctx; if (c.kind === "stage") openChapter(bookByName(c.book).group); else if (c.kind === "gate") openChapter(c.group); else goHome(); });
+$("#homeBtn").addEventListener("click", () => { const c = ctx; if (c.kind === "stage") openChapter(bookByName(c.book).group); else if (c.kind === "gate") openChapter(c.group); else if (c.kind === "exam") openExams(); else goHome(); });
+let examResult = null, chalResult = null;
+
+/* ---------- 聖書知識検定 ---------- */
+function medalHTML(i){ const k = "medal_" + String(i + 1).padStart(2, "0"); return artHTML(k, "🏅"); }
+function openExams(){
+  show("exams"); document.body.classList.remove("kids");
+  const top = core.examTop();
+  cook("#cookExam", top ? "happy" : "read", top ? `いまは ${top.name}。つぎの {級|きゅう}にも ちょうせんしよう!` : "{聖書|せいしょ}{知識|ちしき}{検定|けんてい}へ ようこそ!まずは 10{級|きゅう}から。{合格|ごうかく}すると {合格証|ごうかくしょう}が もらえるよ。");
+  const g = $("#exGrid"); g.innerHTML = ""; let nextMarked = false;
+  Core.EXAMS.forEach((e, i) => {
+    const open = core.examOpen(e.id), passed = !!core.state.exam.passed[e.id], isNext = open && !passed && !nextMarked; if (isNext) nextMarked = true;
+    const b = el("button", "exc" + (passed ? " passed" : open ? "" : " locked") + (isNext ? " next" : ""));
+    b.innerHTML = `<span class="md">${medalHTML(i)}</span><span class="en rl">${R(e.name)}</span><span class="es rl">${R(passed ? "{合格|ごうかく}" : open ? `${e.n}{問|もん}` : "🔒")}</span>`;
+    b.addEventListener("click", () => open ? examInfo(e.id) : toast("{下|した}の{級|きゅう}に {合格|ごうかく}すると ひらくよ"));
+    g.appendChild(b);
+  });
+  fillArt();
+}
+function examDesc(e){
+  const parts = [];
+  parts.push(e.levels.length === 1 ? ["","かんたん","ふつう","むずかしい"][e.levels[0]] : e.levels.map(l => ["","かんたん","ふつう","むずかしい"][l]).join("と"));
+  if (e.cat) parts.push(e.cat === "旧約" ? "{旧約|きゅうやく}{聖書|せいしょ}" : "{新約|しんやく}{聖書|せいしょ}");
+  if (e.groups) parts.push("{手紙|てがみ}(パウロと{公同|こうどう}{書簡|しょかん})");
+  if (e.spread) parts.push("66{巻|かん}ぜんぶから");
+  return parts.join("・");
+}
+function examInfo(id){
+  const e = Core.EXAMS.find(x => x.id === id), i = Core.EXAMS.indexOf(e), passed = core.state.exam.passed[id], best = core.state.exam.best[id];
+  modal(`<div class="art big">${medalHTML(i)}</div><h3 class="rl">${R(`{聖書|せいしょ}{知識|ちしき}{検定|けんてい} ${e.name}`)}</h3>
+    <ul class="exinfo"><li><span class="rl">${R("{問題|もんだい}")}</span><span class="rl">${R(examDesc(e))}</span></li>
+    <li><span class="rl">${R("{問題|もんだい}の{数|かず}")}</span><span class="rl">${R(`${e.n}{問|もん}`)}</span></li>
+    <li><span class="rl">${R("{合格|ごうかく}ライン")}</span><span class="rl">${R(`${e.pass}{問|もん} {正解|せいかい}`)}</span></li>
+    <li><span class="rl">${R("{時間|じかん}")}</span><span class="rl">${R(e.sec ? `1{問|もん} ${e.sec}{秒|びょう}` : "なし(ゆっくり)")}</span></li>
+    <li><span class="rl">${R("ヒント")}</span><span class="rl">${R(e.hints ? `${e.hints}{回|かい}` : "なし")}</span></li>
+    ${best != null ? `<li><span class="rl">${R("じぶんの さいこう")}</span><span class="rl">${R(`${best}{問|もん}`)}</span></li>` : ""}</ul>
+    <button class="btn gold" id="exGo">${R(passed ? "もう{一度|いちど} うける" : "うける")}</button>
+    ${passed ? `<button class="btn sub" id="exCert">${R("{合格証|ごうかくしょう}を {見|み}る")}</button>` : ""}<button class="btn sub" data-close>とじる</button>`);
+  $("#exGo").addEventListener("click", () => { $("#modal").hidden = true; startExam(id); });
+  const cb = $("#exCert"); if (cb) cb.addEventListener("click", () => { $("#modal").hidden = true; showCert(id); });
+}
+function startExam(id){
+  const e = Core.EXAMS.find(x => x.id === id), list = core.pickExam(id);
+  if (!list) return toast("{問題|もんだい}が たりません");
+  startGame(list, { kind:"exam", exam:e, sec:e.sec, hints:e.hints, keepOrder:true, label:`🎓 ${e.name}` });
+}
+/* 合格証(canvas に かいて、画像として ほぞんできる) */
+const CERT_KEY = "bible-quiz-cert-name";
+function rubyText(c, str, x, y, size, align){
+  const parts = []; String(str).replace(/\{([^|}]+)\|([^}]+)\}|([^{]+)/g, (m, k, yomi, plain) => { parts.push(plain ? { t:plain } : { t:k, r:yomi }); return m; });
+  c.font = `bold ${size}px "Hiragino Maru Gothic ProN","Rounded Mplus 1c","Noto Sans JP",sans-serif`;
+  const w = parts.reduce((a, p) => a + c.measureText(p.t).width, 0); let px = align === "center" ? x - w / 2 : x;
+  c.textAlign = "left"; c.textBaseline = "alphabetic";
+  parts.forEach(p => { const pw = c.measureText(p.t).width; c.fillText(p.t, px, y);
+    if (p.r){ c.save(); c.font = `bold ${Math.round(size * .42)}px "Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif`; c.textAlign = "center"; c.fillText(p.r, px + pw / 2, y - size * .95); c.restore(); }
+    px += pw; });
+}
+function loadImg(src){ return new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }); }
+async function drawCert(id, name){
+  const e = Core.EXAMS.find(x => x.id === id), i = Core.EXAMS.indexOf(e), p = core.state.exam.passed[id] || {};
+  const cv = document.createElement("canvas"), W = cv.width = 1400, H = cv.height = 1022, c = cv.getContext("2d");
+  const fr = ART.cert_frame ? await loadImg("assets/" + ART.cert_frame) : null;
+  if (fr) c.drawImage(fr, 0, 0, W, H); else { c.fillStyle = "#fff8e2"; c.fillRect(0, 0, W, H); c.strokeStyle = "#c8962c"; c.lineWidth = 24; c.strokeRect(30, 30, W - 60, H - 60); }
+  c.fillStyle = "#5a3a0a";
+  rubyText(c, "{合格証|ごうかくしょう}", W / 2, 318, 84, "center");
+  rubyText(c, `{聖書|せいしょ}{知識|ちしき}{検定|けんてい} ${e.name}`, W / 2, 432, 56, "center");
+  c.fillStyle = "#2b1d05"; rubyText(c, (name || "なまえ") + " さん", W / 2, 540, 64, "center");
+  c.fillStyle = "#5a3a0a";
+  rubyText(c, "あなたは {聖書|せいしょ}を よく{学|まな}び、", W / 2, 628, 38, "center");
+  rubyText(c, `${p.n || e.n}{問|もん}{中|ちゅう} ${p.s || e.pass}{問|もん} {正解|せいかい}して {合格|ごうかく}しました。`, W / 2, 698, 38, "center");
+  const d = String(p.d || todayKey()).split("-");
+  rubyText(c, `${d[0]}{年|ねん}${Number(d[1])}{月|がつ}${Number(d[2])}{日|にち}`, W / 2, 772, 32, "center");
+  rubyText(c, "コイノニア {聖書|せいしょ}クイズ {案内役|あんないやく} クック", W / 2, 832, 28, "center");
+  const md = ART["medal_" + String(i + 1).padStart(2, "0")], mi = md ? await loadImg("assets/" + md) : null;
+  if (mi){ const s = 190, h = s * mi.height / mi.width; c.drawImage(mi, W - 360, H - 140 - h, s, h); }
+  const ck = ART.cook_cheer || ART.cook_victory || ART.cook_wave, ci = ck ? await loadImg("assets/" + ck) : null;
+  if (ci){ const s = 200, h = s * ci.height / ci.width; c.drawImage(ci, 170, H - 120 - h, s, h); }
+  c.font = `bold 22px sans-serif`; c.textAlign = "center"; c.fillStyle = "#8a6a2a"; c.fillText("コイノニア 聖書クイズ", W / 2, H - 70);
+  return cv;
+}
+async function showCert(id){
+  if (!core.state.exam.passed[id]) return;
+  const name = store.getItem(CERT_KEY) || getNick();
+  modal(`<h3 class="rl">${R("🎓 {合格証|ごうかくしょう}")}</h3><div class="cert"><img id="certImg" alt="合格証"></div>
+    <label class="rl" style="display:block;margin-top:8px;font-weight:800">${R("{合格証|ごうかくしょう}に のせる なまえ(ニックネーム)")}</label>
+    <input id="certName" maxlength="12" value="" placeholder="ニックネーム" class="nick">
+    <p class="muted rl" style="font-size:.8rem">${R("{本名|ほんみょう}を{入|い}れても、この{画面|がめん}と ほぞんした{画像|がぞう}にしか のりません。")}</p>
+    <button class="btn gold" id="certSave">${R("{画像|がぞう}を ほぞんする")}</button><button class="btn sub" data-close>とじる</button>`);
+  const inp = $("#certName"); inp.value = name;
+  let cv = null;
+  const redraw = async () => { cv = await drawCert(id, inp.value.trim()); const img = $("#certImg"); if (img) img.src = cv.toDataURL("image/jpeg", .9); };
+  let t = null; inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { store.setItem(CERT_KEY, inp.value.trim().slice(0, 12)); redraw(); }, 300); });
+  $("#certSave").addEventListener("click", () => { if (!cv) return; const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = `bible-quiz-${id}.png`; document.body.appendChild(a); a.click(); a.remove(); Snd.se("stamp"); });
+  await redraw();
+}
+
+/* ---------- れんぞくチャレンジ ---------- */
+function startChallenge(){
+  const q = core.pickChallenge(0, new Set()); if (!q) return;
+  startGame([q], { kind:"chal", sec:core.challengeSec(0), hints:1, keepOrder:true, label:"チャレンジ" });
+  cook("#cookPlay", "think", "3{回|かい} まちがえたら おしまい。どこまで いけるかな?", hintButton()); bindHint();
+}
 
 /* ---------- みんなのランキング(コイノニアのサイトで動きます) ---------- */
 const BAPI = "/api/bible-scores", NICK_KEY = "bible-quiz-nick", DEV_KEY = "bible-quiz-device";
