@@ -279,7 +279,10 @@ function goHome(){
   setR($("#mExamSub"), et ? `${et.name} {合格|ごうかく}!` + (eo ? ` つぎは ${eo.name}` : "") : "10{級|きゅう}から ちょうせん");
   setR($("#mChalSub"), core.state.chal.best ? `さいこう ${core.state.chal.best}{問|もん}` : "3{回|かい} まちがえるまで");
   renderMissions(); refreshChips();
-  $("#xmasBtn").hidden = !xmasSeason(new Date());
+  { const now = new Date(), on = xmasSeason(now); $("#xmasBtn").hidden = !on;
+    if (on){ const xq = questions.filter(q => q.xmas), got = xq.filter(q => progress.correctIds.includes(q.id)).length;
+      const y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear(), left = Math.ceil((new Date(y, 11, 25) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+      $("#xmasSub").innerHTML = `<b>${R(left > 0 ? `クリスマスまで あと${left}{日|にち}!` : left === 0 ? "メリークリスマス!" : "{公現日|こうげんび}(1/6)まで あそべます")}</b>${R(`${xq.length}{問|もん}のうち ${got}{問|もん} {正解|せいかい}`)}`; } }
   const m = missedAvailable().length; $("#reviewBtn").hidden = m === 0; setR($("#reviewBtn"), `🔁 {復習|ふくしゅう}(${m}{問|もん})`);
 }
 $("#goJourney").addEventListener("click", openJourney);
