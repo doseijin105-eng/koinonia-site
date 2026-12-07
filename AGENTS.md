@@ -79,6 +79,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
   - ファイル名は半角英小文字と `_`(例:`elea_run1.webp`、`bgm_boss.mp3`)
   - 1ファイルの目安:画像 300KB、BGM 3MB まで
   - 紹介動画は `.mp4`(H.264、横854pxまたは縦長360px程度)で 3MB まで。解説ページ(`<ゲーム>/guide.html`)に `<video>` で置く
+  - ゲームひろばの1分紹介動画は `games/video/<id>.mp4`(縦360×640)と表紙 `games/video/<id>.webp`。`games/index.html` の `GAMES` のそのゲームに `video:1` を書くと「▶ 動画」ボタンが出る
 
 ## 8. してはいけないこと
 
