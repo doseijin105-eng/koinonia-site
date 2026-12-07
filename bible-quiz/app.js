@@ -448,6 +448,7 @@ function reviewPool(){ const ids = new Set(missedAvailable()); return questions.
 let lives = 3, chalUsed = new Set();
 let ctx = null, deck=[], idx=0, score=0, streak=0, maxStreak=0, timerId=null, deadline=0, locked=false, results=[], kids=false, hintsLeft=0, xpRun=0, lvStart=1, quitArmed=false;
 function startGame(list, c){
+  window.kTrack&&kTrack('game/bible-quiz/start');
   ctx = c; kids = c.kind === "free" && c.level === "1";
   document.body.classList.toggle("kids", kids);
   const n = c.kind === "stage" || c.kind === "daily" || c.kind === "exam" || c.kind === "chal" ? list.length : Math.min(ROUND, list.length);
@@ -547,6 +548,7 @@ $("#quitBtn").addEventListener("click", () => {
 
 /* ---------- けっか ---------- */
 function finish(){
+  window.kTrack&&kTrack('game/bible-quiz/end');
   const total = deck.length, c = ctx, free = c.kind === "free", reviewing = c.kind === "review";
   const prevBest = progress.best, lvBefore = core.level(); examResult = null; chalResult = null;
   const missed = new Set(progress.missed); results.forEach(x => x.ok ? missed.delete(x.q.id) : missed.add(x.q.id));

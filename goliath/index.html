@@ -75,7 +75,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 #nick{font:inherit;font-size:16px;border:3px solid #3a2a1e;border-radius:999px;padding:7px 14px;width:11em;text-align:center}
 .quote{font-size:21px;font-weight:800;margin:8px 0 2px}
 </style>
-</head>
+<script src="/analytics.js" defer></script></head>
 <body>
 <canvas id="c"></canvas>
 <button id="pause" aria-label="ポーズ">Ⅱ</button>
@@ -327,6 +327,7 @@ const maxHp=()=>DF([6,4,3]);
 function cheer(){const d=g.d,n=DF([1,1,0]);if(n&&d.hp<maxHp()&&!g.over){d.hp=Math.min(maxHp(),d.hp+n);fl(d.x+10,d.y-130,'ゆうきが わいてきた! ♥+1','#ff9aa5',18);sfx.pick()}}
 
 function startStage(i,chal){
+  window.kTrack&&kTrack('game/goliath/start', 'stage:' + i + (chal ? ' ' + (chal === true ? 'challenge' : chal) : ''));
  S.cur=i;paused=false;ptr=null;
  g={i,id:chal===true?'challenge':(chal||ST[i].id),t:0,d:{x:130,y:G,vy:0,hp:maxHp(),inv:0,thr:0,face:0},
   stones:[],en:[],pr:[],pt:[],fl:[],sheep:[],shake:0,slowT:0,score:0,combo:0,maxCombo:0,shots:0,hits:0,dmg:0,lost:0,
@@ -842,7 +843,7 @@ function update(dt){
  $('pray').style.display=(g.faith>=100&&!g.power&&!g.over&&g.id!='brook'&&g.id!='errand'&&g.id!='armor'&&g.id!='vs')?'block':'none';
  if(g.over){g.endT-=dt;if(g.endT<=0)finish()}
 }
-function finish(){const won=g.over==1,i=g.i;let stars=0;paused=true;bgm(null);
+function finish(){const won=g.over==1,i=g.i;window.kTrack&&kTrack('game/goliath/' + (won ? 'win' : 'lose'), 'stage:' + i);let stars=0;paused=true;bgm(null);
  if(g.id=='vs'){const V=g.vs;sfx.win();if(V.cpu>=0&&V.win==0){SV.vs[V.cpu]=(SV.vs[V.cpu]|0)+1;save()}
   return result('🏹 '+(V.win==2?'ひきわけ!':V.win==0?'ダビデの かち!':'ヨナタンの かち!'),null,'ダビデ <b>'+V.sc[0]+'</b> − <b>'+V.sc[1]+'</b> ヨナタン'+(V.cpu>=0?'(CPU '+VSL[V.cpu].n+')':'')+'<br>さいこうコンボ '+V.mc[0]+' / '+V.mc[1]+(V.cpu>=0&&V.win==0?'<br>🎉 CPU('+VSL[V.cpu].n+')に かった!':''),[['もういちど',()=>startVs(V.cpu),1],['たいせんを えらぶ',openVs],['ステージをえらぶ',openMap]])}
  if(g.id=='challenge'){const nb=g.score>SV.ch;if(nb)SV.ch=g.score;save();sfx.win();
