@@ -53,6 +53,7 @@
   - `bg_meadow` `bg_windmill` `bg_forest` `bg_moon`(背景)、`fg_grass`(手前の草)、`trough`(水おけ)、`lantern`、`ic_heart`、`sh_care` `sh_call`(羊飼い)、`bear_walk/run` `lion_walk/run` `gate`(「羊飼いの旅」と同じ絵)
 - `grass_clump1/2.webp`:`fg_grass` から切り出して、ふちをぼかした草むら
 - `bell.webp`:Gemini 原画 collectible_jingle_bell から切り抜き
+- `bgm_field.mp3`:BGM(2026-12-07、Gemini で作成、96kbps・約2分50秒をくり返す)。1ラウンド目から最後のラウンドまで流しつづけ、ぜんぶ見つけたら止める。音ボタンで OFF、ページを裏にしたときも止める。mp3 が読めないときだけ、今までの Web Audio の笛のメロディを鳴らす。原画は「ダウンロード › ゲーム素材_迷子の羊」とGoogleドライブ「ゲーム制作(素材・管理) / 迷子の羊をさがせ」
 - 画像はゲームの場所に近づいてから読み込む(トップページを重くしないため)。読めないときは図形でかいた羊で遊べる
 
 ## セーブ(localStorage)
