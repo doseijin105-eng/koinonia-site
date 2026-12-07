@@ -20,6 +20,7 @@ window.ART = {
  "cook_read": "cook_read.webp",
  "cook_rest": "cook_rest.webp",
  "cook_sad": "cook_sad.webp",
+ "cook_think": "cook_think.webp",
  "cook_victory": "cook_victory.webp",
  "cook_wave": "cook_wave.webp",
  "cook_wow": "cook_wow.webp",
