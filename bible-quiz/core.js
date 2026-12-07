@@ -16,14 +16,30 @@ function levelOf(xp){ let lv = 1; while (xp >= needFor(lv)) lv++; const base = l
 const MISSION_POOL = [
   { id:"correct5",  ev:"correct", n:5,  xp:15, easy:true }, { id:"play2", ev:"play", n:2, xp:15, easy:true }, { id:"streak3", ev:"streak", n:3, xp:15, easy:true, max:true },
   { id:"correct10", ev:"correct", n:10, xp:30 }, { id:"streak5", ev:"streak", n:5, xp:30, max:true }, { id:"stage1", ev:"stage", n:1, xp:30 }, { id:"stage2", ev:"stage", n:2, xp:45 },
-  { id:"daily", ev:"daily", n:1, xp:20 }, { id:"hard3", ev:"hard", n:3, xp:30 }, { id:"perfect", ev:"perfect", n:1, xp:40 }, { id:"first5", ev:"first", n:5, xp:30 }
+  { id:"daily", ev:"daily", n:1, xp:20 }, { id:"exam1", ev:"exam", n:1, xp:30 }, { id:"chal8", ev:"chal", n:8, xp:30, max:true }, { id:"hard3", ev:"hard", n:3, xp:30 }, { id:"perfect", ev:"perfect", n:1, xp:40 }, { id:"first5", ev:"first", n:5, xp:30 }
 ];
+// 聖書知識検定:下の級に合格すると次が開く。sec=1問の秒数(0は時間なし)、hints=ヒントの回数
+const EXAMS = [
+  { id:"g10", name:"10{級|きゅう}", n:10, pass:7,  sec:0,  hints:2, levels:[1] },
+  { id:"g9",  name:"9{級|きゅう}",  n:10, pass:8,  sec:0,  hints:1, levels:[1,2] },
+  { id:"g8",  name:"8{級|きゅう}",  n:10, pass:8,  sec:30, hints:1, levels:[2], cat:"旧約" },
+  { id:"g7",  name:"7{級|きゅう}",  n:10, pass:8,  sec:30, hints:1, levels:[2], cat:"新約" },
+  { id:"g6",  name:"6{級|きゅう}",  n:15, pass:12, sec:25, hints:1, levels:[2,3] },
+  { id:"g5",  name:"5{級|きゅう}",  n:15, pass:12, sec:25, hints:1, levels:[2,3], groups:["paul","general"] },
+  { id:"g4",  name:"4{級|きゅう}",  n:20, pass:16, sec:20, hints:0, levels:[2,3] },
+  { id:"g3",  name:"3{級|きゅう}",  n:20, pass:16, sec:20, hints:0, levels:[3], cat:"旧約" },
+  { id:"g2",  name:"2{級|きゅう}",  n:20, pass:17, sec:20, hints:0, levels:[3], cat:"新約" },
+  { id:"g1",  name:"1{級|きゅう}",  n:25, pass:22, sec:15, hints:0, levels:[3] },
+  { id:"sp",  name:"{特級|とっきゅう}", n:30, pass:27, sec:15, hints:0, levels:[2,3], spread:true },
+  { id:"dr",  name:"{聖書|せいしょ}{博士|はかせ}", n:30, pass:29, sec:12, hints:0, levels:[3], spread:true }
+];
+const CHAL_LIVES = 3, CHAL_MAX = 100;
 function create(storage, questions, books, groups, legacy, stickerIds){
   stickerIds = stickerIds || [];
   // legacy: これまでの記録 { totalCorrect, correctIds, missed }(参照だけ。書きかえは画面側)
   legacy = legacy || { totalCorrect:0, correctIds:[], missed:[] };
-  let st = { xp:null, stages:{}, gates:{}, daily:{ last:"", streak:0, best:0, count:0 }, seen:{}, sound:{ vol:0.6, mute:false }, stickers:{}, mission:{ key:"", prog:{}, claimed:[], bonus:false } };
-  try { const s = storage && storage.getItem(JKEY); if (s){ const d = JSON.parse(s); if (d && typeof d === "object") st = Object.assign(st, d, { daily:Object.assign(st.daily, d.daily||{}), sound:Object.assign(st.sound, d.sound||{}), stickers:Object.assign({}, d.stickers||{}), mission:Object.assign(st.mission, d.mission||{}) }); } } catch(e){}
+  let st = { xp:null, stages:{}, gates:{}, daily:{ last:"", streak:0, best:0, count:0 }, seen:{}, sound:{ vol:0.6, mute:false }, stickers:{}, mission:{ key:"", prog:{}, claimed:[], bonus:false }, exam:{ passed:{}, best:{}, tries:{} }, chal:{ best:0, plays:0 } };
+  try { const s = storage && storage.getItem(JKEY); if (s){ const d = JSON.parse(s); if (d && typeof d === "object") st = Object.assign(st, d, { daily:Object.assign(st.daily, d.daily||{}), sound:Object.assign(st.sound, d.sound||{}), stickers:Object.assign({}, d.stickers||{}), mission:Object.assign(st.mission, d.mission||{}), exam:{ passed:Object.assign({}, (d.exam||{}).passed||{}), best:Object.assign({}, (d.exam||{}).best||{}), tries:Object.assign({}, (d.exam||{}).tries||{}) }, chal:Object.assign(st.chal, d.chal||{}) }); } } catch(e){}
   if (typeof st.xp !== "number") st.xp = (legacy.totalCorrect||0) * XP.ok;   // 前から遊んでいた人は、累計正解数から始める
   function save(){ try { storage && storage.setItem(JKEY, JSON.stringify(st)); } catch(e){} }
   const byBook = {}; questions.forEach(q => { if (q.book) (byBook[q.book] = byBook[q.book] || []).push(q); });
@@ -97,10 +113,43 @@ function create(storage, questions, books, groups, legacy, stickerIds){
     if (!st.mission.bonus && list.every(y => y.id === id || y.claimed)){ st.mission.bonus = true; sticker = grantSticker(rng); }
     return { xp:x.xp, levelUp:b.levelUp, sticker };
   }
+  // 検定
+  const bookGroup = {}; books.forEach(b => { bookGroup[b.name] = b.group; });
+  function examPool(e){ return questions.filter(q => e.levels.includes(q.level) && q.book && (!e.cat || q.cat === e.cat) && (!e.groups || e.groups.includes(bookGroup[q.book]))); }
+  function pickExam(id, rng){
+    const e = EXAMS.find(x => x.id === id); if (!e) return null; rng = rng || Math.random;
+    const pool = examPool(e); if (pool.length < e.n) return null;
+    if (!e.spread) return shuffled(pool, rng).slice(0, e.n);
+    const byB = {}; shuffled(pool, rng).forEach(q => (byB[q.book] = byB[q.book] || []).push(q));
+    const out = [], keys = shuffled(Object.keys(byB), rng);
+    while (out.length < e.n){ let added = false; for (const k of keys){ const q = byB[k].shift(); if (q){ out.push(q); added = true; if (out.length >= e.n) break; } } if (!added) break; }
+    return shuffled(out, rng);
+  }
+  const examOpen = id => { const i = EXAMS.findIndex(x => x.id === id); return i === 0 || (i > 0 && !!st.exam.passed[EXAMS[i-1].id]); };
+  function setExam(id, correct, key){
+    const e = EXAMS.find(x => x.id === id); st.exam.tries[id] = (st.exam.tries[id]||0) + 1;
+    if (correct > (st.exam.best[id]||0)) st.exam.best[id] = correct;
+    const passed = correct >= e.pass, first = passed && !st.exam.passed[id];
+    if (first) st.exam.passed[id] = { d:key || "", s:correct, n:e.n };
+    return { passed, first, need:e.pass, n:e.n };
+  }
+  const examPassedCount = () => EXAMS.filter(e => st.exam.passed[e.id]).length;
+  function examTop(){ let t = null; EXAMS.forEach(e => { if (st.exam.passed[e.id]) t = e; }); return t; }
+  // れんぞくチャレンジ:3回まちがえるまで。だんだんむずかしく、時間も短く
+  function pickChallenge(i, used, rng){
+    rng = rng || Math.random; used = used || new Set();
+    const lv = i < 5 ? [1] : i < 12 ? (rng() < .7 ? [2] : [1]) : i < 25 ? (rng() < .6 ? [2] : [3]) : [3];
+    let pool = questions.filter(q => lv.includes(q.level) && !used.has(q.id));
+    if (!pool.length) pool = questions.filter(q => !used.has(q.id));
+    if (!pool.length) return null;
+    return pool[Math.floor(rng()*pool.length)];
+  }
+  const challengeSec = i => Math.max(10, 20 - Math.floor(i/5)*2);
+  function setChallenge(score){ const c = st.chal; c.plays++; const prev = c.best, newBest = score > prev; if (newBest) c.best = score; return { newBest, best:c.best, prev }; }
   const hintsPerPlay = () => levelOf(st.xp).lv >= 5 ? 2 : 1;
   const stamps = () => books.filter(b => (st.stages[b.name]||0) >= 1).length;
-  return { state:st, save, level:() => levelOf(st.xp), award, bonus, mastery, bookQs, stageReady, groupBooks, groupReady, stageOpen, gateOpen, setStage, setGate, pickStage, pickGate, pickDaily, fiftyFifty, daily, finishDaily, hintsPerPlay, stamps, grantSticker, stickerCount, missions, track, claim };
+  return { state:st, save, level:() => levelOf(st.xp), award, bonus, mastery, bookQs, stageReady, groupBooks, groupReady, stageOpen, gateOpen, setStage, setGate, pickStage, pickGate, pickDaily, fiftyFifty, daily, finishDaily, hintsPerPlay, stamps, grantSticker, stickerCount, missions, track, claim, examPool, pickExam, examOpen, setExam, examPassedCount, examTop, pickChallenge, challengeSec, setChallenge };
 }
-const api = { create, MISSION_POOL, dateKey, prevDay, seeded, levelOf, needFor, XP, STAGE_N, STAGE_PASS, STAGE_MIN, GATE_N, GATE_PASS, DAILY_N, JKEY };
+const api = { create, MISSION_POOL, EXAMS, CHAL_LIVES, CHAL_MAX, dateKey, prevDay, seeded, levelOf, needFor, XP, STAGE_N, STAGE_PASS, STAGE_MIN, GATE_N, GATE_PASS, DAILY_N, JKEY };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Core = api;
 })(typeof window !== "undefined" ? window : globalThis);

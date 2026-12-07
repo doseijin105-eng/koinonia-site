@@ -2,8 +2,8 @@
 (function(){
 "use strict";
 let ctx = null, master = null, vol = 0.6, muted = false, unlocked = false, bgmEl = null, bgmName = null, wantBgm = null;
-const BGM = { menu:"assets/bgm_menu.mp3", journey:"assets/bgm_journey.mp3", quiz:"assets/bgm_quiz.mp3", result:"assets/bgm_result.mp3", gate:"assets/bgm_gate.mp3", xmas:"assets/bgm_xmas.mp3", shelf:"assets/bgm_shelf.mp3" };
-const FALLBACK = { result:"menu", gate:"quiz", xmas:"quiz", shelf:"menu" };   // その曲のファイルが無いときに鳴らす曲
+const BGM = { menu:"assets/bgm_menu.mp3", journey:"assets/bgm_journey.mp3", quiz:"assets/bgm_quiz.mp3", result:"assets/bgm_result.mp3", gate:"assets/bgm_gate.mp3", xmas:"assets/bgm_xmas.mp3", shelf:"assets/bgm_shelf.mp3", exam:"assets/bgm_exam.mp3", chal:"assets/bgm_chal.mp3" };
+const FALLBACK = { result:"menu", gate:"quiz", xmas:"quiz", shelf:"menu", exam:"quiz", chal:"quiz" };   // その曲のファイルが無いときに鳴らす曲
 const has = n => !!BGM[n] && (window.SNDFILES || []).includes(BGM[n].split("/").pop());
 function ensure(){ if (ctx) return ctx; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
   try { ctx = new AC(); master = ctx.createGain(); master.gain.value = muted ? 0 : vol; master.connect(ctx.destination); } catch(e){ ctx = null; } return ctx; }

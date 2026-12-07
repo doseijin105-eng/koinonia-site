@@ -1,6 +1,10 @@
 /* tools/list-assets.mjs が作るファイルです */
 window.ART = {
  "bg_acts": "bg_acts.webp",
+ "bg_challenge": "bg_challenge.webp",
+ "bg_dawn": "bg_dawn.webp",
+ "bg_exam": "bg_exam.webp",
+ "bg_general": "bg_general.webp",
  "bg_gospels": "bg_gospels.webp",
  "bg_history": "bg_history.webp",
  "bg_law": "bg_law.webp",
@@ -9,6 +13,7 @@ window.ART = {
  "bg_prophets": "bg_prophets.webp",
  "bg_revelation": "bg_revelation.webp",
  "bg_space": "bg_space.webp",
+ "cert_frame": "cert_frame.webp",
  "cook_cheer": "cook_cheer.webp",
  "cook_default": "cook_default.webp",
  "cook_pray": "cook_pray.webp",
@@ -27,10 +32,23 @@ window.ART = {
  "emblem_poetry": "emblem_poetry.svg",
  "emblem_prophets": "emblem_prophets.svg",
  "emblem_revelation": "emblem_revelation.svg",
+ "icon_chal": "icon_chal.svg",
  "icon_daily": "icon_daily.svg",
  "icon_exam": "icon_exam.svg",
  "icon_free": "icon_free.svg",
  "icon_journey": "icon_journey.svg",
+ "medal_01": "medal_01.webp",
+ "medal_02": "medal_02.webp",
+ "medal_03": "medal_03.webp",
+ "medal_04": "medal_04.webp",
+ "medal_05": "medal_05.webp",
+ "medal_06": "medal_06.webp",
+ "medal_07": "medal_07.webp",
+ "medal_08": "medal_08.webp",
+ "medal_09": "medal_09.webp",
+ "medal_10": "medal_10.webp",
+ "medal_11": "medal_11.webp",
+ "medal_12": "medal_12.webp",
  "st_ark": "st_ark.webp",
  "st_boat": "st_boat.webp",
  "st_bush": "st_bush.webp",
@@ -56,4 +74,4 @@ window.ART = {
  "st_tomb": "st_tomb.webp",
  "st_vine": "st_vine.webp"
 };
-window.SNDFILES = ["bgm_gate.mp3","bgm_journey.mp3","bgm_menu.mp3","bgm_quiz.mp3","bgm_result.mp3","bgm_shelf.mp3","bgm_xmas.mp3"];
+window.SNDFILES = ["bgm_chal.mp3","bgm_exam.mp3","bgm_gate.mp3","bgm_journey.mp3","bgm_menu.mp3","bgm_quiz.mp3","bgm_result.mp3","bgm_shelf.mp3","bgm_xmas.mp3"];
