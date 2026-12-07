@@ -887,7 +887,7 @@ function showRank(score){if(!rankOK)return;const el=$('rR');el.style.display='bl
 /* ---------- 絵:Gemini で作った絵(assets/)。読みこめないときはコードの絵で代用 ---------- */
 const AM={"david_idle":[91,194,40],"david_aim":[153,192,89],"david_throw":[163,185,42],"david_jump":[117,187,38],"david_hurt":[110,187,70],"gol_stand":[389,662,185],"gol_throw":[511,636,308],"gol_stomp":[433,642,279],"gol_sword":[384,696,199],"lion_walk":[246,212,116],"lion_crouch":[215,187,110],"lion_run":[274,182,104],"lion_dizzy":[200,228,97],"bear_walk":[337,238,190],"bear_roar":[306,336,138],"bear_swipe":[314,307,180],"bear_dizzy":[288,323,151],"sheep":[98,86,43],"sheep_run":[105,81,54],"bearer":[152,244,80],"bearer_up":[208,270,100],"bearer_run":[206,237,121],"gol_fall":[644,334,221],"pot":[76,92,38],"log":[113,80,28],"rock":[104,92,51],"jav":[168,25,84],"bread":[91,52,46],"cheese":[73,52,36],"st_a":[100,68,46],"st_b":[96,68,44],"jag_a":[99,84,50],"jag_b":[97,84,48],"bush":[128,88,63],"lowrock":[124,72,60],"david_win":[118,194,62],"david_pray":[96,161,38],"david_run":[132,185,55],"david_runjump":[108,176,34],"david_pick":[118,153,67],"bro":[130,245,62],"bro_win":[167,245,83],"tent":[309,239,168],"david_whirl1":[155,191,96],"david_whirl2":[124,193,76],"david_joy":[99,197,42],"david_run2":[110,191,48],"david_scared":[109,188,70],"gol_walk":[526,634,338],"gol_laugh":[466,660,174],"gol_hit":[265,634,135],"gol_kneel":[284,612,142],"bear_hurt":[310,238,157],"moko":[106,104,51],"moko_jump":[101,101,43],"chibi":[74,86,30],"chibi_jump":[72,95,14],"nemu":[101,102,44],"nemu_jump":[97,107,48],"wolf_walk":[194,164,94],"wolf_crouch":[149,146,74],"wolf_run":[181,145,90],"wolf_dizzy":[145,180,70],"wolf_flee":[140,166,70],"jesse":[146,250,74],"david_armor":[113,215,53],"david_armor2":[166,213,68],"helmet":[99,110,62],"mail":[98,120,48],"saul":[157,249,88],"eagle_up":[210,242,136],"eagle_down":[195,226,128],"eagle_dive":[184,224,64],"eagle_dizzy":[172,204,91],"eagle_flee":[185,209,104],"sol_walk1":[138,230,55],"sol_walk2":[134,227,52],"sol_thrust":[182,222,131],"sol_dizzy":[167,213,84],"sol_flee":[134,210,61],"arc_draw":[163,230,92],"arc_shot":[144,228,77],"arc_dizzy":[157,214,88],"shd_walk":[157,233,90],"shd_dizzy":[178,235,92],"arrow":[90,17,52],"cap_stand":[184,300,102],"cap_order":[230,296,152],"cap_raise":[209,296,128],"cap_hit":[195,302,82],"cap_flee":[222,285,125],"jon_idle":[139,215,74],"jon_aim":[153,209,90],"jon_shot":[142,209,84],"jon_win":[131,211,84],"jon_lose":[132,210,44]};
 const IM={};let ART=true,DBG=false;
-[...Object.keys(AM),'bg_field','bg_elah','bg_night'].forEach(k=>{const i=new Image();i.src='assets/'+k+'.webp';IM[k]=i});
+[...Object.keys(AM),'bg_field','bg_elah','bg_night','bg_road','bg_tent','bg_brook'].forEach(k=>{const i=new Image();i.src='assets/'+k+'.webp';IM[k]=i});
 const ok=k=>ART&&IM[k]&&IM[k].complete&&IM[k].naturalWidth>0;
 function spr(k,x,y,o){o=o||{};const m=AM[k],s=(o.s||1)*.5;c.save();c.translate(x,y);if(o.rot)c.rotate(o.rot);c.scale((o.flip?-1:1)*s*(o.sx||1),s*(o.sy||1));if(o.alpha!=null)c.globalAlpha*=o.alpha;if(o.fl)c.filter='brightness(1.45)';c.drawImage(IM[k],-m[2],-m[1]);c.restore()}
 function sprc(k,x,y,rot,q,flip){const m=AM[k],z=(q||1)*.5;c.save();c.translate(x,y);if(rot)c.rotate(rot);c.scale((flip?-1:1)*z,z);c.drawImage(IM[k],-m[0]/2,-m[1]/2);c.restore()}
@@ -1108,10 +1108,13 @@ function spear(x,y,len){c.lineWidth=3;c.strokeStyle=OL;rr(x,y-4,len,8,3,'#9a744a
 
 /* ---------- 絵:背景 ---------- */
 const CL=[...Array(6)].map((_,i)=>({x:i*230+rnd(0,90),y:rnd(30,170),s:rnd(.7,1.3)}));
+/* ステージ専用の背景(とどけもの=道、よろい=天幕、川=谷川)。絵が無いときは今までの背景にもどる */
+const BGK={boss:['bg_elah','#ee9566','#dcb277'],night:['bg_night','#0f2a66','#2f7f72'],field:['bg_field','#5fb6e8','#93c653'],road:['bg_road','#6cbee6','#98a650'],tent:['bg_tent','#804534','#8b533e'],brook:['bg_brook','#e69168','#bd8f58']};
 function bgDraw(kind){const top=-offY/sc,bot=(ch-offY)/sc;
- const bk=kind=='boss'?'bg_elah':kind=='night'?'bg_night':'bg_field';
+ let bg=BGK[kind]||BGK.field;if(!ok(bg[0])){if(kind=='tent')kind='boss';else if(kind=='road')kind='field';bg=kind=='brook'?BGK.field:BGK[kind]||BGK.field}
+ const bk=bg[0];
  if(ok(bk)){const im=IM[bk],s=Math.max(W/1600,.62),w=1600*s,h=900*s,x=(W-w)/2,y=G-h*.8;
-  c.fillStyle=kind=='boss'?'#ee9566':kind=='night'?'#0f2a66':'#5fb6e8';c.fillRect(-20,top-20,W+40,y-top+24);c.fillStyle=kind=='boss'?'#dcb277':kind=='night'?'#2f7f72':'#93c653';c.fillRect(-20,y+h-4,W+40,bot-y-h+30);
+  c.fillStyle=bg[1];c.fillRect(-20,top-20,W+40,y-top+24);c.fillStyle=bg[2];c.fillRect(-20,y+h-4,W+40,bot-y-h+30);
   if(g&&g.id=='errand'){for(let n=Math.floor(g.dist/w);n*w-g.dist<W;n++){const tx=n*w-g.dist;if(n%2){c.save();c.translate(tx+w,y);c.scale(-1,1);c.drawImage(im,0,0,w+1,h);c.restore()}else c.drawImage(im,tx,y,w+1,h)}}
   else c.drawImage(im,x,y,w,h);c.fillStyle=kind=='night'?'rgba(200,215,255,.1)':'rgba(255,255,255,.2)';c.fillRect(-20,top-20,W+40,bot-top+40);
   if(kind=='boss'&&g&&g.flee)for(let i=0;i<6;i++){const fx=W*.62+i*46+g.flee*140;if(fx<W+40)spr('bearer_run',fx,G-52-(i%2)*8+Math.abs(Math.sin(TT*14+i))*-5,{flip:true,s:.32})}
@@ -1151,7 +1154,7 @@ function draw(){c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,cw,ch);
   c.setTransform(sc*dpr*z,0,0,sc*dpr*z,(shx*sc-(z-1)*zx*sc)*dpr,(offY+shy*sc-(z-1)*zy*sc)*dpr)}
  if(S.scr=='scene'&&SC){sceneDraw();return}
  if(!g||S.scr=='title'||S.scr=='settings'||S.scr=='map'&&!g){demo();return}
- const d=g.d,kind=(g.id=='goliath'||g.id=='armor'||g.id=='pursuit')?'boss':g.id=='brook'?'brook':g.id=='wolf'?'night':'field';bgDraw(kind);
+ const d=g.d,kind=(g.id=='goliath'||g.id=='pursuit')?'boss':g.id=='armor'?'tent':g.id=='errand'?'road':g.id=='brook'?'brook':g.id=='wolf'?'night':'field';bgDraw(kind);
  if(g.id=='brook'){brookItems();shadow(d.x,24);drawDavid(d,g.t,null);for(let i=0;i<5;i++)stoneSlot(W/2-80+i*40,60,i<g.got)}
  else if(g.id=='armor'){drawArmor()}
  else if(g.id=='errand'){errandDraw();shadow(d.x,24*(1-(G-d.y)/260));drawDavid(d,g.t,null)}
