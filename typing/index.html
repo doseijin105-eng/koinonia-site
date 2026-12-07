@@ -325,7 +325,7 @@
  <div class="guide-tip"><h3>🌟 がんばりを あつめよう</h3><p>あそぶと「がんばりポイント」が たまるよ。町やボスをクリアすると、パスポートに スタンプがふえるよ！</p><p>20文字つづけて 正しく打つと「コンボ」。ボスでは 5ポイントのおまけ！</p></div>
  <p>「shi」と「si」のように、ちがう打ちかたでも あそべるよ。きろくは、このパソコンやスマホのブラウザーに のこるよ。</p>
  </div><button class="btn-action btn-start" onclick="startDailyQuest()">きょうの3もんを やってみる →</button><button class="quiet-button" onclick="showScreen('screen-menu')">ホームに もどる</button></div>
-<div id="screen-map" class="screen"><h2>🗺️ パウロと せかいのたびルート</h2><div class="map-wrapper" id="map-container"><img src="assets/map_bg.webp" class="map-bg-img" alt="Map" onerror="handleImageError(this)"><svg class="map-svg-line" id="map-svg-line"></svg><div id="map-nodes-layer" style="position: absolute; top:0; left:0; width:100%; height:100%;"></div></div><button class="btn-action" onclick="showScreen('screen-menu')" style="margin-top: 20px;">もどる</button></div>
+<div id="screen-map" class="screen"><h2>🗺️ パウロと せかいのたびルート</h2><div class="map-wrapper" id="map-container"><img src="assets/map_bg.webp" class="map-bg-img" alt="Map" onerror="handleImageError(this)"><svg class="map-svg-line" id="map-svg-line"></svg><div id="map-nodes-layer" style="position: absolute; top:0; left:0; width:100%; height:100%;"></div></div><button id="finale-again" class="btn-action" hidden onclick="showJourneyFinale(false)" style="margin-top: 20px; background: linear-gradient(180deg,#fff3b0,#ffc83d); color:#5a3300;">🎉 ゴールの おいわいを もういちど 見る</button><button class="btn-action" onclick="showScreen('screen-menu')" style="margin-top: 20px;">もどる</button></div>
 <div id="screen-boss-select" class="screen"><h2 style="color: #ff9999; text-shadow: 0 0 10px #ff4c4c; font-size: 2rem;">⚔️ せいしょの ボス</h2><div class="boss-grid" id="boss-grid"></div><button class="btn-action" onclick="showScreen('screen-menu')" style="margin-top: 30px;">もどる</button></div>
 
 <!-- ⚔️ タイピング画面（共通） -->
@@ -887,7 +887,7 @@
 
   window.onload = () => { loadData(); };
 </script>
-<script src="typing-core.js"></script><script src="quest.js"></script><script src="child-ui.js"></script>
+<script src="/finale.js"></script><script src="typing-core.js"></script><script src="quest.js"></script><script src="child-ui.js"></script>
 <script src="word-book.js"></script>
 <script src="star-core.js"></script><script src="star-collect.js"></script>
 <div id="star-scene" class="star-scene" aria-hidden="true"></div><div id="quest-toast" class="quest-toast" role="status" aria-live="polite"></div><div id="sparkles" class="sparkles" aria-hidden="true"></div>

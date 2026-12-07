@@ -337,6 +337,36 @@ function openJourney(){
     b.addEventListener("click", () => { if (ready) openChapter(g.id); else toast("この{章|しょう}は じゅんび{中|ちゅう}。もうすぐ ひらくよ!"); });
     box.appendChild(b);
   });
+  const fa = $("#finaleAgain"), done = allGatesCleared(); fa.hidden = !done;
+  if (done && !core.state.seen.finale) setTimeout(() => { if (!$("#journey").hidden) showFinale(true); }, 700);
+}
+/* 9つの章の まとめの関門を ぜんぶ とっぱしたときの 大きな おいわい(/finale.js) */
+function allGatesCleared(){ return GR.length > 0 && GR.every(g => (core.state.gates[g.id] || 0) > 0); }
+function showFinale(first, then){
+  if (!window.KFinale) return;
+  if (first){ core.state.seen.finale = 1; saveProgress(); }
+  const books = BK.filter(b => (core.state.stages[b.name] || 0) >= 1).length;
+  const stars = BK.reduce((n, b) => n + (core.state.stages[b.name] || 0), 0) + GR.reduce((n, g) => n + (core.state.gates[g.id] || 0), 0);
+  const snd = Snd.state(), prevBgm = snd.bgm;
+  Snd.bgm(null);
+  KFinale.show({
+    badge:"ALL CLEAR",
+    image: ART.cook_victory ? "assets/" + ART.cook_victory : ART.cook_cheer ? "assets/" + ART.cook_cheer : "", imageAlt:"よろこぶ クック",
+    title:"{聖書|せいしょ}の{旅|たび}、ぜんぶ クリア!",
+    sub:"{創世記|そうせいき}から {黙示録|もくしろく}まで、66{巻|かん}の {旅|たび}を さいごまで やりとげたね!クックも {大|おお}よろこびだよ!",
+    stats:[
+      { label:"スタンプの {書|しょ}", value:books, max:BK.length },
+      { label:"まとめの{関門|かんもん}", value:GR.filter(g => (core.state.gates[g.id] || 0) > 0).length, max:GR.length },
+      { label:"あつめた ★", value:stars, max:(BK.length + GR.length) * 3 },
+      { label:"なかよしレベル", value:core.level().lv }
+    ],
+    verse:"{神|かみ}さまの ことばは、わたしの {足|あし}もとを てらす ともしび、わたしの {歩|ある}く {道|みち}を てらす {光|ひかり}。これからも {聖書|せいしょ}を ひらいて、{神|かみ}さまと いっしょに {歩|ある}いていこう!",
+    ref:"{詩篇|しへん}119{篇|へん}105{節|せつ}より",
+    buttons:[{ label:"やったー!", primary:true }, { label:"66{巻|かん}の {本棚|ほんだな}を {見|み}る", onClick:() => openShelf() }],
+    sound: snd.unlocked && !snd.muted && snd.vol > 0, volume: Math.max(.3, snd.vol),
+    onClose:() => { if (Snd.state().bgm === null) Snd.bgm(prevBgm); if (then) then(); }
+  });
+  window.kTrack && kTrack("game/bible-quiz/finale");
 }
 function openChapter(gid){
   chapterNow = gid; show("chapter");
@@ -571,6 +601,7 @@ function finish(){
     correctIds:[...cids], flags:[...flags], calmPlays: progress.calmPlays + (free && c.mode === "calm" ? 1 : 0), reviewCorrect: progress.reviewCorrect + (reviewing ? score : 0), lastDay: today, dayStreak });
 
   // モードごとの ごほうび
+  let finaleNow = false; const afterFinale = [];
   let stars = null, cleared = true, bonus = 0, stampBook = null, title = "けっか", cookPose = "happy", cookLine = sayOf("free"), nextStep = null;
   if (c.kind === "stage"){
     const r = core.setStage(c.book, score); stars = r.stars; cleared = stars > 0; title = cleared ? "ステージ クリア!" : "もう すこし!";
@@ -582,6 +613,7 @@ function finish(){
   } else if (c.kind === "gate"){
     const r = core.setGate(c.group, score); stars = r.stars; cleared = stars > 0; title = cleared ? "{関門|かんもん} とっぱ!" : "もう すこし!";
     if (cleared) bonus = Core.XP.gate; cookPose = cleared ? "win" : "sad"; cookLine = cleared ? SAY.gateClear : SAY.stageFail;
+    if (cleared && allGatesCleared() && !core.state.seen.finale) finaleNow = true;
   } else if (c.kind === "daily"){
     const r = core.finishDaily(c.key, score); title = "{今日|きょう}の5{問|もん}"; if (r.counted) bonus = Core.XP.daily;
     cookPose = "rest"; cookLine = SAY.dailyDone + (r.streak >= 2 ? ` ${r.streak}{日|にち} れんぞくだよ!` : "");
@@ -648,12 +680,14 @@ function finish(){
   Snd.se(cleared && r >= .6 ? "clear" : "fail");
   if (stars) setTimeout(() => Snd.se("star"), 500);
   if (cleared && r >= .6) confetti(stars === 3 || r === 1 ? 90 : 45);
-  if (c.kind === "exam" && examResult.first && !(lvAfter.lv > lvStart) && !gotStickers.length) setTimeout(() => showCert(c.exam.id), 1500);
+  const later = (fn, ms) => finaleNow ? afterFinale.push(fn) : setTimeout(fn, ms);   // ぜんぶクリアの演出があるときは、とじてから出す
+  if (c.kind === "exam" && examResult.first && !(lvAfter.lv > lvStart) && !gotStickers.length) later(() => showCert(c.exam.id), 1500);
   pendingStickers = gotStickers.slice(lvAfter.lv > lvStart ? lvAfter.lv - lvStart : 0);
-  if (lvAfter.lv > lvStart) setTimeout(() => levelUp(lvAfter.lv, lvStart, gotStickers.slice(0, lvAfter.lv - lvStart)), 1300);
-  else if (gotStickers.length) setTimeout(() => stickerGet(gotStickers, c.kind === "gate" ? "{関門|かんもん}を とっぱ!" : "{今日|きょう}の5{問|もん}が つづいているよ!"), 1300);
+  if (lvAfter.lv > lvStart) later(() => levelUp(lvAfter.lv, lvStart, gotStickers.slice(0, lvAfter.lv - lvStart)), 1300);
+  else if (gotStickers.length) later(() => stickerGet(gotStickers, c.kind === "gate" ? "{関門|かんもん}を とっぱ!" : "{今日|きょう}の5{問|もん}が つづいているよ!"), 1300);
   if (misDone) setTimeout(() => toast(`📋 ミッション ${misDone}つ たっせい!ホームで うけとろう`), 2600);
   boardAfterGame();
+  if (finaleNow) setTimeout(() => { const q = afterFinale.splice(0); showFinale(true, () => q.forEach((fn, i) => setTimeout(fn, 400 + i * 200))); }, 900);
 }
 function levelUp(lv, from, stickers){
   Snd.se("levelup"); confetti(110);
@@ -677,6 +711,7 @@ $("#againBtn").addEventListener("click", () => {
   else if (c.seasonPool) startGame(c.seasonPool(), c);
   else startGame(pool(), c);
 });
+$("#finaleAgain").addEventListener("click", () => showFinale(false));
 $("#homeBtn").addEventListener("click", () => { const c = ctx; if (c.kind === "stage") openChapter(bookByName(c.book).group); else if (c.kind === "gate") openChapter(c.group); else if (c.kind === "exam") openExams(); else goHome(); });
 let examResult = null, chalResult = null;
 
