@@ -4,7 +4,7 @@
 const TIME = 20000, ROUND = 10;
 const SHAPES = ["●","▲","■","◆"];
 const LS_KEY = "bible-quiz-progress-v1", RUBY_KEY = "bible-quiz-ruby";
-const THEME_KEY = { "人物":"people", "たとえ話":"parable", "できごと":"events", "基本":"basics", "書簡":"letters", "クリスマス":"xmas" };
+const THEME_KEY = { "人物":"people", "たとえ話":"parable", "できごと":"events", "基本":"basics", "書簡":"letters", "クリスマス":"xmas", "教会暦":"koyomi" };
 const BK = window.BOOKS || [], GR = window.GROUPS || [], ART = window.ART || {};
 const OT_BOOKS = BK.filter(b => b.cat === "旧約").map(b => b.name);
 const LETTERS = BK.filter(b => b.group === "paul" || b.group === "general").map(b => b.name);
@@ -152,6 +152,8 @@ const SPECIALS = [
   { id:"exdr",    name:"{聖書|せいしょ}{博士|はかせ}",           ico:"🌈", desc:"{聖書|せいしょ}{知識|ちしき}{検定|けんてい}「{聖書|せいしょ}{博士|はかせ}」に{合格|ごうかく}する", test:s => s.flags.includes("exam_dr") },
   { id:"ch10",    name:"{走|はし}りぬく{者|もの}",         ico:"🏃", desc:"れんぞくチャレンジで 10{問|もん}{正解|せいかい}する", test:s => s.flags.includes("chal10") },
   { id:"ch30",    name:"{信仰|しんこう}の{勇者|ゆうしゃ}",       ico:"🛡️", desc:"れんぞくチャレンジで 30{問|もん}{正解|せいかい}する", test:s => s.flags.includes("chal30") },
+  { id:"koyomi",  name:"こよみの{旅人|たびびと}",       ico:"📅", desc:"テーマ「{教会暦|きょうかいれき}」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_koyomi") },
+  { id:"koyomiall",name:"{教会暦|きょうかいれき}の{案内人|あんないにん}", ico:"🕯️", desc:"{教会暦|きょうかいれき}の{問題|もんだい}すべてに{一|いち}{度|ど}は{正解|せいかい}する", test:s => allCorrect(s, q => q.koyomi) },
   { id:"xmasall", name:"クリスマスの{証人|しょうにん}",   ico:"🎄", desc:"クリスマスの{問題|もんだい}すべてに{一|いち}{度|ど}は{正解|せいかい}する", test:s => allCorrect(s, q => q.xmas) },
   { id:"return",  name:"{立|た}ち{返|かえ}る{人|ひと}",         ico:"🏠", desc:"{復習|ふくしゅう}ですべての{問題|もんだい}に{正解|せいかい}する", test:s => s.flags.includes("reviewDone") },
   { id:"job",     name:"{忍耐|にんたい}の{人|ひと}ヨブ",       ico:"⏳", desc:"10{回|かい}プレイする", test:s => s.plays >= 10 },
@@ -279,7 +281,7 @@ function goHome(){
   setR($("#mExamSub"), et ? `${et.name} {合格|ごうかく}!` + (eo ? ` つぎは ${eo.name}` : "") : "10{級|きゅう}から ちょうせん");
   setR($("#mChalSub"), core.state.chal.best ? `さいこう ${core.state.chal.best}{問|もん}` : "3{回|かい} まちがえるまで");
   renderMissions(); refreshChips();
-  $("#xmasBtn").hidden = !xmasSeason(new Date());
+  renderSeason();
   const m = missedAvailable().length; $("#reviewBtn").hidden = m === 0; setR($("#reviewBtn"), `🔁 {復習|ふくしゅう}(${m}{問|もん})`);
 }
 $("#goJourney").addEventListener("click", openJourney);
@@ -290,8 +292,34 @@ $("#goStickers").addEventListener("click", openStickers);
 $("#goExam").addEventListener("click", openExams);
 $("#goChal").addEventListener("click", startChallenge);
 // アドベント〜公現日(11/25〜1/6)は、ホームにクリスマスクイズの入口を出す
-function xmasSeason(d){ const m = d.getMonth() + 1, day = d.getDate(); return (m === 11 && day >= 25) || m === 12 || (m === 1 && day <= 6); }
-$("#xmasBtn").addEventListener("click", () => startGame(questions.filter(q => q.xmas), { kind:"free", level:"mix", theme:"クリスマス", mode:"calm", label:"🎄 クリスマスクイズ" }));
+/* きせつの問題:教会暦にあわせて ホームの上に 大きく出す */
+const SEASONS = {
+  xmas:      { cls:"xmas",  art:"st_star",  emoji:"🌟", title:"🎄 クリスマスクイズ", theme:"クリスマス", pool:() => questions.filter(q => q.xmas) },
+  lent:      { cls:"lent",  art:"st_cross", emoji:"✝️", title:"✝️ {受難節|じゅなんせつ}(レント)クイズ", theme:"教会暦" },
+  easter:    { cls:"easter",art:"st_tomb",  emoji:"🌅", title:"🌅 イースタークイズ", theme:"教会暦" },
+  pentecost: { cls:"pent",  art:"st_flame", emoji:"🔥", title:"🕊️ ペンテコステクイズ", theme:"教会暦" },
+  koyomi:    { cls:"koyomi",art:"st_lamp",  emoji:"📅", title:"📅 {教会暦|きょうかいれき}クイズ", theme:"教会暦" }
+};
+function seasonNow(){
+  const s = Core.season(new Date()), cf = SEASONS[s.id], kinds = Core.SEASON_KOYOMI[s.id];
+  const pool = cf.pool || (() => questions.filter(q => q.koyomi && (!kinds || kinds.includes(q.koyomi))));
+  return { s, cf, pool };
+}
+function renderSeason(){
+  const { s, cf, pool } = seasonNow(), b = $("#seasonBtn"); b.hidden = false;
+  b.className = "season " + cf.cls; setR($("#seasonTitle"), cf.title);
+  const a = $("#seasonArt"); a.innerHTML = artHTML(cf.art, cf.emoji);
+  let line;
+  if (s.id === "xmas"){ const now = new Date(), y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear(), left = Math.round((new Date(y, 11, 25) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    line = left > 0 ? `クリスマスまで あと${left}{日|にち}!` : left === 0 ? "メリークリスマス!" : "{公現日|こうげんび}(1/6)まで あそべます"; }
+  else if (s.id === "lent") line = `イースターまで あと${s.toEaster}{日|にち}`;
+  else if (s.id === "easter") line = s.toEaster === 0 ? "イースター おめでとう!" : "イエスさまの よみがえりを おぼえる きせつ";
+  else if (s.id === "pentecost") line = s.toPentecost > 0 ? `ペンテコステまで あと${s.toPentecost}{日|にち}` : s.toPentecost === 0 ? "きょうは ペンテコステ!" : "{聖霊|せいれい}が {降|くだ}ったことを おぼえる きせつ";
+  else line = s.next ? `${s.next.name}まで あと${s.nextIn}{日|にち}` : "{教会|きょうかい}の 1{年|ねん}を {学|まな}ぼう";
+  const list = pool(), got = list.filter(q => progress.correctIds.includes(q.id)).length;
+  $("#seasonSub").innerHTML = `<b>${R(line)}</b>${R(`${list.length}{問|もん}のうち ${got}{問|もん} {正解|せいかい}`)}`;
+}
+$("#seasonBtn").addEventListener("click", () => { const { cf, pool } = seasonNow(); startGame(pool(), { kind:"free", level:"mix", theme:cf.theme, mode:"calm", label:cf.title, seasonPool:pool }); });
 $("#titlesBtn").addEventListener("click", () => { renderTitles(); show("titles"); });
 
 /* ---------- 旅 ---------- */
@@ -644,7 +672,7 @@ $("#againBtn").addEventListener("click", () => {
   else if (c.kind === "chal") startChallenge();
   else if (c.kind === "review"){ const p = reviewPool(); if (p.length) startGame(p, c); else goHome(); }
   else if (c.kind === "book") startGame(core.bookQs(c.book), c);
-  else if (c.theme === "クリスマス" && c.label && c.label.includes("🎄")) startGame(questions.filter(q => q.xmas), c);
+  else if (c.seasonPool) startGame(c.seasonPool(), c);
   else startGame(pool(), c);
 });
 $("#homeBtn").addEventListener("click", () => { const c = ctx; if (c.kind === "stage") openChapter(bookByName(c.book).group); else if (c.kind === "gate") openChapter(c.group); else if (c.kind === "exam") openExams(); else goHome(); });
