@@ -252,14 +252,14 @@ function tone(f=600,d=.1,type='sine',vol=.05){if(!sound||!audio())return;try{con
 function noise(d=.3,vol=.04){if(!sound||!audio())return;try{const n=actx.sampleRate*d,b=actx.createBuffer(1,n,actx.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=actx.createBufferSource(),v=actx.createGain(),f=actx.createBiquadFilter();f.type='lowpass';f.frequency.value=700;s.buffer=b;s.connect(f);f.connect(v);v.connect(actx.destination);v.gain.value=vol;s.start()}catch(e){}}
 const MEL=[0,2,4,7,4,2,4,9,7,4,2,0,2,4,2,0],BASE=523.25;let bgmStep=0,bgmT=0;
 function bgm(dt){const w=sound?wantTrack():null;if(w!==curTrack){if(curTrack&&AUD[curTrack])AUD[curTrack].pause();curTrack=null;if(w)music(w)}if(w&&trackOk[w]!==false)return;if(!sound||!running||paused)return;bgmT-=dt;if(bgmT>0)return;const danger=preds.some(q=>q.state!=='flee');bgmT=danger?.26:.42;const n=MEL[bgmStep%MEL.length]+(danger?-3:0);const f=BASE*Math.pow(2,n/12)*(stage.night?.75:1);tone(f,danger?.22:.38,danger?'square':'triangle',danger?.012:.022);if(bgmStep%4===0)tone(f/2,.8,'sine',.018);bgmStep++}
-const TRACKS={field:'assets/music/bgm_field.mp3',night:'assets/music/bgm_night.mp3',battle:'assets/music/bgm_battle.mp3'};const AUD={};let curTrack=null,trackOk={};
+const TRACKS={field:'assets/music/bgm_field.mp3',night:'assets/music/bgm_night.mp3',battle:'assets/music/bgm_battle.mp3',epilogue:'assets/music/bgm_epilogue.mp3'};let epi=false;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&curTrack){AUD[curTrack]?.pause();curTrack=null}});const AUD={};let curTrack=null,trackOk={};
 function music(name){if(curTrack===name)return;for(const k in AUD){if(k!==name)AUD[k].pause()}curTrack=name;if(!name||!sound)return;let a=AUD[name];if(!a){a=new Audio(TRACKS[name]);a.loop=true;a.volume=.42;a.onerror=()=>{trackOk[name]=false};a.oncanplay=()=>{trackOk[name]=true};AUD[name]=a}a.play().catch(()=>{})}
 function wantTrack(){if(!running||paused)return null;if(preds.some(q=>q.state!=='flee'))return'battle';return stage.night?'night':'field'}
 function harp(){[0,4,7,12,16].forEach((n,i)=>setTimeout(()=>tone(392*Math.pow(2,n/12),.6,'triangle',.035),i*90))}
 
 /* ---------- 初期化 ---------- */
 function unit(x,s=false){return{x,y:floor,vx:0,vy:0,ground:true,w:s?20:14,h:s?30:52,face:1,safe:x,energy:85,active:!s,done:false,flash:0}}
-function init(){stage=stages[level];waiting=false;checkpoint=false;bridgeOpen=false;airJump=true;$('waitLabel').textContent='まって';cared=new Set();careProgress=0;
+function init(){epi=false;stage=stages[level];waiting=false;checkpoint=false;bridgeOpen=false;airJump=true;$('waitLabel').textContent='まって';cared=new Set();careProgress=0;
  p=unit(190);sheep=names.map((name,i)=>({...unit(70+i*24,true),name,col:COLORS[i],active:true,energy:88-i*3,phase:i*1.7,carried:null,baa:Math.random()*3,stuck:null}));
  stage.stray.forEach(a=>{sheep[a.i].x=a.x;sheep[a.i].safe=a.x;sheep[a.i].active=false});
  cam=0;time=0;elapsed=0;collected=0;falls=0;careTimer=0;callTimer=0;callCooldown=0;sparks=[];hearts=[];notes=[];shake=0;
@@ -406,7 +406,7 @@ function update(dt){time+=dt;elapsed+=dt;shake=Math.max(0,shake-dt);slingCd=Math
 /* ---------- 物語の表示 ---------- */
 let story=null;
 function showStory(lines,after,chapterTitle){story={lines,i:0,after,chapterTitle};running=false;modal='story';clear();$('overlay').className='overlay plain';$('steps').hidden=true;$('cardImg').hidden=true;$('fresh').textContent='とばす';$('overlay').hidden=false;storyPage()}
-function storyPage(){const [w,t,ref,scene]=story.lines[story.i];const who=WHO[w];
+function storyPage(){const [w,t,ref,scene]=story.lines[story.i];if(scene==='scene_anoint')epi=true;const who=WHO[w];
  $('eyebrow').textContent='STORY';$('title').innerHTML=story.chapterTitle?`<span class="chapter">${R(story.chapterTitle)}</span>`:'';
  $('desc').innerHTML=`<div class="story">${scene?`<img class="scene" src="assets/${scene}.webp" alt="">`:''}${who.n?`<div class="who">${who.img?`<img src="${who.img}" alt="">`:''}<b>${R(who.n)}</b></div>`:''}<div class="line">${R(t)}</div>${ref?`<div class="ref">${R(ref)}</div>`:''}<div class="note">${story.i+1} / ${story.lines.length}</div></div>`;
  $('start').textContent=story.i<story.lines.length-1?'つぎへ ▶':'すすむ ▶';tone(700,.06,'triangle',.02)}
@@ -531,7 +531,7 @@ function draw(){g.save();if(shake>0)g.translate((Math.random()-.5)*8*shake/.3,(M
  if(fadeT>0){g.fillStyle=`rgba(10,30,36,${fadeT/.7})`;g.fillRect(0,0,960,540)}
  if(paused){g.fillStyle='#1e3c4699';g.fillRect(0,0,960,540);label('ひとやすみ中',480,260,34,'#fff');label('「つづける」で さいかい',480,300,16,'#fff')}}
 
-function frame(t){const dt=Math.min(.033,(t-old)/1000||0);old=t;if(running&&!paused&&document.visibilityState==='visible'){update(dt);bgm(dt)}else if(curTrack){AUD[curTrack]?.pause();curTrack=null}draw();uiTimer+=dt;if(uiTimer>.25){ui();uiTimer=0}requestAnimationFrame(frame)}
+function frame(t){const dt=Math.min(.033,(t-old)/1000||0);old=t;if(running&&!paused&&document.visibilityState==='visible'){update(dt);bgm(dt)}else if(epi&&sound&&document.visibilityState==='visible'){music('epilogue')}else if(curTrack){AUD[curTrack]?.pause();curTrack=null}draw();uiTimer+=dt;if(uiTimer>.25){ui();uiTimer=0}requestAnimationFrame(frame)}
 
 /* ---------- 画面 ---------- */
 function showIntro(){$('overlay').className='overlay';$('steps').hidden=false;$('cardImg').hidden=false;$('eyebrow').textContent='RUN · JUMP · CARE';
