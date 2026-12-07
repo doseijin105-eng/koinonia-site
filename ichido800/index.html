@@ -53,7 +53,7 @@ button.sub2{background:#6b8f3a;box-shadow:0 4px 0 #44611f}
 rt{font-size:.5em;font-weight:normal}
 .tcard rt{color:#fff}
 </style>
-</head>
+<script src="/analytics.js" defer></script></head>
 <body>
 <canvas id="game"></canvas>
 <div id="ov" class="title"></div>
@@ -253,6 +253,7 @@ window.addEventListener('keyup',e=>{keys[e.key]=false;});
 
 // ---------- ステージ ----------
 function startMode(m,bonus){
+  window.kTrack&&kTrack('game/ichido800/start', 'mode:' + m);
   runId++;mode=m;
   cfg=m==='ta'?TA:m==='story'?STAGES[stg]:{t:0,time:9999,every:.5,sq:[1,3],mix:{foot:1}};
   timeLeft=cfg.time;taTime=0;taKills=0;taPen=0;score=0;combo=0;comboT=0;hitStop=0;zoom=1;sparks=[];waves=[];enemies=[];arrows=[];flyers=[];fx=[];pops=[];
@@ -385,7 +386,7 @@ function doSwing(sh,g,special){
   if(blocked)pop(blocked+'たい はじかれた!',hero.x,hero.y-130,'#ffd0c0',1.2,16);
 }
 let runId=0;
-function endRun(why){if(state!=='play')return;jingle('jingle_over',true);state='over';chargeSet(false);bgmOn=false;persist();const id=runId;setTimeout(()=>{if(id!==runId||state!=='over')return;mode==='story'?showFail(why):(mode==='water'||mode==='trial')?showSpFail(why):mode==='prac'?showTitle():showRunResult(why);},700);}
+function endRun(why){if(state!=='play')return;window.kTrack&&kTrack('game/ichido800/end', 'mode:' + mode);jingle('jingle_over',true);state='over';chargeSet(false);bgmOn=false;persist();const id=runId;setTimeout(()=>{if(id!==runId||state!=='over')return;mode==='story'?showFail(why):(mode==='water'||mode==='trial')?showSpFail(why):mode==='prac'?showTitle():showRunResult(why);},700);}
 let hurtSrc={};function hurt(src){
   if(hero.shield>0)return;
   if(mode==='prac'){hero.inv=1.2;hero.hurtT=.3;pop('れんしゅうでは ハートは へらないよ',hero.x,hero.y-120,'#bfe8ff',1.2,15);return;}

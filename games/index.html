@@ -228,7 +228,7 @@ textarea{min-height:96px;resize:vertical}
 footer{margin-top:80px;padding-block:40px;border-top:1px solid var(--line);background:var(--paper);color:var(--muted);font-size:.84rem}
 footer .wrap{display:flex;flex-direction:column;gap:6px}
 </style>
-</head>
+<script src="/analytics.js" defer></script></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -450,12 +450,12 @@ function cardHTML(g){
   var tgt=g.ext?' target="_blank" rel="noopener"':"";
   var badge=g.badge?'<span class="badge'+(g.badge==="NEW"?" new":g.badge==="おすすめ"?" rec":"")+'">'+R(g.badge)+"</span>":"";
   return '<article class="gcard" data-tags="'+g.tags.join(" ")+'" id="g-'+g.id+'">'+
-   '<a class="gthumb" href="'+g.url+'"'+tgt+' tabindex="-1" aria-hidden="true"><img src="../img/games/'+g.img+'.webp" alt="" width="800" height="500" loading="lazy">'+badge+'<span class="rate" hidden data-rate="'+g.id+'"></span></a>'+
+   '<a class="gthumb" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+' tabindex="-1" aria-hidden="true"><img src="../img/games/'+g.img+'.webp" alt="" width="800" height="500" loading="lazy">'+badge+'<span class="rate" hidden data-rate="'+g.id+'"></span></a>'+
    '<div class="gbody"><span class="ref">'+R(g.ref)+'</span><h3>'+R(g.name)+'</h3><p>'+R(g.desc)+'</p>'+(g.rec?'<p class="rec"><b>おすすめ</b>'+R(g.rec)+'</p>':'')+
    '<ul class="meta">'+g.meta.map(function(m){return "<li>"+R(m)+"</li>"}).join("")+(g.ext?"<li>"+R("{外|そと}のサイト")+"</li>":"")+'</ul>'+
-   '<div class="gact"><a class="btn sun small" href="'+g.url+'"'+tgt+'>あそぶ →</a>'+
-   (g.api?'<a class="btn ghost small" href="#ranking" data-rank="'+g.id+'">ランキング</a>':"")+
-   '<a class="btn ghost small" href="#reviews" data-review="'+g.id+'">'+R("{感想|かんそう}")+'</a></div></div></article>';
+   '<div class="gact"><a class="btn sun small" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+'>あそぶ →</a>'+
+   (g.api?'<a class="btn ghost small" href="#ranking" data-track="hub/rank/'+g.id+'" data-rank="'+g.id+'">ランキング</a>':"")+
+   '<a class="btn ghost small" href="#reviews" data-track="hub/review/'+g.id+'" data-review="'+g.id+'">'+R("{感想|かんそう}")+'</a></div></div></article>';
 }
 $("#game-grid").innerHTML=GAMES.map(cardHTML).join("");
 document.querySelectorAll(".chips [data-f]").forEach(function(b){b.addEventListener("click",function(){
@@ -550,7 +550,7 @@ $("#rv-form").addEventListener("submit",function(e){
   fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:rvGame.id,pid:pid(),name:name,stars:+st.value,text:text,tags:tags})})
    .then(function(r){return r.json().then(function(d){return{ok:r.ok,status:r.status,d:d}})})
    .then(function(x){
-     if(x.ok){msg.className="msg ok";msg.innerHTML=R("ありがとう!{感想|かんそう}がとどきました。");$("#rv-text").value="";$("#rv-count").textContent="0";loadReviews();loadSummary();return}
+     if(x.ok){window.kTrack&&kTrack("hub/review-sent/"+rvGame.id);msg.className="msg ok";msg.innerHTML=R("ありがとう!{感想|かんそう}がとどきました。");$("#rv-text").value="";$("#rv-count").textContent="0";loadReviews();loadSummary();return}
      msg.className="msg ng";
      msg.innerHTML=R(x.status===429?"{少|すこ}し{待|ま}ってから、もう{一度|いちど}{送|おく}ってね。":x.d&&x.d.error==="words"?"{使|つか}えないことば(リンク・{連絡先|れんらくさき}・らんぼうなことば)が{入|はい}っています。":"{送|おく}れませんでした。{入力|にゅうりょく}を{確|たし}かめてね。");
    }).catch(function(){msg.className="msg ng";msg.innerHTML=R("{送|おく}れませんでした。しばらくしてから、もう{一度|いちど}{試|ため}してね。")});

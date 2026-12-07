@@ -96,7 +96,7 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:#bde4e3}
 .sling{background:#c9c2b2;color:#3a3226}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:6px}
 </style>
-</head>
+<script src="/analytics.js" defer></script></head>
 <body>
 <header>
  <div class="brand"><img src="assets/moko_face.webp" alt=""><div><div class="eyebrow">THE SHEPHERD'S JOURNEY</div><h1 id="h1"></h1></div></div>
@@ -412,7 +412,7 @@ function storyPage(){const [w,t,ref,scene]=story.lines[story.i];const who=WHO[w]
  $('start').textContent=story.i<story.lines.length-1?'つぎへ ▶':'すすむ ▶';tone(700,.06,'triangle',.02)}
 function storyNext(skip){if(!story)return;if(!skip&&story.i<story.lines.length-1){story.i++;storyPage();return}const f=story.after;story=null;$('cardImg').hidden=false;$('eyebrow').textContent='RUN · JUMP · CARE';f()}
 
-function finish(){running=false;modal='win';held.left=held.right=false;tell('{牧草地|ぼくそうち}に{到着|とうちゃく}しました！');
+function finish(){running=false;window.kTrack&&kTrack('game/shepherd/clear', 'level:' + level);modal='win';held.left=held.right=false;tell('{牧草地|ぼくそうち}に{到着|とうちゃく}しました！');
  const total=bells.length,avg=sheep.reduce((a,s)=>a+s.energy,0)/5;
  const third=stage.preds.length?snatched===0:stage.rocks?bumped===0:stage.rain?scattered<=1:avg>=70;
  const st=[true,collected>=Math.ceil(total*.7),third];const n=st.filter(Boolean).length;
@@ -539,7 +539,7 @@ function showIntro(){$('overlay').className='overlay';$('steps').hidden=false;$(
  $('desc').innerHTML=`<p>${R('{羊|ひつじ}たちを{緑|みどり}の{牧場|まきば}へ{連|つ}れて{行|い}こう！ ジャンプで{進|すす}み、はぐれた{羊|ひつじ}を{呼|よ}び、お{世話|せわ}をして、ライオンや{熊|くま}からは{石投|いしな}げで{守|まも}ろう。{全|ぜん}7{章|しょう}のお{話|はなし}です。{雨|あめ}やかみなり、{転|ころ}がる{岩|いわ}、{竪琴|たてごと}あそびもあるよ。')}</p><div class="legend"><button class="toggle secondary" id="introSound" style="width:auto;margin:0">${sound?'♪ おと ON':'♪ おとを ON にする'}</button><button class="toggle secondary" id="introDiff" style="width:auto;margin:0">${EASY()?'むずかしさ：やさしい':'むずかしさ：ふつう'}</button></div>`;$('introSound').onclick=()=>{$('sound').onclick();showIntro()};$('introDiff').onclick=()=>{$('diff').onclick();showIntro()};
  $('start').textContent=level>0?`第${level+1}章から つづける`:'ぼうけんを はじめる';$('fresh').textContent='はじめから あそぶ';$('overlay').hidden=false;modal='intro'}
 function play(){modal='play';running=true;paused=false;clear();$('pause').textContent='Ⅱ とめる';$('overlay').hidden=true;$('mapScreen').hidden=true;c.focus()}
-function begin(lv){level=lv;init();showStory(stages[level].intro,play,`{第|だい}${level+1}{章|しょう}　${stages[level].name}`)}
+function begin(lv){level=lv;window.kTrack&&kTrack('game/shepherd/start', 'level:' + lv);init();showStory(stages[level].intro,play,`{第|だい}${level+1}{章|しょう}　${stages[level].name}`)}
 function openMap(){mapWasRunning=running;running=false;clear();
  const pos=[[16,80],[20,42],[30,64],[56,50],[42,18],[70,34],[86,18]];
  $('mapNodes').innerHTML=stages.map((st,i)=>{const b=best[i]||{stars:0};return `<button class="map-node" data-level="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${R(st.name)}<small>{第|だい}${i+1}{章|しょう}</small><span class="st">${'★'.repeat(b.stars)}${'☆'.repeat(3-b.stars)}${stats.lambs[i]?' 🐑':''}</span></button>`.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')}).join('');

@@ -1036,7 +1036,7 @@ html.wc .diffbar{background:#fbf6e8 var(--tex) center/384px}
 .ending .btn.sm{margin-top:8px}
 </style>
 <script src="config.js"></script>
-</head>
+<script src="/analytics.js" defer></script></head>
 <body>
 
 
@@ -1385,6 +1385,7 @@ function makeBreedQ(b){
 }
 function start(mode){
   if(mode==="stage"){ if(!STAGE_GO) return stageMap(); STAGE_GO=0; }
+  window.kTrack&&kTrack('game/usagi-quiz/start', 'mode:' + mode);
   if(mode==="tf") return startTF();
   if(mode==="vs") return startVs();
   if(mode==="winter"&&!winterActive()) return quizMenu();
@@ -1521,6 +1522,7 @@ function answer(btn){
 
 /* ---------- result ---------- */
 function result(){
+  window.kTrack&&kTrack('game/usagi-quiz/end');
   const m=S.mode, correct=S.log.filter(l=>l.ok).length, total=S.log.length;
   const value = m==="survival" ? correct : S.score;
   const prev=getBest(m), isBest = prev===null || value>prev;
@@ -1974,6 +1976,7 @@ function examIntro(lv){
 }
 
 function startExam(lv){
+  window.kTrack&&kTrack('game/usagi-quiz/exam', 'level:' + lv);
   const v=EX[lv], src=EXAM_Q[lv];
   const textN = v.n - v.photo;
   const items = shuffle(src.map((_,i)=>i)).slice(0,textN).map(i=>({t:"x",i,opts:shuffle(src[i].slice(1,5))}));

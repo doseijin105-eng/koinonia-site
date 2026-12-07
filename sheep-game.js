@@ -545,6 +545,7 @@
       if(board) board.setMode(m==='normal'?'':m,m==='100'?rbKanji(XX.b100):m==='flock'?rbKanji(XX.bS):'');
     }
     function startRound(){
+      if(round===0&&window.kTrack) kTrack('game/sheep/start', 'mode:' + mode);
       if(board&&round===0) board.hide();
       scene=makeScene(round); marks=[]; pops=[]; foundAt=0; playing=true; start=performance.now(); over.hidden=true; lastBleat=performance.now()-3000;
       lamp={x:W/2,y:H*0.72}; bgmStep=0; bgmNext=0; sway=0;
@@ -555,6 +556,7 @@
     function endRound(){
       // 1ラウンド最低1秒(鈴のボーナスがあっても合計はラウンド数以上になり、ランキングの下限3秒にかからない)
       var sec=Math.max(1,(performance.now()-start)/1000); total+=sec; playing=false; round++;
+      if(round>=ROUNDS&&window.kTrack) kTrack('game/sheep/end', 'mode:' + mode);
       var sN=starsFor(sec); starsGot+=sN; roundStars.push(sN);
       cv.style.touchAction='manipulation';
       scene.target.jump=performance.now(); foundAt=performance.now(); sndFound();
