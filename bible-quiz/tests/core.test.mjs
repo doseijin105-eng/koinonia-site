@@ -17,7 +17,7 @@ test("データ: id が重ならない・選択肢4つが別・書が66巻にあ
     assert.ok([1,2,3].includes(q.level), q.id);
     for (const f of [q.q, q.answer, ...q.wrong, q.ref||"", q.note||""]) assert.ok(!/[{}|]/.test(f.replace(/\{[^{}|]+\|[^{}|]+\}/g, "")), q.id + " " + f);
   }
-  assert.ok(Q.filter(q => !q.book).length <= 6);
+  assert.ok(Q.filter(q => !q.book && !q.koyomi).length <= 6);
   const xm = Q.filter(q => q.xmas); assert.ok(xm.length >= 30); [1,2,3].forEach(l => assert.ok(xm.filter(q => q.level === l).length >= 10, "xmas L" + l));
 });
 test("データ: 66巻すべてに5問以上(旅のステージが開く)", () => {
@@ -140,4 +140,28 @@ test("検定とチャレンジの記録は保存して読み直せる(古い記�
   assert.equal(c.state.xp, 120); assert.deepEqual(c.state.exam.passed, {}); assert.equal(c.state.chal.best, 0);
   c.setExam("g10", 9, "2026-12-07"); c.setChallenge(12); c.save();
   const c2 = Core.create(s, Q, BOOKS, GROUPS); assert.equal(c2.state.exam.passed.g10.s, 9); assert.equal(c2.state.chal.best, 12); assert.equal(c2.state.stages["創世記"], 2);
+});
+
+test("教会暦: イースターの日付と季節の切りかわり", () => {
+  const ds = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+  assert.equal(ds(Core.easter(2024)), "2024-3-31"); assert.equal(ds(Core.easter(2025)), "2025-4-20");
+  assert.equal(ds(Core.easter(2026)), "2026-4-5");  assert.equal(ds(Core.easter(2027)), "2027-3-28");
+  assert.equal(ds(Core.adventStart(2026)), "2026-11-29"); assert.equal(ds(Core.adventStart(2027)), "2027-11-28");
+  const s = d => Core.season(new Date(2026, d[0]-1, d[1])).id;
+  assert.equal(s([12,7]), "xmas"); assert.equal(s([1,6]), "xmas"); assert.equal(s([1,7]), "koyomi");
+  assert.equal(s([2,18]), "lent"); assert.equal(s([2,17]), "koyomi"); assert.equal(s([4,4]), "lent");
+  assert.equal(s([4,5]), "easter"); assert.equal(s([5,13]), "easter"); assert.equal(s([5,14]), "pentecost");
+  assert.equal(s([5,24]), "pentecost"); assert.equal(s([5,31]), "pentecost"); assert.equal(s([6,1]), "koyomi");
+  const a = Core.season(new Date(2026, 6, 1)); assert.equal(a.next.id, "advent"); assert.equal(a.nextIn, 151);
+  const b = Core.season(new Date(2026, 0, 10)); assert.equal(b.next.id, "ash"); assert.equal(b.nextIn, 39);
+  assert.equal(Core.season(new Date(2026, 11, 26)).next.id, "ash");
+});
+test("教会暦の問題: どの季節にも問題が10問以上ある", () => {
+  const K = Q.filter(q => q.koyomi); assert.ok(K.length >= 30);
+  K.forEach(q => { assert.equal(q.theme, "教会暦", q.id); assert.ok(!q.book, q.id); });
+  for (const [id, kinds] of Object.entries(Core.SEASON_KOYOMI)){
+    const n = id === "xmas" ? Q.filter(q => q.xmas).length : K.filter(q => !kinds || kinds.includes(q.koyomi)).length;
+    assert.ok(n >= 10, id + " " + n);
+  }
+  K.filter(q => q.koyomi === "advent" || q.koyomi === "epiphany").forEach(q => assert.ok(q.xmas, q.id));
 });

@@ -34,6 +34,35 @@ const EXAMS = [
   { id:"dr",  name:"{聖書|せいしょ}{博士|はかせ}", n:30, pass:29, sec:12, hints:0, levels:[3], spread:true }
 ];
 const CHAL_LIVES = 3, CHAL_MAX = 100;
+// 教会暦:イースター(春分のあとの最初の満月の次の日曜日。グレゴリオ暦の計算)
+function easter(y){
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mon = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(y, mon - 1, day);
+}
+const DAY = 864e5;
+const dayOnly = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const daysBetween = (a, b) => Math.round((dayOnly(b) - dayOnly(a)) / DAY);
+// アドベント第一主日:クリスマスの4つ前の日曜日
+function adventStart(y){ const x = new Date(y, 11, 25), back = x.getDay() === 0 ? 7 : x.getDay(); return addDays(x, -back - 21); }
+// いまの季節と、つぎの大切な日。xmas は 11/25〜1/6(アドベントの少し前から入口を出す)
+function season(date){
+  const t = dayOnly(date), y = t.getFullYear(), m = t.getMonth() + 1, dd = t.getDate();
+  const E = easter(y), ash = addDays(E, -46), asc = addDays(E, 39), pent = addDays(E, 49);
+  const marks = [ { id:"ash", name:"{灰|はい}の{水曜日|すいようび}", d:ash }, { id:"easter", name:"イースター", d:E }, { id:"ascension", name:"{昇天日|しょうてんび}", d:asc },
+    { id:"pentecost", name:"ペンテコステ", d:pent }, { id:"advent", name:"アドベント", d:adventStart(y) }, { id:"christmas", name:"クリスマス", d:new Date(y, 11, 25) } ];
+  const next = marks.concat([{ id:"ash", name:"{灰|はい}の{水曜日|すいようび}", d:addDays(easter(y + 1), -46) }]).filter(x => x.d > t)[0];
+  let id = "koyomi";
+  if ((m === 11 && dd >= 25) || m === 12 || (m === 1 && dd <= 6)) id = "xmas";
+  else if (t >= ash && t < E) id = "lent";
+  else if (t >= E && t < asc) id = "easter";
+  else if (t >= asc && t <= addDays(pent, 7)) id = "pentecost";
+  return { id, easter:E, ash, ascension:asc, pentecost:pent, next, nextIn: next ? daysBetween(t, next.d) : null, toEaster: daysBetween(t, E), toPentecost: daysBetween(t, pent) };
+}
+// 季節ごとに出す教会暦の問題(koyomi の種類)
+const SEASON_KOYOMI = { xmas:["advent","epiphany"], lent:["lent","easter"], easter:["easter","lent","ascension"], pentecost:["ascension","pentecost"], koyomi:null };
 function create(storage, questions, books, groups, legacy, stickerIds){
   stickerIds = stickerIds || [];
   // legacy: これまでの記録 { totalCorrect, correctIds, missed }(参照だけ。書きかえは画面側)
@@ -150,6 +179,6 @@ function create(storage, questions, books, groups, legacy, stickerIds){
   const stamps = () => books.filter(b => (st.stages[b.name]||0) >= 1).length;
   return { state:st, save, level:() => levelOf(st.xp), award, bonus, mastery, bookQs, stageReady, groupBooks, groupReady, stageOpen, gateOpen, setStage, setGate, pickStage, pickGate, pickDaily, fiftyFifty, daily, finishDaily, hintsPerPlay, stamps, grantSticker, stickerCount, missions, track, claim, examPool, pickExam, examOpen, setExam, examPassedCount, examTop, pickChallenge, challengeSec, setChallenge };
 }
-const api = { create, MISSION_POOL, EXAMS, CHAL_LIVES, CHAL_MAX, dateKey, prevDay, seeded, levelOf, needFor, XP, STAGE_N, STAGE_PASS, STAGE_MIN, GATE_N, GATE_PASS, DAILY_N, JKEY };
+const api = { create, MISSION_POOL, EXAMS, CHAL_LIVES, CHAL_MAX, easter, adventStart, season, SEASON_KOYOMI, dateKey, prevDay, seeded, levelOf, needFor, XP, STAGE_N, STAGE_PASS, STAGE_MIN, GATE_N, GATE_PASS, DAILY_N, JKEY };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Core = api;
 })(typeof window !== "undefined" ? window : globalThis);
