@@ -280,7 +280,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     <div class="wrap">
       <ul>
         <li><b id="st-games">9<small>本</small></b><span><ruby>遊<rt>あそ</rt></ruby>べるゲーム</span></li>
-        <li><b id="st-boards">6<small>本</small></b><span>ランキングのあるゲーム</span></li>
+        <li><b id="st-boards">7<small>本</small></b><span>ランキングのあるゲーム</span></li>
         <li><b id="st-reviews">–<small>件</small></b><span>みんなの<ruby>感想<rt>かんそう</rt></ruby></span></li>
         <li><b id="st-avg">–<small>/5</small></b><span><ruby>星<rt>ほし</rt></ruby>の<ruby>平均<rt>へいきん</rt></ruby></span></li>
       </ul>
@@ -427,8 +427,9 @@ var GAMES=[
    {k:"60",label:"60{秒|びょう}",q:"board=60",val:"wpm",unit:"{文字|もじ}/{分|ふん}"},
    {k:"30",label:"30{秒|びょう}",q:"board=30",val:"wpm",unit:"{文字|もじ}/{分|ふん}"},
    {k:"90",label:"90{秒|びょう}",q:"board=90",val:"wpm",unit:"{文字|もじ}/{分|ふん}"}]},
- {id:"shepherd",video:1,name:"{羊飼|ひつじか}いの{旅|たび} 〜ダビデとひつじの{冒険|ぼうけん}〜",url:"../shepherd/",ref:"サムエル{記|き}{第一|だいいち}16〜17{章|しょう}・{詩篇|しへん}23{篇|へん}",img:"shepherd",tags:["action","kids"],meta:["{冒険|ぼうけん}","{小学生|しょうがくせい}から"],badge:"NEW",
-  desc:"{羊飼|ひつじか}いの{少年|しょうねん}ダビデになって、{羊|ひつじ}を{緑|みどり}の{牧場|まきば}へ。ジャンプ、{羊|ひつじ}を{呼|よ}ぶ、お{世話|せわ}、{竪琴|たてごと}、{石投|いしな}げ。{隠|かく}れた{子羊|こひつじ}もさがしてね。"},
+ {id:"shepherd",video:1,name:"{羊飼|ひつじか}いの{旅|たび} 〜ダビデとひつじの{冒険|ぼうけん}〜",url:"../shepherd/",ref:"サムエル{記|き}{第一|だいいち}16〜17{章|しょう}・{詩篇|しへん}23{篇|へん}",img:"shepherd",tags:["action","kids","rank"],meta:["{冒険|ぼうけん}","{小学生|しょうがくせい}から"],badge:"NEW",
+  desc:"{羊飼|ひつじか}いの{少年|しょうねん}ダビデになって、{羊|ひつじ}を{緑|みどり}の{牧場|まきば}へ。ジャンプ、{羊|ひつじ}を{呼|よ}ぶ、お{世話|せわ}、{竪琴|たてごと}、{石投|いしな}げ。{隠|かく}れた{子羊|こひつじ}もさがしてね。",
+  api:"/api/shepherd-scores",boards:[{k:"pts",label:"ぼうけんポイント({全|ぜん}7{章|しょう}の{合計|ごうけい})",q:"",val:"score",unit:"pt",sub:function(r){return r.stars?"★"+r.stars:""}}]},
  {id:"goliath",video:1,short:"{五|いつ}つの{石|いし}",name:"ダビデとゴリヤテ 〜{五|いつ}つの{石|いし}〜",url:"../goliath/",ref:"サムエル{記|き}{第一|だいいち}17{章|しょう}",img:"goliath",tags:["action","kids","rank"],meta:["{指|ゆび}1{本|ぽん}で","{小中学生|しょうちゅうがくせい}"],
   desc:"{石投|いしな}げで{獅子|しし}や{熊|くま}から{羊|ひつじ}を{守|まも}り、{川|かわ}で{石|いし}を{選|えら}んで、{巨人|きょじん}ゴリヤテの「ひたい」をねらおう。",
   api:"/api/goliath-scores",boards:[{k:"ch",label:"チャレンジ",q:"board=ch",val:"score",unit:"{点|てん}"}]},

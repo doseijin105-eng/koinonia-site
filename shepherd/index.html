@@ -90,6 +90,12 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:#bde4e3}
 .story .ref{font-size:12px;color:#6d7c70}
 .scene{width:100%;border-radius:14px;display:block;margin:4px 0 8px;aspect-ratio:960/528;object-fit:cover;box-shadow:0 4px 14px #0002}
 .titles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.titles div{background:#e6f0e7;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5}.titles div.off{opacity:.45}.titles b{display:block;font-size:15px}
+.pts{background:#eef6f0;border-radius:14px;padding:8px 12px;margin:8px 0;text-align:center;font-size:15px;line-height:1.9}.pts b{font-size:20px;color:#2f6b5b}
+.rk{margin:10px 0;text-align:left}.rk h3{font-size:17px;margin:0 0 4px}
+.rk-list{background:#fff;border:2px solid #cfe0d6;border-radius:12px;padding:6px 10px;max-height:180px;overflow:auto;font-size:14px}
+.rk-list div{display:flex;gap:8px;line-height:1.8}.rk-list .me{font-weight:800;color:#b06a00}.rk-list span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-row{display:flex;gap:8px;margin-top:8px}.rk-row input{flex:1;min-width:0;font:inherit;font-size:16px;border:2px solid #49604e;border-radius:999px;padding:8px 14px}
+.card .rk-row button{width:auto;margin:0;padding-left:18px;padding-right:18px}.rk-note{font-size:12px;color:#547b71;margin-top:4px;line-height:1.7}
 .newt{background:#fff3c8;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:800}
 .chapter{font-size:14px;letter-spacing:3px;color:#547b71;font-weight:800}
 .note{font-size:12px;color:#7a8579;line-height:1.7}
@@ -412,11 +418,31 @@ function storyPage(){const [w,t,ref,scene]=story.lines[story.i];if(scene==='scen
  $('start').textContent=story.i<story.lines.length-1?'つぎへ ▶':'すすむ ▶';tone(700,.06,'triangle',.02)}
 function storyNext(skip){if(!story)return;if(!skip&&story.i<story.lines.length-1){story.i++;storyPage();return}const f=story.after;story=null;$('cardImg').hidden=false;$('eyebrow').textContent='RUN · JUMP · CARE';f()}
 
+/* ---------- ぼうけんポイント(みんなのランキング) ----------
+   1つの章 = ★×1000 + 鈴×100 + 羊の元気(平均)×10 + 隠れ子羊500 + はやく着いたボーナス(4分より早いと最大480)。「やさしい」は7割 */
+let lastPts={pts:0,best:0};
+function chapterPts(stars,bells,avg,lambFound,sec){let v=stars*1000+bells*100+Math.round(avg)*10+(lambFound?500:0)+Math.max(0,Math.round((240-sec)*2));if(EASY())v=Math.round(v*.7);return Math.min(6780,v)}
+const totalPts=()=>{let t=0;for(let i=0;i<NS;i++)t+=(best[i]&&best[i].pts)||0;return t};
+const API='/api/shepherd-scores';let rankOK=false;let nickName='';try{nickName=localStorage.getItem('shepherdName')||''}catch(e){}
+const esc=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+try{fetch(API).then(r=>r.ok&&(r.headers.get('content-type')||'').includes('json')?r.json():Promise.reject()).then(rows=>{if(Array.isArray(rows))rankOK=true}).catch(()=>{})}catch(e){}
+function loadRank(me){fetch(API).then(r=>r.json()).then(rows=>{const el=$('rkL');if(!el)return;
+  el.innerHTML=rows.slice(0,30).map((r,i)=>'<div class="'+(r.name===me?'me':'')+'"><span>'+(i+1)+'.</span><span>'+esc(r.name)+'</span><span>'+(r.score|0)+' pt</span></div>').join('')||'まだ だれも いないよ。さいしょの ひとりに なろう!'}).catch(()=>{const el=$('rkL');if(el)el.textContent='よみこめませんでした'})}
+function rankHTML(){if(!rankOK)return '';const tp=totalPts();
+ return `<div class="rk"><h3>🏆 ${R('みんなのランキング')}</h3><div class="rk-list" id="rkL">よみこみ中…</div>${tp>0?`<div class="rk-row"><input id="nick" maxlength="12" placeholder="ニックネーム" autocomplete="off"><button id="bSend">のせる</button></div><div class="rk-note" id="rkM">${R('{本名|ほんみょう}ではなく、ニックネームを{入|い}れてね。{全|ぜん}7{章|しょう}の{合計|ごうけい}ポイントが のります。')}</div>`:''}</div>`}
+function bindRank(){if(!rankOK)return;loadRank(nickName);const nk=$('nick');if(!nk)return;nk.value=nickName;
+ $('bSend').onclick=()=>{const name=nk.value.replace(/[\u0000-\u001f<>&"'`\\]/g,'').trim().slice(0,12);if(!name){$('rkM').textContent='ニックネームを いれてね';return}
+  $('bSend').disabled=true;nickName=name;try{localStorage.setItem('shepherdName',name)}catch(e){}
+  const ch=[];let stars=0;for(let i=0;i<NS;i++){const b=best[i]||{};ch.push(b.pts||0);stars+=b.pts?(b.stars||0):0}
+  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,ch,stars})}).then(r=>r.json()).then(j=>{
+   $('rkM').textContent=j.ok?(j.improved?'のせたよ! いま '+j.rank+'い':'まえの きろくの ほうが 上だったよ('+j.rank+'い)'):'のせられませんでした。すこし まってから ためしてね';if(!j.ok)$('bSend').disabled=false;loadRank(name)}).catch(()=>{$('rkM').textContent='のせられませんでした';$('bSend').disabled=false})}}
 function finish(){running=false;window.kTrack&&kTrack('game/shepherd/clear', 'level:' + level);modal='win';held.left=held.right=false;tell('{牧草地|ぼくそうち}に{到着|とうちゃく}しました！');
  const total=bells.length,avg=sheep.reduce((a,s)=>a+s.energy,0)/5;
  const third=stage.preds.length?snatched===0:stage.rocks?bumped===0:stage.rain?scattered<=1:avg>=70;
  const st=[true,collected>=Math.ceil(total*.7),third];const n=st.filter(Boolean).length;
- const b=best[level]||{stars:0,bells:0};best[level]={stars:Math.max(b.stars,n),bells:Math.max(b.bells,collected),lamb:b.lamb||!!(lamb&&lamb.found)};saveBest();
+ const pts=chapterPts(n,collected,avg,!!(lamb&&lamb.found),elapsed);
+ const b=best[level]||{stars:0,bells:0};best[level]={stars:Math.max(b.stars,n),bells:Math.max(b.bells,collected),lamb:b.lamb||!!(lamb&&lamb.found),pts:Math.max(b.pts||0,pts)};saveBest();
+ lastPts={pts,best:b.pts||0};
  const AW={meadow:'first',rain:'rain',wind:'wind',night:'night',rocks:'rock',final:'lion'};if(AW[stage.id])award(AW[stage.id]);
  if(stage.preds.length&&snatched===0)award('safe');if(collected>=total)award('bells');
  if(Object.keys(best).filter(k=>best[k]).length>=NS)award('good');if(Object.values(best).reduce((a,x)=>a+(x.stars||0),0)>=NS*3)award('star');
@@ -432,9 +458,11 @@ function showResult(st,total,avg){const final=level===NS-1;modal='win';
   <div class="result-row"><span><img src="assets/bell.webp" alt="">${collected} / ${total}</span><span><img src="assets/ic_heart.webp" alt="">${R('{元気|げんき}')} ${Math.round(avg)}</span><span>⏱ ${Math.floor(elapsed/60)}:${String(Math.floor(elapsed%60)).padStart(2,'0')}</span></div>
   <p style="font-size:13px;line-height:1.8;text-align:center">${R('★ 5{頭|とう}みんなで{到着|とうちゃく}　★ {鈴|すず}を7{割|わり}{以上|いじょう}　★ '+third)}</p>
   ${lamb?`<p style="text-align:center;font-weight:800">${R(lamb.found?'{隠|かく}れた{子羊|こひつじ}を{見|み}つけた！':'{隠|かく}れた{子羊|こひつじ}がどこかにいるよ…（{高|たか}い{足場|あしば}をさがそう）')}</p>`:''}
+  <div class="pts">${R('ぼうけんポイント')} <b>${lastPts.pts}</b>${lastPts.pts>lastPts.best?' 🎉'+R('{自己|じこ}ベスト！'):''}<br>${R('{全|ぜん}7{章|しょう}の{合計|ごうけい}')} <b>${totalPts()}</b>${EASY()?'<br><small>'+R('「やさしい」のポイントは7{割|わり}になります')+'</small>':''}</div>
   ${newTitles.map(id=>{const t=TITLES.find(x=>x.id===id);return `<div class="newt">${R('🏅 {称号|しょうごう}「'+t.n+'」を{手|て}に{入|い}れた！')}</div>`}).join('')}
   <p>${R(stage.fact)}</p>
-  ${final?`<div class="verse">${R('「{主|しゅ}は{私|わたし}の{羊飼|ひつじか}い。{私|わたし}は{乏|とぼ}しいことがありません。」')}<cite>${R('{詩篇|しへん}23{篇|ぺん}1{節|せつ}')}</cite><span class="copy">${COPY}</span></div><p>${R('ダビデが{羊|ひつじ}を{守|まも}ったように、{神|かみ}さまはわたしたちを{守|まも}り、{導|みちび}いてくださる{羊飼|ひつじか}いです。')}</p>`:''}`;
+  ${final?`<div class="verse">${R('「{主|しゅ}は{私|わたし}の{羊飼|ひつじか}い。{私|わたし}は{乏|とぼ}しいことがありません。」')}<cite>${R('{詩篇|しへん}23{篇|ぺん}1{節|せつ}')}</cite><span class="copy">${COPY}</span></div><p>${R('ダビデが{羊|ひつじ}を{守|まも}ったように、{神|かみ}さまはわたしたちを{守|まも}り、{導|みちび}いてくださる{羊飼|ひつじか}いです。')}</p>`:''}
+  ${rankHTML()}`;bindRank();
  $('start').textContent=final?'もう いちど あそぶ':'つぎの しょうへ';$('fresh').textContent='ぼうけんマップへ';$('overlay').hidden=false}
 
 function ui(){const done=sheep.filter(s=>s.done).length;const total=bells.length;
@@ -545,7 +573,7 @@ function openMap(){mapWasRunning=running;running=false;clear();
  $('mapNodes').innerHTML=stages.map((st,i)=>{const b=best[i]||{stars:0};return `<button class="map-node" data-level="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${R(st.name)}<small>{第|だい}${i+1}{章|しょう}</small><span class="st">${'★'.repeat(b.stars)}${'☆'.repeat(3-b.stars)}${stats.lambs[i]?' 🐑':''}</span></button>`.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')}).join('');
  $('mapNodes').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('mapScreen').hidden=true;begin(Number(b.dataset.level))});
  const tot=Object.values(best).reduce((a,b)=>a+(b.stars||0),0);
- $('mapNote').innerHTML=R(`すきな{章|しょう}から{遊|あそ}べます。あつめた{★|ほし}：${tot} / ${NS*3}　{子羊|こひつじ}：${Object.keys(stats.lambs).length} / ${NS}　{称号|しょうごう}：${titlesGot.length} / ${TITLES.length}`)+' <button id="titleBtn" class="toggle">しょうごう を みる</button>';$('titleBtn').onclick=showTitles;$('mapScreen').hidden=false}
+ $('mapNote').innerHTML=R(`すきな{章|しょう}から{遊|あそ}べます。あつめた{★|ほし}：${tot} / ${NS*3}　ぼうけんポイント：${totalPts()}　{子羊|こひつじ}：${Object.keys(stats.lambs).length} / ${NS}　{称号|しょうごう}：${titlesGot.length} / ${TITLES.length}`)+' <button id="titleBtn" class="toggle">しょうごう を みる</button>';$('titleBtn').onclick=showTitles;$('mapScreen').hidden=false}
 function showTitles(){$('mapScreen').hidden=true;modal='titles';$('overlay').className='overlay plain';$('steps').hidden=true;$('cardImg').hidden=true;$('eyebrow').textContent='TITLES';
  $('title').innerHTML=R('{称号|しょうごう}あつめ');$('desc').innerHTML=`<div class="titles">${TITLES.map(t=>`<div class="${titlesGot.includes(t.id)?'':'off'}"><b>${titlesGot.includes(t.id)?'🏅 ':'？ '}${R(t.n)}</b>${R(t.d)}</div>`).join('')}</div>`;
  $('start').textContent='マップへ もどる';$('fresh').textContent='はじめから あそぶ';$('overlay').hidden=false}
@@ -553,7 +581,7 @@ function clear(){held.left=held.right=false;document.querySelectorAll('.touching
 
 document.querySelectorAll('[data-hold]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held[b.dataset.hold]=true;b.classList.add('touching')};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{held[b.dataset.hold]=false;b.classList.remove('touching')}});
 $('jump').onpointerdown=e=>{e.preventDefault();jump()};$('sling').onpointerdown=e=>{e.preventDefault();sling()};$('call').onclick=call;$('wait').onclick=waitFlock;$('care').onclick=care;
-window.onkeydown=e=>{if(e.target.tagName==='BUTTON'&&['Enter',' '].includes(e.key))return;const k=e.key.toLowerCase();
+window.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.target.tagName==='BUTTON'&&['Enter',' '].includes(e.key))return;const k=e.key.toLowerCase();
  if(modal==='story'&&!e.repeat&&(k==='enter'||k===' ')){e.preventDefault();storyNext();return}
  if(['arrowleft','arrowright','arrowup',' ','a','d','c','e','v','w','x','f'].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')held.left=true;if(k==='arrowright'||k==='d')held.right=true;
  if(!e.repeat){if(k===' '||k==='arrowup'||k==='w')jump();if(k==='x'||k==='f')sling();if(k==='c')call();if(k==='e')care();if(k==='v')waitFlock();if(k==='p'||k==='escape')$('pause').onclick()}};
