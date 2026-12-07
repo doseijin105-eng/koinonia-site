@@ -173,7 +173,20 @@
 
   /* やさしい笛のBGM(音ONのときだけ。オリジナルの短いメロディ) */
   var MEL=[0,4,7,9,7,4,2,4, 0,2,4,7,4,2,0,-1], bgmStep=0, bgmNext=0;
+  /* Gemini で作ったBGM(img/sheep/bgm_field.mp3)。遊んでいる間だけ流す。読めないときは下の笛のメロディ */
+  var BGM=null, bgmFail=false;
+  function bgmFile(on){
+    if(on&&soundOn&&!bgmFail&&document.visibilityState!=='hidden'){
+      if(!BGM){
+        try{BGM=new Audio(BASE+'img/sheep/bgm_field.mp3'); BGM.loop=true; BGM.volume=0.32; BGM.onerror=function(){bgmFail=true; BGM=null;};}
+        catch(e){bgmFail=true; BGM=null; return;}
+      }
+      if(BGM.paused){var pr=BGM.play(); if(pr&&pr.catch) pr.catch(function(){});}
+    } else if(BGM&&!BGM.paused) BGM.pause();
+  }
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden') bgmFile(false);});
   function bgmTick(now,night){
+    if(!bgmFail) return;
     if(!soundOn||!AC||now<bgmNext) return;
     var n=MEL[bgmStep%MEL.length], beat=night?0.62:0.46;
     if(n>=0) tone(523.25*Math.pow(2,n/12)*(night?0.75:1),beat*0.9,'triangle',0.022);
@@ -296,7 +309,7 @@
     var bar=tEl.parentNode, sb=document.createElement('button');
     sb.type='button'; sb.className='g-hint g-sound';
     function sbShow(){sb.textContent=soundOn?'🔊':'🔇'; sb.setAttribute('aria-label',rbPlain(XX.sound)+(soundOn?' ON':' OFF')); sb.setAttribute('aria-pressed',soundOn?'true':'false');}
-    sb.addEventListener('click',function(){soundOn=!soundOn; try{localStorage.setItem('koinonia-sheep-sound',soundOn?'on':'off');}catch(e){} sbShow(); if(soundOn) sndBell();});
+    sb.addEventListener('click',function(){soundOn=!soundOn; try{localStorage.setItem('koinonia-sheep-sound',soundOn?'on':'off');}catch(e){} sbShow(); if(soundOn) sndBell(); else bgmFile(false);});
     sbShow(); bar.appendChild(sb);
     if(L==='ja'){
       var gameBox=bar.parentNode, st0=document.createElement('style');
@@ -507,6 +520,7 @@
         if(t-lastBleat>4200){lastBleat=t; bleatUntil=t+900; var tg0=scene.target; sndBleat(tg0.x/W*2-1,1);}
         bgmTick(now,!!st.night);
       }
+      bgmFile(playing||(round>0&&round<ROUNDS));
       drawBg(st);
       // 奥から手前へ:羊・草むら・小物・鈴・クマを足もとの位置でならべてかく
       var items=[];
