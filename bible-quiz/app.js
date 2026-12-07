@@ -71,7 +71,7 @@ function show(name){
   screenNow = name;
   SCREENS.forEach(k => { $("#"+k).hidden = (k !== name); });
   $("#tbHome").hidden = (name === "home" || name === "play");
-  if (name === "play" && ctx) Snd.bgm(ctx.kind === "gate" ? "gate" : ctx.kind === "exam" ? "exam" : ctx.kind === "chal" ? "chal" : ctx.theme === "クリスマス" ? "xmas" : "quiz");
+  if (name === "play" && ctx) Snd.bgm(ctx.kind === "gate" ? "gate" : ctx.kind === "exam" ? "exam" : ctx.kind === "chal" ? "chal" : ctx.theme === "クリスマス" ? "xmas" : ctx.bgm || "quiz");
   else if (BGM_OF[name]) Snd.bgm(BGM_OF[name]);
   const ba = $("#bgArt");
   const hr = new Date().getHours(), k = name === "exams" || (name === "play" && ctx && ctx.kind === "exam") ? "bg_exam" : name === "play" && ctx && ctx.kind === "chal" ? "bg_challenge" : name === "home" && hr >= 5 && hr < 9 && ART.bg_dawn ? "bg_dawn" : "bg_space";
@@ -295,10 +295,10 @@ $("#goChal").addEventListener("click", startChallenge);
 /* きせつの問題:教会暦にあわせて ホームの上に 大きく出す */
 const SEASONS = {
   xmas:      { cls:"xmas",  art:"st_star",  emoji:"🌟", title:"🎄 クリスマスクイズ", theme:"クリスマス", pool:() => questions.filter(q => q.xmas) },
-  lent:      { cls:"lent",  art:"st_cross", emoji:"✝️", title:"✝️ {受難節|じゅなんせつ}(レント)クイズ", theme:"教会暦" },
-  easter:    { cls:"easter",art:"st_tomb",  emoji:"🌅", title:"🌅 イースタークイズ", theme:"教会暦" },
-  pentecost: { cls:"pent",  art:"st_flame", emoji:"🔥", title:"🕊️ ペンテコステクイズ", theme:"教会暦" },
-  koyomi:    { cls:"koyomi",art:"st_lamp",  emoji:"📅", title:"📅 {教会暦|きょうかいれき}クイズ", theme:"教会暦" }
+  lent:      { cls:"lent",  bgm:"lent", art:"season_lent", emoji:"✝️", title:"✝️ {受難節|じゅなんせつ}(レント)クイズ", theme:"教会暦" },
+  easter:    { cls:"easter",bgm:"easter", art:"season_easter",  emoji:"🌅", title:"🌅 イースタークイズ", theme:"教会暦" },
+  pentecost: { cls:"pent",  bgm:"pent", art:"season_pent", emoji:"🔥", title:"🕊️ ペンテコステクイズ", theme:"教会暦" },
+  koyomi:    { cls:"koyomi",art:"season_koyomi",  emoji:"📅", title:"📅 {教会暦|きょうかいれき}クイズ", theme:"教会暦" }
 };
 function seasonNow(){
   const s = Core.season(new Date()), cf = SEASONS[s.id], kinds = Core.SEASON_KOYOMI[s.id];
@@ -319,7 +319,7 @@ function renderSeason(){
   const list = pool(), got = list.filter(q => progress.correctIds.includes(q.id)).length;
   $("#seasonSub").innerHTML = `<b>${R(line)}</b>${R(`${list.length}{問|もん}のうち ${got}{問|もん} {正解|せいかい}`)}`;
 }
-$("#seasonBtn").addEventListener("click", () => { const { cf, pool } = seasonNow(); startGame(pool(), { kind:"free", level:"mix", theme:cf.theme, mode:"calm", label:cf.title, seasonPool:pool }); });
+$("#seasonBtn").addEventListener("click", () => { const { cf, pool } = seasonNow(); startGame(pool(), { kind:"free", level:"mix", theme:cf.theme, mode:"calm", label:cf.title, seasonPool:pool, bgm:cf.bgm }); });
 $("#titlesBtn").addEventListener("click", () => { renderTitles(); show("titles"); });
 
 /* ---------- 旅 ---------- */
