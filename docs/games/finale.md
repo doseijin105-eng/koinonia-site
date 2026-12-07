@@ -16,6 +16,8 @@
 - 「動きを減らす」設定の端末では、花火・紙ふぶきを出さず静かに表示する
 - みことばは本文の引用ではなく言いかえなので、著作権表示は付けていない。本文を引用するときは `copy: "聖書 新改訳2017©2017新日本聖書刊行会"` を渡す
 
+- おためし:`/typing/?finale`・`/bible-quiz/?finale` を開くと、記録を変えずに演出だけ見られる(数字はその端末の記録)
+
 ## 使い方
 ```js
 KFinale.show({ title, sub, image, stats:[{label, value, max, unit}], verse, ref, copy, buttons:[{label, primary, onClick}], sound, volume, onClose })

@@ -467,3 +467,4 @@ syncInteractiveCards();
 Object.values(bgms).forEach(audio=>{audio.preload='none';});
 window.onload=null;
 loadData();
+if(/[?&]finale\b/.test(location.search))setTimeout(()=>showJourneyFinale(false),500);   // おためし:URLに ?finale で演出だけ見られる

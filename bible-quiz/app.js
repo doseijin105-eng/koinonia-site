@@ -712,6 +712,7 @@ $("#againBtn").addEventListener("click", () => {
   else startGame(pool(), c);
 });
 $("#finaleAgain").addEventListener("click", () => showFinale(false));
+if (/[?&]finale\b/.test(location.search)) setTimeout(() => showFinale(false), 500);   // おためし:URLに ?finale で演出だけ見られる
 $("#homeBtn").addEventListener("click", () => { const c = ctx; if (c.kind === "stage") openChapter(bookByName(c.book).group); else if (c.kind === "gate") openChapter(c.group); else if (c.kind === "exam") openExams(); else goHome(); });
 let examResult = null, chalResult = null;
 
