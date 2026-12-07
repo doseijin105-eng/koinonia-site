@@ -387,7 +387,7 @@ window.showJourneyFinale=function (first) {
   const bgm=currentBgm;if(bgm)bgm.pause();
   KFinale.show({
     badge:'ALL CLEAR',
-    image:'assets/cook_victory.webp',imageAlt:'よろこぶ クック',
+    image:'assets/cook_victory.webp',imageAlt:'よろこぶ クック',background:'assets/finale_bg.webp',medal:'/finale/medal.webp',music:'/finale/bgm_finale.mp3',
     title:'{旅|たび}の ゴール、ローマに {到着|とうちゃく}!',
     sub:'エルサレムから ローマまで、パウロの {旅|たび}を ぜんぶ クリアしたよ! さいごまで {打|う}ちつづけた きみは、ほんものの みことば{旅人|たびびと}だ!',
     stats:[

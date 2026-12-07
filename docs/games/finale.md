@@ -11,7 +11,12 @@
 - この更新より前に、すでにぜんぶクリアしていた人には、旅の地図(章の一覧)を開いたときに1回だけ出ます
 - 見たしるし:タイピングは `typingQuestSaveV3` の `finaleSeen`、聖書クイズは `bible-quiz-journey-v1` の `seen.finale`
 - 演出の中身:暗い夜空と回る光のすじ → 白い光 → 「ALL CLEAR」の文字が1つずつ落ちてくる → クックと王冠 → 見出し → 記録の数字が数えあがる → みことば(言いかえ+箇所「〜より」) → ボタン。花火は約10秒つづけて上がり、その後もときどき上がる。紙ふぶき。画面をタップすると花火が上がる
-- 音:ファンファーレと花火の音は合成音(ファイルなし)。ゲームの音がオフのときは鳴らさない。演出中はBGMを止め、とじると戻す
+- 素材(2026-12-08、Gemini で作成):
+  - 曲 `finale/bgm_finale.mp3`(原題 Above the Citadel Gate。はじめの80秒を使い、最後の5秒でフェードアウト、96kbps)。ファンファーレで始まる、弦・ハープ・木の笛のお祝いの曲
+  - 金メダル `finale/medal.webp`(キャラクターの横に「ドン!」と押され、ゆれる。白い背景を切り抜き)
+  - 背景 `typing/assets/finale_bg.webp`(朝日のローマの町と花火)、`bible-quiz/assets/finale_bg.webp`(星空の本棚と光る聖書)
+  - 原画:パソコンの「ダウンロード › ゲーム素材_おいわい演出」と、Googleドライブ「ゲーム制作(素材・管理) / おいわい演出(ぜんぶクリア)」
+- 音:曲は `music` で渡す。曲が読めないときは合成音のファンファーレ。花火の音は合成音。ゲームの音がオフのとき(聖書クイズは最初のタップ前も)は鳴らさない。演出中はBGMを止め、とじると曲をフェードアウトしてBGMを戻す
 - 聖書クイズでは、レベルアップやシールの知らせは、演出をとじてから出す
 - 「動きを減らす」設定の端末では、花火・紙ふぶきを出さず静かに表示する
 - みことばは本文の引用ではなく言いかえなので、著作権表示は付けていない。本文を引用するときは `copy: "聖書 新改訳2017©2017新日本聖書刊行会"` を渡す
@@ -20,6 +25,6 @@
 
 ## 使い方
 ```js
-KFinale.show({ title, sub, image, stats:[{label, value, max, unit}], verse, ref, copy, buttons:[{label, primary, onClick}], sound, volume, onClose })
+KFinale.show({ title, sub, image, background, medal, music, stats:[{label, value, max, unit}], verse, ref, copy, buttons:[{label, primary, onClick}], sound, volume, onClose })
 ```
 文字は `{漢字|よみ}` でふりがなが付きます。ほかのゲームに付けるときは `<script src="/finale.js"></script>` を読み込んでから呼びます。

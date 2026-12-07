@@ -352,6 +352,7 @@ function showFinale(first, then){
   KFinale.show({
     badge:"ALL CLEAR",
     image: ART.cook_victory ? "assets/" + ART.cook_victory : ART.cook_cheer ? "assets/" + ART.cook_cheer : "", imageAlt:"よろこぶ クック",
+    background:"assets/finale_bg.webp", medal:"/finale/medal.webp", music:"/finale/bgm_finale.mp3",
     title:"{聖書|せいしょ}の{旅|たび}、ぜんぶ クリア!",
     sub:"{創世記|そうせいき}から {黙示録|もくしろく}まで、66{巻|かん}の {旅|たび}を さいごまで やりとげたね!クックも {大|おお}よろこびだよ!",
     stats:[

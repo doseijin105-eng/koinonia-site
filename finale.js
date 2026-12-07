@@ -11,7 +11,10 @@
     stats: [{ label: "…", value: 5, max: 5, unit: "こ" }],  // 数字は数えあがる
     verse: "…", ref: "詩篇119:105より", copy: "",           // みことば(言いかえなら copy は空)
     buttons: [{ label: "…", primary: true, onClick(){} }],    // ボタン。どれを押しても とじる
-    sound: true, volume: 0.6,           // ファンファーレ(合成音)
+    background: "assets/finale_bg.webp", // うしろの絵(なくてもよい)
+    medal: "/finale/medal.webp",        // キャラクターの横に「ドン!」と押される金メダル(なくてもよい)
+    music: "/finale/bgm_finale.mp3",    // おいわいの曲(Gemini で作成)。読めないときは合成音のファンファーレ
+    sound: true, volume: 0.6,
     onClose(){}
   })
   画面のどこかをタップすると花火が上がります。Esc でも とじます。
@@ -27,6 +30,17 @@
     "background:radial-gradient(ellipse at 50% 38%,#2c2a6b 0%,#14123a 45%,#05050f 100%);opacity:0;transition:opacity .45s ease}",
     ".kfin.on{opacity:1}.kfin.off{opacity:0;transition:opacity .35s ease}",
     ".kfin canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}",
+    ".kfin-bg{position:absolute;inset:-4%;background-size:cover;background-position:center 60%;opacity:0;transform:scale(1.08);pointer-events:none}",
+    ".kfin.on .kfin-bg{animation:kfBg 2.4s .5s ease-out forwards,kfZoom 40s 2.9s linear infinite alternate}",
+    "@keyframes kfBg{to{opacity:1;transform:scale(1)}}@keyframes kfZoom{from{transform:scale(1)}to{transform:scale(1.08)}}",
+    ".kfin-dim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(12,10,40,.25) 0%,rgba(12,10,40,.62) 55%,rgba(5,5,15,.85) 100%)}",
+    ".kfin-medal{position:absolute;right:-30%;bottom:-6%;width:52%;opacity:0;transform:scale(3) rotate(-30deg);filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}",
+    ".kfin.on .kfin-medal{animation:kfStamp .5s 2.5s cubic-bezier(.5,0,.6,1.6) forwards,kfSwing 3s 3.2s ease-in-out infinite}",
+    "@keyframes kfStamp{0%{opacity:0;transform:scale(3) rotate(-30deg)}60%{opacity:1}100%{opacity:1;transform:scale(1) rotate(8deg)}}",
+    "@keyframes kfSwing{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-4deg) translateY(-3px)}}",
+    ".kfin-medal-ring{position:absolute;right:-30%;bottom:-6%;width:52%;aspect-ratio:1;border-radius:50%;border:4px solid rgba(255,224,120,.9);opacity:0;pointer-events:none}",
+    ".kfin.on .kfin-medal-ring{animation:kfRing .7s 2.95s ease-out}",
+    "@keyframes kfRing{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}",
     ".kfin-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}",
     ".kfin.on .kfin-flash{animation:kfFlash .7s ease-out}",
     "@keyframes kfFlash{0%{opacity:.95}100%{opacity:0}}",
@@ -54,7 +68,7 @@
     "@keyframes kfHero{to{opacity:1;transform:none}}",
     ".kfin-hero::before{content:'';position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(255,230,140,.75),rgba(255,200,60,.25) 45%,transparent 70%);animation:kfGlow 2.2s ease-in-out infinite}",
     "@keyframes kfGlow{50%{transform:scale(1.12);opacity:.7}}",
-    ".kfin-hero img{position:relative;width:100%;height:100%;object-fit:contain;animation:kfFloat 2.4s 2s ease-in-out infinite}",
+    ".kfin-hero img.hero{position:relative;width:100%;height:100%;object-fit:contain;animation:kfFloat 2.4s 2s ease-in-out infinite}",
     "@keyframes kfFloat{50%{transform:translateY(-10px) rotate(-3deg)}}",
     ".kfin-crown{position:absolute;left:50%;top:-16%;font-size:clamp(30px,9vw,46px);transform:translateX(-50%) translateY(-40px);opacity:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}",
     ".kfin.on .kfin-crown{animation:kfCrown .7s 1.9s cubic-bezier(.2,1.8,.4,1) forwards}",
@@ -81,7 +95,11 @@
     ".kfin-tip{font-size:12px;color:rgba(255,255,255,.6);margin-top:10px;opacity:0}",
     ".kfin-tip.on{animation:kfUp .5s ease forwards}",
     "@media (prefers-reduced-motion:reduce){.kfin-rays{animation:kfFade .6s ease forwards}.kfin *{animation-duration:.01s!important;animation-delay:0s!important}",
-    ".kfin-hero img,.kfin-hero::before{animation:none!important}}"
+    ".kfin-hero img.hero,.kfin-hero::before,.kfin-rays{animation:none!important}.kfin-rays{opacity:1}",
+    ".kfin-bg{animation:none!important;opacity:1;transform:none}.kfin-medal{animation:none!important;opacity:1;transform:rotate(8deg)}.kfin-medal-ring{display:none}",
+    // ページ側が「動きを減らす」でアニメーションを全部止めても見えるように、最後の形を直接書く
+    ".kfin.on,.kfin .kfin-badge span,.kfin .kfin-title,.kfin .kfin-sub,.kfin .kfin-hero,.kfin .kfin-crown,.kfin .kfin-stat.on,.kfin .kfin-verse.on,.kfin .kfin-btns.on,.kfin .kfin-tip.on{opacity:1!important;transform:none!important}",
+    ".kfin .kfin-crown{transform:translateX(-50%) rotate(-8deg)!important}.kfin .kfin-flash{display:none}}"
   ].join("");
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -90,13 +108,14 @@
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
 
   /* ---------- ファンファーレ(合成音) ---------- */
-  function fanfare(vol) {
+  function fanfare(vol, popsOnly) {
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
     var ac; try { ac = new AC(); } catch (e) { return null; }
     if (ac.state === "suspended" && ac.resume) ac.resume().catch(function () {});
     var out = ac.createGain(); out.gain.value = Math.max(0, Math.min(1, vol == null ? .6 : vol)) * .55;
     var comp = ac.createDynamicsCompressor(); out.connect(comp); comp.connect(ac.destination);
     var t0 = ac.currentTime + .08;
+    if (popsOnly) { setTimeout(function () { try { ac.close(); } catch (e) {} }, 60000); return { ac: ac, out: out }; }
     function brass(f, t, d, g) {   // ラッパのような音:のこぎり波2本を少しずらし、こもらせる
       [0, 4].forEach(function (det) {
         var o = ac.createOscillator(), lp = ac.createBiquadFilter(), v = ac.createGain();
@@ -218,7 +237,8 @@
   var cur = null;
   function close(cb) {
     if (!cur) return; var c = cur; cur = null;
-    c.el.classList.add("off"); c.sky && c.sky.stop(); document.removeEventListener("keydown", c.key);
+    c.el.classList.add("off"); c.sky && c.sky.stop();
+    if (c.music) { var au = c.music, v0 = au.volume, k = 0, iv = setInterval(function () { k++; au.volume = Math.max(0, v0 * (1 - k / 8)); if (k >= 8) { clearInterval(iv); au.pause(); } }, 60); } document.removeEventListener("keydown", c.key);
     document.documentElement.style.overflow = c.ov;
     setTimeout(function () { c.el.remove(); }, 380);
     try { if (c.prevFocus && c.prevFocus.focus) c.prevFocus.focus(); } catch (e) {}
@@ -238,9 +258,10 @@
       return '<div class="kfin-stat" data-i="' + i + '"><small>' + R(s.label) + '</small><b><span class="n">0</span>' + (s.max != null ? "<i>/ " + esc(s.max) + "</i>" : "") + (s.unit ? "<i>" + R(s.unit) + "</i>" : "") + "</b></div>";
     }).join("");
     var btns = (opt.buttons && opt.buttons.length ? opt.buttons : [{ label: "やったー!", primary: true }]);
-    el.innerHTML = '<div class="kfin-rays"></div><canvas></canvas><div class="kfin-flash"></div><div class="kfin-box">' +
+    el.innerHTML = (opt.background ? '<div class="kfin-bg" style="background-image:url(\'' + esc(opt.background) + '\')"></div><div class="kfin-dim"></div>' : "") + '<div class="kfin-rays"></div><canvas></canvas><div class="kfin-flash"></div><div class="kfin-box">' +
       (badge ? '<div class="kfin-badge" aria-hidden="true">' + letters + "</div>" : "") +
-      (opt.image ? '<div class="kfin-hero"><span class="kfin-crown" aria-hidden="true">👑</span><img src="' + esc(opt.image) + '" alt="' + esc(opt.imageAlt || "") + '"></div>' : "") +
+      (opt.image ? '<div class="kfin-hero">' + (opt.medal ? "" : '<span class="kfin-crown" aria-hidden="true">👑</span>') + '<img class="hero" src="' + esc(opt.image) + '" alt="' + esc(opt.imageAlt || "") + '">' +
+        (opt.medal ? '<span class="kfin-medal-ring" aria-hidden="true"></span><img class="kfin-medal" src="' + esc(opt.medal) + '" alt="' + esc(opt.medalAlt || "金メダル") + '">' : "") + "</div>" : "") +
       '<div class="kfin-title" role="heading" aria-level="2">' + R(opt.title || "ぜんぶ クリア!") + "</div>" +
       (opt.sub ? '<div class="kfin-sub">' + R(opt.sub) + "</div>" : "") +
       (stats ? '<div class="kfin-stats">' + stats + "</div>" : "") +
@@ -251,7 +272,18 @@
     var c = { el: el, opt: opt, ov: document.documentElement.style.overflow, prevFocus: document.activeElement };
     document.documentElement.style.overflow = "hidden";
     cur = c;
-    var snd = opt.sound === false ? null : fanfare(opt.volume);
+    var snd = null;
+    if (opt.sound !== false) {
+      if (opt.music) {
+        snd = fanfare(opt.volume, true);   // 花火の音だけ
+        try {
+          var au = new Audio(opt.music); au.volume = Math.max(0, Math.min(1, (opt.volume == null ? .6 : opt.volume) * .9)); c.music = au;
+          var fallback = function () { if (cur === c && !c.synth) { c.synth = 1; fanfare(opt.volume); } };
+          au.addEventListener("error", fallback);
+          var pr = au.play(); if (pr && pr.catch) pr.catch(fallback);
+        } catch (e) { fanfare(opt.volume); }
+      } else snd = fanfare(opt.volume);
+    }
     c.sky = reduce ? null : Sky(el.querySelector("canvas"), snd);
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("on"); }); });
 
