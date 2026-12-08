@@ -67,3 +67,9 @@
 ## テストプレイの記録
 | 日付 | 遊んだ人(年代だけ) | 迷ったところ | 楽しそうだったところ | 直すこと |
 |---|---|---|---|---|
+
+### 2026-12-09 の素材(Gemini・ChatGPT)
+
+- タイトル画面の一枚絵 `title.webp`、ステージえらびの絵 `stage_<id>.webp`(10こ)、鍵 `ui_lock`、クリアのリボン `fx_clear`、操作説明の指 `ui_hand`、メニューのアイコン `ic_cards` `ic_zukan` `ic_vs2` `ui_gear`
+- 曲:タイトル・ステージえらび `bgm_title`、夜の見はり `bgm_night`、たいせん `bgm_vs`、クリア `jingle_clear`、負け `jingle_over`(Gemini。8秒に切った)。鳴らせないときは今までの曲・合成音
+- 効果音 `assets/sfx/se_*.mp3`(ChatGPT)。`SEF` で合成音の名前と対応(thr→throw、pot・hit・crit→hit、pow→pray、ui→tap など)。サイト共通の `/sfx.js` で鳴らす
