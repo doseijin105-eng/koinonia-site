@@ -20,6 +20,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `usagi-quiz/` | モフ博士のうさぎクイズ | `usagi-quiz/README.md` |
 | `bible-quiz/` | 聖書クイズ | `bible-quiz/README.md` |
 | `typing/` | みことばタイピングクエスト! | `typing/README.md` |
+| `star-journey/` | 星をたどって 〜博士たちの旅〜 | `star-journey/README.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
 | `functions/api/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.js`)。保存先は Cloudflare D1 | このファイルの 6 |
 | `finale.js` | ぜんぶクリアの おいわい演出(花火・ファンファーレ)。`typing/`・`bible-quiz/` で使う | `docs/games/finale.md` |
