@@ -168,3 +168,99 @@ body:has(:is(#screen-collection, #screen-word-book, #screen-result, #screen-home
   .trail-card:hover, .home-lesson:hover { transform: none; }
 }
 #screen-game .reference { text-shadow: none !important; color: var(--navy) !important; background: #f3ead2 !important; border: 1px solid #e3cf9f; }
+
+/* ===== 5.8 絵の素材(Geminiで作成)を使った地・枠・背景 =====
+   ui_parchment(羊皮紙の地)、ui_frame_gold(金とオリーブの飾り枠)、ui_ribbon_green(見出しのリボン)、
+   ui_divider_olive(オリーブの飾り罫)、bg_galilee_morning(メニューの背景)、bg_scribe_room(打つ画面の背景) */
+:root { --parchment: url(assets/ui_parchment.webp); }
+
+/* 羊皮紙の地:明るい画面ぜんぶ */
+body:has(:is(#screen-start, #screen-collection, #screen-word-book, #screen-result, #screen-home-position, #screen-speed-select, #screen-how-to-play, #screen-theme-select, #screen-theme-settings, #screen-time-select, #screen-star-select, #screen-multi-lobby).active) {
+  background-color: #faefd1;
+  background-image: var(--parchment);
+  background-size: 512px 512px;
+}
+
+/* メニュー:ガリラヤの朝の風景をうっすら */
+body:has(#screen-menu.active) {
+  background-color: #faefd1;
+  background-image: linear-gradient(#fbf3dfd9, #fbf3dfb8 55%, #fbf3df8c), url(assets/bg_galilee_morning.webp);
+  background-size: cover, cover;
+  background-position: center, center bottom;
+  background-attachment: fixed, fixed;
+}
+
+/* 打つ画面:書記の部屋 */
+body:has(#screen-game.active) {
+  background-color: #f6ead0;
+  background-image: linear-gradient(#fff8e6a6, #fff8e6a6), url(assets/bg_scribe_room.webp);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-attachment: fixed, fixed;
+}
+body:has(#screen-game.active) #screen-game { background-color: #fffdf6f2 !important; }
+
+/* カードの地も羊皮紙に */
+.gilt-frame, .trail-card, .adventure-profile, .daily-section .mission, .word-card, .speed-card, .home-lesson, .result-speed, .speed-passport-book, .passport-book, #screen-collection > div:has(> .ranking-table) {
+  background-image: var(--corner-tl), var(--corner-tr), var(--corner-bl), var(--corner-br), linear-gradient(#fffaf0b8, #fffaf0b8), var(--parchment) !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat !important;
+  background-position: 6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), 0 0, 0 0 !important;
+  background-size: 28px 28px, 28px 28px, 28px 28px, 28px 28px, 100% 100%, 256px 256px !important;
+}
+.daily-section .mission { background-size: 20px 20px, 20px 20px, 20px 20px, 20px 20px, 100% 100%, 256px 256px !important; }
+
+/* 金とオリーブの飾り枠:聖句の巻物と、結果の大きな枠に */
+#screen-game .typing-area, #screen-result > .stats { position: relative; }
+#screen-game .typing-area {
+  background-image: linear-gradient(#fffaf0c4, #fffaf0c4), var(--parchment);
+  background-repeat: no-repeat, repeat;
+  background-position: 0 0;
+  background-size: 100% 100%, 256px 256px;
+}
+#screen-game .typing-area::before, #screen-result > .stats::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: solid transparent;
+  border-width: clamp(44px, 7vw, 76px);
+  border-image: url(assets/ui_frame_gold.webp) 205 / clamp(44px, 7vw, 76px) stretch;
+  pointer-events: none;
+  z-index: 0;
+}
+#screen-game .typing-area > *, #screen-result > .stats > * { position: relative; z-index: 1; }
+#screen-result > .stats {
+  background-image: linear-gradient(#fffaf0e6, #fffaf0f2), url(assets/ui-journey-soft.webp) !important;
+  background-repeat: no-repeat !important;
+  background-position: center, center !important;
+  background-size: cover, cover !important;
+}
+
+/* 見出しのリボン:結果のタイトル */
+#result-title {
+  display: inline-block;
+  min-width: min(520px, 92%);
+  box-sizing: border-box;
+  padding: 30px 15% 28px;
+  background: url(assets/ui_ribbon_green.webp) center / 100% 100% no-repeat;
+  color: #fffbe8 !important;
+  text-shadow: 0 1px 0 #3f5527 !important;
+  line-height: 1.5;
+}
+#result-title rt, #result-title ruby.fu rt { color: #fffbe8 !important; opacity: 1 !important; text-shadow: none; }
+
+/* オリーブの飾り罫:見出しの下に */
+#screen-theme-select > h2::after, #screen-time-select > h2::after, #screen-how-to-play > h2::after, #screen-star-select h2::after, .skill-head h2::after, #screen-menu .daily-section::before {
+  content: "";
+  display: block;
+  height: 26px;
+  margin: 6px auto 0;
+  background: url(assets/ui_divider_olive.webp) center / auto 100% no-repeat;
+}
+.skill-head h2::after { background-position: left center; margin-left: 0; }
+#screen-menu .daily-section::before { height: 30px; margin: 4px auto 14px; }
+
+@media (max-width: 600px) {
+  body:has(#screen-menu.active), body:has(#screen-game.active) { background-attachment: scroll, scroll; }
+  #result-title { font-size: clamp(15px, 4.6vw, 19px) !important; padding: 26px 13% 24px; min-width: 0; max-width: 100%; }
+  .skill-head h2::after { height: 20px; }
+}
