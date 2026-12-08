@@ -50,6 +50,7 @@
 
   .menu-card-icon { font-size: 3.5rem; margin-right: 20px; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.6)); transition: transform 0.3s; }
   .menu-card:hover .menu-card-icon { transform: scale(1.1) rotate(5deg); }
+  .menu-card-icon img { width: 1.25em; height: 1.25em; object-fit: contain; display: block; }
   .menu-card-content h3 { margin: 0 0 8px 0; font-size: 1.4rem; color: var(--gold); text-shadow: 1px 1px 2px #000; }
   .menu-card-content p { margin: 0; font-size: 0.95rem; color: #e0e0e0; font-weight: bold; line-height: 1.4; }
 
@@ -191,7 +192,7 @@
   <section class="daily-section"><div class="section-heading"><h3>きょうの めあて</h3><span id="daily-date"></span></div><div class="daily-grid" id="daily-missions"></div><button class="daily-launch" onclick="startDailyQuest()">✦ きょうの3もん <span>時間を気にせず あそべるよ</span> →</button></section>
   <div class="section-heading modes-heading"><h3>どれで あそぶ？</h3><span>すきな あそびを えらぼう</span></div>
   <div class="menu-card help-card" onclick="showScreen('screen-how-to-play');" style="margin-bottom: 20px; width: 100%; max-width: 800px; padding: 25px;">
-    <div class="menu-card-icon">📖</div>
+    <div class="menu-card-icon"><img src="assets/menu_story.webp" alt="" onerror="this.outerHTML='📖'"></div>
     <div class="menu-card-content">
       <h3 style="font-size: 1.6rem; color: #fff;">あそびかた</h3>
       <p style="font-size: 1.1rem; color: #ddd;">はじめての人は ここを見てね</p>
@@ -200,23 +201,23 @@
 
   <div class="menu-grid">
     <div class="menu-card map-card" onclick="showScreen('screen-map'); initMap();">
-      <div class="menu-card-icon">🗺️</div>
+      <div class="menu-card-icon"><img src="assets/menu_map.webp" alt="" onerror="this.outerHTML='🗺️'"></div>
       <div class="menu-card-content"><h3>パウロと せかいのたび</h3><p>5つの町を めぐろう！</p></div>
     </div>
     
     <div class="menu-card boss-card" onclick="showScreen('screen-boss-select'); initBossSelect();">
-      <div class="menu-card-icon">⚔️</div>
+      <div class="menu-card-icon"><img src="assets/menu_boss.webp" alt="" onerror="this.outerHTML='⚔️'"></div>
       <div class="menu-card-content"><h3>せいしょの ボスにちょうせん</h3><p>4つのお話の ボスにちょうせん！</p></div>
     </div>
 
     <!-- 🌟 NEW: 通信対戦 -->
     <div class="menu-card multi-card" onclick="showScreen('screen-multi-lobby');">
-      <div class="menu-card-icon">🌐</div>
+      <div class="menu-card-icon"><img src="assets/menu_world.webp" alt="" onerror="this.outerHTML='🌐'"></div>
       <div class="menu-card-content"><h3 style="color:#a00;">友だちと きょうそう</h3><p style="color:#333;">友だちと いっしょに あそぼう</p></div>
     </div>
 
     <div class="menu-card theme-card" onclick="showScreen('screen-theme-select'); initThemeSelect();">
-      <div class="menu-card-icon">📚</div>
+      <div class="menu-card-icon"><img src="assets/menu_practice.webp" alt="" onerror="this.outerHTML='📚'"></div>
       <div class="menu-card-content"><h3>すきなお話で れんしゅう</h3><p>初級たんご・せいしょ・名言で あそぼう</p></div>
     </div>
 
@@ -226,10 +227,10 @@
     </div>
 
     <div class="menu-card stamp-card" onclick="showScreen('screen-collection'); initCollection();">
-      <div class="menu-card-icon">👑</div>
+      <div class="menu-card-icon"><img src="assets/rank_gold.webp" alt="" onerror="this.outerHTML='👑'"></div>
       <div class="menu-card-content"><h3>きろくと パスポート</h3><p>がんばりと スタンプを見よう</p></div>
     </div>
-<div class="menu-card theme-card" onclick="openWordBook()"><div class="menu-card-icon">📜</div><div class="menu-card-content"><h3>ことばの本</h3><p>すきな ことばを さがしてみよう</p></div></div>
+<div class="menu-card theme-card" onclick="openWordBook()"><div class="menu-card-icon"><img src="assets/menu_words.webp" alt="" onerror="this.outerHTML='📜'"></div><div class="menu-card-content"><h3>ことばの本</h3><p>すきな ことばを さがしてみよう</p></div></div>
   </div>
 </div>
 
@@ -892,5 +893,18 @@
 <script src="star-core.js"></script><script src="star-collect.js"></script>
 <div id="star-scene" class="star-scene" aria-hidden="true"></div><div id="quest-toast" class="quest-toast" role="status" aria-live="polite"></div><div id="sparkles" class="sparkles" aria-hidden="true"></div>
 <script src="furigana.js"></script>
+<script src="/sfx.js"></script>
+<script>
+/* 効果音ファイル(ChatGPT で作成)。読めないときは今までの合成音 */
+(function(){ if(typeof playSE!=="function"||!window.KSfx) return;
+  const MAP={type:"key",miss:"miss",clear:"ok",damage:"bosshit",attack:"attack",combo:"combo",levelup:"levelup",win:"clear"};
+  const f="assets/sfx/se_", orig=playSE;
+  KSfx.preload([...new Set(Object.values(MAP))].map(k=>f+k+".mp3"));
+  playSE=function(t){ if(typeof isSoundOn!=="undefined"&&!isSoundOn) return; const k=MAP[t];
+    const v=(typeof globalVolume==="number"?globalVolume:.5)*(t==="type"?.5:.9);
+    if(k&&KSfx.play(f+k+".mp3",v)) return; return orig.apply(this,arguments); };
+  window.playSE=playSE;
+})();
+</script>
 </body>
 </html>

@@ -372,7 +372,7 @@ window.endGame=function (isMultiWinner=false) {
   el('result-coach').textContent=`${coach} ${questState.solved}もん · ${totalKeyCount}文字 · ${Math.round(metrics.seconds)}びょう${previous?` · これまでのベスト ${previous}文字/分`:''}`;
   const hasNext=won&&((mode==='map'&&currentStageIndex+1<mapStages.length)||(mode==='boss'&&currentStageIndex+1<bossStages.length));
   el('next-adventure').hidden=!hasNext;
-  showScreen('screen-result');playBGM('result');if(won){playSE('clear');celebrateStars(true);}
+  showScreen('screen-result');playBGM('result');if(won){playSE('win');celebrateStars(true);}
   if(mode==='map'&&won&&progress.mapCleared>=mapStages.length&&!progress.finaleSeen)setTimeout(()=>showJourneyFinale(true),1400);
   showMascotMessage(won?'やったね！ きみのがんばりで ぼくの星もキラキラ✦':'またいっしょに あそぼう。少しずつで だいじょうぶ！',3500,won?'victory':'rest',won?'bounce':'');
   if(reward.bonus)notifyQuest(`きょうの めあてができた！ +${reward.bonus} ポイント`);
