@@ -18,3 +18,9 @@
 - `/api/typing-scores`(`functions/api/typing-scores.js`)。ボード:30 / 60 / 90(1分で打てた文字数、1〜1200)
 - 結果画面で登録、「きろくと パスポート」画面で「みんな/じぶん」を切り替え
 - 端末だけの記録(`typingQuestSaveV3` の `rankings`)はそのまま残しています
+
+### 2026-12-09 の素材(Gemini・ChatGPT)
+
+- メニューのアイコンを絵に(`menu_story` `menu_map` `menu_boss` `menu_world` `menu_practice` `menu_words` `rank_gold`。Gemini)
+- 効果音 `assets/sfx/se_*.mp3`(ChatGPT)。`index.html` の最後で `playSE` を包み、type→key、miss→miss、clear→ok、damage→bosshit、勝ったとき→clear を鳴らす。読めないときは今までの合成音。サイト共通の `/sfx.js`
+- 気になっていること:ボスの名前が「巨人ゴリアテ」になっている。新改訳2017は「ゴリヤテ」
