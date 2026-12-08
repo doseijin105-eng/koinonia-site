@@ -309,8 +309,8 @@ function hud(){const st=G.st;$('hudName').innerHTML=st.ic+' '+R(st.name);
 
 function startStage(i){runId++;SI=i;G=C.build(C.STAGES[i]);layout();path=[G.start];recalc();const s=C.solve(G,path,30);opt=s?s.length:6;limit=opt+3;hintUsed=false;hintNode=-1;move=null;tGame=0;playing=true;paused=false;doneT=0;appearT=-9;face1=port?1:-1;
  hud();show('play');layout();track('start','stage:'+(i+1));
- const first={1:'まずは {右|みぎ}どなりの {星|ほし}を タップしてね。',2:'{黄金|おうごん}の {星|ほし}を とおってから、いえへ いこう!',3:'すなあらしの あいだは、すなの {上|うえ}の {道|みち}は とおれないよ。',4:'まずは エルサレムの {宮殿|きゅうでん}へ いこう!',5:'{没薬|もつやく}を ひろって、いえへ いこう。くもと すなに {気|き}をつけて!',6:'さいごの {道|みち}だよ。いえの {上|うえ}の {大|おお}きな {星|ほし}を めざそう!'}[i+1];
- say(port&&i===0?'まずは {上|うえ}どなりの {星|ほし}を タップしてね。いちばん {下|した}の いえが ゴールだよ。':first,i===0?'wave':'default')}
+ const first={1:'まずは {左|ひだり}どなりの {星|ほし}を タップしてね。',2:'{黄金|おうごん}の {星|ほし}を とおってから、いえへ いこう!',3:'すなあらしの あいだは、すなの {上|うえ}の {道|みち}は とおれないよ。',4:'まずは エルサレムの {宮殿|きゅうでん}へ いこう!',5:'{没薬|もつやく}を ひろって、いえへ いこう。くもと すなに {気|き}をつけて!',6:'さいごの {道|みち}だよ。いえの {上|うえ}の {大|おお}きな {星|ほし}を めざそう!'}[i+1];
+ say(port&&i===0?'まずは {下|した}どなりの {星|ほし}を タップしてね。いちばん {下|した}の いえが ゴールだよ。':first,i===0?'wave':'default')}
 
 function tryStep(i){if(!playing||paused||move)return;const t=tGame;
  if(i===cur())return;
