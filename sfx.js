@@ -19,6 +19,7 @@ window.KSfx=(function(){
   // AudioContext は最初のタップのあとで作る(ブラウザのきまり)。それまでは読みこむ予定だけためておく
   let waiting=[], armed=false;
   function preload(list){
+    if(!ctx && navigator.userActivation && navigator.userActivation.hasBeenActive) ac();
     if(ctx){ list.forEach(load); return; }
     waiting=waiting.concat(list);
     if(armed) return; armed=true;
