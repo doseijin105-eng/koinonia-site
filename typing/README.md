@@ -3,7 +3,7 @@
 - 公開URL:https://koinonia-nagoya.pages.dev/typing/(元の場所:https://boisterous-douhua-5cd90d.netlify.app/)
 - 内容:土星うさぎのクックといっしょに、聖書の言葉をローマ字で打つ。パウロの旅の町(マップ)、聖書のボス、時間チャレンジ(30/60/90秒)、2人対戦(PeerJS)、パスポートのスタンプ、ほしあつめ
 - 作り:`index.html` + 分割した JS/CSS(`content-data.js` にみことばとローマ字、`quest.js` が今の遊びの中心で `endGame` などを上書きしています)。BGM は直下の `bgm_*.mp3`、絵は `assets/`
-- 版:5.7(2026-12-09 に、手元の 4.9〜5.7 の改良をサイト版にまとめた。サイトだけの仕組み=ランキング・訪問者分析・おいわい演出・効果音・地図の町のしるし・セーブのキー `typingQuestSaveV3` はそのまま)
+- 版:5.8(2026-12-09 に絵の素材で地・枠・背景を仕上げた。下の「5.8 で増えたもの」)。その前の 5.7 は(2026-12-09 に、手元の 4.9〜5.7 の改良をサイト版にまとめた。サイトだけの仕組み=ランキング・訪問者分析・おいわい演出・効果音・地図の町のしるし・セーブのキー `typingQuestSaveV3` はそのまま)
 
 ## ぜんぶクリアの おいわい
 - 最後の町「ローマ」をクリアすると、画面いっぱいの演出(`/finale.js`、`docs/games/finale.md`)が1回出る。旅の地図のボタンでもう一度見られる。見たしるしは `finaleSeen`
@@ -26,6 +26,17 @@
 - 効果音 `assets/sfx/se_*.mp3`(ChatGPT)。`index.html` の最後で `playSE` を包み、type→key、miss→miss、clear→ok、damage→bosshit、勝ったとき→clear を鳴らす。読めないときは今までの合成音。サイト共通の `/sfx.js`
 - 気になっていること:ボスの名前が「巨人ゴリアテ」になっている。新改訳2017は「ゴリヤテ」
 - パウロの旅の地図の町のしるしを、今ある町のスタンプの絵(`seal-<町>.webp`)に。まだ行けない町は灰色(2026-12-09)
+
+## 5.8 で増えたもの(2026-12-09)
+
+- **絵の素材で仕上げ**(`ui-brushup.css` の最後の「5.8」のまとまり。JS は変えていない)。素材はどれも Gemini で作成、原画は Google ドライブと PC の `素材/ui-v5.8/`
+  - `assets/ui_parchment.webp`:羊皮紙の地(512pxのくり返し)。明るい画面の地と、カードの地
+  - `assets/bg_galilee_morning.webp`:メニューの背景(ガリラヤの朝)。上にクリーム色を重ねてうすく見せる
+  - `assets/bg_scribe_room.webp`:打つ画面の背景(書記の部屋)
+  - `assets/ui_frame_gold.webp`:金とオリーブの飾り枠。聖句の巻物(`.typing-area`)と結果の大きな枠に `border-image` で
+  - `assets/ui_ribbon_green.webp`:結果のタイトル(`#result-title`)のリボン
+  - `assets/ui_divider_olive.webp`:オリーブの飾り罫。見出しの下と「今日の目標」の上
+- スマホの幅では背景を固定しない(`background-attachment: scroll`)
 
 ## 5.7 で増えたもの(2026-12-09)
 
