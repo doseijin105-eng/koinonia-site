@@ -307,7 +307,8 @@ function hud(){const st=G.st;$('hudName').innerHTML=st.ic+' '+R(st.name);
  [1,2,4].forEach(k=>{const el=$('gi'+k);const need=(G.need&k)||((SV.got||0)&k);el.className=(G.need&k)?(got&k?'got':''):'no'});
  const n=path.length-1;$('steps').innerHTML=easy()?n+' <ruby>歩<rt>ほ</rt></ruby>':'あと '+(limit-n)+' <ruby>歩<rt>ほ</rt></ruby>'}
 
-function startStage(i){SI=i;G=C.build(C.STAGES[i]);layout();path=[G.start];recalc();const s=C.solve(G,path,30);opt=s?s.length:6;limit=opt+3;hintUsed=false;hintNode=-1;move=null;tGame=0;playing=true;paused=false;doneT=0;appearT=-9;face1=port?1:-1;
+let clearTok=0;
+function startStage(i){clearTok++;SI=i;G=C.build(C.STAGES[i]);layout();path=[G.start];recalc();const s=C.solve(G,path,30);opt=s?s.length:6;limit=opt+3;hintUsed=false;hintNode=-1;move=null;tGame=0;playing=true;paused=false;doneT=0;appearT=-9;face1=port?1:-1;
  hud();show('play');layout();track('start','stage:'+(i+1));
  const first={1:'まずは {右|みぎ}どなりの {星|ほし}を タップしてね。',2:'{黄金|おうごん}の {星|ほし}を とおってから、いえへ いこう!',3:'すなあらしの あいだは、すなの {上|うえ}の {道|みち}は とおれないよ。',4:'まずは エルサレムの {宮殿|きゅうでん}へ いこう!',5:'{没薬|もつやく}を ひろって、いえへ いこう。くもと すなに {気|き}をつけて!',6:'さいごの {道|みち}だよ。いえの {上|うえ}の {大|おお}きな {星|ほし}を めざそう!'}[i+1];
  say(port&&i===0?'まずは {上|うえ}どなりの {星|ほし}を タップしてね。いちばん {下|した}の いえが ゴールだよ。':first,i===0?'wave':'default')}
@@ -343,7 +344,7 @@ function clear(){playing=false;doneT=performance.now();const n=path.length-1,sec
  const score=1000+(stars-1)*500+Math.max(0,Math.round(500-sec*8));
  const b=SV.best[SI]||{stars:0,score:0};const nb={stars:Math.max(b.stars,stars),score:easy()?b.score:Math.max(b.score,score)};SV.best[SI]=nb;save();
  track('end','stage:'+(SI+1)+' stars:'+stars);sfx.clear();say(['やったね!','すごい!','いえに ついたよ!'][stars-1],'victory');
- setTimeout(()=>{const last=SI===C.STAGES.length-1;
+ const tok=clearTok;setTimeout(()=>{if(tok!==clearTok||mode!=='play')return;const last=SI===C.STAGES.length-1;
   $('rH').innerHTML=R('🎉 ステージ'+(SI+1)+' クリア!');$('rS').innerHTML='★'.repeat(stars)+'<i>'+'★'.repeat(3-stars)+'</i>';
   $('rT').innerHTML=R(n+' {歩|ほ}で ついたよ(いちばん みじかい {道|みち}は '+opt+' {歩|ほ})'+(hintUsed?'<br><span class="note">ヒントを つかったので ★2まで</span>':'')+(easy()?'':'<br><span class="note">スコア '+score+'</span>'));
   const btns=[['↻ もういちど',()=>startStage(SI)]];
@@ -414,11 +415,11 @@ cv.addEventListener('pointerdown',ev=>{au();if(mode!=='play'||!G)return;const x=
  G.nodes.forEach((n,i)=>{if(!visible(i))return;const p=P(n),d=Math.hypot(p[0]-x,p[1]-y-(n.t==='G'?-cell*.2:0));if(d<bd){bd=d;bi=i}});if(bi>=0)tryStep(bi)});
 addEventListener('keydown',e=>{if(mode!=='play')return;if(e.key==='z'||e.key==='Backspace')undo();if(e.key==='h')hint();if(e.key==='p'||e.key==='Escape')doPause()});
 $('bUndo').onclick=()=>{au();undo()};$('bHint').onclick=hint;
-function doPause(){if(mode!=='play')return;paused=true;show('pauseScr')}
+function doPause(){if(mode!=='play'||!playing)return;paused=true;show('pauseScr')}
 $('pause').onclick=()=>{au();sfx.ui();doPause()};
 $('bResume').onclick=()=>{paused=false;show('play')};
 $('bRetry').onclick=()=>startStage(SI);
-$('bQuit').onclick=()=>{playing=false;openMap()};
+$('bQuit').onclick=()=>{playing=false;clearTok++;openMap()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')doPause()});
 
 /* ---------- おはなし ---------- */
