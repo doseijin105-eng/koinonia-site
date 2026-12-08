@@ -1,5 +1,5 @@
 // モフ博士のうさぎクイズ: オフラインでも遊べるようにするためのキャッシュ
-const VERSION = "usagi-quiz-v31";
+const VERSION = "usagi-quiz-v33";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./config.js", "./furigana.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
