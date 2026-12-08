@@ -24,3 +24,4 @@
 - メニューのアイコンを絵に(`menu_story` `menu_map` `menu_boss` `menu_world` `menu_practice` `menu_words` `rank_gold`。Gemini)
 - 効果音 `assets/sfx/se_*.mp3`(ChatGPT)。`index.html` の最後で `playSE` を包み、type→key、miss→miss、clear→ok、damage→bosshit、勝ったとき→clear を鳴らす。読めないときは今までの合成音。サイト共通の `/sfx.js`
 - 気になっていること:ボスの名前が「巨人ゴリアテ」になっている。新改訳2017は「ゴリヤテ」
+- パウロの旅の地図の町のしるしを、今ある町のスタンプの絵(`seal-<町>.webp`)に。まだ行けない町は灰色(2026-12-09)
