@@ -5,7 +5,7 @@
 // DELETE /api/reviews?game=xxx&id=yyy  ヘッダー x-admin-key が環境変数 REVIEWS_ADMIN_KEY と同じときだけ消せる
 import { getStore } from "../_lib/store.js";
 
-const GAMES = new Set(["typing", "bible-quiz", "usagi-quiz", "elah", "goliath", "shepherd", "ichido800", "sheep", "news"]);
+const GAMES = new Set(["typing", "bible-quiz", "usagi-quiz", "elah", "goliath", "shepherd", "ichido800", "sheep", "news", "star-journey"]);
 const TAGS = new Set(["たのしい", "むずかしい", "やさしい", "絵がすき", "音楽がすき", "聖書がわかった", "また遊びたい", "家族と遊んだ"]);
 const KEEP = 200;
 const HDR = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
