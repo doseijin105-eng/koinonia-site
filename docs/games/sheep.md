@@ -63,3 +63,8 @@
 - `/api/sheep-scores`(`functions/api/sheep-scores.js`)。合計タイムが短い順。全言語で1つのランキング
 - 100匹モードは `/api/sheep-scores?mode=100`(POST は `mode:"100"`)、群れモードは `?mode=flock`。Blobs のキー `board100` / `boardflock` に別に保存
 - v2 で中身が変わったが、記録はそのまま引きつぐ
+
+## 効果音(2026-12-09)
+
+- `img/sheep/sfx/se_tap.mp3`(まちがい)・`se_found.mp3`(見つけた)・`se_clear.mp3`(鈴・クリア)。ChatGPT で作成
+- `sheep-game.js` がサイト共通の `/sfx.js` をあとから読みこんで鳴らす。読めないときや音OFFのときは今までの合成音/無音

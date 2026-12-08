@@ -167,9 +167,13 @@
     g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.07,t+0.06); g.gain.setValueAtTime(0.07,t+0.35); g.gain.exponentialRampToValueAtTime(0.0001,t+0.6);
     o.connect(fl); fl.connect(g); g.connect(out(a,pan)); o.start(t); lfo.start(t); o.stop(t+0.62); lfo.stop(t+0.62);
   }
-  function sndBell(){tone(1320,0.7,'sine',0.12); tone(1980,0.5,'sine',0.06,0.01); tone(1568,0.6,'sine',0.08,0.12);}
-  function sndMiss(){tone(220,0.16,'triangle',0.1,0,130);}
-  function sndFound(){[523,659,784,1047].forEach(function(fq,i){tone(fq,0.35,'triangle',0.1,i*0.09);});}
+  /* 効果音ファイル(ChatGPT で作成、img/sheep/sfx/)。サイト共通の sfx.js をあとから読みこむ。鳴らせないときは合成音 */
+  (function(){ if(window.KSfx||document.querySelector('script[data-ksfx]')) return; var sc=document.createElement('script'); sc.src=BASE+'sfx.js'; sc.defer=true; sc.setAttribute('data-ksfx','1');
+    sc.onload=function(){ if(window.KSfx) KSfx.preload(['tap','found','clear'].map(function(k){return BASE+'img/sheep/sfx/se_'+k+'.mp3';})); }; document.head.appendChild(sc); })();
+  function seFile(k,v){ return !!(soundOn && window.KSfx && KSfx.play(BASE+'img/sheep/sfx/se_'+k+'.mp3', v)); }
+  function sndBell(){ if(seFile('clear',0.5)) return; tone(1320,0.7,'sine',0.12); tone(1980,0.5,'sine',0.06,0.01); tone(1568,0.6,'sine',0.08,0.12);}
+  function sndMiss(){ if(seFile('tap',0.35)) return; tone(220,0.16,'triangle',0.1,0,130);}
+  function sndFound(){ if(seFile('found',0.5)) return; [523,659,784,1047].forEach(function(fq,i){tone(fq,0.35,'triangle',0.1,i*0.09);});}
 
   /* やさしい笛のBGM(音ONのときだけ。オリジナルの短いメロディ) */
   var MEL=[0,4,7,9,7,4,2,4, 0,2,4,7,4,2,0,-1], bgmStep=0, bgmNext=0;
