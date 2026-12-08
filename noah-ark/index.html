@@ -424,7 +424,7 @@ function afterPlace(idx){const {why}=conflicts();render();markNew(idx);const a=p
     return;}
   sfx("place");
   if(!SAVE.zukan.includes(a)){SAVE.zukan.push(a);persist();setTimeout(()=>{sfx("stamp");toast(a);},250);}
-  if(pieces.every(p=>p.pos)){setTimeout(win,500);return;}
+  if(pieces.every(p=>p.pos)){const sp=pieces,sc=cur;clearTimeout(winT);winT=setTimeout(()=>{if(pieces!==sp||cur!==sc||$("game").classList.contains("hidden")||!pieces.every(p=>p.pos)||conflicts().why.length)return;win();},500);return;}
   setMsg(ANIMALS[a].n+"が乗りました!",false,"noah_joy");}
 let toastT;
 function toast(a){document.querySelectorAll(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";
@@ -457,7 +457,7 @@ function close(){ov.classList.remove("show");}
 function confetti(){const box=$("confetti");const cols=["#e8a93a","#d9473b","#3f9a5a","#5aa6d6","#b57ad6","#f2d24b"];let h="";
   for(let i=0;i<46;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%6]};animation-duration:${1.8+Math.random()*1.6}s;animation-delay:${Math.random()*.6}s"></i>`;
   box.innerHTML=h;setTimeout(()=>box.innerHTML="",4200);}
-let earned=0;
+let earned=0,winT=0;
 function win(){try{window.kTrack&&kTrack("game/noah-ark/end","stage:"+(cur+1));}catch(e){}rainOn(false);faceNow="";setMsg("みんな乗れたね!よくがんばった!",false,"noah_joy");sfx(cur===LEVELS.length-1?"final":"clear");confetti();earned=1+(usedHint?0:1);
   open(`<img src="${IMG.noah_joy}" alt="" style="width:96px;height:96px;object-fit:contain"><h2 style="margin-top:0">ステージクリア!</h2>
     <div class="bigstars" id="bs"><span>★</span><span>★</span><span>★</span></div>
