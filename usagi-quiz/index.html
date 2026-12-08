@@ -448,7 +448,10 @@ body.on-home .host{display:none}
 .hero.has-img .hill,.hero.has-img .orb,.hero.has-img .stars{display:none}
 .stage.has-img .hill,.stage.has-img .orb,.stage.has-img .stars,.stage.has-img .fx{display:none}
 .hero.has-img .hero-title b,.hero.has-img .hero-title small{text-shadow:0 1px 0 rgba(255,255,255,.8),0 0 14px rgba(255,255,255,.75)}
-.hero.has-img.s-night .hero-title b,.hero.has-img.s-night .hero-title small{text-shadow:0 2px 8px rgba(0,0,0,.55)}
+.hero.has-img.s-night .hero-title b,.hero.has-img.s-night .hero-title small{text-shadow:0 0 2px rgba(10,16,34,.9),0 2px 8px rgba(0,0,0,.7)}
+/* 夜の絵は月が文字の後ろに来るので、文字の下に うすい夜色の板をしく */
+.hero.has-img.s-night .hero-title{left:10px;top:10px;padding:8px 14px 10px 10px;border-radius:16px;background:rgba(22,30,58,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 0 18px 6px rgba(22,30,58,.35)}
+.hero.has-img.s-night .hero-title small{opacity:.9}
 .hero .a-hk{left:6%;width:26%;max-width:118px;bottom:5%}
 .hero .a-mimi{right:7%;bottom:5%;width:calc(30% * var(--sc));max-width:120px;background:none;border:none;padding:0;cursor:pointer}
 .hero .a-mimi:hover svg{transform:translateY(-3px)} .hero .a-mimi svg{transition:transform .2s}
