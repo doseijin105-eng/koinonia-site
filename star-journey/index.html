@@ -459,7 +459,7 @@ $('scBox').onclick=e=>{if(e.target.id==='bScSkip')return;au();sfx.ui();nextLine(
 $('bScSkip').onclick=e=>{e.stopPropagation();scQ=[];nextLine()};
 
 function flow(i){const go=()=>brief(i);if(!SV.seen[i]){SV.seen[i]=1;save();playScene(SCENES[i],go)}else go()}
-function brief(i){runId++;SI=i;G=C.build(C.STAGES[i]);layout();path=[G.start];recalc();playing=false;const st=C.STAGES[i];$('brIc').textContent=st.ic;$('brH').innerHTML=R('ステージ'+(i+1)+' '+st.name);$('brR').innerHTML=R(st.ref);$('brHow').innerHTML=R(HOW[i]);
+function brief(i){runId++;move=null;SI=i;G=C.build(C.STAGES[i]);layout();path=[G.start];recalc();playing=false;const st=C.STAGES[i];$('brIc').textContent=st.ic;$('brH').innerHTML=R('ステージ'+(i+1)+' '+st.name);$('brR').innerHTML=R(st.ref);$('brHow').innerHTML=R(HOW[i]);
  const b=SV.best[i];$('brBest').innerHTML=b&&b.stars?'これまで いちばん:'+'★'.repeat(b.stars)+(b.score?' スコア '+b.score:''):'';show('brief')}
 $('bGo').onclick=()=>{au();sfx.ui();startStage(SI)};
 $('bBrBack').onclick=()=>openMap();
@@ -475,7 +475,7 @@ $('bEndMap').onclick=()=>openMap();$('bEndTitle').onclick=()=>show('title');
 
 /* ---------- ステージえらび ---------- */
 function totals(){let stars=0,score=0,all=true;C.STAGES.forEach((s,i)=>{const b=SV.best[i];stars+=b?b.stars:0;score+=b?b.score:0;if(!b||!b.score)all=false});return{stars,score,all}}
-function openMap(){runId++;G=null;const box=$('stages');box.innerHTML='';C.STAGES.forEach((st,i)=>{const b=SV.best[i],open=i===0||(SV.best[i-1]&&SV.best[i-1].stars);const el=document.createElement('button');el.className='stg'+(open?'':' lock')+(i===C.STAGES.length-1?' last':'');
+function openMap(){runId++;move=null;G=null;const box=$('stages');box.innerHTML='';C.STAGES.forEach((st,i)=>{const b=SV.best[i],open=i===0||(SV.best[i-1]&&SV.best[i-1].stars);const el=document.createElement('button');el.className='stg'+(open?'':' lock')+(i===C.STAGES.length-1?' last':'');
   el.innerHTML='<span class="ic">'+(open?st.ic:'🔒')+'</span><span><b>'+R((i+1)+'. '+st.name)+'</b><span class="st">'+'★'.repeat(b?b.stars:0)+'<span style="color:#cfc4ad">'+'★'.repeat(3-(b?b.stars:0))+'</span></span></span>';
   if(open)el.onclick=()=>{au();sfx.ui();flow(i)};box.appendChild(el)});
  const t=totals();$('mapTot').innerHTML=R('あつめた {星|ほし} ★'+t.stars+' / 18')+(SV.fin?' ・ <a href="#" id="aFin">さいごの おはなしを もういちど</a>':'');
