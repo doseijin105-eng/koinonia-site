@@ -2824,8 +2824,16 @@ function tfAnswer(btn){
 }
 
 /* ---- ホーム用のヒーロー(季節・時間で変わる) ---- */
+// 同じ場面の絵が何枚かあるときは、日ごとに交代で出す(同じ日は同じ絵)
+function heroImg(key){
+  const list=[ASSETS.img["hero_"+key]];
+  for(let i=2;ASSETS.img["hero_"+key+i];i++) list.push(ASSETS.img["hero_"+key+i]);
+  const ok=list.filter(Boolean); if(!ok.length) return "";
+  const d=new Date(), day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+  return ok[day%ok.length];
+}
 function heroHTML(){
-  const sc=sceneNow(), img=ASSETS.img["hero_"+sc.key];
+  const sc=sceneNow(), img=heroImg(sc.key);
   const fxN = sc.key==="summer"?0:12;
   const fx = Array.from({length:fxN},(_,i)=>`<i style="--x:${(i*67)%100}%;--d:${(i*0.81)%6}s;--t:${7+(i*1.1)%5}s;--s:${.6+(i%4)*.18}"></i>`).join("");
   return `<div class="hero stage s-${sc.key} ${img?"has-img":""}" ${img?`style="--heroimg:url('${img}')"`:""}>

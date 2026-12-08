@@ -153,6 +153,11 @@ window.USAGI_ASSETS = {
     hero_autumn: "assets/hero_autumn.jpg",
     hero_winter: "assets/hero_winter.jpg",
     hero_night:  "assets/hero_night.jpg",
+    // ホーム上部の追加の絵(あれば、日ごとに1枚目と交代で出る)
+    hero_summer2: "assets/hero_summer2.jpg",
+    hero_autumn2: "assets/hero_autumn2.jpg",
+    hero_winter2: "assets/hero_winter2.jpg",
+    hero_night2:  "assets/hero_night2.jpg",
     // ストーリーの背景(季節ごと) 16:9
     bg_spring: "assets/bg_spring.jpg",
     bg_early:  "assets/bg_early.jpg",
