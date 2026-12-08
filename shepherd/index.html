@@ -102,7 +102,8 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:#bde4e3}
 .sling{background:#c9c2b2;color:#3a3226}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:6px}
 </style>
-<script src="/analytics.js" defer></script></head>
+<script src="/analytics.js" defer></script>
+<script src="/sfx.js"></script></head>
 <body>
 <header>
  <div class="brand"><img src="assets/moko_face.webp" alt=""><div><div class="eyebrow">THE SHEPHERD'S JOURNEY</div><h1 id="h1"></h1></div></div>
@@ -256,9 +257,14 @@ function award(id){if(!titlesGot.includes(id)){titlesGot.push(id);newTitles.push
 function audio(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}return actx}
 function tone(f=600,d=.1,type='sine',vol=.05){if(!sound||!audio())return;try{const o=actx.createOscillator(),v=actx.createGain();o.connect(v);v.connect(actx.destination);o.frequency.value=f;o.type=type;v.gain.setValueAtTime(vol,actx.currentTime);v.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
 function noise(d=.3,vol=.04){if(!sound||!audio())return;try{const n=actx.sampleRate*d,b=actx.createBuffer(1,n,actx.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=actx.createBufferSource(),v=actx.createGain(),f=actx.createBiquadFilter();f.type='lowpass';f.frequency.value=700;s.buffer=b;s.connect(f);f.connect(v);v.connect(actx.destination);v.gain.value=vol;s.start()}catch(e){}}
+/* 効果音ファイル(ChatGPT で作成)。鳴らせたら true、読めないときは合成音 */
+function SE(k,v){return !!(sound&&window.KSfx&&KSfx.play('assets/sfx/se_'+k+'.mp3',v==null?.5:v))}
+if(window.KSfx)KSfx.preload(['tap','bell','jump','call','sling','care','hurt','clear'].map(k=>'assets/sfx/se_'+k+'.mp3'));
+/* 章クリアの短い曲(Gemini)。8秒 */
+let JGC=null;function jingleClear(){if(!sound)return;try{JGC=JGC||new Audio('assets/music/jingle_clear.mp3');JGC.volume=.55;JGC.currentTime=0;JGC.play().catch(()=>SE('clear'))}catch(e){SE('clear')}}
 const MEL=[0,2,4,7,4,2,4,9,7,4,2,0,2,4,2,0],BASE=523.25;let bgmStep=0,bgmT=0;
 function bgm(dt){const w=sound?wantTrack():null;if(w!==curTrack){if(curTrack&&AUD[curTrack])AUD[curTrack].pause();curTrack=null;if(w)music(w)}if(w&&trackOk[w]!==false)return;if(!sound||!running||paused)return;bgmT-=dt;if(bgmT>0)return;const danger=preds.some(q=>q.state!=='flee');bgmT=danger?.26:.42;const n=MEL[bgmStep%MEL.length]+(danger?-3:0);const f=BASE*Math.pow(2,n/12)*(stage.night?.75:1);tone(f,danger?.22:.38,danger?'square':'triangle',danger?.012:.022);if(bgmStep%4===0)tone(f/2,.8,'sine',.018);bgmStep++}
-const TRACKS={field:'assets/music/bgm_field.mp3',night:'assets/music/bgm_night.mp3',battle:'assets/music/bgm_battle.mp3',epilogue:'assets/music/bgm_epilogue.mp3'};let epi=false;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&curTrack){AUD[curTrack]?.pause();curTrack=null}});const AUD={};let curTrack=null,trackOk={};
+const TRACKS={title:'assets/music/bgm_title.mp3',field:'assets/music/bgm_field.mp3',night:'assets/music/bgm_night.mp3',battle:'assets/music/bgm_battle.mp3',epilogue:'assets/music/bgm_epilogue.mp3'};let epi=false;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&curTrack){AUD[curTrack]?.pause();curTrack=null}});const AUD={};let curTrack=null,trackOk={};
 function music(name){if(curTrack===name)return;for(const k in AUD){if(k!==name)AUD[k].pause()}curTrack=name;if(!name||!sound)return;let a=AUD[name];if(!a){a=new Audio(TRACKS[name]);a.loop=true;a.volume=.42;a.onerror=()=>{trackOk[name]=false};a.oncanplay=()=>{trackOk[name]=true};AUD[name]=a}a.play().catch(()=>{})}
 function wantTrack(){if(!running||paused)return null;if(preds.some(q=>q.state!=='flee'))return'battle';return stage.night?'night':'field'}
 function harp(){[0,4,7,12,16].forEach((n,i)=>setTimeout(()=>tone(392*Math.pow(2,n/12),.6,'triangle',.035),i*90))}
@@ -292,8 +298,8 @@ function physics(a,dt,isSheep=false){const prevY=a.y,prevX=a.x;a.vy+=1100*dt;a.x
  a.flash=Math.max(0,a.flash-dt)}
 
 /* ---------- 操作 ---------- */
-function jump(){if(!running||paused)return;if(p.ground){p.vy=-470;p.ground=false;airJump=true;tone(430,.12);burst(p.x,p.y,'#f2e4c5',5)}else if(airJump){airJump=false;p.vy=-400;tone(620,.12);burst(p.x,p.y-20,'#ffffff',8)}}
-function call(){if(!running||paused||callCooldown>0)return;waiting=false;$('waitLabel').textContent='まって';callTimer=3;callCooldown=1.2;tone(740,.15,'triangle');setTimeout(()=>tone(990,.18,'triangle'),120);let found=0;
+function jump(){if(!running||paused)return;if(p.ground){p.vy=-470;p.ground=false;airJump=true;SE('jump')||tone(430,.12);burst(p.x,p.y,'#f2e4c5',5)}else if(airJump){airJump=false;p.vy=-400;SE('jump')||tone(620,.12);burst(p.x,p.y-20,'#ffffff',8)}}
+function call(){if(!running||paused||callCooldown>0)return;waiting=false;$('waitLabel').textContent='まって';callTimer=3;callCooldown=1.2;SE('call')||tone(740,.15,'triangle');setTimeout(()=>tone(990,.18,'triangle'),120);let found=0;
  for(const s of sheep){if(Math.abs(s.x-p.x)<580&&!s.done&&!s.carried&&!s.stuck){if(!s.active){found++;burst(s.x,s.y-40);hearts.push({x:s.x,y:s.y-80,t:1.4})}s.active=true}}
  if(!found&&sheep.some(s=>s.stuck&&Math.abs(s.x-p.x)<580)){tell('いばらに{引|ひ}っかかっていて{動|うご}けないみたい。{近|ちか}くで「おせわ」！');return}
  tell(found?'{声|こえ}が{届|とど}いた！ はぐれていた{羊|ひつじ}が{仲間|なかま}になったよ。':'♪ みんな、おいで！ {近|ちか}くの{羊|ひつじ}があなたを{追|お}いかけるよ。')}
@@ -318,7 +324,7 @@ function drawHarpGame(){if(!harpGame)return;const x=p.x-cam,y=p.y-158;g.save();e
  label('♪',x,y+9,24,'#a0742c');const last=harpGame.beats.filter(b=>b.res&&harpGame.t-b.at<.6).pop();if(last){label({perfect:'ぴったり！',good:'いいね！',miss:'おしい',auto:'♪'}[last.res],x,y-56,16,'#fff',last.res==='perfect'?'#e0789fcc':'#5a8f6ecc')}
  g.restore()}
 function sling(){if(!running||paused||slingCd>0)return;slingCd=.38;p.slingT=.25;
- stones.push({x:p.x+p.face*18,y:p.y-70,vx:p.face*560+p.vx*.3,vy:-250,t:2.2});noise(.12,.05);tone(300,.08,'square',.02)}
+ stones.push({x:p.x+p.face*18,y:p.y-70,vx:p.face*560+p.vx*.3,vy:-250,t:2.2});noise(.12,.05);SE('sling')||tone(300,.08,'square',.02)}
 
 /* ---------- 猛獣 ---------- */
 function spawnPred(def){const fromRight=def.from==='right';const q={type:def.type,boss:!!def.boss,target:def.target,x:fromRight?cam+1060:Math.max(-60,cam-100),y:floor,face:fromRight?-1:1,state:'enter',hp:(def.boss?6:def.type==='lion'?4:3)-(EASY()?(def.boss?2:1):0),carry:null,hit:0,t:0,run:0};q.maxhp=q.hp;preds.push(q);
@@ -347,7 +353,7 @@ function updatePreds(dt){
     if(q.hp<=0){q.state='flee';q.face=Math.sign(s.vx)||1;if(q.carry){const sh=q.carry;sh.carried=null;sh.active=true;sh.y=floor-20;sh.vy=-200;sh.safe=sh.x;hearts.push({x:sh.x,y:sh.y-60,t:1.6});tell(`${sh.name}を{助|たす}け{出|だ}した！ {動物|どうぶつ}は{逃|に}げていったよ。`)}else tell('{追|お}いはらった！ みんな{無事|ぶじ}だよ。');q.carry=null;shake=.3;[660,880,1100].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle'),i*120))}
     else tell(`あたった！ あと ${q.hp} {回|かい}！`)}}
   for(const k of rocks){if(!k.dead&&Math.abs(s.x-k.x)<k.r+10&&s.y>k.y-k.r*2-40&&s.y<k.y+6){s.t=0;breakRock(k);tell('{岩|いわ}をくだいた！')}}
-  for(const l of bells){if(!l.taken&&Math.abs(s.x-l.x)<26&&Math.abs(s.y-l.y)<30){l.taken=true;collected++;s.t=0;tone(1300,.15,'triangle');burst(l.x,l.y,'#f5d66c',8)}}
+  for(const l of bells){if(!l.taken&&Math.abs(s.x-l.x)<26&&Math.abs(s.y-l.y)<30){l.taken=true;collected++;s.t=0;SE('bell')||tone(1300,.15,'triangle');burst(l.x,l.y,'#f5d66c',8)}}
   if(s.y>floor+4&&!gapAt(s.x))s.t=0}
  stones=stones.filter(s=>s.t>0&&s.x>cam-50&&s.x<cam+1010)}
 function updateWind(dt){if(!stage.wind)return;wind.t-=dt;
@@ -364,7 +370,7 @@ function groundAt(x){const b=stage.obstacles.find(o=>x>o.x-10&&x<o.x+o.w+10);ret
 function updateRocks(dt){if(!stage.rocks)return;if(p.x>500&&p.x<stage.width-500){rockT-=dt;if(rockT<=1.6&&!rockWarn){rockWarn=1;tell('ゴロゴロ…… {岩|いわ}が くるよ！「いし」でくだこう！');noise(1,.03)}
   if(rockT<=0){rocks.push({x:cam+1010,y:floor,vx:-(EASY()?190:240),r:24,rot:0,vy:0});rockWarn=0;rockT=(EASY()?9:6.2)+Math.random()*2.5}}
  for(const k of rocks){k.x+=k.vx*dt;k.rot+=k.vx*dt/k.r;const gy=gapAt(k.x)?900:groundAt(k.x);k.vy+=1200*dt;k.y+=k.vy*dt;if(k.y>=gy){k.y=gy;k.vy=k.vy>200?-k.vy*.35:0}
-  if(Math.abs(k.x-p.x)<k.r+12&&p.y>k.y-k.r*2-10&&p.flash<=0){p.flash=.8;p.x-=40;shake=.25;tone(160,.2,'square',.04);tell('ゴツン！ ジャンプでよけるか、「いし」でくだこう。')}
+  if(Math.abs(k.x-p.x)<k.r+12&&p.y>k.y-k.r*2-10&&p.flash<=0){p.flash=.8;p.x-=40;shake=.25;SE('hurt')||tone(160,.2,'square',.04);tell('ゴツン！ ジャンプでよけるか、「いし」でくだこう。')}
   for(const s of sheep){if(s.done||s.carried)continue;if(Math.abs(k.x-s.x)<k.r+14&&s.y>k.y-k.r*2&&!(s.flash>0)){s.flash=1.2;s.energy=Math.max(15,s.energy-15);s.vy=-380;s.ground=false;bumped++;burst(s.x,s.y-30,'#d9d2c0',10);tell(`${s.name}に{岩|いわ}があたった！ {元気|げんき}がへったよ。`)}}}
  rocks=rocks.filter(k=>k.x>cam-120&&k.y<800&&!k.dead)}
 function breakRock(k){k.dead=true;stats.rocks++;if(stats.rocks>=10)award('breaker');saveStats();burst(k.x,k.y-k.r,'#b9ad96',18);burst(k.x,k.y-k.r,'#8d826e',10);noise(.3,.06);tone(260,.12,'square',.03)}
@@ -398,14 +404,14 @@ function update(dt){time+=dt;elapsed+=dt;shake=Math.max(0,shake-dt);slingCd=Math
  updatePreds(dt);bannerT=Math.max(0,bannerT-dt);fadeT=Math.max(0,fadeT-dt);p.pullT=Math.max(0,(p.pullT||0)-dt);p.harpT=Math.max(0,(p.harpT||0)-dt);p.cheerT=Math.max(0,(p.cheerT||0)-dt);if(Math.abs(p.vx)>30)p.harpT=0;preds.forEach(q=>{if(q.wave)q.wave=Math.max(0,q.wave-dt*1.5)});
  if(lamb&&!lamb.found&&Math.abs(lamb.x-p.x)<36&&Math.abs(lamb.y-p.y)<60){lamb.found=true;p.cheerT=1.2;burst(lamb.x,lamb.y-30,'#fff4bc',24);hearts.push({x:lamb.x,y:lamb.y-60,t:1.8});[880,1100,1320,1760].forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle'),i*100));tell('かくれていた{子羊|こひつじ}を{見|み}つけた！ いっしょに{連|つ}れていこう。');stats.lambs[level]=true;if(Object.keys(stats.lambs).length>=NS)award('lamb');saveStats()}
  if(lamb&&lamb.found){const tx=p.x-p.face*34,ty=Math.min(floor,p.y);lamb.x+=(tx-lamb.x)*Math.min(1,dt*6);lamb.y+=(ty-lamb.y)*Math.min(1,dt*8)}
- for(const l of bells){if(!l.taken&&Math.abs(l.x-p.x)<32&&Math.abs(l.y-(p.y-30))<55){l.taken=true;collected++;tone(1200+collected*30,.12,'triangle');burst(l.x,l.y,'#f5d66c',8)}}
+ for(const l of bells){if(!l.taken&&Math.abs(l.x-p.x)<32&&Math.abs(l.y-(p.y-30))<55){l.taken=true;collected++;SE('bell')||tone(1200+collected*30,.12,'triangle');burst(l.x,l.y,'#f5d66c',8)}}
  cam+=((Math.max(0,Math.min(stage.width-960,p.x-320)))-cam)*Math.min(1,dt*7);
  for(const z of sparks){z.x+=z.vx*dt;z.y+=z.vy*dt;z.vy+=180*dt;z.t-=dt}sparks=sparks.filter(z=>z.t>0);
  for(const h of hearts){h.y-=40*dt;h.t-=dt}hearts=hearts.filter(h=>h.t>0);for(const h of notes){h.y-=50*dt;h.x+=Math.sin(h.t*6)*.6;h.t-=dt}notes=notes.filter(h=>h.t>0);
  const danger=preds.some(q=>q.state!=='flee');
  if(p.x>stage.width-280&&time-goalHint>6&&sheep.some(s=>!s.done)){goalHint=time;tell(sheep.some(s=>s.carried)?'まだ{連|つ}れていかれた{羊|ひつじ}がいるよ！ {石|いし}で{助|たす}け{出|だ}そう。':'あと '+sheep.filter(s=>!s.done).length+' {頭|とう}！ {左|ひだり}に{戻|もど}って{迎|むか}えよう。{元気|げんき}が{足|た}りなければ{手前|てまえ}の「おせわ」で{回復|かいふく}。')}
  const actv=sheep.filter(s=>s.active).length;
- if(careTimer>0&&sheep.filter(s=>s.active&&Math.abs(s.x-p.x)<240).length>=Math.max(2,Math.min(4,actv))){careProgress+=dt;if(careProgress>2){const st=stage.stations.find(s=>Math.abs(s.x-p.x)<120);if(st){const before=cared.size;if(st.type==='all')['grass','water','rest'].forEach(k=>cared.add(k));else cared.add(st.type);if(cared.size>before){tone(1040,.15);burst(p.x,p.y-80,'#f9cad1',14)}}}}
+ if(careTimer>0&&sheep.filter(s=>s.active&&Math.abs(s.x-p.x)<240).length>=Math.max(2,Math.min(4,actv))){careProgress+=dt;if(careProgress>2){const st=stage.stations.find(s=>Math.abs(s.x-p.x)<120);if(st){const before=cared.size;if(st.type==='all')['grass','water','rest'].forEach(k=>cared.add(k));else cared.add(st.type);if(cared.size>before){SE('care')||tone(1040,.15);burst(p.x,p.y-80,'#f9cad1',14)}}}}
  if(sheep.every(s=>s.done)&&cared.size===3&&!danger){if(!finishing){finishing=1.6;p.cheerT=1.6;for(let k=0;k<5;k++)setTimeout(()=>burst(p.x+(Math.random()-.5)*300,floor-150-Math.random()*100,['#ffd36b','#ff8fb1','#9fd3ff','#b6f09c'][k%4],22),k*200)}finishing-=dt;held.left=held.right=false;if(finishing<=0)finish();return}
  else if(sheep.every(s=>s.done)&&time-goalHint>4){goalHint=time;tell('みんな{到着|とうちゃく}！ {仕上|しあ}げに{手前|てまえ}のおせわ{広場|ひろば}で、{草|くさ}・{水|みず}・{休|やす}みを{整|ととの}えよう。');sheep.forEach(s=>s.done=false)}}
 
@@ -415,7 +421,7 @@ function showStory(lines,after,chapterTitle){story={lines,i:0,after,chapterTitle
 function storyPage(){const [w,t,ref,scene]=story.lines[story.i];if(scene==='scene_anoint')epi=true;const who=WHO[w];
  $('eyebrow').textContent='STORY';$('title').innerHTML=story.chapterTitle?`<span class="chapter">${R(story.chapterTitle)}</span>`:'';
  $('desc').innerHTML=`<div class="story">${scene?`<img class="scene" src="assets/${scene}.webp" alt="">`:''}${who.n?`<div class="who">${who.img?`<img src="${who.img}" alt="">`:''}<b>${R(who.n)}</b></div>`:''}<div class="line">${R(t)}</div>${ref?`<div class="ref">${R(ref)}</div>`:''}<div class="note">${story.i+1} / ${story.lines.length}</div></div>`;
- $('start').textContent=story.i<story.lines.length-1?'つぎへ ▶':'すすむ ▶';tone(700,.06,'triangle',.02)}
+ $('start').textContent=story.i<story.lines.length-1?'つぎへ ▶':'すすむ ▶';SE('tap')||tone(700,.06,'triangle',.02)}
 function storyNext(skip){if(!story)return;if(!skip&&story.i<story.lines.length-1){story.i++;storyPage();return}const f=story.after;story=null;$('cardImg').hidden=false;$('eyebrow').textContent='RUN · JUMP · CARE';f()}
 
 /* ---------- ぼうけんポイント(みんなのランキング) ----------
@@ -436,7 +442,7 @@ function bindRank(){if(!rankOK)return;loadRank(nickName);const nk=$('nick');if(!
   const ch=[];let stars=0;for(let i=0;i<NS;i++){const b=best[i]||{};ch.push(b.pts||0);stars+=b.pts?(b.stars||0):0}
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,ch,stars})}).then(r=>r.json()).then(j=>{
    $('rkM').textContent=j.ok?(j.improved?'のせたよ! いま '+j.rank+'い':'まえの きろくの ほうが 上だったよ('+j.rank+'い)'):'のせられませんでした。すこし まってから ためしてね';if(!j.ok)$('bSend').disabled=false;loadRank(name)}).catch(()=>{$('rkM').textContent='のせられませんでした';$('bSend').disabled=false})}}
-function finish(){running=false;window.kTrack&&kTrack('game/shepherd/clear', 'level:' + level);modal='win';held.left=held.right=false;tell('{牧草地|ぼくそうち}に{到着|とうちゃく}しました！');
+function finish(){running=false;jingleClear();window.kTrack&&kTrack('game/shepherd/clear', 'level:' + level);modal='win';held.left=held.right=false;tell('{牧草地|ぼくそうち}に{到着|とうちゃく}しました！');
  const total=bells.length,avg=sheep.reduce((a,s)=>a+s.energy,0)/5;
  const third=stage.preds.length?snatched===0:stage.rocks?bumped===0:stage.rain?scattered<=1:avg>=70;
  const st=[true,collected>=Math.ceil(total*.7),third];const n=st.filter(Boolean).length;
@@ -459,7 +465,7 @@ function showResult(st,total,avg){const final=level===NS-1;modal='win';
   <p style="font-size:13px;line-height:1.8;text-align:center">${R('★ 5{頭|とう}みんなで{到着|とうちゃく}　★ {鈴|すず}を7{割|わり}{以上|いじょう}　★ '+third)}</p>
   ${lamb?`<p style="text-align:center;font-weight:800">${R(lamb.found?'{隠|かく}れた{子羊|こひつじ}を{見|み}つけた！':'{隠|かく}れた{子羊|こひつじ}がどこかにいるよ…（{高|たか}い{足場|あしば}をさがそう）')}</p>`:''}
   <div class="pts">${R('ぼうけんポイント')} <b>${lastPts.pts}</b>${lastPts.pts>lastPts.best?' 🎉'+R('{自己|じこ}ベスト！'):''}<br>${R('{全|ぜん}7{章|しょう}の{合計|ごうけい}')} <b>${totalPts()}</b>${EASY()?'<br><small>'+R('「やさしい」のポイントは7{割|わり}になります')+'</small>':''}</div>
-  ${newTitles.map(id=>{const t=TITLES.find(x=>x.id===id);return `<div class="newt">${R('🏅 {称号|しょうごう}「'+t.n+'」を{手|て}に{入|い}れた！')}</div>`}).join('')}
+  ${newTitles.map(id=>{const t=TITLES.find(x=>x.id===id);return `<div class="newt"><img src="assets/title_medal.webp" alt="" style="width:30px;height:30px;vertical-align:-9px;margin-right:4px">${R('{称号|しょうごう}「'+t.n+'」を{手|て}に{入|い}れた！')}</div>`}).join('')}
   <p>${R(stage.fact)}</p>
   ${final?`<div class="verse">${R('「{主|しゅ}は{私|わたし}の{羊飼|ひつじか}い。{私|わたし}は{乏|とぼ}しいことがありません。」')}<cite>${R('{詩篇|しへん}23{篇|ぺん}1{節|せつ}')}</cite><span class="copy">${COPY}</span></div><p>${R('ダビデが{羊|ひつじ}を{守|まも}ったように、{神|かみ}さまはわたしたちを{守|まも}り、{導|みちび}いてくださる{羊飼|ひつじか}いです。')}</p>`:''}
   ${rankHTML()}`;bindRank();
@@ -559,7 +565,7 @@ function draw(){g.save();if(shake>0)g.translate((Math.random()-.5)*8*shake/.3,(M
  if(fadeT>0){g.fillStyle=`rgba(10,30,36,${fadeT/.7})`;g.fillRect(0,0,960,540)}
  if(paused){g.fillStyle='#1e3c4699';g.fillRect(0,0,960,540);label('ひとやすみ中',480,260,34,'#fff');label('「つづける」で さいかい',480,300,16,'#fff')}}
 
-function frame(t){const dt=Math.min(.033,(t-old)/1000||0);old=t;if(running&&!paused&&document.visibilityState==='visible'){update(dt);bgm(dt)}else if(epi&&sound&&document.visibilityState==='visible'){music('epilogue')}else if(curTrack){AUD[curTrack]?.pause();curTrack=null}draw();uiTimer+=dt;if(uiTimer>.25){ui();uiTimer=0}requestAnimationFrame(frame)}
+function frame(t){const dt=Math.min(.033,(t-old)/1000||0);old=t;if(running&&!paused&&document.visibilityState==='visible'){update(dt);bgm(dt)}else if(epi&&sound&&document.visibilityState==='visible'){music('epilogue')}else if(!running&&sound&&actx&&document.visibilityState==='visible'&&(modal==='intro'||modal==='titles'||!$('mapScreen').hidden)){music('title');const ta=AUD.title;if(ta&&ta.paused&&!ta._try){ta._try=1;ta.play().catch(()=>{}).finally(()=>setTimeout(()=>ta._try=0,1500))}}else if(curTrack){AUD[curTrack]?.pause();curTrack=null}draw();uiTimer+=dt;if(uiTimer>.25){ui();uiTimer=0}requestAnimationFrame(frame)}
 
 /* ---------- 画面 ---------- */
 function showIntro(){$('overlay').className='overlay';$('steps').hidden=false;$('cardImg').hidden=false;$('eyebrow').textContent='RUN · JUMP · CARE';
@@ -570,12 +576,12 @@ function play(){modal='play';running=true;paused=false;clear();$('pause').textCo
 function begin(lv){level=lv;window.kTrack&&kTrack('game/shepherd/start', 'level:' + lv);init();showStory(stages[level].intro,play,`{第|だい}${level+1}{章|しょう}　${stages[level].name}`)}
 function openMap(){mapWasRunning=running;running=false;clear();
  const pos=[[16,80],[20,42],[30,64],[56,50],[42,18],[70,34],[86,18]];
- $('mapNodes').innerHTML=stages.map((st,i)=>{const b=best[i]||{stars:0};return `<button class="map-node" data-level="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${R(st.name)}<small>{第|だい}${i+1}{章|しょう}</small><span class="st">${'★'.repeat(b.stars)}${'☆'.repeat(3-b.stars)}${stats.lambs[i]?' 🐑':''}</span></button>`.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')}).join('');
+ $('mapNodes').innerHTML=stages.map((st,i)=>{const b=best[i]||{stars:0};return `<button class="map-node" data-level="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${R(st.name)}<small>{第|だい}${i+1}{章|しょう}</small><span class="st">${'★'.repeat(b.stars)}${'☆'.repeat(3-b.stars)}${stats.lambs[i]?' <img src="assets/ic_lamb.webp" alt="子羊" style="width:20px;height:20px;vertical-align:-4px">':''}</span></button>`.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')}).join('');
  $('mapNodes').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('mapScreen').hidden=true;begin(Number(b.dataset.level))});
  const tot=Object.values(best).reduce((a,b)=>a+(b.stars||0),0);
  $('mapNote').innerHTML=R(`すきな{章|しょう}から{遊|あそ}べます。あつめた{★|ほし}：${tot} / ${NS*3}　ぼうけんポイント：${totalPts()}　{子羊|こひつじ}：${Object.keys(stats.lambs).length} / ${NS}　{称号|しょうごう}：${titlesGot.length} / ${TITLES.length}`)+' <button id="titleBtn" class="toggle">しょうごう を みる</button>';$('titleBtn').onclick=showTitles;$('mapScreen').hidden=false}
 function showTitles(){$('mapScreen').hidden=true;modal='titles';$('overlay').className='overlay plain';$('steps').hidden=true;$('cardImg').hidden=true;$('eyebrow').textContent='TITLES';
- $('title').innerHTML=R('{称号|しょうごう}あつめ');$('desc').innerHTML=`<div class="titles">${TITLES.map(t=>`<div class="${titlesGot.includes(t.id)?'':'off'}"><b>${titlesGot.includes(t.id)?'🏅 ':'？ '}${R(t.n)}</b>${R(t.d)}</div>`).join('')}</div>`;
+ $('title').innerHTML=R('{称号|しょうごう}あつめ');$('desc').innerHTML=`<div class="titles">${TITLES.map(t=>`<div class="${titlesGot.includes(t.id)?'':'off'}"><b>${titlesGot.includes(t.id)?'<img src="assets/title_medal.webp" alt="" style="width:26px;height:26px;vertical-align:-7px"> ':'<img src="assets/ui_lock.webp" alt="" style="width:22px;height:22px;vertical-align:-5px;opacity:.6"> '}${R(t.n)}</b>${R(t.d)}</div>`).join('')}</div>`;
  $('start').textContent='マップへ もどる';$('fresh').textContent='はじめから あそぶ';$('overlay').hidden=false}
 function clear(){held.left=held.right=false;document.querySelectorAll('.touching').forEach(b=>b.classList.remove('touching'))}
 
