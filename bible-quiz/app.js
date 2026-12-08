@@ -57,7 +57,7 @@ window.__quiz = { core, progress };   // 確認用
 let ruby = store.getItem(RUBY_KEY) || "on";
 function applyRuby(){ document.body.classList.toggle("noruby", ruby === "off"); $("#tbRuby").setAttribute("aria-pressed", String(ruby === "on")); }
 $("#tbRuby").addEventListener("click", () => { ruby = ruby === "on" ? "off" : "on"; store.setItem(RUBY_KEY, ruby); applyRuby(); Snd.se("tap"); });
-function applySound(){ const m = !!core.state.sound.mute; Snd.mute(m); Snd.setVolume(core.state.sound.vol); $("#tbSound").setAttribute("aria-pressed", String(!m)); $("#tbSoundI").textContent = m ? "🔇" : "🔊"; }
+function applySound(){ const m = !!core.state.sound.mute; Snd.mute(m); Snd.setVolume(core.state.sound.vol); $("#tbSound").setAttribute("aria-pressed", String(!m)); $("#tbSoundI").innerHTML = ART.ui_sound_on ? `<img src="assets/${m ? ART.ui_sound_off : ART.ui_sound_on}" alt="">` : (m ? "🔇" : "🔊"); }
 $("#tbSound").addEventListener("click", () => { core.state.sound.mute = !core.state.sound.mute; core.save(); applySound(); Snd.se("tap"); });
 document.addEventListener("pointerdown", () => Snd.unlock(), { once:true, capture:true });
 document.addEventListener("keydown", () => Snd.unlock(), { once:true, capture:true });
@@ -192,7 +192,7 @@ function renderTitles(){
   const ul = $("#tList"); ul.innerHTML = "";
   ALL_TITLES.forEach(t => {
     const has = progress.titles.includes(t.id), li = el("li", has ? "" : "locked");
-    li.innerHTML = `<span class="ico">${has ? t.ico : "?"}</span><span><span class="tt">${R(t.name)}</span><span class="td">${R((has ? "{獲得|かくとく}{済|ず}み:" : "{条件|じょうけん}:") + t.desc)}</span></span>`;
+    li.innerHTML = `<span class="ico${ART["rank_" + t.id] ? " pic" : has && ART.badge_frame ? " bf" : ""}">${ART["rank_" + t.id] ? `<img src="assets/${ART["rank_" + t.id]}" alt=""${has ? "" : ' class="off"'}>` : has ? t.ico : "?"}</span><span><span class="tt">${R(t.name)}</span><span class="td">${R((has ? "{獲得|かくとく}{済|ず}み:" : "{条件|じょうけん}:") + t.desc)}</span></span>`;
     ul.appendChild(li);
   });
 }
@@ -259,7 +259,7 @@ function levelCardHTML(){
     <div><div class="lvname rl">${R(lvRank(lv.lv))}</div>
     <div class="lvsub rl">${R(`つぎの レベルまで あと ${lv.need - lv.cur} XP`)}</div></div>
     <div class="meter" style="grid-column:2"><span style="width:${Math.round(lv.cur/lv.need*100)}%"></span></div>
-    <div class="lvstats"><span class="pill rl">${R(r ? `${r.ico} ${r.name}` : "🌱 {称号|しょうごう}は これから")}</span><span class="pill rl">📕 ${R(`スタンプ ${core.stamps()} / 66`)}</span><span class="pill rl">✅ ${R(`{累計|るいけい} ${progress.totalCorrect}{問|もん}`)}</span>${next ? `<span class="pill rl">${R(`「${next.name}」まで あと${next.n - progress.totalCorrect}{問|もん}`)}</span>` : ""}</div>`;
+    <div class="lvstats"><span class="pill rl">${R(r ? `${ART["rank_" + r.id] ? `<img class="rkimg" src="assets/${ART["rank_" + r.id]}" alt="">` : r.ico} ${r.name}` : "🌱 {称号|しょうごう}は これから")}</span><span class="pill rl">📕 ${R(`スタンプ ${core.stamps()} / 66`)}</span><span class="pill rl">✅ ${R(`{累計|るいけい} ${progress.totalCorrect}{問|もん}`)}</span>${next ? `<span class="pill rl">${R(`「${next.name}」まで あと${next.n - progress.totalCorrect}{問|もん}`)}</span>` : ""}</div>`;
 }
 function todayKey(){ return Core.dateKey(new Date()); }
 function goHome(){
@@ -294,7 +294,7 @@ $("#goChal").addEventListener("click", startChallenge);
 // アドベント〜公現日(11/25〜1/6)は、ホームにクリスマスクイズの入口を出す
 /* きせつの問題:教会暦にあわせて ホームの上に 大きく出す */
 const SEASONS = {
-  xmas:      { cls:"xmas",  art:"st_star",  emoji:"🌟", title:"🎄 クリスマスクイズ", theme:"クリスマス", pool:() => questions.filter(q => q.xmas) },
+  xmas:      { cls:"xmas",  art:ART.season_xmas ? "season_xmas" : "st_star",  emoji:"🌟", title:"🎄 クリスマスクイズ", theme:"クリスマス", pool:() => questions.filter(q => q.xmas) },
   lent:      { cls:"lent",  bgm:"lent", art:"season_lent", emoji:"✝️", title:"✝️ {受難節|じゅなんせつ}(レント)クイズ", theme:"教会暦" },
   easter:    { cls:"easter",bgm:"easter", art:"season_easter",  emoji:"🌅", title:"🌅 イースタークイズ", theme:"教会暦" },
   pentecost: { cls:"pent",  bgm:"pent", art:"season_pent", emoji:"🔥", title:"🕊️ ペンテコステクイズ", theme:"教会暦" },

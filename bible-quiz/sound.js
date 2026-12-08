@@ -27,7 +27,11 @@ const SE = {
   fail(t){ tone(N.A4, t, 0.25, "sine", 0.22); tone(N.G4, t+0.22, 0.25, "sine", 0.22); tone(N.E4, t+0.44, 0.5, "sine", 0.22); },
   tick(t){ tone(1200, t, 0.03, "square", 0.06); }
 };
-function se(name){ if (!unlocked || muted) return; const c = ensure(); if (!c || !SE[name]) return; try { if (c.state === "suspended") c.resume(); SE[name](c.currentTime + 0.01); } catch(e){} }
+// 効果音ファイル(ChatGPT で作成)があればそれを鳴らす。読めていないときは下の合成音
+const SEFILE = { tap:"tap", ok:"ok", ng:"ng", combo:"combo", levelup:"levelup", clear:"clear", stamp:"sticker", star:"sticker" };
+const sePath = k => "assets/sfx/se_" + k + ".mp3";
+function se(name){ if (!unlocked || muted) return;
+  if (SEFILE[name] && window.KSfx){ if (KSfx.play(sePath(SEFILE[name]), vol * 0.8)) return; } const c = ensure(); if (!c || !SE[name]) return; try { if (c.state === "suspended") c.resume(); SE[name](c.currentTime + 0.01); } catch(e){} }
 function applyBgm(){
   if (!unlocked) return;
   if (bgmName !== wantBgm){
@@ -38,7 +42,7 @@ function applyBgm(){
   if (bgmEl){ bgmEl.volume = Math.min(1, vol * 0.5); if (muted || document.hidden) { try { bgmEl.pause(); } catch(e){} } else { const p = bgmEl.play(); if (p && p.catch) p.catch(() => {}); } }
 }
 function bgm(name){ if (name && !has(name) && FALLBACK[name]) name = FALLBACK[name]; wantBgm = name || null; applyBgm(); }
-function unlock(){ if (unlocked) return; unlocked = true; const c = ensure(); if (c && c.state === "suspended") c.resume().catch(() => {}); applyBgm(); }
+function unlock(){ if (unlocked) return; unlocked = true; if (window.KSfx) KSfx.preload([...new Set(Object.values(SEFILE))].map(sePath)); const c = ensure(); if (c && c.state === "suspended") c.resume().catch(() => {}); applyBgm(); }
 function setVolume(v){ vol = Math.max(0, Math.min(1, v)); if (master) master.gain.value = muted ? 0 : vol; applyBgm(); }
 function mute(m){ muted = !!m; if (master) master.gain.value = muted ? 0 : vol; applyBgm(); }
 document.addEventListener("visibilitychange", applyBgm);

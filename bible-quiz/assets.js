@@ -1,5 +1,6 @@
 /* tools/list-assets.mjs が作るファイルです */
 window.ART = {
+ "badge_frame": "badge_frame.webp",
  "bg_acts": "bg_acts.webp",
  "bg_challenge": "bg_challenge.webp",
  "bg_dawn": "bg_dawn.webp",
@@ -39,6 +40,7 @@ window.ART = {
  "icon_exam": "icon_exam.svg",
  "icon_free": "icon_free.svg",
  "icon_journey": "icon_journey.svg",
+ "logo_mark": "logo_mark.webp",
  "medal_01": "medal_01.webp",
  "medal_02": "medal_02.webp",
  "medal_03": "medal_03.webp",
@@ -51,10 +53,19 @@ window.ART = {
  "medal_10": "medal_10.webp",
  "medal_11": "medal_11.webp",
  "medal_12": "medal_12.webp",
+ "rank_r1": "rank_r1.webp",
+ "rank_r2": "rank_r2.webp",
+ "rank_r3": "rank_r3.webp",
+ "rank_r4": "rank_r4.webp",
+ "rank_r5": "rank_r5.webp",
+ "rank_r6": "rank_r6.webp",
+ "rank_r7": "rank_r7.webp",
+ "rank_r8": "rank_r8.webp",
  "season_easter": "season_easter.webp",
  "season_koyomi": "season_koyomi.webp",
  "season_lent": "season_lent.webp",
  "season_pent": "season_pent.webp",
+ "season_xmas": "season_xmas.webp",
  "st_ark": "st_ark.webp",
  "st_boat": "st_boat.webp",
  "st_bush": "st_bush.webp",
@@ -78,6 +89,8 @@ window.ART = {
  "st_stars": "st_stars.webp",
  "st_tablets": "st_tablets.webp",
  "st_tomb": "st_tomb.webp",
- "st_vine": "st_vine.webp"
+ "st_vine": "st_vine.webp",
+ "ui_sound_off": "ui_sound_off.webp",
+ "ui_sound_on": "ui_sound_on.webp"
 };
 window.SNDFILES = ["bgm_chal.mp3","bgm_easter.mp3","bgm_exam.mp3","bgm_gate.mp3","bgm_journey.mp3","bgm_lent.mp3","bgm_menu.mp3","bgm_pent.mp3","bgm_quiz.mp3","bgm_result.mp3","bgm_shelf.mp3","bgm_xmas.mp3"];
