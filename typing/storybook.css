@@ -1,0 +1,118 @@
+/* The two entry screens share a cream paper ground and blue ink. */
+body:has(:is(#screen-start, #screen-menu).active) {
+  background-color: #fbf7ec;
+  background-image: radial-gradient(#cbad703b .8px, transparent 1px);
+  background-size: 9px 9px;
+}
+body:has(#screen-start.active) .brand,
+body:has(#screen-start.active) #companion { display: none; }
+body:has(#screen-start.active) .quest-header { justify-content: flex-end; }
+#screen-start {
+  width: min(1040px, 94%);
+  max-width: 1040px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #263d56;
+  border-radius: 28px;
+  background: #fffdf5;
+  box-shadow: 0 7px 0 #d4be91, 0 16px 42px #5947221a;
+}
+.cover-sky {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 3%;
+  padding: clamp(24px, 4vw, 54px);
+  background-color: #182b51;
+  background-image: radial-gradient(circle at 13px 17px, #ffe5a8 1px, transparent 2px),
+    radial-gradient(circle at 65px 41px, #b6e2fa 1px, transparent 2px),
+    radial-gradient(ellipse at 85% 75%, #32546f, transparent 60%);
+  background-size: 113px 83px, 179px 121px, 100% 100%;
+  border-bottom: 5px solid #e5b55d;
+}
+.cover-title { text-align: left; }
+.cover-title img { border-radius: 14px; border: 1px solid #d4bc8b80; }
+.cover-title p { font-weight: 600; line-height: 1.8; margin: 16px 0 0; color: #fff4d5; }
+.cover-cook {
+  width: 100%;
+  max-height: 310px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 12px #0d1e3e70);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover-cook { animation: cover-drift 5s ease-in-out infinite; }
+  @keyframes cover-drift { 50% { transform: translateY(-7px) rotate(2deg); } }
+}
+.sound-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  padding: 24px clamp(20px, 4vw, 50px) 30px;
+}
+.sound-choice h2 { margin: 0; font-size: clamp(22px, 3vw, 30px) !important; }
+.sound-options { display: flex; flex-wrap: wrap; gap: 12px; }
+.sound-options button { width: auto; margin: 0; font-size: 18px; }
+#screen-menu .journey-hero {
+  border: 2px solid #b98c42;
+  border-radius: 22px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+#screen-menu .journey-copy { text-align: left; align-self: stretch; padding: clamp(20px, 3vw, 36px); }
+#screen-menu .journey-copy h2 { margin: 0; font-size: clamp(27px, 3.4vw, 38px) !important; }
+#screen-menu .hero-actions button { max-width: 100%; white-space: normal; }
+.trail-library { width: 100%; margin: 26px 0 0; text-align: left; }
+.trail-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.trail-heading h3 { margin: 0; }
+.trail-help { background: #fffdf7; color: #315d5d; border: 1px solid #adbbb1; border-radius: 24px; padding: 4px 18px; font-size: 16px; font-weight: bold; cursor: pointer; }
+.trail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+.trail-card {
+  display: grid;
+  grid-template-columns: clamp(70px, 8vw, 100px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  min-height: 100px;
+  background: #fffefa;
+  padding: 9px 16px 9px 9px;
+  border: 1px solid #c9b994;
+  border-radius: 18px;
+  box-shadow: 0 3px 0 #dbcfb4;
+  text-align: left;
+  color: #263f4a;
+  font: inherit;
+  cursor: pointer;
+}
+.trail-card:hover, .trail-card:focus-visible { border-color: #316d71; background-color: #f2fbf6; }
+.trail-picture {
+  display: grid; place-items: center; height: 78px; border-radius: 12px; overflow: hidden;
+  font-size: 34px; background-color: #fbebbf;
+}
+.trail-picture img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.trail-boss .trail-picture img, .trail-map .trail-picture img { object-fit: cover; }
+.trail-boss .trail-picture { background-color: #382f39; }
+.trail-theme .trail-picture { background-color: #fff; }
+.trail-multi .trail-picture { background-color: #e4f0f5; }
+.trail-time .trail-picture { background-color: #e6f0e4; }
+.trail-label strong, .trail-label small { display: block; }
+.trail-label strong { font-size: clamp(18px, 2vw, 22px); line-height: 1.5; }
+.trail-label small { margin-top: 4px; font-size: 15px; color: #4e6267; line-height: 1.6; }
+.trail-arrow { color: #62756e; font: 25px/1 system-ui, sans-serif; }
+@media (max-width: 760px) {
+  #screen-start { padding: 0 !important; }
+  .cover-sky { gap: 6px; padding: 22px 16px; grid-template-columns: minmax(0, 1fr) 26%; }
+  .cover-title { display: contents; }
+  .cover-title img { grid-area: 1 / 1; align-self: center; }
+  .cover-cook { grid-area: 1 / 2; }
+  .cover-title p { grid-row: 2; grid-column: 1 / -1; text-align: center; font-size: 16px; }
+  .sound-choice { justify-content: center; text-align: center; padding: 20px; }
+  .sound-options { width: 100%; justify-content: center; }
+  .sound-options button { flex: 1 1 195px; }
+  #screen-menu .journey-hero { grid-template-columns: 1fr; }
+  #screen-menu .journey-art { height: 125px; min-height: 0; }
+  .trail-grid { grid-template-columns: 1fr; gap: 10px; }
+  .trail-card { min-height: 84px; gap: 12px; }
+  .trail-picture { height: 66px; }
+}

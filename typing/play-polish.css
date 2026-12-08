@@ -1,0 +1,92 @@
+/* 4.9: keep the prompt, Cook and the next key together. */
+body[data-play-view=on] .quest-header{padding-block:8px;margin-bottom:8px}
+body[data-play-view=on] #screen-game{padding:18px 24px 22px;max-width:1000px;margin-top:0}
+body[data-play-view=on] .round-header{margin-bottom:10px;gap:12px}
+body[data-play-view=on] #game-stats-bar{padding:9px 16px;margin:0 0 8px;gap:16px;font-size:17px}
+body[data-play-view=on] #focus-hint{margin:6px 0;font-size:16px}
+body[data-play-view=on] .typing-area{margin:8px 0 0;width:100%}
+body[data-play-view=on] .reference{font-size:16px;margin-bottom:6px}
+body[data-play-view=on] .japanese-container{padding:4px 0;margin-bottom:7px}
+body[data-play-view=on] .japanese{font-size:clamp(26px,3vw,34px);line-height:1.65}
+body[data-play-view=on] .romaji{font-size:clamp(26px,3.5vw,34px);padding:10px 16px;line-height:1.55}
+body[data-play-view=on] .keyboard-hint{margin:8px 0;gap:10px}
+body[data-play-view=on] .keyboard-hint kbd{width:40px;height:40px;font-size:23px}
+body[data-play-view=on] .rhythm-panel{margin:8px 0;padding:10px 14px}
+body[data-play-view=on] #companion{display:none}
+body[data-play-view=on] .retire-button{margin-top:14px!important}
+/* Two balanced panels, with the next personal goal below them. */
+body[data-star-round=on] .star-hud{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);margin:8px 0 10px}
+body[data-star-round=on] .star-stage{height:122px;padding:12px 18px}
+body[data-star-round=on] .star-cook{height:110px;width:145px;bottom:0}
+body[data-star-round=on] .star-halo{width:104px;height:104px;top:8px;right:12px}
+body[data-star-round=on] .star-growth-row{padding:10px 16px}
+body[data-star-round=on] .star-growth-meter{margin:7px 0}
+.star-goal{grid-column:1/-1;background:#fff;border-top:1px solid #dce6d7;padding:8px 16px;font-size:15px;color:#466852;line-height:1.6}
+.star-goal-meter{height:6px;background:#e7f0e3;border-radius:20px;margin-top:5px;overflow:hidden}
+.star-goal-meter>span{display:block;background:linear-gradient(90deg,#69ad83,#dfad3c);height:100%;width:0;transition:width .2s;border-radius:inherit}
+.star-goal-meter[data-reached=true]>span{background:#b88a25}
+.star-comparison{font-weight:700;font-size:20px;background:#fffdf2;padding:12px;border-radius:12px}
+.key-guide{width:min(100%,660px);margin:12px auto 0;text-align:center;color:#46675d;border:1px solid #c5dacf;border-radius:16px;background:#f3f9f4;padding:5px 12px 8px}
+.key-guide summary{font-size:15px;padding:5px;list-style-position:inside;cursor:pointer;min-height:32px}
+.key-guide summary:focus-visible{outline:3px solid #b87915;border-radius:8px}
+.guide-board{padding:4px 0 1px}
+.guide-row{display:flex;justify-content:center;gap:5px;margin:4px 0}
+.guide-row kbd{display:flex;align-items:center;justify-content:center;width:42px;height:31px;font:700 17px ui-monospace,monospace;color:#526b65;background:#fff;border:1px solid #b8cec4;border-bottom:3px solid #b8cec4;border-radius:6px;position:relative}
+.guide-row kbd[data-active=true]{background:#ffdc7c;border-color:#a46c15;color:#583900;box-shadow:0 0 0 2px #f4bc46;transform:translateY(-2px)}
+.guide-row .home-key::after{content:'';position:absolute;bottom:3px;left:40%;right:40%;height:2px;background:currentColor;border-radius:2px}
+.guide-finger{font-size:14px;line-height:1.7;margin:5px 0 0}
+@media(min-width:1000px){
+ body[data-star-round=on] #screen-game{display:grid;grid-template-columns:minmax(225px,.8fr) minmax(0,1.65fr);column-gap:22px;align-items:start}
+ body[data-star-round=on] .round-header,body[data-star-round=on] #game-stats-bar,body[data-star-round=on] #focus-hint{grid-column:1/-1}
+ body[data-star-round=on] .star-hud{grid-column:1;grid-row:4/span 2;grid-template-columns:1fr;margin:6px 0 0}
+ body[data-star-round=on] .star-stage{height:132px}
+ body[data-star-round=on] .star-growth-row{border-left:0;border-top:1px solid #cedfe3;padding:14px}
+ body[data-star-round=on] .star-level-row{font-size:17px;gap:5px}
+ body[data-star-round=on] .star-growth-caption{display:block}
+ body[data-star-round=on] .star-growth-caption>span{display:block}
+ body[data-star-round=on] #typing-area{grid-column:2;grid-row:4;margin:0}
+ body[data-star-round=on] .key-guide{grid-column:2;grid-row:5;width:100%;margin:8px 0 0;box-sizing:border-box}
+ body[data-star-round=on] .retire-button{grid-column:1/-1;grid-row:6;justify-self:center}
+ body[data-star-round=on] .reference{padding:4px 13px}
+ body[data-star-round=on] #screen-game .japanese{line-height:1.5}
+ body[data-star-round=on] #screen-game .japanese-container{padding:3px 0}
+ body[data-star-round=on] .guide-row{gap:4px}
+ body[data-star-round=on] .guide-row kbd{width:36px}
+}
+@media(min-width:761px) and (max-height:800px){
+ body[data-play-view=on] #screen-game{padding-block:12px}
+ body[data-play-view=on] .quest-header{padding-block:3px;margin-bottom:2px}
+ body[data-star-round=on] .star-stage{height:110px}
+ body[data-star-round=on] .star-growth-row{padding-block:7px}
+ body[data-star-round=on] .star-bonus{margin-top:4px}
+ body[data-play-view=on] .round-header .quiet-button{min-height:44px;padding:6px 16px}
+ body[data-play-view=on] #game-stats-bar{padding-block:5px}
+ .key-guide{margin-top:8px;padding-block:2px 5px}
+ .guide-row kbd{height:27px}.guide-finger{margin-top:3px}
+}
+@media(max-width:760px){
+ body[data-play-view=on] .edition{display:none}
+ body[data-play-view=on] .quest-header{min-height:48px;padding-right:110px}
+ body[data-play-view=on] .sound-controls{top:8px;right:10px;left:auto;bottom:auto;width:max-content;padding:5px 8px;gap:6px;border-radius:20px}
+ body[data-play-view=on] #volume-slider{width:45px}
+ body[data-play-view=on] #sound-toggle{width:26px;height:26px;font-size:17px}
+ body[data-play-view=on] #screen-game{padding:14px 14px 20px;width:100%}
+ body[data-play-view=on] .round-header{font-size:15px;line-height:1.6}
+ body[data-play-view=on] #pause-button{flex-shrink:0;white-space:nowrap;font-size:15px;padding:8px 12px;min-height:44px}
+ body[data-play-view=on] .keyboard-hint #key-tip{display:none}
+ .key-guide{display:none}
+ body[data-star-round=on] .star-hud{grid-template-columns:1fr}
+ body[data-star-round=on] .star-stage{height:82px}
+ body[data-star-round=on] .star-cook{height:79px;width:120px}
+ body[data-star-round=on] .star-halo{height:73px;width:73px;top:3px;right:22px}
+ body[data-star-round=on] .star-halo i:nth-child(2){top:32px}
+ body[data-star-round=on] .star-score-block .star-total{font-size:34px}
+ body[data-star-round=on] .star-growth-row{border-left:0;border-top:1px solid #cedfe3;padding:8px 12px}
+ body[data-star-round=on] .star-growth-caption{font-size:14px}
+ body[data-star-round=on] .star-growth-caption>span:last-child{display:none}
+ body[data-star-round=on] .star-bonus{font-size:14px;margin-top:4px}
+ .star-goal{font-size:14px;padding:6px 12px}
+ body[data-play-view=on] .typing-input{font-size:18px;min-height:44px;margin:6px 0}
+ .star-comparison{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.star-goal-meter>span{transition:none}.guide-row kbd[data-active=true]{transform:none}}

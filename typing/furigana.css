@@ -1,0 +1,10 @@
+/* 5.2 画面の文字のふりがな */
+ruby.fu{ruby-position:over;ruby-align:center}
+ruby.fu rt{font-size:.5em;font-weight:500;line-height:1;letter-spacing:0;opacity:.85;text-shadow:none}
+button ruby.fu rt,.btn ruby.fu rt{font-weight:500}
+/* 5.3 ふりがな切り替え(打つ聖句のふりがなは残す) */
+html.no-furi rt:not(#verse-jp rt){display:none}
+.furi-toggle{margin-left:12px;padding:6px 14px;border-radius:999px;border:1px solid #b9cfca;background:#fffdf6;color:#2f5753;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.furi-toggle:hover{background:#fff4d2}
+.furi-toggle[aria-pressed="false"]{background:#eef3f1;color:#6b7f7b}
+.furi-toggle:focus-visible{outline:3px solid #e0b64a;outline-offset:2px}

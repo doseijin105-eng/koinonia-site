@@ -17,3 +17,10 @@
 .cook-word{background:#f1f9f6}.cook-word-text{white-space:pre-wrap;font-size:19px;line-height:1.85;color:#344d46}
 .book-pagination{display:flex;align-items:center;justify-content:center;gap:18px;margin:28px 0}.book-pagination .btn{margin:0}.book-empty{grid-column:1/-1;padding:30px;text-align:center}
 @media(max-width:620px){.word-book-list{grid-template-columns:1fr}.word-card{padding:18px}.book-verse{font-size:20px}.book-pagination{gap:8px;font-size:15px}.book-pagination .btn{padding:12px 16px}.book-search-label{font-size:16px}}
+
+/* 5.5 名言のテーマ選び */
+.book-groups{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-10px 0 22px}
+.book-groups .btn{border:1.5px solid #c9dcd3;border-radius:999px;background:#fff;color:#35574f;padding:8px 14px;min-height:44px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.book-groups .btn:hover{background:#eef7ea}
+.book-groups .btn[aria-pressed="true"]{background:#2f6b5c;border-color:#2f6b5c;color:#fff}
+.book-groups .group-count{margin-left:6px;font-size:13px;font-weight:500;opacity:.8}
