@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ノアの箱舟パズル</title>
+<meta name="claude:search" content="ノアの箱舟の物語をたどる子ども向けパズルゲーム。絵本の場面で物語を読み、2ひき1組の動物を肉食と草食がとなりにならないよう箱舟に並べ、クリア後に聖書クイズに答えて星を集める。全8ステージと動物図鑑つき。ノアおじいさんがパズルの案内役、土星うさぎのクックがクイズと図鑑の案内役で、雨音やエンディング曲などのBGMと効果音あり。">
+<style>
+  /* VOICE: やさしい絵本。IDEA: 木の箱舟と絵本のページ。PICTURE: Geminiの挿絵と動物たち。COLOUR: 空色・木の茶・あたたかい金。TYPE: 丸ゴシック。LAYOUT: 1カラム、スマホ優先 */
+  :root{color-scheme:light;--sky:#e9f3f8;--wood:#9a6a3f;--wood-d:#6e4826;--wood-l:#c79a6b;--deck:#f3e2c7;
+    --ink:#3b2a1a;--red:#d9473b;--green:#3f9a5a;--gold:#e8a93a;--paper:#fffaf1;--line:#d8c3a2}
+  *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"Hiragino Maru Gothic ProN","Rounded Mplus 1c","Hiragino Sans","Noto Sans JP",sans-serif;
+    background:linear-gradient(#cfe6f2,var(--sky) 40%,#b9d8e8);color:var(--ink);min-height:100vh;overflow-x:clip}
+  .bgimg{position:fixed;inset:0;z-index:-1;background:linear-gradient(#cfe6f2,#b9d8e8) center/cover no-repeat}
+  .wrap{max-width:520px;margin:0 auto;padding:14px 14px 48px}
+  h1{font-size:26px;text-align:center;margin:6px 0 2px}
+  .sub{text-align:center;font-size:13px;opacity:.75;margin-bottom:12px}
+  .card{background:var(--paper);border-radius:16px;padding:16px;box-shadow:0 3px 0 var(--line);margin-bottom:14px}
+  .card p{margin:.4em 0;line-height:1.75;font-size:15px}
+  .btn{font:inherit;border:none;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:bold;cursor:pointer;min-height:44px;
+    background:var(--wood);color:#fff;box-shadow:0 3px 0 var(--wood-d)}
+  .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--wood-d)}
+  .btn.light{background:#fff;color:var(--wood-d);box-shadow:0 3px 0 var(--line)}
+  .btn.gold{background:var(--gold);box-shadow:0 3px 0 #b27a1c}
+  .btn:disabled{opacity:.4}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .wide{width:100%}
+  .tag{display:inline-block;border-radius:6px;padding:0 6px;font-size:12px;font-weight:bold;color:#fff}
+  .tag.b{background:#4a4a6a}
+  .tag.p{background:var(--red)} .tag.h{background:var(--green)} .tag.n{background:#8a8a8a}
+  .hidden{display:none!important}
+  .cookline{display:flex;align-items:center;gap:8px;margin:8px 0 12px;text-align:left}
+  .cookline img{width:76px;height:76px;flex:none;object-fit:contain;animation:hop 2.4s ease-in-out infinite}
+  @keyframes hop{50%{transform:translateY(-5px)}}
+  .say{flex:1;position:relative;background:var(--paper);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.6;box-shadow:0 2px 0 var(--line)}
+  .say::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--paper);border-left:0}
+  .say b{color:#a0662a}
+  .snd{position:fixed;top:10px;right:10px;z-index:30;width:44px;height:44px;border-radius:50%;border:none;background:var(--paper);box-shadow:0 3px 0 var(--line);font-size:20px;cursor:pointer}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-right:50px}
+  .bar .title{font-weight:bold;font-size:16px;text-align:center;flex:1}
+  .bar .btn{padding:8px 12px;font-size:14px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  /* ふりがな(furigana.js が自動で付ける) */
+  rt{font-size:.5em;font-weight:normal;letter-spacing:0}
+  .homelinks{display:flex;justify-content:center;gap:6px;margin-top:14px;font-size:14px}
+  .homelinks a{color:var(--wood-d);padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body>
+<button class="snd" id="sndBtn" aria-label="音のオン・オフ">🔊</button>
+<div class="bgimg" id="bgimg"></div>
+<audio id="bgm" loop preload="auto"></audio>
+<audio id="ending" loop preload="none"></audio>
+<div class="wrap">
+
+<!-- ===== タイトル ===== -->
+<style>
+  .hero{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;display:block;box-shadow:0 4px 0 #8fb6c9;margin-bottom:12px}
+  .total{display:flex;justify-content:center;gap:16px;font-size:15px;margin:4px 0 14px;font-weight:bold}
+  .menu{display:grid;gap:10px}
+</style>
+<section id="home">
+  <img class="hero" id="heroImg" alt="虹の下の箱舟と動物たち">
+  <h1>ノアの箱舟パズル</h1>
+  <div class="sub">創世記6〜9章の物語をたどろう</div>
+  <div class="cookline"><img id="cookHome" alt="土星うさぎのクック"><div class="say"><b>クック</b><br>やあ!ぼくは土星うさぎのクック。ノアさんのお話を、いっしょに読もうね!クイズはぼくが出すよ。</div></div>
+  <div class="total"><span id="totalStars">★ 0 / 24</span><span id="totalZukan">図鑑 0 / 13</span></div>
+  <div class="menu">
+    <button class="btn gold wide" id="goStages">▶ ぼうけんをはじめる</button>
+    <button class="btn light wide" id="goZukan">📖 どうぶつ図鑑</button>
+    <button class="btn light wide" id="goRules">❓ あそびかた</button>
+  </div>
+  <div class="homelinks"><a href="../">← コイノニアのトップへ</a><a href="../games/">ゲームひろば</a></div>
+</section>
+
+<!-- ===== あそびかた ===== -->
+<style>.rules{font-size:14px;line-height:1.9;padding-left:1.2em;margin:.4em 0}</style>
+<section id="rules" class="hidden">
+  <div class="bar"><button class="btn light" data-home>← もどる</button><div class="title">あそびかた</div></div>
+  <div class="card">
+    <ol class="rules">
+      <li>はじめに絵本で、ノアの物語を読もう</li>
+      <li>下の動物(2ひき1組)をタップして選び、箱舟のマスをタップして置こう(「回転」で縦・横を切りかえ)</li>
+      <li><span class="tag p">肉食</span>と<span class="tag h">草食</span>の動物は、となりどうしにしてはいけません</li>
+      <li><span class="tag n">なかよし</span>の動物は、だれのとなりでもだいじょうぶ</li>
+      <li>🐾<b>指定席</b>(うすく動物がかいてあるマス)には、その動物を置こう</li>
+      <li>箱舟をすき間なくいっぱいにしたらクリア!</li>
+      <li>クリアのあとは聖書クイズ。星を集めよう</li>
+      <li>こまったら💡ヒント。ノアおじいさんが教えてくれるよ</li>
+      <li>聖書クイズは、土星うさぎのクックが出してくれるよ</li>
+    </ol>
+    <p style="font-size:14px"><b>星のもらいかた</b><br>★ クリア　★ ヒントなしでクリア　★ クイズに正解</p>
+    <p style="font-size:13px;opacity:.75">置いた動物をタップすると、もどせます。はじめて乗せた動物は図鑑にのります。</p>
+  </div>
+</section>
+
+<!-- ===== ステージ一覧 ===== -->
+<style>
+  .stages{display:grid;gap:10px}
+  .st{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;background:var(--paper);border:none;border-radius:14px;
+    padding:8px;box-shadow:0 3px 0 var(--line);font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:64px}
+  .st img{width:84px;height:62px;object-fit:cover;border-radius:10px}
+  .st b{display:block;font-size:15px}.st small{font-size:12px;opacity:.7}
+  .st .stars{font-size:16px;color:var(--gold);letter-spacing:1px;white-space:nowrap}
+  .st:disabled{opacity:.5;cursor:default}.st:disabled img{filter:grayscale(1)}
+  .st.epi{background:#fff3d6}
+</style>
+<section id="stages" class="hidden">
+  <div class="bar"><button class="btn light" data-home>← もどる</button><div class="title">ステージをえらぶ</div></div>
+  <div class="stages" id="stageList"></div>
+</section>
+
+<!-- ===== 物語(絵本ページ) ===== -->
+<style>
+  .book{background:var(--paper);border-radius:18px;padding:12px;box-shadow:0 4px 0 var(--line);animation:turn .45s ease}
+  @keyframes turn{from{transform:perspective(800px) rotateY(-14deg);opacity:0}}
+  .book img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+  .book .chap{font-size:13px;color:var(--wood);font-weight:bold;margin:12px 4px 2px}
+  .book h2{font-size:22px;margin:0 4px 8px;line-height:1.3}
+  .book p{font-size:16px;line-height:1.85;margin:0 4px 10px}
+  .ref{font-size:13px;opacity:.7;margin:0 4px 12px}
+  .book .cookline img{width:76px;height:76px;aspect-ratio:auto;border-radius:0;object-fit:contain}
+</style>
+<section id="story" class="hidden">
+  <div class="bar"><button class="btn light" id="storyBack">← もどる</button><div class="title" id="storyStage"></div></div>
+  <div class="book" id="book">
+    <img id="storyImg" alt="">
+    <div class="chap" id="storyChap"></div>
+    <h2 id="storyTitle"></h2>
+    <p id="storyText"></p>
+    <div class="ref" id="storyRef"></div>
+    <div class="cookline"><img id="storyCook" alt="クック"><div class="say"><b>クック</b><br><span id="storyCookSay"></span></div></div>
+    <button class="btn gold wide" id="storyGo">パズルへ ▶</button>
+  </div>
+</section>
+
+<!-- ===== パズル ===== -->
+<style>
+  .ark{position:relative;padding:14px 14px 22px;background:var(--wood);border-radius:18px 18px 60px 60px;overflow:hidden;
+    box-shadow:inset 0 -6px 0 var(--wood-d),0 4px 0 #5a3a1d}
+  .grid{display:grid;gap:4px;background:var(--wood-d);padding:4px;border-radius:10px;margin:0 auto;position:relative;z-index:1}
+  .cell{aspect-ratio:1;background:var(--deck);border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;user-select:none}
+  .cell img{width:88%;height:88%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(110,72,38,.25))}
+  .cell.fix img{opacity:.28;filter:grayscale(.3)}
+  .cell.fix::before{content:"🐾";position:absolute;left:3px;top:1px;font-size:11px;opacity:.7}
+  .cell.placed{background:#fff6e4}.cell.placed img{animation:pop .3s ease}
+  @keyframes pop{0%{transform:scale(.3) translateY(-12px)}70%{transform:scale(1.12)}}
+  .cell.block{background:repeating-linear-gradient(90deg,#7b512c 0 8px,#6a4423 8px 16px);cursor:default}
+  .cell.pred{box-shadow:inset 0 0 0 3px rgba(217,71,59,.55)}
+  .cell.herb{box-shadow:inset 0 0 0 3px rgba(63,154,90,.5)}
+  .cell.bad{background:#ffd7d2;animation:shake .35s}
+  .cell.bad::after{content:"!";position:absolute;top:1px;right:4px;font-size:13px;font-weight:bold;color:var(--red)}
+  .cell.hint{background:#fff1b8;box-shadow:inset 0 0 0 3px var(--gold)}
+  .cell.jl{border-top-right-radius:0;border-bottom-right-radius:0}.cell.jr{border-top-left-radius:0;border-bottom-left-radius:0}
+  .cell.jt{border-bottom-left-radius:0;border-bottom-right-radius:0}.cell.jb{border-top-left-radius:0;border-top-right-radius:0}
+  @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  .rain{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.55;
+    background-image:linear-gradient(transparent 0 70%,rgba(200,230,255,.9) 70% 100%);background-size:3px 26px;
+    -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 19px);mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 19px);
+    animation:rain .5s linear infinite}
+  @keyframes rain{to{background-position:0 26px}}
+  .talk{display:flex;align-items:center;gap:8px;margin:10px 0 8px}
+  .talk img{width:58px;height:58px;flex:none;object-fit:contain;animation:nod .35s ease}
+  @keyframes nod{40%{transform:translateY(-4px) rotate(-3deg)}}
+  .msg{flex:1;position:relative;background:var(--paper);border-radius:14px;padding:8px 12px;min-height:44px;font-size:14px;line-height:1.7;box-shadow:0 2px 0 var(--line);display:block;align-self:center}
+  .msg::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--paper);border-left:0}
+  .msg.bad{color:var(--red);font-weight:bold}
+  .controls{display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+  .controls .btn{padding:9px 12px;font-size:14px}
+  .tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--paper);border-radius:14px;padding:12px;box-shadow:0 3px 0 var(--line);min-height:70px}
+  .piece{display:flex;gap:2px;padding:4px;border-radius:10px;background:#f1e2c8;border:3px solid transparent;cursor:pointer}
+  .piece.v{flex-direction:column}
+  .piece span{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--deck);border-radius:6px}
+  .piece span img{width:36px;height:36px;object-fit:contain}
+  .piece.pred span{box-shadow:inset 0 0 0 2px rgba(217,71,59,.55)}.piece.herb span{box-shadow:inset 0 0 0 2px rgba(63,154,90,.5)}
+  .piece.sel{border-color:var(--gold);background:#ffe9b0;transform:translateY(-2px)}
+  .trayempty{font-size:14px;opacity:.7;align-self:center}
+  .legend{font-size:12px;text-align:center;margin-top:10px;opacity:.85;line-height:1.9}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3b2a1a;color:#fff;border-radius:999px;padding:8px 14px 8px 8px;
+    display:flex;align-items:center;gap:8px;font-size:14px;z-index:40;animation:up .3s ease}
+  .toast img{width:32px;height:32px;background:#fff;border-radius:50%}
+  @keyframes up{from{transform:translate(-50%,20px);opacity:0}}
+</style>
+<section id="game" class="hidden">
+  <div class="bar"><button class="btn light" id="gameBack">← もどる</button><div class="title" id="stageTitle"></div></div>
+  <div class="ark"><div class="grid" id="grid"></div><div class="rain hidden" id="rain"></div></div>
+  <div class="talk"><img id="noahFace" alt="ノア"><div class="msg" id="msg"></div></div>
+  <div class="controls">
+    <button class="btn light" id="rotBtn">↻ 回転(横)</button>
+    <button class="btn light" id="hintBtn">💡 ヒント</button>
+    <button class="btn light" id="resetBtn">やりなおす</button>
+  </div>
+  <div class="tray" id="tray"></div>
+  <div class="legend">
+    <span class="tag p">肉食</span> ライオン・オオカミ・クマ　<span class="tag h">草食</span> ひつじ・うさぎ・うし・うま・しか・やぎ<br>
+    <span class="tag n">なかよし</span> ぞう・キリン・ラクダ・はと　🐾 指定席
+  </div>
+</section>
+
+<!-- ===== 図鑑 ===== -->
+<style>
+  .zgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .zc{background:var(--paper);border:none;border-radius:14px;padding:8px 4px;box-shadow:0 3px 0 var(--line);font:inherit;color:var(--ink);cursor:pointer;text-align:center}
+  .zc img{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 4px}
+  .zc.lock img{filter:brightness(0);opacity:.18}
+  .zc span{font-size:13px;font-weight:bold}
+  .zcard img{width:120px;height:120px;object-fit:contain}
+  .zcard h3{margin:4px 0;font-size:22px}
+  .zcard .box{background:#f4ead8;border-radius:10px;padding:10px;font-size:14px;line-height:1.75;text-align:left;margin-top:8px}
+</style>
+<section id="zukan" class="hidden">
+  <div class="bar"><button class="btn light" data-home>← もどる</button><div class="title">どうぶつ図鑑</div></div>
+  <div class="cookline"><img id="cookZukan" alt="聖書を読むクック"><div class="say"><b>クックの図鑑ノート</b><br>箱舟に乗せた動物が、ここにのるよ。タップすると、聖書でしらべたおはなしが読めるよ!</div></div>
+  <div class="zgrid" id="zgrid"></div>
+</section>
+</div>
+
+<!-- ===== ダイアログ ===== -->
+<style>
+  .overlay{position:fixed;inset:0;background:rgba(40,30,20,.5);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+  .overlay.show{display:flex}
+  .dialog{background:var(--paper);border-radius:20px;padding:20px 18px;max-width:400px;width:100%;text-align:center;animation:dlg .35s;max-height:92vh;overflow:auto}
+  @keyframes dlg{from{transform:scale(.85);opacity:0}}
+  .dialog h2{margin:6px 0;font-size:22px}
+  .dialog p{font-size:15px;line-height:1.75;margin:.5em 0}
+  .bigstars{font-size:44px;letter-spacing:6px;margin:4px 0}
+  .bigstars span{color:#d9cdb8;display:inline-block}
+  .bigstars span.on{color:var(--gold);animation:star .45s ease}
+  @keyframes star{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.35)}}
+  .starnote{font-size:13px;opacity:.8;line-height:1.7}
+  .choices{display:grid;gap:8px;margin-top:12px}
+  .choices .btn{background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--line);text-align:left}
+  .choices .btn:disabled{opacity:1}
+  .choices .btn.ok{background:#dff3e4;box-shadow:0 3px 0 var(--green)}
+  .choices .btn.ng{background:#ffe0dc;box-shadow:0 3px 0 var(--red)}
+  .explain{background:#f4ead8;border-radius:10px;padding:10px;font-size:14px;line-height:1.75;text-align:left;margin-top:10px}
+  .row{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .dimg{width:100%;border-radius:12px;display:block;aspect-ratio:4/3;object-fit:cover}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+  .confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<div class="overlay" id="ov"><div class="dialog" id="dlg"></div></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+{
+const IMG={"story8": "assets/story8.webp", "story4": "assets/story4.webp", "giraffe": "assets/giraffe.webp", "sheep": "assets/sheep.webp", "wolf": "assets/wolf.webp", "camel": "assets/camel.webp", "goat": "assets/goat.webp", "bg": "assets/bg.webp", "story_rainbow": "assets/story_rainbow.webp", "cook_rain": "assets/cook_rain.webp", "cook_olive": "assets/cook_olive.webp", "story6": "assets/story6.webp", "story5": "assets/story5.webp", "title": "assets/title.webp", "noah_sad": "assets/noah_sad.webp", "lion": "assets/lion.webp", "cook_bible": "assets/cook_bible.webp", "story1": "assets/story1.webp", "horse": "assets/horse.webp", "deer": "assets/deer.webp", "cook_joy": "assets/cook_joy.webp", "noah_hint": "assets/noah_hint.webp", "story3": "assets/story3.webp", "raven": "assets/raven.webp", "story7": "assets/story7.webp", "olive": "assets/olive.webp", "cook_arkmodel": "assets/cook_arkmodel.webp", "cook_sad": "assets/cook_sad.webp", "noah": "assets/noah.webp", "cook_think": "assets/cook_think.webp", "rabbit": "assets/rabbit.webp", "cow": "assets/cow.webp", "noah_joy": "assets/noah_joy.webp", "bear": "assets/bear.webp", "cook_rainbow": "assets/cook_rainbow.webp", "dove": "assets/dove.webp", "story2": "assets/story2.webp", "elephant": "assets/elephant.webp", "cook_wow": "assets/cook_wow.webp"}, BGM="assets/bgm.mp3", SND={"hint": "assets/sfx/hint.mp3", "correct": "assets/sfx/correct.mp3", "bad": "assets/sfx/bad.mp3", "unlock": "assets/sfx/unlock.mp3", "noah": "assets/sfx/noah.mp3", "star": "assets/sfx/star.mp3", "stamp": "assets/sfx/stamp.mp3", "thunder": "assets/sfx/thunder.mp3", "wrong": "assets/sfx/wrong.mp3", "place": "assets/sfx/place.mp3", "final": "assets/sfx/final.mp3", "pick": "assets/sfx/pick.mp3", "clear": "assets/sfx/clear.mp3", "back": "assets/sfx/back.mp3", "page": "assets/sfx/page.mp3"}, RAIN="assets/rain.mp3", ENDING="assets/ending.mp3";
+const $=id=>document.getElementById(id);
+
+/* ---------- データ ---------- */
+const ANIMALS={
+  lion:{n:"ライオン",t:"p",v:"ダニエルは祈りをやめなかったため、ライオンの穴に入れられましたが、神さまが守ってくださいました。",r:"ダニエル書6章",f:"むれで暮らすネコのなかま。オスには立派なたてがみがあります。"},
+  wolf:{n:"オオカミ",t:"p",v:"いつか、オオカミが子羊といっしょに休む、平和な世界がくると約束されています。",r:"イザヤ書11章6節",f:"家族のむれで協力してくらし、遠ぼえで仲間と話します。"},
+  bear:{n:"クマ",t:"p",v:"羊飼いだったダビデは、羊を守るためにクマやライオンと戦いました。",r:"サムエル記第一17章34〜36節",f:"冬のあいだ、あなの中で冬ごもりをします。"},
+  sheep:{n:"ひつじ",t:"h",v:"イエスさまは「わたしは良い牧者です」と言われ、羊のためにいのちを捨てると話されました。",r:"ヨハネの福音書10章11節",f:"群れで動き、羊飼いの声を聞き分けます。"},
+  rabbit:{n:"うさぎ",t:"h",v:"モーセの律法の、食べ物のきまりの中に「野うさぎ」が出てきます。",r:"レビ記11章6節",f:"長い耳でよく聞き、後ろ足でぴょんと速く走ります。"},
+  cow:{n:"うし",t:"h",v:"神さまの平和の世界では、雌牛と熊がいっしょに草を食べると書かれています。",r:"イザヤ書11章7節",f:"胃が4つもあり、食べた草を何度もかみなおします。"},
+  horse:{n:"うま",t:"h",v:"神さまはヨブに、ご自分が造られた馬の力強さを語られました。",r:"ヨブ記39章19〜25節",f:"立ったままでも眠ることができます。"},
+  deer:{n:"しか",t:"h",v:"鹿が谷川の流れを慕いあえぐように、神さまを慕い求める心が歌われています。",r:"詩篇42篇1節",f:"オスの角は毎年生えかわります。"},
+  goat:{n:"やぎ",t:"h",v:"イエスさまは、羊飼いが羊とやぎを分けるたとえを話されました。",r:"マタイの福音書25章32節",f:"岩山をのぼるのがとても上手です。"},
+  elephant:{n:"ぞう",t:"n",v:"ソロモン王のもとには、遠い国から「象牙」が運ばれてきました。",r:"列王記第一10章22節",f:"陸でいちばん大きな動物。鼻で水を吸って体にかけます。"},
+  giraffe:{n:"キリン",t:"n",v:"聖書に名前は出てきませんが、神さまは地のあらゆる生き物を、種類ごとに造られました。",r:"創世記1章24〜25節",f:"首の骨の数は、人と同じ7個です。"},
+  camel:{n:"ラクダ",t:"n",v:"イエスさまは、金持ちが神の国に入るより、らくだが針の穴を通るほうがやさしい、と言われました。",r:"マタイの福音書19章24節",f:"背中のこぶには、エネルギーになるあぶらがたくわえられています。"},
+  raven:{n:"からす",t:"b",v:"ノアが最初に箱舟から放した鳥です。イエスさまは、からすのことを考えてみなさい、神さまが養っていてくださるのだから、と言われました。",r:"創世記8章7節、ルカの福音書12章24節",f:"とても頭のいい鳥で、道具を使うこともあります。",bonus:true},
+  dove:{n:"はと",t:"n",v:"イエスさまがバプテスマを受けられたとき、神の御霊がはとのようにくだりました。",r:"マタイの福音書3章16節",f:"遠くからでも自分の巣に帰ってくる力があります。"}
+};
+const ORDER=Object.keys(ANIMALS);const PUZ=ORDER.filter(a=>!ANIMALS[a].bonus);
+const isP=a=>ANIMALS[a].t==="p", isH=a=>ANIMALS[a].t==="h";
+const clash=(a,b)=>(isP(a)&&isH(b))||(isP(b)&&isH(a));
+const ALL=PUZ.slice();
+const LEVELS=[
+ {rows:2,cols:4,blocked:[],animals:["sheep","cow","elephant","rabbit"],img:"story1",chap:"第1話",cook:"cook_bible",cs:"ノアさんは、神さまの声をちゃんと聞いたんだね。",title:"神さまの言いつけ",
+  text:"地上に悪がひろがったとき、神さまは正しい人ノアに、家族と生き物たちを守るための大きな箱舟を作るよう、語りかけました。",ref:"創世記6章9〜14節",
+  q:"神さまはノアに、何を作るように言われた?",c:["箱舟","大きな家","高い塔"],a:0,ex:"神さまはノアに、家族と生き物を守るための箱舟を作るよう命じられました。(創世記6章14節)"},
+ {rows:3,cols:4,blocked:[],animals:["lion","sheep","elephant","rabbit","giraffe","cow"],img:"story2",chap:"第2話",cook:"cook_arkmodel",cs:"こんなに大きな舟を作るなんて!ノアさんは神さまを信じて、作りつづけたんだね。",title:"箱舟づくり",
+  text:"ノアは家族といっしょに、箱舟を作りはじめました。ノアは、神さまが命じられたとおりに、すべてを行いました。",ref:"創世記6章14〜22節",
+  q:"箱舟は、何の木で作られた?",c:["ゴフェルの木","オリーブの木","竹"],a:0,ex:"神さまは、ゴフェルの木で箱舟を造るように言われました。内側と外側には、水がしみないように瀝青(タールのようなもの)をぬりました。(創世記6章14節)"},
+ {rows:4,cols:4,blocked:[[3,1],[3,2]],animals:["lion","wolf","sheep","rabbit","horse","elephant","camel"],img:"story3",chap:"第3話",cook:"cook_joy",cs:"動物たちが、ふたつずつ並んでやってくるよ!なかよく乗せてあげよう。",title:"動物たちがやってきた",
+  text:"いよいよ動物たちがやってきます。オスとメスがふたつずつ、ノアのところへ来て、箱舟に入りました。",ref:"創世記7章8〜9節",
+  q:"動物たちは、どのように箱舟に入った?",c:["オスとメスのふたつずつ","1ぴきずつ","10ぴきずつ"],a:0,ex:"生き物はオスとメスのふたつずつ箱舟に入りました。じつは「きよい動物」は七つがいずつ連れて入るように言われていました。(創世記7章2〜9節)"},
+ {rows:4,cols:5,blocked:[[1,1],[2,3]],animals:["lion","wolf","bear","sheep","rabbit","cow","horse","elephant","giraffe"],img:"story4",chap:"第4話",cook:"cook_rain",cs:"雨がざあざあ…。でも箱舟の中は、神さまが守ってくださっているよ。",title:"四十日の大雨",rain:true,
+  text:"雨が地にふりつづき、水は高い山々までおおいました。でも、箱舟の中のノアたちと動物たちは守られていました。",ref:"創世記7章11〜23節",
+  q:"雨は何日のあいだ降りつづいた?",c:["四十日四十夜","七日","百日"],a:0,ex:"大雨は四十日四十夜、地に降りつづきました。(創世記7章12節)"},
+ {rows:5,cols:5,blocked:[[2,2]],animals:["lion","wolf","bear","sheep","rabbit","cow","horse","deer","goat","elephant","giraffe","dove"],img:"story5",chap:"第5話",cook:"cook_think",cs:"からすは帰ってこなかった…。水はまだ引いていないのかな?",title:"からすを放す",
+  text:"雨がやんで、しばらくたちました。ノアは箱舟の窓をあけて、からすを外へ放しました。からすは、地の水がかわくまで行ったり来たりしました。",ref:"創世記8章6〜7節",
+  q:"ノアが最初に窓から放した鳥は?",c:["からす","はと","すずめ"],a:0,ex:"ノアが最初に放したのは、からすでした。そのあと、はとを放しました。(創世記8章7〜8節)"},
+ {rows:5,cols:6,blocked:[[3,3],[2,1],[3,5],[0,3]],fixed:[[3,4,"horse"],[1,3,"sheep"]],animals:ALL,img:"story6",chap:"第6話",cook:"cook_olive",cs:"はとがオリーブの葉っぱを持ってきたよ!もうすぐ外に出られるね。",title:"はととオリーブの葉",
+  text:"つぎにノアは、はとを放しました。夕方、はとはオリーブの若葉をくわえて帰ってきました。地から水が引いたしるしです!",ref:"創世記8章8〜11節",
+  note:"このステージから🐾指定席が登場!うすく描かれた動物を、その場所に乗せよう。",
+  q:"はとが口にくわえて帰ってきたものは?",c:["オリーブの若葉","りんご","小さな花"],a:0,ex:"はとはオリーブの若葉をくわえて帰ってきました。ノアは、地から水が引いたことを知りました。(創世記8章11節)"},
+ {rows:4,cols:7,blocked:[[2,3],[1,3]],fixed:[[3,3,"rabbit"],[2,1,"goat"],[1,2,"deer"]],animals:ALL,img:"story7",chap:"第7話",cook:"cook_wow",cs:"わあ、ひさしぶりの地面だ!みんなで外へ出よう!",title:"箱舟から出よう",
+  text:"箱舟は山の上にとどまりました。神さまが「箱舟から出なさい」と言われ、ノアの家族と動物たちは、ひろい地へ出ていきました。",ref:"創世記8章4節、15〜19節",
+  q:"箱舟がとどまった山は?",c:["アララテの山","シナイ山","オリーブ山"],a:0,ex:"箱舟はアララテの山の上にとどまりました。(創世記8章4節)"},
+ {rows:6,cols:5,blocked:[[3,0],[0,4],[4,0],[4,1]],fixed:[[5,0,"bear"],[0,0,"wolf"],[5,4,"horse"],[1,2,"cow"]],animals:ALL,img:"story_rainbow",chap:"第8話",cook:"cook_rainbow",cs:"見て!虹だよ!神さまの約束のしるしなんだって。",title:"虹の約束",
+  text:"ノアは神さまに感謝のささげものをしました。神さまは、もう二度と洪水で地をほろぼすことはないと約束し、そのしるしに雲の中に虹を置かれました。",ref:"創世記8章20節〜9章17節",
+  q:"神さまが約束のしるしに雲の中に置かれたものは?",c:["虹","星","月"],a:0,ex:"神さまは雲の中に虹を置き、それを地との契約(約束)のしるしとされました。(創世記9章13節)"}
+];
+const EPI={img:"story8",title:"平和の約束",ref:"イザヤ書11章6節",
+  text:"このパズルでは、オオカミとひつじをはなしておかなければなりませんでした。でも聖書は、いつか神さまが、オオカミと子羊がいっしょに休み、小さな子どもが動物たちとなかよくいられる、平和な世界をつくってくださると約束しています。"};
+
+/* ---------- 保存 ---------- */
+let SAVE={stars:{},unlocked:1,zukan:[]};
+try{const s=JSON.parse(localStorage.getItem("arkSave")||"null");if(s)SAVE=Object.assign(SAVE,s);
+  else{const u=parseInt(localStorage.getItem("arkUnlocked")||"1",10);if(u>1)SAVE.unlocked=Math.min(u,LEVELS.length);}}catch(e){}
+function persist(){try{localStorage.setItem("arkSave",JSON.stringify(SAVE));}catch(e){}}
+
+/* ---------- 音 ---------- */
+let muted=false;try{muted=localStorage.getItem("arkMuted")==="1";}catch(e){}
+let actx=null;const BUF={};
+function ac(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(actx&&actx.state==="suspended")actx.resume();return actx;}
+function loadBuf(c,u,ok){try{fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>{const pr=c.decodeAudioData(b,ok,()=>{});if(pr&&pr.catch)pr.catch(()=>{});}).catch(()=>{});}catch(e){}}
+let sfxLoaded=false;
+function loadSfx(){const c=ac();if(!c||sfxLoaded)return;sfxLoaded=true;
+  Object.keys(SND).forEach(k=>loadBuf(c,SND[k],d=>{BUF[k]=d;}));}
+function sfx(k){loadSfx();if(muted)return;const c=ac();if(!c||!BUF[k])return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.8;s.buffer=BUF[k];s.connect(g);g.connect(c.destination);s.start();}
+const bgm=$("bgm");bgm.volume=.32;if(BGM)bgm.src=BGM;
+function bgmOn(){if(muted||!BGM)return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}
+function sndUI(){$("sndBtn").textContent=muted?"🔇":"🔊";}
+$("sndBtn").onclick=()=>{muted=!muted;try{localStorage.setItem("arkMuted",muted?"1":"0");}catch(e){}sndUI();if(muted){bgm.pause();endA.pause();rainOn(false);}else{ac();loadSfx();if(ov.classList.contains("show")&&$("epiMark"))endingOn(true);else bgmOn();if(!$("game").classList.contains("hidden")&&L&&L.rain&&!pieces.every(p=>p.pos))rainOn(true);}};
+sndUI();
+function wake(){ac();loadSfx();bgmOn();}
+let rainSrc=null,rainG=null,thunderT=null,rainBuf=null,rainWant=false;
+function rainOn(on){rainWant=on;clearTimeout(thunderT);
+  if(rainSrc){try{rainSrc.stop();}catch(e){}rainSrc=null;}
+  if(!on||muted)return;const c=ac();if(!c)return;
+  const go=()=>{if(!rainWant||muted||rainSrc)return;rainSrc=c.createBufferSource();rainSrc.buffer=rainBuf;rainSrc.loop=true;
+    rainG=c.createGain();rainG.gain.value=.55;rainSrc.connect(rainG);rainG.connect(c.destination);rainSrc.start();
+    const th=()=>{thunderT=setTimeout(()=>{if(rainWant&&!muted){sfx("thunder");th();}},9000+Math.random()*9000);};th();};
+  if(rainBuf)go();else loadBuf(c,RAIN,d=>{rainBuf=d;go();});}
+const endA=$("ending");
+function endingOn(on){if(on){bgm.pause();if(muted||!ENDING)return;if(!endA.src)endA.src=ENDING;endA.volume=.4;endA.currentTime=0;const p=endA.play();if(p&&p.catch)p.catch(()=>{});}
+  else{endA.pause();bgmOn();}}
+
+/* ---------- 画面 ---------- */
+const pic=(a,cls)=>`<img src="${IMG[a]}" alt="${ANIMALS[a]?ANIMALS[a].n:""}"${cls?` class="${cls}"`:""}>`;
+function show(id){["home","rules","stages","story","game","zukan"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
+const starsOf=i=>SAVE.stars[i]||0;
+function totals(){const t=LEVELS.reduce((s,_,i)=>s+starsOf(i),0);$("totalStars").textContent=`★ ${t} / ${LEVELS.length*3}`;$("totalZukan").textContent=`図鑑 ${SAVE.zukan.length} / ${ORDER.length}`;}
+function home(){totals();show("home");}
+document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{sfx("pick");home();});
+$("goRules").onclick=()=>{sfx("page");wake();show("rules");};
+$("goStages").onclick=()=>{sfx("page");wake();renderStages();show("stages");};
+$("goZukan").onclick=()=>{sfx("page");wake();renderZukan();show("zukan");};
+
+function renderStages(){
+  const done=starsOf(LEVELS.length-1)>0;
+  $("stageList").innerHTML=LEVELS.map((l,i)=>{const lock=i+1>SAVE.unlocked;const s=starsOf(i);
+    return `<button class="st" data-i="${i}"${lock?" disabled":""}><img src="${IMG[l.img]}" alt=""><div><small>ステージ${i+1}・${l.chap}</small><b>${lock?"🔒 ":""}${l.title}</b></div><div class="stars">${"★".repeat(s)}<span style="color:#d9cdb8">${"★".repeat(3-s)}</span></div></button>`;}).join("")
+    +`<button class="st epi" id="epiBtn"${done?"":" disabled"}><img src="${IMG[EPI.img]}" alt=""><div><small>エピローグ</small><b>${done?"":"🔒 "}${EPI.title}</b></div><div></div></button>`;
+  document.querySelectorAll(".st[data-i]").forEach(b=>b.onclick=()=>{sfx("page");openStory(+b.dataset.i);});
+  $("epiBtn").onclick=()=>{sfx("page");epilogue();};
+}
+
+/* ---------- 物語 ---------- */
+let cur=0,L;
+function openStory(i){cur=i;L=LEVELS[i];
+  $("storyStage").textContent=`ステージ${i+1}`;$("storyImg").src=IMG[L.img];$("storyImg").alt=L.title;
+  $("storyChap").textContent=L.chap;$("storyTitle").textContent=L.title;$("storyText").textContent=L.text;$("storyRef").innerHTML="📖 "+L.ref+"<br><small>聖書 新改訳2017©2017新日本聖書刊行会</small>";$("storyCook").src=IMG[L.cook];$("storyCookSay").textContent=L.cs;
+  const b=$("book");b.style.animation="none";b.offsetHeight;b.style.animation="";show("story");}
+$("storyBack").onclick=()=>{sfx("pick");renderStages();show("stages");};
+$("storyGo").onclick=()=>{sfx("page");start(cur);};
+
+/* ---------- パズル ---------- */
+let board,pieces,sel=null,horiz=true,hintCells=[],usedHint=false,fixedMap={};
+function start(i){wake();cur=i;L=LEVELS[i];try{window.kTrack&&kTrack("game/noah-ark/start","stage:"+(i+1));}catch(e){}
+  board=Array.from({length:L.rows},()=>Array(L.cols).fill(null));
+  L.blocked.forEach(([r,c])=>board[r][c]="#");
+  fixedMap={};(L.fixed||[]).forEach(([r,c,a])=>fixedMap[r+","+c]=a);
+  pieces=L.animals.map(a=>({a,pos:null}));sel=0;horiz=true;hintCells=[];usedHint=false;
+  $("stageTitle").textContent=`ステージ${i+1}「${L.title}」`;
+  $("grid").style.gridTemplateColumns=`repeat(${L.cols},minmax(0,1fr))`;
+  $("grid").style.maxWidth=Math.min(L.cols*68,460)+"px";
+  $("rain").classList.toggle("hidden",!L.rain);
+  faceNow="";setMsg(L.note||"動物をえらんで、箱舟のマスをタップしよう",false,L.note?"noah_hint":"noah");if(L.note)setTimeout(()=>sfx("noah"),300);
+  rainOn(!!L.rain);
+  show("game");render();}
+$("gameBack").onclick=()=>{rainOn(false);sfx("pick");openStory(cur);};
+const cellsOf=p=>{const {r,c,h}=p.pos;return [[r,c],h?[r,c+1]:[r+1,c]];};
+function conflicts(){const bad=new Set(),why=[];
+  for(let r=0;r<L.rows;r++)for(let c=0;c<L.cols;c++){const v=board[r][c];if(v===null||v==="#")continue;
+    const f=fixedMap[r+","+c];if(f&&f!==pieces[v].a){bad.add(r+","+c);why.push({fix:f,a:pieces[v].a});}
+    [[0,1],[1,0]].forEach(([dr,dc])=>{const y=r+dr,x=c+dc;if(y>=L.rows||x>=L.cols)return;const w=board[y][x];
+      if(w===null||w==="#"||w===v)return;if(clash(pieces[v].a,pieces[w].a)){bad.add(r+","+c);bad.add(y+","+x);why.push({a:pieces[v].a,b:pieces[w].a});}});}
+  return {bad,why};}
+function render(){const {bad}=conflicts();let h="";
+  for(let r=0;r<L.rows;r++)for(let c=0;c<L.cols;c++){const v=board[r][c];let cls="cell",inner="";
+    const f=fixedMap[r+","+c];
+    if(v==="#")cls+=" block";
+    else if(v!==null){const p=pieces[v];cls+=" placed"+(isP(p.a)?" pred":isH(p.a)?" herb":"");inner=pic(p.a);
+      const [[r0,c0]]=cellsOf(p);cls+=p.pos.h?(c===c0?" jl":" jr"):(r===r0?" jt":" jb");if(bad.has(r+","+c))cls+=" bad";}
+    else if(f){cls+=" fix";inner=pic(f);}
+    if(hintCells.some(([y,x])=>y===r&&x===c))cls+=" hint";
+    h+=`<div class="${cls}" data-r="${r}" data-c="${c}">${inner}</div>`;}
+  $("grid").innerHTML=h;
+  let t="";pieces.forEach((p,i)=>{if(p.pos)return;const a=ANIMALS[p.a];
+    t+=`<div class="piece${horiz?"":" v"}${i===sel?" sel":""}${a.t==="p"?" pred":a.t==="h"?" herb":""}" data-i="${i}" title="${a.n}"><span>${pic(p.a)}</span><span>${pic(p.a)}</span></div>`;});
+  $("tray").innerHTML=t||'<div class="trayempty">みんな箱舟に乗りました</div>';
+  $("rotBtn").textContent="↻ 回転("+(horiz?"横":"縦")+")";}
+// 置いたばかりの動物だけアニメーション
+function markNew(i){document.querySelectorAll(".cell.placed").forEach(el=>{const v=board[+el.dataset.r][+el.dataset.c];if(v!==i){const im=el.querySelector("img");if(im)im.style.animation="none";}});}
+$("grid").onclick=e=>{const el=e.target.closest(".cell");if(el)tapCell(+el.dataset.r,+el.dataset.c);};
+$("tray").onclick=e=>{const el=e.target.closest(".piece");if(!el)return;sel=+el.dataset.i;hintCells=[];sfx("pick");
+  setMsg(ANIMALS[pieces[sel].a].n+"をえらびました。置きたいマスをタップしよう");render();markNew(-1);};
+let faceNow="";
+function setMsg(s,bad,face){const m=$("msg");m.textContent=s;m.classList.toggle("bad",!!bad);
+  const f=face||(bad?"noah_sad":"noah");if(f!==faceNow){faceNow=f;const im=$("noahFace");im.src=IMG[f];im.style.animation="none";im.offsetHeight;im.style.animation="";}}
+const free=(r,c)=>r>=0&&c>=0&&r<L.rows&&c<L.cols&&board[r][c]===null;
+function tapCell(r,c){hintCells=[];const v=board[r][c];if(v==="#")return;
+  if(v!==null){const p=pieces[v];cellsOf(p).forEach(([y,x])=>board[y][x]=null);p.pos=null;sel=v;sfx("back");
+    setMsg(ANIMALS[p.a].n+"をもどしました");render();markNew(-1);return;}
+  if(sel===null||pieces[sel].pos){setMsg("先に下の動物をえらんでね");return;}
+  const tries=horiz?[[r,c],[r,c-1]]:[[r,c],[r-1,c]];
+  for(const [y,x] of tries){const y2=horiz?y:y+1,x2=horiz?x+1:x;
+    if(free(y,x)&&free(y2,x2)){const idx=sel,p=pieces[idx];p.pos={r:y,c:x,h:horiz};board[y][x]=idx;board[y2][x2]=idx;
+      sel=pieces.findIndex(q=>!q.pos);if(sel<0)sel=null;afterPlace(idx);return;}}
+  sfx("bad");setMsg("そこには入らないみたい。回転してみよう",true);}
+function afterPlace(idx){const {why}=conflicts();render();markNew(idx);const a=pieces[idx].a;
+  if(why.length){sfx("bad");const w=why[0];
+    if(w.fix)setMsg(`🐾 そこは${ANIMALS[w.fix].n}の指定席だよ`,true);
+    else{const P=isP(w.a)?w.a:w.b,H=isP(w.a)?w.b:w.a;setMsg(`${ANIMALS[P].n}と${ANIMALS[H].n}がとなりどうし!${ANIMALS[H].n}がこわがっています`,true);}
+    return;}
+  sfx("place");
+  if(!SAVE.zukan.includes(a)){SAVE.zukan.push(a);persist();setTimeout(()=>{sfx("stamp");toast(a);},250);}
+  if(pieces.every(p=>p.pos)){const sp=pieces,sc=cur;clearTimeout(winT);winT=setTimeout(()=>{if(pieces!==sp||cur!==sc||$("game").classList.contains("hidden")||!pieces.every(p=>p.pos)||conflicts().why.length)return;win();},500);return;}
+  setMsg(ANIMALS[a].n+"が乗りました!",false,"noah_joy");}
+let toastT;
+function toast(a){document.querySelectorAll(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";
+  t.innerHTML=`${pic(a)}<span>${ANIMALS[a].n}が図鑑にのったよ!</span>`;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2200);}
+
+/* ヒント:置いた動物と指定席をそのままにして解けるか調べる */
+function solve(){const g=board.map(r=>r.map(v=>v==="#"?"#":v===null?null:pieces[v].a));
+  const rest=pieces.filter(p=>!p.pos).map(p=>p.a),used=rest.map(()=>false);let steps=0;const plan=[];
+  const ok=(r,c,a)=>{const f=fixedMap[r+","+c];if(f&&f!==a)return false;for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){const y=r+dr,x=c+dc;
+    if(y<0||x<0||y>=L.rows||x>=L.cols)continue;const v=g[y][x];if(v&&v!=="#"&&clash(v,a))return false;}return true;};
+  function rec(){if(++steps>600000)return false;let pos=-1;for(let i=0;i<L.rows*L.cols;i++)if(!g[Math.floor(i/L.cols)][i%L.cols]){pos=i;break;}
+    if(pos<0)return true;const r=Math.floor(pos/L.cols),c=pos%L.cols;
+    for(let k=0;k<rest.length;k++){if(used[k])continue;const a=rest[k];
+      for(const h of[true,false]){const y=h?r:r+1,x=h?c+1:c;if(y>=L.rows||x>=L.cols||g[y][x])continue;if(!ok(r,c,a))continue;g[r][c]=a;
+        if(ok(y,x,a)){g[y][x]=a;used[k]=true;plan.push({a,r,c,h});if(rec())return true;plan.pop();used[k]=false;g[y][x]=null;}g[r][c]=null;}}
+    return false;}
+  if(conflicts().why.length)return null;return rec()?plan:null;}
+$("hintBtn").onclick=()=>{if(pieces.every(p=>p.pos))return;const plan=solve();
+  if(!plan||!plan.length){sfx("wrong");setMsg("このままだとうまく入らないみたい。どれかをもどしてみよう",true);hintCells=[];render();markNew(-1);return;}
+  usedHint=true;const s=plan[0];sel=pieces.findIndex(p=>!p.pos&&p.a===s.a);horiz=s.h;
+  hintCells=[[s.r,s.c],s.h?[s.r,s.c+1]:[s.r+1,s.c]];sfx("hint");
+  sfx("noah");setMsg(`ヒント:${ANIMALS[s.a].n}を光っているところに${s.h?"横":"縦"}向きで置いてみよう`,false,"noah_hint");render();markNew(-1);};
+$("rotBtn").onclick=()=>{sfx("pick");horiz=!horiz;hintCells=[];render();markNew(-1);};
+$("resetBtn").onclick=()=>{sfx("back");start(cur);};
+
+/* ---------- クリア → 星 → クイズ ---------- */
+const ov=$("ov"),dlg=$("dlg");
+function open(html){dlg.innerHTML=html;ov.classList.add("show");}
+function close(){ov.classList.remove("show");}
+function confetti(){const box=$("confetti");const cols=["#e8a93a","#d9473b","#3f9a5a","#5aa6d6","#b57ad6","#f2d24b"];let h="";
+  for(let i=0;i<46;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%6]};animation-duration:${1.8+Math.random()*1.6}s;animation-delay:${Math.random()*.6}s"></i>`;
+  box.innerHTML=h;setTimeout(()=>box.innerHTML="",4200);}
+let earned=0,winT=0;
+function win(){try{window.kTrack&&kTrack("game/noah-ark/end","stage:"+(cur+1));}catch(e){}rainOn(false);faceNow="";setMsg("みんな乗れたね!よくがんばった!",false,"noah_joy");sfx(cur===LEVELS.length-1?"final":"clear");confetti();earned=1+(usedHint?0:1);
+  open(`<img src="${IMG.noah_joy}" alt="" style="width:96px;height:96px;object-fit:contain"><h2 style="margin-top:0">ステージクリア!</h2>
+    <div class="bigstars" id="bs"><span>★</span><span>★</span><span>★</span></div>
+    <div class="starnote">★ クリア<br>${usedHint?"☆ ヒントなしでクリア(つぎはヒントなしに挑戦!)":"★ ヒントなしでクリア"}<br>☆ 聖書クイズに正解すると、もうひとつ!</div>
+    <div class="row"><button class="btn gold" id="toQuiz"><img src="${IMG.olive}" alt="" style="width:22px;height:22px;vertical-align:-5px"> クックの聖書クイズへ ▶</button></div>`);
+  const sp=dlg.querySelectorAll("#bs span");for(let i=0;i<earned;i++)setTimeout(()=>{sp[i].classList.add("on");sfx("star");},700+i*450);
+  $("toQuiz").onclick=()=>{sfx("page");quiz();};}
+function quiz(){const order=L.c.map((t,i)=>i).sort(()=>Math.random()-.5);
+  open(`<img id="qCook" src="${IMG.cook_think}" alt="クック" style="width:104px;height:104px;object-fit:contain"><div style="font-size:13px;color:var(--wood);font-weight:bold">クックの聖書クイズ ステージ${cur+1}</div><h2 style="font-size:19px">${L.q}</h2>
+    <div class="choices">${order.map(i=>`<button class="btn" data-i="${i}">${L.c[i]}</button>`).join("")}</div><div id="qres"></div>`);
+  dlg.querySelectorAll(".choices .btn").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===L.a;
+    dlg.querySelectorAll(".choices .btn").forEach(x=>{x.disabled=true;if(+x.dataset.i===L.a)x.classList.add("ok");});
+    if(!ok)b.classList.add("ng");sfx(ok?"correct":"wrong");$("qCook").src=ok?IMG.cook_joy:IMG.cook_sad;if(ok){earned++;setTimeout(()=>sfx("star"),500);}
+    const prev=starsOf(cur);SAVE.stars[cur]=Math.max(prev,earned);let opened=false;
+    if(cur+2>SAVE.unlocked&&cur+1<LEVELS.length){SAVE.unlocked=cur+2;opened=true;}
+    let bird=false;if(cur===4&&!SAVE.zukan.includes("raven")){SAVE.zukan.push("raven");bird=true;}persist();
+    if(opened)setTimeout(()=>sfx("unlock"),1300);if(bird)setTimeout(()=>{sfx("stamp");toast("raven");},1900);
+    const last=cur===LEVELS.length-1;
+    $("qres").innerHTML=`<p style="font-weight:bold;color:${ok?"var(--green)":"var(--red)"}">${ok?"せいかい!★をひとつもらったよ":"ざんねん!こたえは「"+L.c[L.a]+"」"}</p>
+      <p style="font-size:13px;margin-top:0">クック:「${ok?"やったね!よく知ってるね!":"だいじょうぶ、いっしょにおぼえよう!"}」</p>
+      <div class="explain">${L.ex}</div>
+      <div class="bigstars" style="font-size:30px">${"★".repeat(earned).split("").map(()=>'<span class="on">★</span>').join("")}${"<span>★</span>".repeat(3-earned)}</div>
+      ${opened?`<p style="font-weight:bold;color:var(--wood)">🔓 ステージ${cur+2}がひらいたよ!</p>`:""}<div class="row"><button class="btn light" id="qList">ステージ一覧</button>${last?`<button class="btn gold" id="qNext">エピローグへ ▶</button>`:`<button class="btn gold" id="qNext">つぎのお話へ ▶</button>`}</div>`;
+    $("qList").onclick=()=>{close();sfx("pick");renderStages();show("stages");};
+    $("qNext").onclick=()=>{close();sfx("page");if(last)epilogue();else openStory(cur+1);};});}
+function epilogue(){const t=LEVELS.reduce((s,_,i)=>s+starsOf(i),0);confetti();endingOn(true);
+  open(`<img class="dimg" src="${IMG[EPI.img]}" alt="オオカミと子羊がなかよく休む絵">
+    <span id="epiMark"></span><div style="font-size:13px;color:var(--wood);font-weight:bold;margin-top:10px">エピローグ</div><h2>${EPI.title}</h2>
+    <p style="text-align:left">${EPI.text}</p><div class="ref">📖 ${EPI.ref}<br><small>聖書 新改訳2017©2017新日本聖書刊行会</small></div>
+    <div class="cookline"><img src="${IMG.cook_wow}" alt="おどろくクック" id="epiCook"><div class="say"><b>クック</b><br>わあ…オオカミと子羊が、なかよく?ぼくも、その日がとっても楽しみ!</div></div>
+    <p style="font-weight:bold">あつめた星 ★ ${t} / ${LEVELS.length*3}<br>図鑑 ${SAVE.zukan.length} / ${ORDER.length}</p>
+    <div class="row"><button class="btn light" id="eZ">図鑑を見る</button><button class="btn gold" id="eH">タイトルへ</button></div>`);
+  setTimeout(()=>{const c=$("epiCook");if(c)c.src=IMG.cook_rainbow;},2200);
+  $("eZ").onclick=()=>{close();endingOn(false);renderZukan();show("zukan");};$("eH").onclick=()=>{close();endingOn(false);home();};}
+
+/* ---------- 図鑑 ---------- */
+const TN={p:"肉食",h:"草食",n:"なかよし",b:"物語の鳥"};
+function renderZukan(){$("zgrid").innerHTML=ORDER.map(a=>{const has=SAVE.zukan.includes(a);
+  return `<button class="zc${has?"":" lock"}" data-a="${a}">${pic(a)}<span>${has?ANIMALS[a].n:"？？？"}</span></button>`;}).join("");
+  $("zgrid").querySelectorAll(".zc").forEach(b=>b.onclick=()=>{const a=b.dataset.a,x=ANIMALS[a];
+    if(!SAVE.zukan.includes(a)){sfx("wrong");open(`<h2>まだ見つけていません</h2><p>${ANIMALS[a].bonus?"第5話のクイズに答えると、図鑑にのります。":"パズルでこの動物を箱舟に乗せると、図鑑にのります。"}</p><div class="row"><button class="btn" id="zc">とじる</button></div>`);$("zc").onclick=close;return;}
+    sfx("page");open(`<div class="zcard">${pic(a)}<h3>${x.n}</h3><span class="tag ${x.t}">${TN[x.t]}</span>
+      <div class="box"><b><img src="${IMG.cook_bible}" alt="" style="width:30px;height:30px;vertical-align:-9px"> クックがしらべた 聖書の中の${x.n}</b><br>${x.v}<br><small>(${x.r})<br>聖書 新改訳2017©2017新日本聖書刊行会</small></div>
+      <div class="box"><b>🔎 まめちしき</b><br>${x.f}</div></div>
+      <div class="row"><button class="btn" id="zc">とじる</button></div>`);$("zc").onclick=close;});}
+
+$("heroImg").src=IMG.title;$("bgimg").style.backgroundImage=`url(${IMG.bg})`;$("noahFace").src=IMG.noah;$("cookHome").src=IMG.cook_arkmodel;$("cookZukan").src=IMG.cook_bible;totals();
+}
+</script>
+<script src="furigana.js"></script>
+</body>
+</html>
