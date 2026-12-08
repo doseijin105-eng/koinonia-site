@@ -35,24 +35,24 @@ window.loadData = function () {
 function dailyMissions() {
   const d = ensureDaily();
   return [
-    {id:'session',icon:'☀',title:'1回 あそんでみよう',value:d.sessions,target:1},
-    {id:'verses',icon:'📖',title:'もんだいを3つ クリアしよう',value:d.solved,target:3},
-    {id:'combo',icon:'✦',title:'20文字 つづけて打とう',value:d.combo,target:20}
+    {id:'session',icon:'☀',title:'1回遊んでみよう',value:d.sessions,target:1},
+    {id:'verses',icon:'📖',title:'問題を3つクリアしよう',value:d.solved,target:3},
+    {id:'combo',icon:'✦',title:'20文字続けて打とう',value:d.combo,target:20}
   ];
 }
 function refreshJournal() {
   const level = Core.levelInfo(progress.adventure.xp);
-  const names = ['はじめての たび','みことばの たんけんたい','きぼうの あんない人','ひかりを はこぶ人'];
+  const names = ['初めての旅','みことばの探検隊','希望の案内人','光を運ぶ人'];
   el('profile-level').textContent = `レベル ${level.level} ${names[Math.min(3,Math.floor((level.level-1)/3))]}`;
   el('profile-xp').textContent = `${level.into} / ${level.needed} ポイント`;
   el('profile-xp-bar').style.width = `${level.into / level.needed * 100}%`;
-  el('profile-stamps').textContent = `スタンプ ${Object.values(progress.stamps).filter(Boolean).length}こ`;
+  el('profile-stamps').textContent = `スタンプ ${Object.values(progress.stamps).filter(Boolean).length}個`;
   el('daily-date').textContent = localDay().slice(5).replace('-',' / ');
   el('daily-missions').innerHTML = dailyMissions().map(m => {
     const done = m.value >= m.target;
     return `<div class="mission ${done?'done':''}"><span class="mission-icon">${done?'✓':m.icon}</span><div><strong>${m.title}</strong><small>${Math.min(m.value,m.target)} / ${m.target} · ${done?'できた！':'できたら +20 ポイント'}</small></div></div>`;
   }).join('');
-  el('continue-adventure').textContent = progress.mapCleared < mapStages.length ? `${mapStages[progress.mapCleared].name}へ しゅっぱつ →` : 'もういちど たびへ →';
+  el('continue-adventure').textContent = progress.mapCleared < mapStages.length ? `${mapStages[progress.mapCleared].name}へ出発 →` : 'もう一度旅へ →';
 }
 function notifyQuest(message) {
   const toast = el('quest-toast'); if (!toast) return;
@@ -103,7 +103,7 @@ window.showMascotMessage = function (message, duration=2800, state='default', an
   bubbleTimeout=setTimeout(()=>bubble.classList.remove('show'),duration);
 };
 window.pokeMascot = function () {
-  const msgs=questState.playing ? ['ゆっくりで大丈夫。次の1文字に集中しよう！','肩の力を抜いて、一文字ずつ🐰'] : [...randomTalkMsgs,'今日の3問、いっしょに挑戦してみよう！','ぼくの星も、君といっしょに輝くよ✦'];
+  const msgs=questState.playing ? ['ゆっくりで大丈夫。次の1文字に集中しよう！','肩の力を抜いて、一文字ずつ🐰'] : [...randomTalkMsgs,'今日の3問、一緒に挑戦してみよう！','僕の星も、君と一緒に輝くよ✦'];
   showMascotMessage(msgs[Math.floor(Math.random()*msgs.length)],3000,'default','bounce');
 };
 
@@ -124,7 +124,7 @@ window.toggleSound = function () {
 window.initGameAndAudio = function (soundEnabled) {
   isSoundOn=soundEnabled;el('sound-toggle').textContent=isSoundOn?'🔊':'🔇';el('sound-controls').style.display='flex';
   if (isSoundOn && AudioContext) {audioCtx=new AudioContext();audioCtx.resume().catch(()=>{});}
-  showScreen('screen-menu');showMascotMessage('クックと いっしょに あそぼう！',3000,'default','bounce');
+  showScreen('screen-menu');showMascotMessage('クックと一緒に遊ぼう！',3000,'default','bounce');
 };
 
 const originalInitMap=window.initMap;
@@ -143,8 +143,8 @@ window.initBossSelect=function () {
   }).join('');syncInteractiveCards();
 };
 themesList.push({id:'christmas',name:'🎄 クリスマス',desc:'クリスマスの御言葉',color:'#3a4235'},{id:'easter',name:'🌿 イースター',desc:'よみがえりの御言葉',color:'#394252'});
-themesList.push({id:'thinkers',name:'💡 神学者・偉人のことば',desc:'考える人たちのことばで れんしゅう',color:'#fff4df'},{id:'anime',name:'🎬 漫画・アニメの名言',desc:'すきな作品のセリフで れんしゅう',color:'#edf5ff'});
-themesList.unshift({id:'beginner',name:'🌱 しょきゅう · はじめての たんご',desc:'短いたんごで ゆっくり れんしゅう',color:'#edf8df'});
+themesList.push({id:'thinkers',name:'💡 神学者・偉人の言葉',desc:'考える人たちの言葉で練習',color:'#fff4df'},{id:'anime',name:'🎬 漫画・アニメの名言',desc:'好きな作品のセリフで練習',color:'#edf5ff'});
+themesList.unshift({id:'beginner',name:'🌱 初級 · 初めての単語',desc:'短い単語でゆっくり練習',color:'#edf8df'});
 function selectedThemePool(){const source=selectedTheme==='beginner'?BeginnerWords:selectedTheme==='thinkers'?QuestContent.theologianQuotes:selectedTheme==='anime'?QuestContent.animeQuotes:versesData;return Core.themePool(source,selectedTheme,selectedDifficulty);}
 const originalThemeSelect=window.initThemeSelect;
 window.initThemeSelect=function(){originalThemeSelect();syncInteractiveCards();};
@@ -159,11 +159,11 @@ function updateThemeSettingsUI() {
   for (const seconds of [0,30,60]) el(`btn-time-${seconds}`).setAttribute('aria-pressed',String(seconds===selectedTime));
   let note=el('theme-note');if(!note){note=document.createElement('p');note.id='theme-note';note.className='theme-note';el('theme-settings-title').after(note);}
   const pool=selectedThemePool();
-  note.textContent=`${pool.length}しゅるいの ことばで あそべるよ。${selectedTime?'何もん 打てるかな？':'5もんでクリア。ゆっくりで だいじょうぶ。'}`;
+  note.textContent=`${pool.length}種類の言葉で遊べるよ。${selectedTime?'何問打てるかな？':'5問でクリア。ゆっくりで大丈夫。'}`;
 }
 window.startThemeGame=function () {
   const pool=selectedThemePool();
-  if (!pool.length) {notifyQuest('このお話の もんだいはないよ。べつのお話をえらんでね。');return;}
+  if (!pool.length) {notifyQuest('このお話の問題はないよ。別のお話を選んでね。');return;}
   currentGameMode='theme';questState.replay={mode:'theme',theme:selectedTheme,diff:selectedDifficulty,time:selectedTime};
   currentVerseList=selectedTime?Core.shuffle(pool):Core.repeatQuestions(pool,5);
   playBGM(selectedTime?'time':'map');startGame(selectedTime);
@@ -207,7 +207,7 @@ function stopRound() {
 }
 function beginRoundClock() {
   if(questState.startedAt!==null)return;
-  questState.startedAt=performance.now();el('focus-hint').textContent='ゆっくり、ひと文字ずつ。';
+  questState.startedAt=performance.now();el('focus-hint').textContent='ゆっくり、一文字ずつ。';
   if(totalTimeLimit>0) timer=setInterval(()=>{
     if(!questState.playing||questState.paused)return;
     timeLeft=Math.max(0,Math.ceil(totalTimeLimit-elapsedRound()/1000));el('time-display').textContent=timeLeft;
@@ -221,8 +221,8 @@ window.startGame=function (timeLimit=0) {
   el('boss-ui').style.display=currentGameMode==='boss'?'block':'none';el('multi-ui').style.display=currentGameMode==='multi'?'block':'none';
   el('progress-text').style.display=timeLimit===0?'block':'none';el('time-display').textContent=timeLimit||'∞';el('combo-count').textContent=0;
   el('pause-button').hidden=currentGameMode==='multi';el('pause-button').innerHTML='ひと休み <kbd>Esc</kbd>';
-  const labels={map:'🗺️ '+mapStages[currentStageIndex]?.name,boss:'⚔️ ボスに ちょうせん',time:'⏱️ '+timeLimit+'びょう チャレンジ',daily:'✦ きょうの3もん',theme:'📚 お話で れんしゅう',multi:'🌐 先に50文字！ 友だちときょうそう'};
-  el('round-label').textContent=currentGameMode==='theme'&&selectedTheme==='beginner'?'🌱 しょきゅう · はじめての たんご':currentGameMode==='theme'&&selectedTheme==='anime'?'🎬 漫画・アニメの名言れんしゅう':currentGameMode==='theme'&&selectedTheme==='thinkers'?'💡 神学者・偉人のことば':labels[currentGameMode];el('focus-hint').textContent='光っている英字を おすと はじまるよ';
+  const labels={map:'🗺️ '+mapStages[currentStageIndex]?.name,boss:'⚔️ ボスに挑戦',time:'⏱️ '+timeLimit+'秒チャレンジ',daily:'✦ 今日の3問',theme:'📚 お話で練習',multi:'🌐 先に50文字！ 友達と競争'};
+  el('round-label').textContent=currentGameMode==='theme'&&selectedTheme==='beginner'?'🌱 初級 · 初めての単語':currentGameMode==='theme'&&selectedTheme==='anime'?'🎬 漫画・アニメの名言練習':currentGameMode==='theme'&&selectedTheme==='thinkers'?'💡 神学者・偉人の言葉':labels[currentGameMode];el('focus-hint').textContent='光っている英字を押すと始まるよ';
   el('typing-input').value='';updateRhythm();setVerse();document.addEventListener('keydown',handleKeydown);
   document.activeElement?.blur();
   if(currentGameMode==='multi')beginRoundClock();
@@ -234,9 +234,9 @@ window.setVerse=function () {
     if(['boss','time','multi'].includes(currentGameMode)||(currentGameMode==='theme'&&totalTimeLimit>0)) {currentVerseIndex=0;currentVerseList=Core.shuffle(currentVerseList);}
     else {endGame();return;}
   }
-  if(totalTimeLimit===0)el('progress-text').textContent=currentGameMode==='multi'?`${multiMyProgress} / ${multiGoal} 文字`:`${currentVerseIndex+1} / ${currentVerseList.length} もんめ`;
+  if(totalTimeLimit===0)el('progress-text').textContent=currentGameMode==='multi'?`${multiMyProgress} / ${multiGoal} 文字`:`${currentVerseIndex+1} / ${currentVerseList.length} 問目`;
   const verse=currentVerseList[currentVerseIndex];currentRomaji=verse.romaji;typedCount=0;
-  el('verse-ref').textContent=verse.theme==='beginner'?'🌱 はじめての たんご':verse.theme==='thinkers'?`💡 ${verse.ref} · ${verse.kind}`:verse.theme==='anime'?`🎬 ${verse.ref}`:`📖 ${verse.ref}`;
+  el('verse-ref').textContent=verse.theme==='beginner'?'🌱 初めての単語':verse.theme==='thinkers'?`💡 ${verse.ref} · ${verse.kind}`:verse.theme==='anime'?`🎬 ${verse.ref}`:`📖 ${verse.ref}`;
   const tokens=verse.ruby.match(/<ruby>.*?<\/ruby>|./g)||[];window.currentJpTokens=tokens;
   el('verse-jp').innerHTML=tokens.map((t,i)=>`<span id="jp-token-${i}" style="color:#fff;transition:color .15s">${t}</span>`).join('');
   updateRomajiDisplay();
@@ -250,14 +250,14 @@ function updateRhythm() {
   el('live-accuracy').textContent=`${Core.metrics(totalKeyCount,missCount,1000).accuracy}%`;
   el('live-max-combo').textContent=questState.maxCombo;
   el('combo-meter').style.width=`${comboCount?((comboCount-1)%20+1)*5:0}%`;
-  el('combo-hint').textContent=comboCount>=20?`${comboCount}文字つづいた！ いいちょうし ✦`:'20文字つづくと クックがおうえん！';
+  el('combo-hint').textContent=comboCount>=20?`${comboCount}文字続いた！ いい調子 ✦`:'20文字続くとクックが応援！';
 }
 window.advanceTyping=function () {
   playSE('type');typedCount++;totalKeyCount++;comboCount++;questState.maxCombo=Math.max(questState.maxCombo,comboCount);
   el('combo-count').textContent=comboCount;updateRhythm();
   let damage=1;
   if(comboCount%20===0) {
-    damage+=5;celebrateStars();notifyQuest(`${comboCount}文字つづいた ✦${currentGameMode==='boss'?' おまけ +5ポイント！':''}`);
+    damage+=5;celebrateStars();notifyQuest(`${comboCount}文字続いた ✦${currentGameMode==='boss'?' おまけ +5ポイント！':''}`);
     showMascotMessage(pickCookTalk('combo'),2600,'combo','bounce');
   }
   updateRomajiDisplay();
@@ -280,14 +280,14 @@ function processTypingKey(key) {
   else {
     playSE('miss');missCount++;comboCount=0;el('combo-count').textContent=0;updateRhythm();
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)el('verse-romaji').animate([{transform:'translateX(0)'},{transform:'translateX(4px)'},{transform:'translateX(-3px)'},{transform:'translateX(0)'}],{duration:160});
-    if(missCount===3)showMascotMessage('だいじょうぶ。光っているキーを ゆっくりおそう！',2000,'rest','shake');
+    if(missCount===3)showMascotMessage('大丈夫。光っているキーをゆっくり押そう！',2000,'rest','shake');
   }
 }
 window.handleKeydown=function (event) {
   if(event.key==='Escape') {event.preventDefault();if(currentGameMode!=='multi')togglePause();return;}
   if(event.ctrlKey||event.metaKey||event.altKey||event.isComposing||event.key.length!==1||event.target===el('typing-input'))return;
   if(!questState.playing||questState.paused||questState.transitioning)return;
-  if(event.target?.closest?.('button,[role="button"],input,textarea'))return;
+  if(event.target?.closest?.('button,[role="button"],input,textarea,summary'))return;
   event.preventDefault();processTypingKey(event.key);
 };
 el('typing-input').addEventListener('input',event=>{
@@ -296,7 +296,7 @@ el('typing-input').addEventListener('input',event=>{
   event.target.value='';
 });
 el('typing-input').addEventListener('compositionend',event=>{
-  event.target.value='';notifyQuest('英字（a・b・c）にして 打ってね');
+  event.target.value='';notifyQuest('英字（a・b・c）にして打ってね');
 });
 window.togglePause=function () {
   if(!questState.playing||currentGameMode==='multi')return;
@@ -304,7 +304,7 @@ window.togglePause=function () {
   if(questState.paused) {
     questState.pausedAt=performance.now();if(currentBgm)currentBgm.pause();
     clearTimeout(questState.nextVerseTimer);
-    showMascotMessage('ひと休みしよう。時計も とまっているよ。',2200,'rest');
+    showMascotMessage('ひと休みしよう。時計も止まっているよ。',2200,'rest');
     el('pause-overlay').querySelector('button').focus();
   } else {
     if(questState.startedAt!==null)questState.pausedMs+=performance.now()-questState.pausedAt;
@@ -316,7 +316,7 @@ window.togglePause=function () {
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&questState.playing&&!questState.paused&&currentGameMode!=='multi')togglePause();});
 window.quitGame=function () {
   const multi=currentGameMode==='multi';stopRound();if(multi)disconnectPeer();showScreen('screen-menu');
-  showMascotMessage('おつかれさま！ またいっしょに あそぼう！',2500,'rest');
+  showMascotMessage('お疲れさま！ また一緒に遊ぼう！',2500,'rest');
 };
 
 function rewardRound(metrics,won) {
@@ -344,7 +344,7 @@ window.endGame=function (isMultiWinner=false) {
     el('result-boss').textContent=`${stage.name} ${'★'.repeat(Core.starsFor(metrics.accuracy))}${'☆'.repeat(3-Core.starsFor(metrics.accuracy))}`;
   } else if(mode==='boss') {
     if(won) {progress.bossCleared=Math.max(progress.bossCleared,currentStageIndex+1);newStamp=awardStamp(currentBoss.id);}
-    else el('result-boss').textContent=`あと ${bossHp} ポイント！ 20文字つづけて おまけをめざそう。`;
+    else el('result-boss').textContent=`あと ${bossHp} ポイント！ 20文字続けておまけを目指そう。`;
   } else if(mode==='multi') {
     if(won&&multiConn?.open) {
       multiConn.send({type:'lose'});
@@ -362,20 +362,20 @@ window.endGame=function (isMultiWinner=false) {
   if(mode==='time'&&eligible&&questState.replay?.mode!=='stars')saveRanking(totalTimeLimit,metrics.cpm);
   saveData();
   questState.lastResult={mode,stage:currentStageIndex,won,metrics,reward};
-  const winTitles={map:'たびのステージ、クリア！',daily:'きょうの3もん、クリア！',boss:'ボスを クリア！',multi:'きょうそう、クリア！',time:'チャレンジ、おつかれさま！',theme:'れんしゅう、おつかれさま！'};
-  el('result-title').textContent=won?winTitles[mode]:'よく がんばったね！';el('result-title').style.color=won?'var(--gold)':'#c6d8db';
-  el('result-wpm').textContent=`${metrics.cpm} 文字 / 1分${newBest?' · いちばんの きろく！':''}`;
+  const winTitles={map:'旅のステージ、クリア！',daily:'今日の3問、クリア！',boss:'ボスをクリア！',multi:'競争、クリア！',time:'チャレンジ、お疲れさま！',theme:'練習、お疲れさま！'};
+  el('result-title').textContent=won?winTitles[mode]:'よく頑張ったね！';el('result-title').style.color=won?'var(--gold)':'#c6d8db';
+  el('result-wpm').textContent=`${metrics.cpm} 文字 / 1分${newBest?' · 一番の記録！':''}`;
   el('result-rank').textContent=`ランク ${info.rank}`;el('result-shogo').textContent=info.title;
-  el('result-stamp').textContent=newStamp?'✦ あたらしい スタンプをゲット！':reward.levelUp?'✦ レベルアップ！':'';
-  el('result-details').innerHTML=`<div class="result-stat"><span>正しく 打てた文字</span><strong>${metrics.accuracy}%</strong></div><div class="result-stat"><span>いちばん つづいた数</span><strong>${questState.maxCombo}</strong></div><div class="result-stat"><span>がんばりポイント${reward.bonus?'（おまけ入り）':''}</span><strong>+${reward.xp+reward.bonus} ポイント</strong></div>`;
-  const coach=totalKeyCount===0?'つぎは光っている文字を いっしょに打ってみよう。':missCount===0?'まちがいなし！ ていねいに打てたね。':metrics.accuracy>=95?'正しく 打てた文字がすばらしいね。次は星3つを目指そう！':'光っている文字を、ひとつずつ。クックと ゆっくり れんしゅうしよう。';
-  el('result-coach').textContent=`${coach} ${questState.solved}もん · ${totalKeyCount}文字 · ${Math.round(metrics.seconds)}びょう${previous?` · これまでのベスト ${previous}文字/分`:''}`;
+  el('result-stamp').textContent=newStamp?'✦ 新しいスタンプをゲット！':reward.levelUp?'✦ レベルアップ！':'';
+  el('result-details').innerHTML=`<div class="result-stat"><span>正しく打てた文字</span><strong>${metrics.accuracy}%</strong></div><div class="result-stat"><span>一番続いた数</span><strong>${questState.maxCombo}</strong></div><div class="result-stat"><span>がんばりポイント${reward.bonus?'（おまけ入り）':''}</span><strong>+${reward.xp+reward.bonus} ポイント</strong></div>`;
+  const coach=totalKeyCount===0?'次は光っている文字を一緒に打ってみよう。':missCount===0?'間違いなし！ 丁寧に打てたね。':metrics.accuracy>=95?'正しく打てた文字がすばらしいね。次は星3つを目指そう！':'光っている文字を、一つずつ。クックとゆっくり練習しよう。';
+  el('result-coach').textContent=`${coach} ${questState.solved}問 · ${totalKeyCount}文字 · ${Math.round(metrics.seconds)}秒${previous?` · これまでのベスト ${previous}文字/分`:''}`;
   const hasNext=won&&((mode==='map'&&currentStageIndex+1<mapStages.length)||(mode==='boss'&&currentStageIndex+1<bossStages.length));
   el('next-adventure').hidden=!hasNext;
   showScreen('screen-result');playBGM('result');if(won){playSE('win');celebrateStars(true);}
   if(mode==='map'&&won&&progress.mapCleared>=mapStages.length&&!progress.finaleSeen)setTimeout(()=>showJourneyFinale(true),1400);
-  showMascotMessage(won?'やったね！ きみのがんばりで ぼくの星もキラキラ✦':'またいっしょに あそぼう。少しずつで だいじょうぶ！',3500,won?'victory':'rest',won?'bounce':'');
-  if(reward.bonus)notifyQuest(`きょうの めあてができた！ +${reward.bonus} ポイント`);
+  showMascotMessage(won?'やったね！ 君の頑張りで僕の星もキラキラ✦':'また一緒に遊ぼう。少しずつで大丈夫！',3500,won?'victory':'rest',won?'bounce':'');
+  if(reward.bonus)notifyQuest(`今日の目標、達成！ +${reward.bonus} ポイント`);
 };
 // たびのゴール(ローマ)まで ぜんぶクリアしたときの 大きな おいわい(/finale.js)
 window.showJourneyFinale=function (first) {
@@ -419,23 +419,23 @@ const originalCreateRoom=window.createRoom,originalJoinRoom=window.joinRoom,orig
 function watchPeer() {
   if(!peer)return;
   peer.on('error',()=>{
-    el('host-status').textContent='つながらなかったよ。へやを つくりなおしてね。';
-    el('guest-status').textContent='へやの数字を たしかめて、もういちど やってみよう。';
+    el('host-status').textContent='つながらなかったよ。部屋を作り直してね。';
+    el('guest-status').textContent='部屋の数字を確かめて、もう一度やってみよう。';
   });
 }
 window.createRoom=function () {
-  if(typeof Peer==='undefined'){el('host-status').textContent='つながらなかったよ。ページをひらきなおしてね。';return;}
+  if(typeof Peer==='undefined'){el('host-status').textContent='つながらなかったよ。ページを開き直してね。';return;}
   originalCreateRoom();watchPeer();
 };
 window.joinRoom=function () {
-  if(!/^\d{4}$/.test(el('join-room-id').value.trim())){el('guest-status').textContent='4つの数字を 入れてね。';return;}
-  if(typeof Peer==='undefined'){el('guest-status').textContent='つながらなかったよ。ページをひらきなおしてね。';return;}
+  if(!/^\d{4}$/.test(el('join-room-id').value.trim())){el('guest-status').textContent='4つの数字を入れてね。';return;}
+  if(typeof Peer==='undefined'){el('guest-status').textContent='つながらなかったよ。ページを開き直してね。';return;}
   originalJoinRoom();watchPeer();
 };
 window.startMultiGame=function (verses) {questState.replay=null;originalStartMulti(verses);};
 window.setupMultiConnection=function (isHost) {
   const connection=multiConn;
-  el(isHost?'host-status':'guest-status').textContent='つながった！ もうすぐ はじまるよ。';
+  el(isHost?'host-status':'guest-status').textContent='つながった！ もうすぐ始まるよ。';
   connection.on('data',data=>{
     if(!data||typeof data!=='object')return;
     if(data.type==='start'&&!isHost) {
@@ -448,8 +448,8 @@ window.setupMultiConnection=function (isHost) {
   });
   connection.on('close',()=>{
     if(multiConn!==connection)return;
-    if(questState.playing&&currentGameMode==='multi'){endGame(false);notifyQuest('友だちとの きょうそうが おわったよ。');}
-    else {clearTimeout(questState.multiStartTimer);el('host-status').textContent='つながりが きれたよ。へやを つくりなおしてね。';el('guest-status').textContent='つながりが きれたよ。もういちど へやに入ってね。';}
+    if(questState.playing&&currentGameMode==='multi'){endGame(false);notifyQuest('友達との競争が終わったよ。');}
+    else {clearTimeout(questState.multiStartTimer);el('host-status').textContent='つながりが切れたよ。部屋を作り直してね。';el('guest-status').textContent='つながりが切れたよ。もう一度部屋に入ってね。';}
   });
   if(isHost)questState.multiStartTimer=setTimeout(()=>{
     if(multiConn!==connection||!connection.open)return;
@@ -461,7 +461,7 @@ window.disconnectPeer=function () {clearTimeout(questState.multiStartTimer);cons
 // Complete passports for all existing destinations, without altering their verses.
 for(const stage of mapStages)if(!stampsData.some(s=>s.id===stage.id))stampsData.push({id:stage.id,title:stage.name});
 for(const boss of bossStages)if(!stampsData.some(s=>s.id===boss.id))stampsData.push({id:boss.id,title:boss.name});
-el('join-room-id').setAttribute('aria-label','へやの4つの数字');el('join-room-id').inputMode='numeric';
+el('join-room-id').setAttribute('aria-label','部屋の4つの数字');el('join-room-id').inputMode='numeric';
 syncInteractiveCards();
 // Prepare saves before the start buttons can be used; audio need not block readiness.
 Object.values(bgms).forEach(audio=>{audio.preload='none';});

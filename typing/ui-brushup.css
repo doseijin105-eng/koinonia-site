@@ -1,0 +1,170 @@
+/* 5.6 素材を使った枠と背景の仕上げ
+   方針:羊皮紙の地に金の飾り枠、ゲームの印(スタンプ)を見出しや角の透かしに使う */
+:root {
+  --paper: #fffaf0;
+  --paper-edge: #e3cf9f;
+  --gilt: #c79a3e;
+  --gilt-deep: #8e6a20;
+  --navy: #263d56;
+  --corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M3 25V10a7 7 0 0 1 7-7h15' fill='none' stroke='%23c79a3e' stroke-width='2'/%3E%3Cpath d='M7 25V12a5 5 0 0 1 5-5h13' fill='none' stroke='%23c79a3e' stroke-width='1' opacity='.55'/%3E%3Ccircle cx='10' cy='10' r='2.4' fill='%23c79a3e'/%3E%3C/svg%3E");
+  --corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg transform='translate(28 0) scale(-1 1)'%3E%3Cpath d='M3 25V10a7 7 0 0 1 7-7h15' fill='none' stroke='%23c79a3e' stroke-width='2'/%3E%3Cpath d='M7 25V12a5 5 0 0 1 5-5h13' fill='none' stroke='%23c79a3e' stroke-width='1' opacity='.55'/%3E%3Ccircle cx='10' cy='10' r='2.4' fill='%23c79a3e'/%3E%3C/g%3E%3C/svg%3E");
+  --corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg transform='translate(0 28) scale(1 -1)'%3E%3Cpath d='M3 25V10a7 7 0 0 1 7-7h15' fill='none' stroke='%23c79a3e' stroke-width='2'/%3E%3Cpath d='M7 25V12a5 5 0 0 1 5-5h13' fill='none' stroke='%23c79a3e' stroke-width='1' opacity='.55'/%3E%3Ccircle cx='10' cy='10' r='2.4' fill='%23c79a3e'/%3E%3C/g%3E%3C/svg%3E");
+  --corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg transform='translate(28 28) scale(-1 -1)'%3E%3Cpath d='M3 25V10a7 7 0 0 1 7-7h15' fill='none' stroke='%23c79a3e' stroke-width='2'/%3E%3Cpath d='M7 25V12a5 5 0 0 1 5-5h13' fill='none' stroke='%23c79a3e' stroke-width='1' opacity='.55'/%3E%3Ccircle cx='10' cy='10' r='2.4' fill='%23c79a3e'/%3E%3C/g%3E%3C/svg%3E");
+  --paper-grain: radial-gradient(#cbad7033 .8px, transparent 1.2px);
+}
+
+/* 紙の地:メニュー以外の明るい画面にも同じ地を */
+body:has(:is(#screen-collection, #screen-word-book, #screen-result, #screen-home-position, #screen-speed-select, #screen-how-to-play, #screen-theme-select, #screen-theme-settings, #screen-time-select, #screen-star-select).active) {
+  background-color: #fbf7ec;
+  background-image: var(--paper-grain);
+  background-size: 9px 9px;
+}
+
+/* 飾り枠:四隅の金の飾り+内側の細い二重線 */
+.gilt-frame,
+.trail-card,
+.adventure-profile,
+.daily-section .mission,
+.word-card,
+.speed-card,
+.home-lesson,
+.result-speed,
+.speed-passport-book,
+.passport-book,
+#screen-result > .stats,
+#screen-collection > div:has(> .ranking-table) {
+  position: relative;
+  background-color: var(--paper) !important;
+  background-image: var(--corner-tl), var(--corner-tr), var(--corner-bl), var(--corner-br), var(--paper-grain) !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat !important;
+  background-position: 6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), 0 0 !important;
+  background-size: 28px 28px, 28px 28px, 28px 28px, 28px 28px, 9px 9px !important;
+  border-color: var(--paper-edge) !important;
+  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px #e9d9b0, 0 4px 0 #e6d6b2 !important;
+}
+.daily-section .mission { background-size: 20px 20px, 20px 20px, 20px 20px, 20px 20px, 9px 9px !important; }
+.trail-card:hover, .trail-card:focus-visible, .home-lesson:hover, .home-lesson:focus-visible {
+  background-color: #fff6df !important;
+  border-color: var(--gilt) !important;
+  transform: translateY(-2px);
+}
+.trail-card, .home-lesson { transition: transform .15s, border-color .15s, background-color .15s; }
+
+/* 印の透かし:メニューの各カードに、その遊びに合う印を */
+.trail-card::after {
+  content: "";
+  position: absolute;
+  right: 34px;
+  bottom: -8px;
+  width: 74px;
+  height: 74px;
+  background: var(--seal) center / contain no-repeat;
+  opacity: .13;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+.trail-home { --seal: url(assets/ui-seal-jerusalem.webp); }
+.trail-speed { --seal: url(assets/ui-seal-goliath.webp); }
+.trail-star { --seal: url(assets/ui-seal-damascus.webp); }
+.trail-boss { --seal: url(assets/ui-seal-egypt.webp); }
+.trail-map { --seal: url(assets/ui-seal-antioch.webp); }
+.trail-theme { --seal: url(assets/ui-seal-ephesus.webp); }
+.trail-time { --seal: url(assets/ui-seal-lion.webp); }
+.trail-multi { --seal: url(assets/ui-seal-rome.webp); }
+.trail-passport, .trail-book { --seal: url(assets/ui-seal-dragon.webp); }
+.trail-picture { position: relative; z-index: 1; border-radius: 12px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #e3cf9f; }
+.trail-home .trail-picture img, .trail-speed .trail-picture img { object-fit: contain; background: #fff4dc; }
+.trail-speed .trail-picture img { padding: 6px; }
+
+/* 見出しに印 */
+#trail-heading::before, .daily-section h3::before, .speed-passport-book h3::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -6px;
+  margin-right: 10px;
+  width: 34px;
+  height: 34px;
+  background: url(assets/ui-seal-ephesus.webp) center / contain no-repeat;
+  transform: rotate(-8deg);
+}
+.daily-section h3::before { background-image: url(assets/ui-seal-jerusalem.webp); }
+.speed-passport-book h3::before { background-image: url(assets/ui-seal-rome.webp); }
+
+/* 旅の絵:金の額縁 */
+#screen-menu .journey-hero {
+  border: 2px solid var(--gilt) !important;
+  box-shadow: inset 0 0 0 5px #fffaf0, inset 0 0 0 6px #e9d9b0, 0 6px 0 #d9c18c, 0 14px 30px #5947221a !important;
+}
+#screen-menu .journey-art { border-left: 3px double var(--gilt); }
+
+/* 冒険の記録:本を読むクックがのぞく */
+.adventure-profile { padding-right: clamp(20px, 15vw, 150px) !important; overflow: hidden; }
+.adventure-profile::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: -6px;
+  width: clamp(70px, 12vw, 130px);
+  height: clamp(70px, 12vw, 130px);
+  background: url(assets/ui-cook-book.webp) right bottom / contain no-repeat;
+  pointer-events: none;
+}
+.adventure-profile .meter, .adventure-profile .xp-track .meter { background: #efe2c3 !important; }
+#profile-xp-bar { background: linear-gradient(90deg, #e9b35c, var(--gilt)) !important; }
+
+/* 打つ画面:聖句を羊皮紙の巻物に */
+#screen-game .typing-area {
+  position: relative;
+  border-radius: 20px;
+  padding: 18px clamp(12px, 2.5vw, 26px) 16px;
+  background-color: var(--paper);
+  background-image: var(--corner-tl), var(--corner-tr), var(--corner-bl), var(--corner-br);
+  background-repeat: no-repeat;
+  background-position: 6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px), calc(100% - 6px) calc(100% - 6px);
+  box-shadow: inset 0 0 0 1px #e9d9b0, 0 3px 0 #e6d6b2;
+}
+#screen-game .reference { line-height: 2.1 !important; padding-top: 4px !important; padding-bottom: 2px !important; }
+
+/* 結果:旅の絵をうっすら背景に */
+#screen-result > .stats {
+  background-image: var(--corner-tl), var(--corner-tr), var(--corner-bl), var(--corner-br), linear-gradient(#fffaf0e6, #fffaf0f2), url(assets/ui-journey-soft.webp) !important;
+  background-repeat: no-repeat !important;
+  background-position: 6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), center, center !important;
+  background-size: 28px 28px, 28px 28px, 28px 28px, 28px 28px, cover, cover !important;
+  border-width: 2px !important;
+}
+.result-emblem { color: var(--gilt) !important; }
+
+/* 記録とパスポート:黒い箱を羊皮紙に */
+#screen-collection > div:has(> .ranking-table) { border-width: 2px !important; border-style: solid !important; }
+#screen-collection > div:has(> .ranking-table) h3, #screen-collection > div:has(> .ranking-table) h4 { color: var(--navy) !important; }
+#screen-collection .ranking-table { color: var(--navy); }
+
+/* 言葉の本:巻物の印を角に */
+.word-card::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  width: 38px;
+  height: 38px;
+  background: url(assets/ui-seal-ephesus.webp) center / contain no-repeat;
+  opacity: .16;
+  transform: rotate(10deg);
+  pointer-events: none;
+}
+.word-card.anime-word::after { background-image: url(assets/ui-seal-antioch.webp); }
+
+/* ボタンの縁を金に */
+.btn-action.btn-start { box-shadow: inset 0 0 0 2px #fff3c4, 0 4px 0 var(--gilt-deep) !important; }
+
+@media (max-width: 600px) {
+  .trail-card::after { width: 56px; height: 56px; right: 26px; }
+  .adventure-profile { padding-right: 20px !important; padding-bottom: 80px !important; }
+  .adventure-profile::after { width: 78px; height: 78px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail-card, .home-lesson { transition: none; }
+  .trail-card:hover, .home-lesson:hover { transform: none; }
+}
+#screen-game .reference { text-shadow: none !important; color: var(--navy) !important; background: #f3ead2 !important; border: 1px solid #e3cf9f; }
