@@ -158,6 +158,14 @@ window.USAGI_ASSETS = {
     hero_autumn2: "assets/hero_autumn2.jpg",
     hero_winter2: "assets/hero_winter2.jpg",
     hero_night2:  "assets/hero_night2.jpg",
+    hero_spring2: "assets/hero_spring2.jpg",
+    hero_early2:  "assets/hero_early2.jpg",
+    // 小さなアイコン(2026-12-09、Gemini)
+    ic_note: "assets/ic_note.webp",
+    ic_snow: "assets/ic_snow.webp",
+    ic_heart: "assets/ic_heart.webp",
+    ic_heart_off: "assets/ic_heart_off.webp",
+    ui_check: "assets/ui_check.webp",
     // ストーリーの背景(季節ごと) 16:9
     bg_spring: "assets/bg_spring.jpg",
     bg_early:  "assets/bg_early.jpg",

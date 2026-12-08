@@ -356,7 +356,8 @@ body.in-story .host{display:none}
 .sgauge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 2px;font-size:13px}
 .glabel{font-weight:700;color:var(--muted)}
 .hearts{display:inline-flex;gap:2px;font-size:18px}
-.hearts i{font-style:normal;color:var(--line)} .hearts i.on{color:var(--nose)} .hearts i.pop{animation:pop .4s ease}
+.hearts i{font-style:normal;color:var(--line)} .hearts i.on{color:var(--nose)}
+.hearts.pic i{color:transparent;display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:url(assets/ic_heart_off.webp) center/contain no-repeat} .hearts.pic i.on{background-image:url(assets/ic_heart.webp)} .hearts i.pop{animation:pop .4s ease}
 .sgauge .lives{margin-left:auto}
 .mline{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center}
 .mline .mface svg{width:48px;height:auto}
@@ -1039,6 +1040,7 @@ html.wc .diffbar{background:#fbf6e8 var(--tex) center/384px}
 .ending .btn.sm{margin-top:8px}
 </style>
 <script src="config.js"></script>
+<script src="/sfx.js"></script>
 <script src="/analytics.js" defer></script></head>
 <body>
 
@@ -1195,14 +1197,20 @@ function tone(seq){
     });
   }catch(e){}
 }
+// 効果音ファイル(ChatGPT で作成)があればそれを鳴らし、まだ読めていないときは今までの合成音
+const SE = k=>"assets/sfx/se_"+k+".mp3";
+function se(k,vol,fb){ if(muted) return; if(window.KSfx&&KSfx.play(SE(k),vol)) return; fb(); }
+if(window.KSfx) KSfx.preload(["tap","ok","ng","combo","get","levelup","clear"].map(SE));
 const SFX = {
-  ok:()=>tone([[784,.12],[1047,.22]]),
-  combo:()=>tone([[784,.1],[988,.1],[1319,.25]]),
-  ng:()=>tone([[330,.18,"triangle"],[247,.3,"triangle"]]),
-  tap:()=>tone([[660,.05,"sine",.05]]),
-  hint:()=>tone([[523,.08],[659,.12]]),
-  fanfare:()=>tone([[523,.14],[659,.14],[784,.14],[1047,.4]])
+  ok:()=>se("ok",.5,()=>tone([[784,.12],[1047,.22]])),
+  combo:()=>se("combo",.5,()=>tone([[784,.1],[988,.1],[1319,.25]])),
+  ng:()=>se("ng",.45,()=>tone([[330,.18,"triangle"],[247,.3,"triangle"]])),
+  tap:()=>se("tap",.35,()=>tone([[660,.05,"sine",.05]])),
+  hint:()=>se("get",.45,()=>tone([[523,.08],[659,.12]])),
+  levelup:()=>se("levelup",.5,()=>tone([[523,.14],[659,.14],[784,.14],[1047,.4]])),
+  fanfare:()=>se("clear",.5,()=>tone([[523,.14],[659,.14],[784,.14],[1047,.4]]))
 };
+function micon(k,fb){ return ASSETS.img[k]?`<img src="${ASSETS.img[k]}" alt="" style="width:30px;height:30px;object-fit:contain">`:fb; }
 function renderMute(){
   $("#mute").innerHTML = muted
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>音なし'
@@ -2438,7 +2446,7 @@ function playScene(lines,done,opt={}){
 
 function storyHearts(){
   const total=SS.qs.length;
-  return `<div class="sgauge"><span class="glabel">なかよし</span><span class="hearts">${Array.from({length:total},(_,i)=>`<i class="${i<SS.ok?"on":""}">♥</i>`).join("")}</span>
+  return `<div class="sgauge"><span class="glabel">なかよし</span><span class="hearts${ASSETS.img.ic_heart?" pic":""}">${Array.from({length:total},(_,i)=>`<i class="${i<SS.ok?"on":""}">♥</i>`).join("")}</span>
     <span class="lives" aria-label="のこり${SS.lives}">${Array.from({length:ST_LIVES},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<SS.lives?"":"lost"}"><circle cx="8" cy="9" r="5" fill="var(--clover)"/><circle cx="16" cy="9" r="5" fill="var(--clover)"/><circle cx="12" cy="15" r="5" fill="var(--clover)"/><path d="M12 15 L13 22" stroke="var(--clover)" stroke-width="2"/></svg>`).join("")}</span></div>`;
 }
 
@@ -2571,8 +2579,9 @@ function progress({xp=0,correct=0,quiz=0,perfect=0,combo=0,survival=0}={}){
   const L1=lvFromXp(st.xp);
   saveStats(st);
   if(xp>0){const at=xpAt(L1), nx=xpAt(L1+1); toast(`<b>+${xp} XP${cg?`<span class="tcoin"> ・にんじん+${cg}</span>`:""}</b><span class="tbar"><i style="width:${Math.round((st.xp-at)/(nx-at)*100)}%"></i></span><small>Lv${L1}・次まで ${nx-st.xp} XP</small>`,"xp")}
+  if(L1>L0) setTimeout(()=>SFX.levelup(),500);
   if(L1>L0) toast(`<b>レベルアップ!</b><span>Lv${L1}「${lvTitle(L1)}」</span>`,"level");
-  if(L1>L0) OUTFITS.filter(o=>o.lv&&o.lv>L0&&o.lv<=L1).forEach(o=>toast(`<span class="mcheck">♪</span><span><small>ミミの着せ替えが増えた</small><b>${esc(o.name)}</b></span>`,"badge"));
+  if(L1>L0) OUTFITS.filter(o=>o.lv&&o.lv>L0&&o.lv<=L1).forEach(o=>toast(`<span class="mcheck">${micon("ic_note","♪")}</span><span><small>ミミの着せ替えが増えた</small><b>${esc(o.name)}</b></span>`,"badge"));
   checkBadges();
   return {xp,level:L1};
 }
@@ -2766,7 +2775,7 @@ function missionEvent(e){
   const all = mis.done.length===mis.ids.length;
   if(all) st.misAll=(st.misAll||0)+1;
   saveStats(st);
-  newly.forEach(m=>toast(`<span class="mcheck">✓</span><span><small>ミッション達成</small><b>${esc(m.t)}</b></span>`,"badge"));
+  newly.forEach(m=>toast(`<span class="mcheck">${micon("ui_check","✓")}</span><span><small>ミッション達成</small><b>${esc(m.t)}</b></span>`,"badge"));
   if(all) toast(`<b>今日のミッション コンプリート!</b><span>ボーナス +${MIS_ALL} XP</span>`,"level");
   progress({xp: newly.length*MIS_XP + (all?MIS_ALL:0)});
 }
@@ -3185,7 +3194,7 @@ function winterAfter(m,correct,total){
   const st=getStats(); st.winterDays=st.winterDays||{}; st.winterDays[dayStr()]=Math.max(st.winterDays[dayStr()]||0,correct); saveStats(st);
   const e={correct,total}, got=[];
   WINTER_GIFTS.forEach(g=>{ const s2=getStats(); if(!(s2.room||[]).includes(g.id) && g.ok(e,s2)){ s2.room=[...(s2.room||[]),g.id]; saveStats(s2); got.push(g); } });
-  got.forEach(g=>{ const it=ROOM_ITEMS.find(x=>x.id===g.id); toast(`<span class="mcheck">❄</span><span><small>冬のイベント ごほうび</small><b>${esc(it.name)}をもらった!</b></span>`,"badge"); });
+  got.forEach(g=>{ const it=ROOM_ITEMS.find(x=>x.id===g.id); toast(`<span class="mcheck">${micon("ic_snow","❄")}</span><span><small>冬のイベント ごほうび</small><b>${esc(it.name)}をもらった!</b></span>`,"badge"); });
 }
 function winterCardHTML(){
   if(!winterActive()) return "";
