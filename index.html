@@ -311,11 +311,6 @@ nav a.give{min-height:36px;padding:.35em 1em;margin-block:4px}
 .hero-progress .hp-bar span{display:block;height:100%;background:linear-gradient(90deg,#F59A3A,#E8851F);border-radius:999px}
 .hero-progress .hp-pct{font-family:var(--f-head);font-weight:700;font-size:.9rem;color:#A8520A;white-space:nowrap}
 .hero-progress:hover{background:#fff}
-/* スマホ: 親指の届く位置に献金ボタン */
-.sticky-give{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 2em;border-radius:999px;background:var(--cta);color:var(--cta-ink);font-family:var(--f-head);font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(31,53,80,.22)}
-.sticky-give[hidden]{display:none}
-@media (min-width:900px){.sticky-give{display:none!important}}
-@media (prefers-reduced-motion:no-preference){.sticky-give{transition:opacity .2s}}
 .give-band .eyebrow{color:#9A4A06}
 .voices cite{font-size:.86rem}
 .missions .tag,.why-no{font-size:.84rem}
@@ -917,8 +912,6 @@ section.block{padding-block:72px 56px}
     </div>
   </section>
 
-  <a class="sticky-give" href="#give" hidden>献金で支える</a>
-
   <section class="give-band" id="give">
     <div class="wrap">
       <p class="eyebrow">SUPPORT</p>
@@ -1206,13 +1199,6 @@ tabs.forEach(function(t){t.addEventListener('click',function(){pick(t.dataset.la
 var q=(new URLSearchParams(location.search).get('lang')||navigator.language||'').toLowerCase(),c='ko';
 if(/^zh-(tw|hk|mo|hant)/.test(q))c='zh-Hant';else if(/^zh/.test(q))c='zh-Hans';else{var m=['ko','es','pt','id','tl'].filter(function(x){return q.indexOf(x)===0||(x==='tl'&&q.indexOf('fil')===0)});if(m.length)c=m[0]}
 pick(c);if(new URLSearchParams(location.search).get('lang')){var s=document.getElementById('languages');if(s)setTimeout(function(){s.scrollIntoView()},300)}})();
-</script>
-<script>
-(function(){var b=document.querySelector('.sticky-give');if(!b||!('IntersectionObserver' in window))return;
-var hero=document.querySelector('.hero'),give=document.getElementById('give'),pastHero=false,atGive=false;
-function u(){b.hidden=!(pastHero&&!atGive)}
-new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting;u()}).observe(hero);
-new IntersectionObserver(function(e){atGive=e[0].isIntersecting;u()},{rootMargin:'0px 0px -10% 0px'}).observe(give);})();
 </script>
 <script src="sheep-game.js"></script>
 
