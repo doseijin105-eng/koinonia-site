@@ -29,6 +29,8 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .btn.red{background:#ff8a6b}
 .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
 #title{justify-content:flex-start;padding-top:max(5vh,14px);background:url(assets/title.webp) center 70%/cover no-repeat}
+/* 題字が一枚絵のゴリヤテに重なっても読めるように、うしろに うすい夕空色の板 */
+#title h1{position:relative;z-index:1;padding:.12em .7em .18em;border-radius:22px;background:radial-gradient(ellipse at 50% 55%,rgba(40,28,18,.38) 0,rgba(40,28,18,.22) 55%,rgba(40,28,18,0) 78%)}
 .btn .bi{width:1.35em;height:1.35em;object-fit:contain;vertical-align:-.3em}
 .stages .ic .sic{width:44px;height:44px;object-fit:contain;display:block}
 #title .row{margin-top:auto;margin-bottom:max(4vh,10px)}
