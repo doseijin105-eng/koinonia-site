@@ -269,7 +269,7 @@ function openTitle(){mode='title';show('title');refreshTitle();music('title')}
 function openMap(){
  mode='map';show('map');music('title');
  const n=fedTotal();$('mTotal').innerHTML=R('{五千人|ごせんにん}まで あと <b>'+(5000-n)+'</b>{人|にん}');$('mBar').style.width=(n/50)+'%';
- $('stList').innerHTML=ST.map((s,i)=>{const lock=i+1>SV.un;return '<button class="stg" data-i="'+i+'"'+(lock?' disabled':'')+'><span class="no">'+(lock?'🔒':i+1)+'</span><span><b>'+R(s.name)+'</b><small>'+R(s.sub)+(s.collect?'':' ・ '+s.goal+'{人|にん}')+'</small></span><span class="st">'+stars(SV.st[i+1])+'</span></button>'}).join('');
+ $('stList').innerHTML=ST.map((s,i)=>{const lock=i+1>SV.un;return '<button class="stg" data-i="'+i+'"'+(lock?' disabled':'')+'><span class="no">'+(lock?'🔒':i+1)+'</span><span><b>'+R(s.name)+'</b><small>'+R(s.sub+(s.collect?'':' ・ '+s.goal+'{人|にん}'))+'</small></span><span class="st">'+stars(SV.st[i+1])+'</span></button>'}).join('');
  $('bEnding').style.display=SV.end?'':'none';
 }
 $('stList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||b.disabled)return;se('tap');openStory(+b.dataset.i)});
