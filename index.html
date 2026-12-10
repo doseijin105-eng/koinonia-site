@@ -50,8 +50,6 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 nav ul{list-style:none;display:flex;gap:2px 16px;margin:0;padding:0;flex-wrap:wrap;font-size:.9rem}
 nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--ink)}
-nav a.give{color:var(--paper);background:var(--sun);padding:.25em .9em;border-radius:999px;font-weight:700}
-nav a.give:hover{background:var(--sun-ink);color:#fff}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--ink)}
@@ -291,14 +289,13 @@ footer{padding-block:44px;color:var(--muted);font-size:.82rem;border-top:1px sol
 /* 行の長さ: 本文は1行40字前後まで */
 .body > p,.why-lead{max-width:40em}
 /* CTA: 明るい橙のまま、濃紺の文字でコントラスト5:1以上 */
-.btn.sun,nav a.give,.lang-tab[aria-selected="true"]{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}
-.btn.sun:hover,nav a.give:hover{background:var(--cta-hover);color:var(--cta-ink)}
+.btn.sun,.lang-tab[aria-selected="true"]{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}
+.btn.sun:hover{background:var(--cta-hover);color:var(--cta-ink)}
 .btn{min-height:48px;justify-content:center}
 .copy{min-height:44px;padding:.4em 1.1em;font-size:.86rem;border-color:var(--sun-ink);color:var(--sun-ink)}
 .lang-tab{min-height:44px}
 /* ナビ: 押しやすい高さ(44px) */
 nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
-nav a.give{min-height:36px;padding:.35em 1em;margin-block:4px}
 /* ヒーロー: 右側の暗さを抑え、朝の光のような明るさに */
 .hero::after{background:linear-gradient(100deg,rgba(255,250,242,.96) 0%,rgba(255,248,236,.9) 50%,rgba(255,236,210,.74) 100%)}
 .hero .wrap{padding-block:56px 52px}
@@ -311,11 +308,6 @@ nav a.give{min-height:36px;padding:.35em 1em;margin-block:4px}
 .hero-progress .hp-bar span{display:block;height:100%;background:linear-gradient(90deg,#F59A3A,#E8851F);border-radius:999px}
 .hero-progress .hp-pct{font-family:var(--f-head);font-weight:700;font-size:.9rem;color:#A8520A;white-space:nowrap}
 .hero-progress:hover{background:#fff}
-/* スマホ: 親指の届く位置に献金ボタン */
-.sticky-give{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 2em;border-radius:999px;background:var(--cta);color:var(--cta-ink);font-family:var(--f-head);font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(31,53,80,.22)}
-.sticky-give[hidden]{display:none}
-@media (min-width:900px){.sticky-give{display:none!important}}
-@media (prefers-reduced-motion:no-preference){.sticky-give{transition:opacity .2s}}
 .give-band .eyebrow{color:#9A4A06}
 .voices cite{font-size:.86rem}
 .missions .tag,.why-no{font-size:.84rem}
@@ -464,6 +456,7 @@ section.block{padding-block:72px 56px}
       <ul>
         <li><a href="#about">新井智也について</a></li>
         <li><a href="#why">なぜ交わりか</a></li>
+        <li><a href="#give">献金で支える</a></li>
         <li><a href="#koinonia">コイノニア</a></li>
         <li><a href="#need">お願い</a></li>
         <li><a href="#prayer">祈りの課題</a></li>
@@ -471,7 +464,6 @@ section.block{padding-block:72px 56px}
         <li><a href="games/">ゲームひろば</a></li>
         <li><a href="#english" lang="en">English</a></li>
         <li><a href="#languages" lang="en">Languages</a></li>
-        <li><a class="give" href="#give">献金で支える</a></li>
       </ul>
     </nav>
     <a class="lang-btn" href="#languages" lang="en" aria-label="Language / 言語"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Language</span></a>
@@ -941,8 +933,6 @@ section.block{padding-block:72px 56px}
     </div>
   </section>
 
-  <a class="sticky-give" href="#give" hidden>献金で支える</a>
-
   <section class="give-band" id="give">
     <div class="wrap">
       <p class="eyebrow">SUPPORT</p>
@@ -1230,13 +1220,6 @@ tabs.forEach(function(t){t.addEventListener('click',function(){pick(t.dataset.la
 var q=(new URLSearchParams(location.search).get('lang')||navigator.language||'').toLowerCase(),c='ko';
 if(/^zh-(tw|hk|mo|hant)/.test(q))c='zh-Hant';else if(/^zh/.test(q))c='zh-Hans';else{var m=['ko','es','pt','id','tl'].filter(function(x){return q.indexOf(x)===0||(x==='tl'&&q.indexOf('fil')===0)});if(m.length)c=m[0]}
 pick(c);if(new URLSearchParams(location.search).get('lang')){var s=document.getElementById('languages');if(s)setTimeout(function(){s.scrollIntoView()},300)}})();
-</script>
-<script>
-(function(){var b=document.querySelector('.sticky-give');if(!b||!('IntersectionObserver' in window))return;
-var hero=document.querySelector('.hero'),give=document.getElementById('give'),pastHero=false,atGive=false;
-function u(){b.hidden=!(pastHero&&!atGive)}
-new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting;u()}).observe(hero);
-new IntersectionObserver(function(e){atGive=e[0].isIntersecting;u()},{rootMargin:'0px 0px -10% 0px'}).observe(give);})();
 </script>
 <script src="sheep-game.js"></script>
 
