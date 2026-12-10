@@ -145,6 +145,17 @@
   .cell img{width:88%;height:88%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(110,72,38,.25))}
   .cell.fix img{opacity:.28;filter:grayscale(.3)}
   .cell.fix::before{content:"🐾";position:absolute;left:3px;top:1px;font-size:11px;opacity:.7}
+  .cell.deck{background:#dfe9c9}
+  .cell.deck:not(.placed):not(.block)::after{content:"1かい";position:absolute;right:3px;bottom:1px;font-size:9px;font-weight:bold;color:#7d9a52}
+  .grid.win .cell.placed img{animation:hop .5s ease 3!important}
+  .grid.win .cell:nth-child(3n) img{animation-delay:.12s!important}.grid.win .cell:nth-child(3n+1) img{animation-delay:.24s!important}
+  #bow{position:fixed;left:50%;top:6vh;width:min(92vw,560px);aspect-ratio:2/1;transform:translateX(-50%) scale(0);transform-origin:50% 100%;border-radius:999px 999px 0 0;
+    background:radial-gradient(circle at 50% 100%,transparent 0 44%,#8e6fd8 45% 49%,#4a8fe0 50% 54%,#46b96a 55% 59%,#f2d24b 60% 64%,#f08a3c 65% 69%,#e0483c 70% 74%,transparent 75%);opacity:.8;transition:transform 1.6s ease,opacity 1s;z-index:30;pointer-events:none}
+  #bow.on{transform:translateX(-50%) scale(1)}
+  .st .crown{font-size:15px;margin-right:2px}
+  .st.sub{background:#eef4e2}.st.day{background:#e6f0fa}
+  .sthead{font-weight:bold;color:var(--wood);margin:8px 2px 0;font-size:14px}
+  @media (prefers-reduced-motion:reduce){.grid.win .cell.placed img{animation:none!important}#bow{transition:none}}
   .cell.placed{background:#fff6e4}.cell.placed img{animation:pop .3s ease}
   @keyframes pop{0%{transform:scale(.3) translateY(-12px)}70%{transform:scale(1.12)}}
   .cell.block{background:repeating-linear-gradient(90deg,#7b512c 0 8px,#6a4423 8px 16px);cursor:default}
@@ -245,8 +256,10 @@
 <div class="overlay" id="ov"><div class="dialog" id="dlg"></div></div>
 <div class="confetti" id="confetti"></div>
 
+<script src="core.js"></script>
 <script>
 {
+const K=window.ARK_CORE;
 const IMG={"story8": "assets/story8.webp", "story4": "assets/story4.webp", "giraffe": "assets/giraffe.webp", "sheep": "assets/sheep.webp", "wolf": "assets/wolf.webp", "camel": "assets/camel.webp", "goat": "assets/goat.webp", "bg": "assets/bg.webp", "story_rainbow": "assets/story_rainbow.webp", "cook_rain": "assets/cook_rain.webp", "cook_olive": "assets/cook_olive.webp", "story6": "assets/story6.webp", "story5": "assets/story5.webp", "title": "assets/title.webp", "noah_sad": "assets/noah_sad.webp", "lion": "assets/lion.webp", "cook_bible": "assets/cook_bible.webp", "story1": "assets/story1.webp", "horse": "assets/horse.webp", "deer": "assets/deer.webp", "cook_joy": "assets/cook_joy.webp", "noah_hint": "assets/noah_hint.webp", "story3": "assets/story3.webp", "raven": "assets/raven.webp", "story7": "assets/story7.webp", "olive": "assets/olive.webp", "cook_arkmodel": "assets/cook_arkmodel.webp", "cook_sad": "assets/cook_sad.webp", "noah": "assets/noah.webp", "cook_think": "assets/cook_think.webp", "rabbit": "assets/rabbit.webp", "cow": "assets/cow.webp", "noah_joy": "assets/noah_joy.webp", "bear": "assets/bear.webp", "cook_rainbow": "assets/cook_rainbow.webp", "dove": "assets/dove.webp", "story2": "assets/story2.webp", "elephant": "assets/elephant.webp", "cook_wow": "assets/cook_wow.webp"}, BGM="assets/bgm.mp3", SND={"hint": "assets/sfx/hint.mp3", "correct": "assets/sfx/correct.mp3", "bad": "assets/sfx/bad.mp3", "unlock": "assets/sfx/unlock.mp3", "noah": "assets/sfx/noah.mp3", "star": "assets/sfx/star.mp3", "stamp": "assets/sfx/stamp.mp3", "thunder": "assets/sfx/thunder.mp3", "wrong": "assets/sfx/wrong.mp3", "place": "assets/sfx/place.mp3", "final": "assets/sfx/final.mp3", "pick": "assets/sfx/pick.mp3", "clear": "assets/sfx/clear.mp3", "back": "assets/sfx/back.mp3", "page": "assets/sfx/page.mp3"}, RAIN="assets/rain.mp3", ENDING="assets/ending.mp3";
 const $=id=>document.getElementById(id);
 
@@ -302,7 +315,7 @@ const EPI={img:"story8",title:"平和の約束",ref:"イザヤ書11章6節",
   text:"このパズルでは、オオカミとひつじをはなしておかなければなりませんでした。でも聖書は、いつか神さまが、オオカミと子羊がいっしょに休み、小さな子どもが動物たちとなかよくいられる、平和な世界をつくってくださると約束しています。"};
 
 /* ---------- 保存 ---------- */
-let SAVE={stars:{},unlocked:1,zukan:[]};
+let SAVE={stars:{},unlocked:1,zukan:[],crown:{},xs:{},daily:{}};
 try{const s=JSON.parse(localStorage.getItem("arkSave")||"null");if(s)SAVE=Object.assign(SAVE,s);
   else{const u=parseInt(localStorage.getItem("arkUnlocked")||"1",10);if(u>1)SAVE.unlocked=Math.min(u,LEVELS.length);}}catch(e){}
 function persist(){try{localStorage.setItem("arkSave",JSON.stringify(SAVE));}catch(e){}}
@@ -347,9 +360,16 @@ $("goZukan").onclick=()=>{sfx("page");wake();renderZukan();show("zukan");};
 
 function renderStages(){
   const done=starsOf(LEVELS.length-1)>0;
-  $("stageList").innerHTML=LEVELS.map((l,i)=>{const lock=i+1>SAVE.unlocked;const s=starsOf(i);
-    return `<button class="st" data-i="${i}"${lock?" disabled":""}><img src="${IMG[l.img]}" alt=""><div><small>ステージ${i+1}・${l.chap}</small><b>${lock?"🔒 ":""}${l.title}</b></div><div class="stars">${"★".repeat(s)}<span style="color:#d9cdb8">${"★".repeat(3-s)}</span></div></button>`;}).join("")
-    +`<button class="st epi" id="epiBtn"${done?"":" disabled"}><img src="${IMG[EPI.img]}" alt=""><div><small>エピローグ</small><b>${done?"":"🔒 "}${EPI.title}</b></div><div></div></button>`;
+  const st3=s=>`${"★".repeat(s)}<span style="color:#d9cdb8">${"★".repeat(3-s)}</span>`;
+  const dOpen=SAVE.unlocked>=3,dd=SAVE.daily&&SAVE.daily.d===DAY?SAVE.daily:null;
+  $("stageList").innerHTML=`<button class="st day" id="dayBtn"${dOpen?"":" disabled"}><img src="${IMG.cook_joy}" alt=""><div><small>まいにち かわる${dd&&dd.streak>1?"・"+dd.streak+"日 つづけて クリア":""}</small><b>${dOpen?"":"🔒 "}きょうの パズル</b></div><div class="stars">${st3(dd?dd.stars:0)}</div></button>`
+    +LEVELS.map((l,i)=>{const lock=i+1>SAVE.unlocked;const s=starsOf(i);
+    return `<button class="st" data-i="${i}"${lock?" disabled":""}><img src="${IMG[l.img]}" alt=""><div><small>ステージ${i+1}・${l.chap}</small><b>${lock?"🔒 ":""}${l.title}</b></div><div class="stars">${SAVE.crown[i]?'<span class="crown" title="かんぺき">👑</span>':""}${st3(s)}</div></button>`;}).join("")
+    +`<button class="st epi" id="epiBtn"${done?"":" disabled"}><img src="${IMG[EPI.img]}" alt=""><div><small>エピローグ</small><b>${done?"":"🔒 "}${EPI.title}</b></div><div></div></button>`
+    +`<div class="sthead">ちょうせんステージ(重い動物は 一階だけ)</div>`
+    +K.CHALLENGES.map((l,i)=>`<button class="st sub" data-x="c${i}"${done?"":" disabled"}><img src="${IMG.noah_hint}" alt=""><div><small>ちょうせん ${i+1}</small><b>${done?"":"🔒 "}${l.title}</b></div><div class="stars">${st3(SAVE.xs["c"+i]||0)}</div></button>`).join("");
+  document.querySelectorAll(".st[data-x]").forEach(b=>b.onclick=()=>{sfx("page");startX(b.dataset.x);});
+  $("dayBtn").onclick=()=>{sfx("page");setTimeout(()=>startX("d"),30);};
   document.querySelectorAll(".st[data-i]").forEach(b=>b.onclick=()=>{sfx("page");openStory(+b.dataset.i);});
   $("epiBtn").onclick=()=>{sfx("page");epilogue();};
 }
@@ -365,29 +385,41 @@ $("storyGo").onclick=()=>{sfx("page");start(cur);};
 
 /* ---------- パズル ---------- */
 let board,pieces,sel=null,horiz=true,hintCells=[],usedHint=false,fixedMap={};
-function start(i){wake();cur=i;L=LEVELS[i];try{window.kTrack&&kTrack("game/noah-ark/start","stage:"+(i+1));}catch(e){}
+// XK:お話のステージは null、ちょうせんは "c0"〜"c2"、きょうのパズルは "d"
+let XK=null,slips=0,DAYLV=null;
+const dayNum=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+const DAY=dayNum(new Date()),YDAY=dayNum(new Date(Date.now()-864e5));
+const DECK_NOTE="🐘 ぞう・キリン・ラクダは重いので、一階(色のついた下の段)に乗せよう。箱舟は一階・二階・三階に造られました(創世記6章16節)。";
+function startX(key){wake();XK=key;cur=-1;L=key==="d"?(DAYLV||(DAYLV=K.daily(DAY))):K.CHALLENGES[+key[1]];if(!L){XK=null;return;}
+  if(L.deck&&!L.note)L.note=DECK_NOTE;try{window.kTrack&&kTrack("game/noah-ark/start","stage:"+(key==="d"?"daily":"challenge"+(+key[1]+1)));}catch(e){}
+  begin(key==="d"?"きょうの パズル":`ちょうせん ${+key[1]+1}「${L.title}」`);}
+function start(i){wake();XK=null;cur=i;L=LEVELS[i];try{window.kTrack&&kTrack("game/noah-ark/start","stage:"+(i+1));}catch(e){}
+  begin(`ステージ${i+1}「${L.title}」`);}
+function begin(title){slips=0;$("grid").classList.remove("win");const bw=$("bow");if(bw)bw.remove();
   board=Array.from({length:L.rows},()=>Array(L.cols).fill(null));
   L.blocked.forEach(([r,c])=>board[r][c]="#");
   fixedMap={};(L.fixed||[]).forEach(([r,c,a])=>fixedMap[r+","+c]=a);
   pieces=L.animals.map(a=>({a,pos:null}));sel=0;horiz=true;hintCells=[];usedHint=false;
-  $("stageTitle").textContent=`ステージ${i+1}「${L.title}」`;
+  $("stageTitle").textContent=title;
   $("grid").style.gridTemplateColumns=`repeat(${L.cols},minmax(0,1fr))`;
   $("grid").style.maxWidth=Math.min(L.cols*68,460)+"px";
   $("rain").classList.toggle("hidden",!L.rain);
   faceNow="";setMsg(L.note||"動物をえらんで、箱舟のマスをタップしよう",false,L.note?"noah_hint":"noah");if(L.note)setTimeout(()=>sfx("noah"),300);
   rainOn(!!L.rain);
   show("game");render();}
-$("gameBack").onclick=()=>{rainOn(false);sfx("pick");openStory(cur);};
+$("gameBack").onclick=()=>{rainOn(false);sfx("pick");if(XK){renderStages();show("stages");}else openStory(cur);};
 const cellsOf=p=>{const {r,c,h}=p.pos;return [[r,c],h?[r,c+1]:[r+1,c]];};
 function conflicts(){const bad=new Set(),why=[];
   for(let r=0;r<L.rows;r++)for(let c=0;c<L.cols;c++){const v=board[r][c];if(v===null||v==="#")continue;
     const f=fixedMap[r+","+c];if(f&&f!==pieces[v].a){bad.add(r+","+c);why.push({fix:f,a:pieces[v].a});}
+    if(L.deck&&K.HEAVY[pieces[v].a]&&!K.inDeck(L,r)){bad.add(r+","+c);why.push({deck:pieces[v].a});}
     [[0,1],[1,0]].forEach(([dr,dc])=>{const y=r+dr,x=c+dc;if(y>=L.rows||x>=L.cols)return;const w=board[y][x];
       if(w===null||w==="#"||w===v)return;if(clash(pieces[v].a,pieces[w].a)){bad.add(r+","+c);bad.add(y+","+x);why.push({a:pieces[v].a,b:pieces[w].a});}});}
   return {bad,why};}
 function render(){const {bad}=conflicts();let h="";
   for(let r=0;r<L.rows;r++)for(let c=0;c<L.cols;c++){const v=board[r][c];let cls="cell",inner="";
     const f=fixedMap[r+","+c];
+    if(L.deck&&K.inDeck(L,r))cls+=" deck";
     if(v==="#")cls+=" block";
     else if(v!==null){const p=pieces[v];cls+=" placed"+(isP(p.a)?" pred":isH(p.a)?" herb":"");inner=pic(p.a);
       const [[r0,c0]]=cellsOf(p);cls+=p.pos.h?(c===c0?" jl":" jr"):(r===r0?" jt":" jb");if(bad.has(r+","+c))cls+=" bad";}
@@ -409,7 +441,7 @@ function setMsg(s,bad,face){const m=$("msg");m.textContent=s;m.classList.toggle(
   const f=face||(bad?"noah_sad":"noah");if(f!==faceNow){faceNow=f;const im=$("noahFace");im.src=IMG[f];im.style.animation="none";im.offsetHeight;im.style.animation="";}}
 const free=(r,c)=>r>=0&&c>=0&&r<L.rows&&c<L.cols&&board[r][c]===null;
 function tapCell(r,c){hintCells=[];const v=board[r][c];if(v==="#")return;
-  if(v!==null){const p=pieces[v];cellsOf(p).forEach(([y,x])=>board[y][x]=null);p.pos=null;sel=v;sfx("back");
+  if(v!==null){const p=pieces[v];cellsOf(p).forEach(([y,x])=>board[y][x]=null);p.pos=null;sel=v;sfx("back");slips++;
     setMsg(ANIMALS[p.a].n+"をもどしました");render();markNew(-1);return;}
   if(sel===null||pieces[sel].pos){setMsg("先に下の動物をえらんでね");return;}
   const tries=horiz?[[r,c],[r,c-1]]:[[r,c],[r-1,c]];
@@ -418,8 +450,9 @@ function tapCell(r,c){hintCells=[];const v=board[r][c];if(v==="#")return;
       sel=pieces.findIndex(q=>!q.pos);if(sel<0)sel=null;afterPlace(idx);return;}}
   sfx("bad");setMsg("そこには入らないみたい。回転してみよう",true);}
 function afterPlace(idx){const {why}=conflicts();render();markNew(idx);const a=pieces[idx].a;
-  if(why.length){sfx("bad");const w=why[0];
-    if(w.fix)setMsg(`🐾 そこは${ANIMALS[w.fix].n}の指定席だよ`,true);
+  if(why.length){sfx("bad");slips++;const w=why.find(x=>x.deck)||why[0];
+    if(w.deck)setMsg(`🐘 ${ANIMALS[w.deck].n}は重いので、一階(色のついた下の段)に乗せよう`,true);
+    else if(w.fix)setMsg(`🐾 そこは${ANIMALS[w.fix].n}の指定席だよ`,true);
     else{const P=isP(w.a)?w.a:w.b,H=isP(w.a)?w.b:w.a;setMsg(`${ANIMALS[P].n}と${ANIMALS[H].n}がとなりどうし!${ANIMALS[H].n}がこわがっています`,true);}
     return;}
   sfx("place");
@@ -431,24 +464,15 @@ function toast(a){document.querySelectorAll(".toast").forEach(t=>t.remove());con
   t.innerHTML=`${pic(a)}<span>${ANIMALS[a].n}が図鑑にのったよ!</span>`;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2200);}
 
 /* ヒント:置いた動物と指定席をそのままにして解けるか調べる */
-function solve(){const g=board.map(r=>r.map(v=>v==="#"?"#":v===null?null:pieces[v].a));
-  const rest=pieces.filter(p=>!p.pos).map(p=>p.a),used=rest.map(()=>false);let steps=0;const plan=[];
-  const ok=(r,c,a)=>{const f=fixedMap[r+","+c];if(f&&f!==a)return false;for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){const y=r+dr,x=c+dc;
-    if(y<0||x<0||y>=L.rows||x>=L.cols)continue;const v=g[y][x];if(v&&v!=="#"&&clash(v,a))return false;}return true;};
-  function rec(){if(++steps>600000)return false;let pos=-1;for(let i=0;i<L.rows*L.cols;i++)if(!g[Math.floor(i/L.cols)][i%L.cols]){pos=i;break;}
-    if(pos<0)return true;const r=Math.floor(pos/L.cols),c=pos%L.cols;
-    for(let k=0;k<rest.length;k++){if(used[k])continue;const a=rest[k];
-      for(const h of[true,false]){const y=h?r:r+1,x=h?c+1:c;if(y>=L.rows||x>=L.cols||g[y][x])continue;if(!ok(r,c,a))continue;g[r][c]=a;
-        if(ok(y,x,a)){g[y][x]=a;used[k]=true;plan.push({a,r,c,h});if(rec())return true;plan.pop();used[k]=false;g[y][x]=null;}g[r][c]=null;}}
-    return false;}
-  if(conflicts().why.length)return null;return rec()?plan:null;}
+function solve(){if(conflicts().why.length)return null;const g=board.map(r=>r.map(v=>v==="#"?"#":v===null?null:pieces[v].a));
+  return K.search(L,g,pieces.filter(p=>!p.pos).map(p=>p.a),1,600000).plan;}
 $("hintBtn").onclick=()=>{if(pieces.every(p=>p.pos))return;const plan=solve();
   if(!plan||!plan.length){sfx("wrong");setMsg("このままだとうまく入らないみたい。どれかをもどしてみよう",true);hintCells=[];render();markNew(-1);return;}
   usedHint=true;const s=plan[0];sel=pieces.findIndex(p=>!p.pos&&p.a===s.a);horiz=s.h;
   hintCells=[[s.r,s.c],s.h?[s.r,s.c+1]:[s.r+1,s.c]];sfx("hint");
   sfx("noah");setMsg(`ヒント:${ANIMALS[s.a].n}を光っているところに${s.h?"横":"縦"}向きで置いてみよう`,false,"noah_hint");render();markNew(-1);};
 $("rotBtn").onclick=()=>{sfx("pick");horiz=!horiz;hintCells=[];render();markNew(-1);};
-$("resetBtn").onclick=()=>{sfx("back");start(cur);};
+$("resetBtn").onclick=()=>{sfx("back");if(XK)startX(XK);else start(cur);};
 
 /* ---------- クリア → 星 → クイズ ---------- */
 const ov=$("ov"),dlg=$("dlg");
@@ -458,10 +482,25 @@ function confetti(){const box=$("confetti");const cols=["#e8a93a","#d9473b","#3f
   for(let i=0;i<46;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%6]};animation-duration:${1.8+Math.random()*1.6}s;animation-delay:${Math.random()*.6}s"></i>`;
   box.innerHTML=h;setTimeout(()=>box.innerHTML="",4200);}
 let earned=0,winT=0;
-function win(){try{window.kTrack&&kTrack("game/noah-ark/end","stage:"+(cur+1));}catch(e){}rainOn(false);faceNow="";setMsg("みんな乗れたね!よくがんばった!",false,"noah_joy");sfx(cur===LEVELS.length-1?"final":"clear");confetti();earned=1+(usedHint?0:1);
+function cheer(){const g=$("grid");g.querySelectorAll("img").forEach(im=>im.style.animation="");g.classList.add("win");}
+function winX(){const perfect=!usedHint&&slips===0,stars=1+(usedHint?0:1)+(perfect?1:0),isD=XK==="d";
+  try{window.kTrack&&kTrack("game/noah-ark/end","stage:"+(isD?"daily":"challenge"+(+XK[1]+1)));}catch(e){}
+  if(isD){const d=SAVE.daily||{};if(d.d!==DAY)SAVE.daily={d:DAY,stars,streak:d.d===YDAY?(d.streak||0)+1:1};else d.stars=Math.max(d.stars||0,stars);}
+  else SAVE.xs[XK]=Math.max(SAVE.xs[XK]||0,stars);
+  persist();faceNow="";setMsg("みんな乗れたね!よくがんばった!",false,"noah_joy");sfx("clear");confetti();cheer();
+  open(`<img src="${IMG.noah_joy}" alt="" style="width:96px;height:96px;object-fit:contain"><h2 style="margin-top:0">${isD?"きょうの パズル クリア!":"ちょうせん クリア!"}</h2>
+    <div class="bigstars" id="bs"><span>★</span><span>★</span><span>★</span></div>
+    <div class="starnote">★ クリア<br>${usedHint?"☆ ヒントなしでクリア":"★ ヒントなしでクリア"}<br>${perfect?"★ 👑 かんぺき!(ヒントなし・もどしなし)":"☆ かんぺき(ヒントなし・もどしなしでクリア)"}${isD?`<br>${SAVE.daily.streak>1?SAVE.daily.streak+"日 つづけて クリア!":"あしたも、あたらしい パズルが まっているよ"}`:""}</div>
+    <div class="row"><button class="btn light" id="xList">ステージ一覧</button><button class="btn gold" id="xAgain">もういちど</button></div>`);
+  const sp=dlg.querySelectorAll("#bs span");for(let i=0;i<stars;i++)setTimeout(()=>{sp[i].classList.add("on");sfx("star");},700+i*450);
+  $("xList").onclick=()=>{close();sfx("pick");renderStages();show("stages");};$("xAgain").onclick=()=>{close();sfx("page");startX(XK);};}
+function win(){if(XK){winX();return;}
+  const perfect=!usedHint&&slips===0;if(perfect&&!SAVE.crown[cur]){SAVE.crown[cur]=1;persist();}cheer();
+  if(cur===LEVELS.length-1){const bw=document.createElement("div");bw.id="bow";document.body.appendChild(bw);setTimeout(()=>bw.classList.add("on"),60);setTimeout(()=>{bw.style.opacity=0;setTimeout(()=>bw.remove(),1100);},6000);}
+  try{window.kTrack&&kTrack("game/noah-ark/end","stage:"+(cur+1));}catch(e){}rainOn(false);faceNow="";setMsg("みんな乗れたね!よくがんばった!",false,"noah_joy");sfx(cur===LEVELS.length-1?"final":"clear");confetti();earned=1+(usedHint?0:1);
   open(`<img src="${IMG.noah_joy}" alt="" style="width:96px;height:96px;object-fit:contain"><h2 style="margin-top:0">ステージクリア!</h2>
     <div class="bigstars" id="bs"><span>★</span><span>★</span><span>★</span></div>
-    <div class="starnote">★ クリア<br>${usedHint?"☆ ヒントなしでクリア(つぎはヒントなしに挑戦!)":"★ ヒントなしでクリア"}<br>☆ 聖書クイズに正解すると、もうひとつ!</div>
+    <div class="starnote">★ クリア<br>${usedHint?"☆ ヒントなしでクリア(つぎはヒントなしに挑戦!)":"★ ヒントなしでクリア"}<br>☆ 聖書クイズに正解すると、もうひとつ!<br>${perfect?"👑 かんぺき!(ヒントなし・もどしなし)":"♔ かんぺき:ヒントなし・もどしなしでクリアすると 👑"}</div>
     <div class="row"><button class="btn gold" id="toQuiz"><img src="${IMG.olive}" alt="" style="width:22px;height:22px;vertical-align:-5px"> クックの聖書クイズへ ▶</button></div>`);
   const sp=dlg.querySelectorAll("#bs span");for(let i=0;i<earned;i++)setTimeout(()=>{sp[i].classList.add("on");sfx("star");},700+i*450);
   $("toQuiz").onclick=()=>{sfx("page");quiz();};}
