@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>ノアの箱舟パズル</title>
-<meta name="claude:search" content="ノアの箱舟の物語をたどる子ども向けパズルゲーム。絵本の場面で物語を読み、2ひき1組の動物を肉食と草食がとなりにならないよう箱舟に並べ、クリア後に聖書クイズに答えて星を集める。全8ステージと動物図鑑つき。ノアおじいさんがパズルの案内役、土星うさぎのクックがクイズと図鑑の案内役で、雨音やエンディング曲などのBGMと効果音あり。">
+<meta name="claude:search" content="ノアの箱舟の物語をたどる子ども向けパズルゲーム。絵本の場面で物語を読み、2ひき1組の動物を肉食と草食がとなりにならないよう箱舟に並べ、クリア後に聖書クイズに答えて星を集める。全8ステージと動物図鑑つき。遊ぶたびにちがうパズルが出る「クックのチャレンジ」と日がわりの「きょうのパズル」もある。ノアおじいさんがパズルの案内役、土星うさぎのクックがクイズと図鑑の案内役で、雨音やエンディング曲などのBGMと効果音あり。">
 <style>
   /* VOICE: やさしい絵本。IDEA: 木の箱舟と絵本のページ。PICTURE: Geminiの挿絵と動物たち。COLOUR: 空色・木の茶・あたたかい金。TYPE: 丸ゴシック。LAYOUT: 1カラム、スマホ優先 */
   :root{color-scheme:light;--sky:#e9f3f8;--wood:#9a6a3f;--wood-d:#6e4826;--wood-l:#c79a6b;--deck:#f3e2c7;
@@ -66,11 +66,13 @@
   <h1>ノアの箱舟パズル</h1>
   <div class="sub">創世記6〜9章の物語をたどろう</div>
   <div class="cookline"><img id="cookHome" alt="土星うさぎのクック"><div class="say"><b>クック</b><br>やあ!ぼくは土星うさぎのクック。ノアさんのお話を、いっしょに読もうね!クイズはぼくが出すよ。</div></div>
-  <div class="total"><span id="totalStars">★ 0 / 24</span><span id="totalZukan">図鑑 0 / 13</span></div>
+  <div class="total"><span id="totalStars">★ 0 / 24</span><span id="totalCrown">👑 0 / 8</span><span id="totalZukan">図鑑 0 / 13</span></div>
   <div class="menu">
     <button class="btn gold wide" id="goStages">▶ ぼうけんをはじめる</button>
+    <button class="btn wide" id="goCh">🎲 クックのチャレンジ</button>
     <button class="btn light wide" id="goZukan">📖 どうぶつ図鑑</button>
     <button class="btn light wide" id="goRules">❓ あそびかた</button>
+    <button class="btn light wide hidden" id="finAgain">🎉 おいわいを もう一度 見る</button>
   </div>
   <div class="homelinks"><a href="../">← コイノニアのトップへ</a><a href="../games/">ゲームひろば</a></div>
 </section>
@@ -83,6 +85,7 @@
     <ol class="rules">
       <li>はじめに絵本で、ノアの物語を読もう</li>
       <li>下の動物(2ひき1組)をタップして選び、箱舟のマスをタップして置こう(「回転」で縦・横を切りかえ)</li>
+      <li>動物を指でつまんで、箱舟まで運んで置くこともできるよ。まちがえたら「1手もどす」</li>
       <li><span class="tag p">肉食</span>と<span class="tag h">草食</span>の動物は、となりどうしにしてはいけません</li>
       <li><span class="tag n">なかよし</span>の動物は、だれのとなりでもだいじょうぶ</li>
       <li>🐾<b>指定席</b>(うすく動物がかいてあるマス)には、その動物を置こう</li>
@@ -92,6 +95,8 @@
       <li>聖書クイズは、土星うさぎのクックが出してくれるよ</li>
     </ol>
     <p style="font-size:14px"><b>星のもらいかた</b><br>★ クリア　★ ヒントなしでクリア　★ クイズに正解</p>
+    <p style="font-size:14px"><b>👑 かんぺきクリア</b><br>ヒントなしで、1回もまちがえずにクリアすると、王冠がもらえるよ。</p>
+    <p style="font-size:14px"><b>🎲 クックのチャレンジ</b><br>ステージ2をクリアすると遊べるよ。遊ぶたびにちがうパズルが出るから、何度でも楽しめるよ。</p>
     <p style="font-size:13px;opacity:.75">置いた動物をタップすると、もどせます。はじめて乗せた動物は図鑑にのります。</p>
   </div>
 </section>
@@ -110,6 +115,21 @@
 <section id="stages" class="hidden">
   <div class="bar"><button class="btn light" data-home>← もどる</button><div class="title">ステージをえらぶ</div></div>
   <div class="stages" id="stageList"></div>
+</section>
+
+<!-- ===== クックのチャレンジ ===== -->
+<style>
+  .st.ch{grid-template-columns:64px 1fr auto}
+  .st.ch .ico{width:64px;height:56px;display:flex;align-items:center;justify-content:center;font-size:32px;background:#f4ead8;border-radius:10px}
+  .st.ch .rec{font-size:12px;text-align:right;line-height:1.6;white-space:nowrap}
+  .st.daily{background:#fff3d6}
+  .chnote{font-size:13px;opacity:.8;text-align:center;margin:12px 0 0;line-height:1.7}
+</style>
+<section id="challenge" class="hidden">
+  <div class="bar"><button class="btn light" data-home>← もどる</button><div class="title">クックのチャレンジ</div></div>
+  <div class="cookline"><img id="cookCh" alt="土星うさぎのクック"><div class="say"><b>クック</b><br>ここでは、遊ぶたびにちがうパズルが出るよ!何度でもちょうせんしてね。</div></div>
+  <div class="stages" id="chList"></div>
+  <p class="chnote">時間はクリアしたあとに分かるよ。あせらず、ゆっくり考えてね。</p>
 </section>
 
 <!-- ===== 物語(絵本ページ) ===== -->
@@ -168,7 +188,8 @@
   .msg::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--paper);border-left:0}
   .msg.bad{color:var(--red);font-weight:bold}
   .controls{display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
-  .controls .btn{padding:9px 12px;font-size:14px}
+  .controls{gap:6px}
+  .controls .btn{padding:9px 9px;font-size:13px}
   .tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--paper);border-radius:14px;padding:12px;box-shadow:0 3px 0 var(--line);min-height:70px}
   .piece{display:flex;gap:2px;padding:4px;border-radius:10px;background:#f1e2c8;border:3px solid transparent;cursor:pointer}
   .piece.v{flex-direction:column}
@@ -180,15 +201,55 @@
   .legend{font-size:12px;text-align:center;margin-top:10px;opacity:.85;line-height:1.9}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3b2a1a;color:#fff;border-radius:999px;padding:8px 14px 8px 8px;
     display:flex;align-items:center;gap:8px;font-size:14px;z-index:40;animation:up .3s ease}
-  .toast img{width:32px;height:32px;background:#fff;border-radius:50%}
+  .toast img{width:32px;height:32px;background:#fff;border-radius:50%;object-fit:contain}
+  .toast{pointer-events:none;max-width:92vw}
   @keyframes up{from{transform:translate(-50%,20px);opacity:0}}
+  /* 波にゆれる箱舟 */
+  .arkwrap{position:relative;padding-bottom:14px}
+  .ark{animation:bob 5.5s ease-in-out infinite;transform-origin:50% 100%}
+  .dragging .ark{animation-play-state:paused}
+  @keyframes bob{0%,100%{transform:rotate(-.45deg)}50%{transform:rotate(.45deg) translateY(-3px)}}
+  .sea{position:absolute;left:-14px;right:-14px;bottom:0;height:30px;z-index:3;pointer-events:none;overflow:hidden}
+  .sea::before,.sea::after{content:"";position:absolute;left:0;bottom:0;width:calc(100% + 240px);height:100%;background-repeat:repeat-x;background-size:120px 30px}
+  .sea::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cpath d='M0 12 Q30 2 60 12 T120 12 V30 H0Z' fill='%239fd0e6'/%3E%3C/svg%3E");opacity:.75;animation:wave 7s linear infinite}
+  .sea::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cpath d='M0 18 Q30 9 60 18 T120 18 V30 H0Z' fill='%236fb3d4'/%3E%3C/svg%3E");animation:wave 4.5s linear infinite reverse}
+  @keyframes wave{to{transform:translateX(-120px)}}
+  .stormy .sea::before{filter:saturate(.5) brightness(.8)}.stormy .sea::after{filter:saturate(.5) brightness(.75)}
+  /* いなずま(やさしめ) */
+  .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:25}
+  .flash.go{animation:flash .8s ease-out}
+  @keyframes flash{0%{opacity:0}8%{opacity:.4}18%{opacity:.05}28%{opacity:.3}100%{opacity:0}}
+  /* クリアの演出 */
+  @keyframes cheer{0%,100%{transform:none}40%{transform:translateY(-11px) scale(1.1)}}
+  .flyer{position:fixed;top:16vh;left:0;z-index:45;pointer-events:none;animation:flyx 2.6s linear forwards}
+  .flyer span{display:block;position:relative;animation:flyy .65s ease-in-out infinite alternate}
+  .flyer img{width:84px;height:84px;object-fit:contain;display:block}
+  .flyer img.leaf{position:absolute;width:34px;height:34px;left:-12px;top:30px;transform:rotate(-30deg)}
+  @keyframes flyx{from{transform:translateX(105vw)}to{transform:translateX(-140px)}}
+  @keyframes flyy{from{transform:translateY(-12px)}to{transform:translateY(12px)}}
+  .rbowbox{position:fixed;left:50%;top:6vh;width:min(94vw,500px);aspect-ratio:2/1;margin-left:calc(min(94vw,500px) / -2);overflow:hidden;pointer-events:none;z-index:45;opacity:0;transition:opacity 1.2s ease}
+  .rbowbox.show{opacity:.9}
+  .rbowbox i{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(closest-side,transparent 66%,#b57ad6 66% 71%,#5aa6d6 71% 76%,#3f9a5a 76% 81%,#f2d24b 81% 86%,#e8a93a 86% 91%,#d9473b 91% 96%,transparent 96%)}
+  /* つまんで置く */
+  .piece,.cell.placed{touch-action:none}
+  .piece img{pointer-events:none}
+  .piece.dragsrc{opacity:.3}
+  .cell.lifting img{opacity:.25}
+  .cell.pv{background:#d9f2df;box-shadow:inset 0 0 0 3px var(--green)}
+  .cell.pvbad{background:#ffe3df;box-shadow:inset 0 0 0 3px rgba(217,71,59,.6)}
+  .ghost{position:fixed;left:0;top:0;z-index:70;pointer-events:none;display:flex;gap:4px;opacity:.92;filter:drop-shadow(0 6px 6px rgba(60,40,20,.35))}
+  .ghost.v{flex-direction:column}
+  .ghost span{display:flex;align-items:center;justify-content:center;background:#fff6e4;border-radius:6px}
+  .ghost span img{width:88%;height:88%;object-fit:contain}
 </style>
 <section id="game" class="hidden">
   <div class="bar"><button class="btn light" id="gameBack">← もどる</button><div class="title" id="stageTitle"></div></div>
-  <div class="ark"><div class="grid" id="grid"></div><div class="rain hidden" id="rain"></div></div>
+  <div class="arkwrap" id="arkwrap"><div class="ark"><div class="grid" id="grid"></div><div class="rain hidden" id="rain"></div></div><div class="sea"></div></div>
   <div class="talk"><img id="noahFace" alt="ノア"><div class="msg" id="msg"></div></div>
   <div class="controls">
     <button class="btn light" id="rotBtn">↻ 回転(横)</button>
+    <button class="btn light" id="undoBtn">↩ 1手もどす</button>
     <button class="btn light" id="hintBtn">💡 ヒント</button>
     <button class="btn light" id="resetBtn">やりなおす</button>
   </div>
@@ -244,6 +305,8 @@
 </style>
 <div class="overlay" id="ov"><div class="dialog" id="dlg"></div></div>
 <div class="confetti" id="confetti"></div>
+<div class="flash" id="flash"></div>
+<div class="rbowbox" id="rainbow"><i></i></div>
 
 <script>
 {
@@ -301,10 +364,32 @@ const LEVELS=[
 const EPI={img:"story8",title:"平和の約束",ref:"イザヤ書11章6節",
   text:"このパズルでは、オオカミとひつじをはなしておかなければなりませんでした。でも聖書は、いつか神さまが、オオカミと子羊がいっしょに休み、小さな子どもが動物たちとなかよくいられる、平和な世界をつくってくださると約束しています。"};
 
+/* クイズは1ステージ3問。遊ぶたびに順番に出る(1問目は上の q) */
+const MOREQ=[
+ [{q:"ノアは、どんな人だった?",c:["神さまとともに歩んだ正しい人","国でいちばんの力持ち","大きな町の王さま"],a:0,ex:"ノアは正しい人で、神さまとともに歩みました。(創世記6章9節)"},
+  {q:"ノアの3人の息子の名前は?",c:["セム、ハム、ヤフェテ","カイン、アベル、セツ","ルベン、シメオン、レビ"],a:0,ex:"ノアには、セム、ハム、ヤフェテという3人の息子がいました。(創世記6章10節)"}],
+ [{q:"箱舟の長さは、どれくらい?",c:["三百キュビト(およそ130メートル)","十キュビト(およそ4メートル)","三キュビト(およそ1メートル)"],a:0,ex:"箱舟は、長さ三百キュビト、幅五十キュビト、高さ三十キュビト。学校のプール5つ分より長い、とても大きな舟でした。(創世記6章15節)"},
+  {q:"箱舟は、何階だてだった?",c:["三階だて","一階だて","十階だて"],a:0,ex:"神さまは、箱舟に一階と二階と三階を造るように言われました。(創世記6章16節)"}],
+ [{q:"箱舟に入った人は、ぜんぶで何人?",c:["8人","5人","100人"],a:0,ex:"ノアと妻、3人の息子たち、そして息子たちの妻3人の、あわせて8人です。(創世記7章13節)"},
+  {q:"みんなが箱舟に入ったあと、戸を閉めたのはだれ?",c:["神さま","ノア","ノアの息子"],a:0,ex:"ノアたちが入ると、主(神さま)が、うしろの戸を閉ざされました。(創世記7章16節)"}],
+ [{q:"大洪水が起こったとき、ノアは何歳だった?",c:["六百歳","六十歳","十六歳"],a:0,ex:"大洪水が起こったとき、ノアは六百歳でした。(創世記7章6節)"},
+  {q:"水は、どこまで高くなった?",c:["高い山々がおおわれるまで","家の屋根まで","木のてっぺんまで"],a:0,ex:"水は地の上にますますふえて、天の下にある高い山々も、すべておおわれました。(創世記7章19節)"}],
+ [{q:"雨のあと、神さまは地の上になにを吹かせた?",c:["風","雪","けむり"],a:0,ex:"神さまはノアと、箱舟の中の生き物たちを心にとめ、地の上に風を吹かせられました。すると水が引きはじめました。(創世記8章1節)"},
+  {q:"ノアが箱舟の窓をあけたのは、山々の頂が見えてから何日あと?",c:["四十日","一日","千日"],a:0,ex:"山々の頂が見えてから四十日たって、ノアは箱舟の窓をあけました。(創世記8章5〜6節)"}],
+ [{q:"はとは、ぜんぶで何回放された?",c:["3回","1回","10回"],a:0,ex:"1回目はすぐにもどり、2回目はオリーブの若葉をくわえてもどり、3回目はもうもどってきませんでした。(創世記8章8〜12節)"},
+  {q:"さいごに放したはとは、どうした?",c:["もうもどってこなかった","魚をくわえてもどってきた","からすといっしょにもどってきた"],a:0,ex:"ノアがさらに七日待ってはとを放すと、はとはもう、もどってきませんでした。地がかわいてきたからです。(創世記8章12節)"}],
+ [{q:"「箱舟から出なさい」とノアに言ったのは?",c:["神さま","ノアの妻","はと"],a:0,ex:"地がかわくと、神さまはノアに、家族や生き物たちといっしょに箱舟から出るように言われました。(創世記8章15〜17節)"},
+  {q:"ノアたちは、どれくらいのあいだ箱舟の中にいた?",c:["およそ1年","およそ1週間","およそ10年"],a:0,ex:"ノアたちは、およそ1年のあいだ、箱舟の中で守られていました。入った日と出た日は、聖書にくわしく書かれています。(創世記7章11節、8章14〜16節)"}],
+ [{q:"箱舟から出たノアが、まずしたことは?",c:["神さまのために祭壇を築いた","自分の家を建てた","ぶどう畑を作った"],a:0,ex:"ノアは主(神さま)のために祭壇を築き、ささげものをしました。(創世記8章20節)"},
+  {q:"虹の約束は、だれとの約束?",c:["ノアたちと、すべての生き物","ノアひとりだけ","動物たちだけ"],a:0,ex:"神さまは、ノアとその子孫、そしていっしょにいたすべての生き物と、約束(契約)を結ばれました。(創世記9章9〜10節)"}]
+];
+LEVELS.forEach((l,i)=>l.qs=[{q:l.q,c:l.c,a:l.a,ex:l.ex}].concat(MOREQ[i]||[]));
+
 /* ---------- 保存 ---------- */
-let SAVE={stars:{},unlocked:1,zukan:[]};
+let SAVE={stars:{},unlocked:1,zukan:[],crown:{},qi:{},ch:{},daily:{d:"",n:0,streak:0},fin:0};
 try{const s=JSON.parse(localStorage.getItem("arkSave")||"null");if(s)SAVE=Object.assign(SAVE,s);
   else{const u=parseInt(localStorage.getItem("arkUnlocked")||"1",10);if(u>1)SAVE.unlocked=Math.min(u,LEVELS.length);}}catch(e){}
+["stars","crown","qi","ch"].forEach(k=>{if(!SAVE[k]||typeof SAVE[k]!=="object")SAVE[k]={};});if(!Array.isArray(SAVE.zukan))SAVE.zukan=[];if(!SAVE.daily||typeof SAVE.daily!=="object")SAVE.daily={d:"",n:0,streak:0};
 function persist(){try{localStorage.setItem("arkSave",JSON.stringify(SAVE));}catch(e){}}
 
 /* ---------- 音 ---------- */
@@ -325,30 +410,42 @@ function wake(){ac();loadSfx();bgmOn();}
 let rainSrc=null,rainG=null,thunderT=null,rainBuf=null,rainWant=false;
 function rainOn(on){rainWant=on;clearTimeout(thunderT);
   if(rainSrc){try{rainSrc.stop();}catch(e){}rainSrc=null;}
-  if(!on||muted)return;const c=ac();if(!c)return;
+  if(!on)return;
+  // いなずまは音がオフでも光る(かみなりの音は、音がオンのときだけ)
+  const th=()=>{thunderT=setTimeout(()=>{if(!rainWant)return;if(!$("game").classList.contains("hidden")&&!ov.classList.contains("show")){flash();if(!muted)sfx("thunder");}th();},9000+Math.random()*9000);};th();
+  if(muted)return;const c=ac();if(!c)return;
   const go=()=>{if(!rainWant||muted||rainSrc)return;rainSrc=c.createBufferSource();rainSrc.buffer=rainBuf;rainSrc.loop=true;
-    rainG=c.createGain();rainG.gain.value=.55;rainSrc.connect(rainG);rainG.connect(c.destination);rainSrc.start();
-    const th=()=>{thunderT=setTimeout(()=>{if(rainWant&&!muted){sfx("thunder");th();}},9000+Math.random()*9000);};th();};
+    rainG=c.createGain();rainG.gain.value=.55;rainSrc.connect(rainG);rainG.connect(c.destination);rainSrc.start();};
   if(rainBuf)go();else loadBuf(c,RAIN,d=>{rainBuf=d;go();});}
+function flash(){const f=$("flash");f.classList.remove("go");f.offsetHeight;f.classList.add("go");}
 const endA=$("ending");
 function endingOn(on){if(on){bgm.pause();if(muted||!ENDING)return;if(!endA.src)endA.src=ENDING;endA.volume=.4;endA.currentTime=0;const p=endA.play();if(p&&p.catch)p.catch(()=>{});}
   else{endA.pause();bgmOn();}}
 
 /* ---------- 画面 ---------- */
 const pic=(a,cls)=>`<img src="${IMG[a]}" alt="${ANIMALS[a]?ANIMALS[a].n:""}"${cls?` class="${cls}"`:""}>`;
-function show(id){["home","rules","stages","story","game","zukan"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
+function show(id){["home","rules","stages","challenge","story","game","zukan"].forEach(s=>$(s).classList.toggle("hidden",s!==id));
+  if(id!=="game")$("rainbow").classList.remove("show");window.scrollTo(0,0);}
 const starsOf=i=>SAVE.stars[i]||0;
-function totals(){const t=LEVELS.reduce((s,_,i)=>s+starsOf(i),0);$("totalStars").textContent=`★ ${t} / ${LEVELS.length*3}`;$("totalZukan").textContent=`図鑑 ${SAVE.zukan.length} / ${ORDER.length}`;}
+const totalStars=()=>LEVELS.reduce((s,_,i)=>s+starsOf(i),0);
+const crowns=()=>LEVELS.reduce((s,_,i)=>s+(SAVE.crown[i]?1:0),0);
+const chOpen=()=>SAVE.unlocked>=3;
+function totals(){const t=totalStars();$("totalStars").textContent=`★ ${t} / ${LEVELS.length*3}`;$("totalCrown").textContent=`👑 ${crowns()} / ${LEVELS.length}`;$("totalZukan").textContent=`図鑑 ${SAVE.zukan.length} / ${ORDER.length}`;
+  $("goCh").textContent=(chOpen()?"🎲 ":"🔒 ")+"クックのチャレンジ";$("finAgain").classList.toggle("hidden",!SAVE.fin);}
 function home(){totals();show("home");}
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{sfx("pick");home();});
 $("goRules").onclick=()=>{sfx("page");wake();show("rules");};
-$("goStages").onclick=()=>{sfx("page");wake();renderStages();show("stages");};
+$("goStages").onclick=()=>{sfx("page");wake();renderStages();show("stages");
+  // この更新より前に星をぜんぶ集めていた人には、ステージ一覧を開いたときに1回だけ おいわいを出す
+  if(!SAVE.fin&&totalStars()>=LEVELS.length*3){SAVE.fin=1;persist();finale();}};
 $("goZukan").onclick=()=>{sfx("page");wake();renderZukan();show("zukan");};
+$("goCh").onclick=()=>{wake();if(!chOpen()){sfx("wrong");open(`<img src="${IMG.cook_think}" alt="クック" style="width:96px;height:96px;object-fit:contain"><h2>もうすこし!</h2><p>ステージ2をクリアすると、クックのチャレンジで遊べるよ。</p><div class="row"><button class="btn" id="zc">とじる</button></div>`);$("zc").onclick=close;return;}sfx("page");openCh();};
+$("finAgain").onclick=()=>{wake();finale();};
 
 function renderStages(){
   const done=starsOf(LEVELS.length-1)>0;
   $("stageList").innerHTML=LEVELS.map((l,i)=>{const lock=i+1>SAVE.unlocked;const s=starsOf(i);
-    return `<button class="st" data-i="${i}"${lock?" disabled":""}><img src="${IMG[l.img]}" alt=""><div><small>ステージ${i+1}・${l.chap}</small><b>${lock?"🔒 ":""}${l.title}</b></div><div class="stars">${"★".repeat(s)}<span style="color:#d9cdb8">${"★".repeat(3-s)}</span></div></button>`;}).join("")
+    return `<button class="st" data-i="${i}"${lock?" disabled":""}><img src="${IMG[l.img]}" alt=""><div><small>ステージ${i+1}・${l.chap}</small><b>${lock?"🔒 ":""}${SAVE.crown[i]?"👑 ":""}${l.title}</b></div><div class="stars">${"★".repeat(s)}<span style="color:#d9cdb8">${"★".repeat(3-s)}</span></div></button>`;}).join("")
     +`<button class="st epi" id="epiBtn"${done?"":" disabled"}><img src="${IMG[EPI.img]}" alt=""><div><small>エピローグ</small><b>${done?"":"🔒 "}${EPI.title}</b></div><div></div></button>`;
   document.querySelectorAll(".st[data-i]").forEach(b=>b.onclick=()=>{sfx("page");openStory(+b.dataset.i);});
   $("epiBtn").onclick=()=>{sfx("page");epilogue();};
@@ -364,20 +461,24 @@ $("storyBack").onclick=()=>{sfx("pick");renderStages();show("stages");};
 $("storyGo").onclick=()=>{sfx("page");start(cur);};
 
 /* ---------- パズル ---------- */
-let board,pieces,sel=null,horiz=true,hintCells=[],usedHint=false,fixedMap={};
-function start(i){wake();cur=i;L=LEVELS[i];try{window.kTrack&&kTrack("game/noah-ark/start","stage:"+(i+1));}catch(e){}
-  board=Array.from({length:L.rows},()=>Array(L.cols).fill(null));
+let board,pieces,sel=null,horiz=true,hintCells=[],usedHint=false,fixedMap={},hist=[],miss=0,missRun=0,halfSaid=false,t0=0;
+function start(i){cur=i;L=LEVELS[i];begin();}
+function rebuild(){board=Array.from({length:L.rows},()=>Array(L.cols).fill(null));
   L.blocked.forEach(([r,c])=>board[r][c]="#");
+  pieces.forEach((p,i)=>{if(p.pos)cellsOf(p).forEach(([y,x])=>board[y][x]=i);});}
+function begin(){wake();try{window.kTrack&&kTrack("game/noah-ark/start",L.ch?"challenge:"+L.ch:"stage:"+(cur+1));}catch(e){}
+  pieces=L.animals.map(a=>({a,pos:null}));rebuild();
   fixedMap={};(L.fixed||[]).forEach(([r,c,a])=>fixedMap[r+","+c]=a);
-  pieces=L.animals.map(a=>({a,pos:null}));sel=0;horiz=true;hintCells=[];usedHint=false;
-  $("stageTitle").textContent=`ステージ${i+1}「${L.title}」`;
+  sel=0;horiz=true;hintCells=[];usedHint=false;hist=[];miss=0;missRun=0;halfSaid=false;t0=Date.now();endDrag();
+  $("stageTitle").textContent=L.ch?L.title:`ステージ${cur+1}「${L.title}」`;
   $("grid").style.gridTemplateColumns=`repeat(${L.cols},minmax(0,1fr))`;
   $("grid").style.maxWidth=Math.min(L.cols*68,460)+"px";
-  $("rain").classList.toggle("hidden",!L.rain);
-  faceNow="";setMsg(L.note||"動物をえらんで、箱舟のマスをタップしよう",false,L.note?"noah_hint":"noah");if(L.note)setTimeout(()=>sfx("noah"),300);
+  $("rain").classList.toggle("hidden",!L.rain);$("arkwrap").classList.toggle("stormy",!!L.rain);$("rainbow").classList.remove("show");
+  faceNow="";setMsg(L.note||"動物をえらんで、箱舟のマスをタップしよう。指でつまんで運んでもいいよ",false,L.note?"noah_hint":"noah");if(L.note)setTimeout(()=>sfx("noah"),300);
   rainOn(!!L.rain);
+  if(!L.sol){const pl=solve();if(pl){L.sol={};pl.forEach(d=>L.sol[d.r+","+d.c]={a:d.a,h:d.h});}}
   show("game");render();}
-$("gameBack").onclick=()=>{rainOn(false);sfx("pick");openStory(cur);};
+$("gameBack").onclick=()=>{rainOn(false);sfx("pick");if(L.ch)openCh();else openStory(cur);};
 const cellsOf=p=>{const {r,c,h}=p.pos;return [[r,c],h?[r,c+1]:[r+1,c]];};
 function conflicts(){const bad=new Set(),why=[];
   for(let r=0;r<L.rows;r++)for(let c=0;c<L.cols;c++){const v=board[r][c];if(v===null||v==="#")continue;
@@ -398,37 +499,101 @@ function render(){const {bad}=conflicts();let h="";
   let t="";pieces.forEach((p,i)=>{if(p.pos)return;const a=ANIMALS[p.a];
     t+=`<div class="piece${horiz?"":" v"}${i===sel?" sel":""}${a.t==="p"?" pred":a.t==="h"?" herb":""}" data-i="${i}" title="${a.n}"><span>${pic(p.a)}</span><span>${pic(p.a)}</span></div>`;});
   $("tray").innerHTML=t||'<div class="trayempty">みんな箱舟に乗りました</div>';
-  $("rotBtn").textContent="↻ 回転("+(horiz?"横":"縦")+")";}
+  $("rotBtn").textContent="↻ 回転("+(horiz?"横":"縦")+")";$("undoBtn").disabled=!hist.length;}
 // 置いたばかりの動物だけアニメーション
 function markNew(i){document.querySelectorAll(".cell.placed").forEach(el=>{const v=board[+el.dataset.r][+el.dataset.c];if(v!==i){const im=el.querySelector("img");if(im)im.style.animation="none";}});}
-$("grid").onclick=e=>{const el=e.target.closest(".cell");if(el)tapCell(+el.dataset.r,+el.dataset.c);};
-$("tray").onclick=e=>{const el=e.target.closest(".piece");if(!el)return;sel=+el.dataset.i;hintCells=[];sfx("pick");
+let noClickUntil=0;
+$("grid").onclick=e=>{if(Date.now()<noClickUntil)return;const el=e.target.closest(".cell");if(el)tapCell(+el.dataset.r,+el.dataset.c);};
+$("tray").onclick=e=>{if(Date.now()<noClickUntil)return;const el=e.target.closest(".piece");if(!el)return;sel=+el.dataset.i;hintCells=[];sfx("pick");
   setMsg(ANIMALS[pieces[sel].a].n+"をえらびました。置きたいマスをタップしよう");render();markNew(-1);};
 let faceNow="";
 function setMsg(s,bad,face){const m=$("msg");m.textContent=s;m.classList.toggle("bad",!!bad);
   const f=face||(bad?"noah_sad":"noah");if(f!==faceNow){faceNow=f;const im=$("noahFace");im.src=IMG[f];im.style.animation="none";im.offsetHeight;im.style.animation="";}}
 const free=(r,c)=>r>=0&&c>=0&&r<L.rows&&c<L.cols&&board[r][c]===null;
+/* 1手もどす:動かす前のようすをおぼえておく */
+function remember(){hist.push({p:pieces.map(p=>p.pos?Object.assign({},p.pos):null),sel,horiz});if(hist.length>80)hist.shift();}
+$("undoBtn").onclick=()=>{const h=hist.pop();if(!h)return;clearTimeout(winT);pieces.forEach((p,i)=>p.pos=h.p[i]);sel=h.sel;horiz=h.horiz;hintCells=[];rebuild();
+  if(sel===null||pieces[sel].pos){sel=pieces.findIndex(q=>!q.pos);if(sel<0)sel=null;}
+  sfx("back");setMsg("1手もどしました");render();markNew(-1);};
+function placeAt(idx,r,c,h,noRem){const p=pieces[idx];if(!noRem)remember();p.pos={r,c,h};board[r][c]=idx;board[h?r:r+1][h?c+1:c]=idx;
+  sel=pieces.findIndex(q=>!q.pos);if(sel<0)sel=null;afterPlace(idx);}
 function tapCell(r,c){hintCells=[];const v=board[r][c];if(v==="#")return;
-  if(v!==null){const p=pieces[v];cellsOf(p).forEach(([y,x])=>board[y][x]=null);p.pos=null;sel=v;sfx("back");
+  if(v!==null){const p=pieces[v];remember();clearTimeout(winT);cellsOf(p).forEach(([y,x])=>board[y][x]=null);p.pos=null;sel=v;sfx("back");
     setMsg(ANIMALS[p.a].n+"をもどしました");render();markNew(-1);return;}
   if(sel===null||pieces[sel].pos){setMsg("先に下の動物をえらんでね");return;}
   const tries=horiz?[[r,c],[r,c-1]]:[[r,c],[r-1,c]];
   for(const [y,x] of tries){const y2=horiz?y:y+1,x2=horiz?x+1:x;
-    if(free(y,x)&&free(y2,x2)){const idx=sel,p=pieces[idx];p.pos={r:y,c:x,h:horiz};board[y][x]=idx;board[y2][x2]=idx;
-      sel=pieces.findIndex(q=>!q.pos);if(sel<0)sel=null;afterPlace(idx);return;}}
+    if(free(y,x)&&free(y2,x2)){placeAt(sel,y,x,horiz);return;}}
   sfx("bad");setMsg("そこには入らないみたい。回転してみよう",true);}
 function afterPlace(idx){const {why}=conflicts();render();markNew(idx);const a=pieces[idx].a;
-  if(why.length){sfx("bad");const w=why[0];
+  if(why.length){sfx("bad");miss++;missRun++;const w=why[0];
     if(w.fix)setMsg(`🐾 そこは${ANIMALS[w.fix].n}の指定席だよ`,true);
     else{const P=isP(w.a)?w.a:w.b,H=isP(w.a)?w.b:w.a;setMsg(`${ANIMALS[P].n}と${ANIMALS[H].n}がとなりどうし!${ANIMALS[H].n}がこわがっています`,true);}
+    if(missRun>=3&&!usedHint){missRun=0;cookSay("こまったら💡ヒントを使ってもいいんだよ","cook_think");}
     return;}
-  sfx("place");
-  if(!SAVE.zukan.includes(a)){SAVE.zukan.push(a);persist();setTimeout(()=>{sfx("stamp");toast(a);},250);}
-  if(pieces.every(p=>p.pos)){const sp=pieces,sc=cur;clearTimeout(winT);winT=setTimeout(()=>{if(pieces!==sp||cur!==sc||$("game").classList.contains("hidden")||!pieces.every(p=>p.pos)||conflicts().why.length)return;win();},500);return;}
-  setMsg(ANIMALS[a].n+"が乗りました!",false,"noah_joy");}
-let toastT;
-function toast(a){document.querySelectorAll(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";
-  t.innerHTML=`${pic(a)}<span>${ANIMALS[a].n}が図鑑にのったよ!</span>`;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2200);}
+  sfx("place");missRun=0;
+  if(!SAVE.zukan.includes(a)){SAVE.zukan.push(a);persist();zukanAt=Date.now();setTimeout(()=>{sfx("stamp");toast(a);},250);}
+  if(pieces.every(p=>p.pos)){const sp=pieces;clearTimeout(winT);winT=setTimeout(()=>{if(pieces!==sp||$("game").classList.contains("hidden")||!pieces.every(p=>p.pos)||conflicts().why.length)return;win();},500);return;}
+  setMsg(ANIMALS[a].n+"が乗りました!",false,"noah_joy");
+  const n=pieces.length,done=pieces.filter(p=>p.pos).length;
+  if(!halfSaid&&n>=6&&done===Math.ceil(n/2)){halfSaid=true;cookSay("あと半分!そのちょうし!","cook_joy");}}
+/* おしらせ(図鑑・クックのひとこと)は、順番に1つずつ出す */
+let toastT=0;
+function showToast(h){document.querySelectorAll(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";
+  t.innerHTML=h;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2200);}
+function toast(a){showToast(`${pic(a)}<span>${ANIMALS[a].n}が図鑑にのったよ!</span>`);}
+let cookT=0,zukanAt=0;
+function cookSay(s,f){const sp=pieces;clearTimeout(cookT);cookT=setTimeout(()=>{if(pieces!==sp||$("game").classList.contains("hidden")||ov.classList.contains("show")||pieces.every(p=>p.pos))return;showToast(`<img src="${IMG[f||"cook_joy"]}" alt="クック"><span>クック:${s}</span>`);},Date.now()-zukanAt<2600?2600:300);}
+
+/* ---------- つまんで置く(ドラッグ) ---------- */
+let drag=null;
+function gridGeo(){const g=$("grid"),f=g.firstElementChild,l=g.lastElementChild;if(!f)return null;const a=f.getBoundingClientRect(),z=l.getBoundingClientRect();
+  return {x:a.left,y:a.top,w:a.width,h:a.height,sx:L.cols>1?(z.left-a.left)/(L.cols-1):a.width,sy:L.rows>1?(z.top-a.top)/(L.rows-1):a.height};}
+const freeFor=(r,c,idx)=>r>=0&&c>=0&&r<L.rows&&c<L.cols&&(board[r][c]===null||board[r][c]===idx);
+function dragDown(e){if(drag||(e.pointerType==="mouse"&&e.button!==0))return;
+  const pc=e.target.closest(".piece"),cl=e.target.closest(".cell.placed");let idx=-1,from="";
+  if(pc&&$("tray").contains(pc)){idx=+pc.dataset.i;from="tray";}
+  else if(cl&&$("grid").contains(cl)){idx=board[+cl.dataset.r][+cl.dataset.c];from="grid";}
+  if(idx<0||typeof idx!=="number")return;
+  drag={idx,from,x0:e.clientX,y0:e.clientY,id:e.pointerId,on:false,touch:e.pointerType!=="mouse",h:from==="grid"?pieces[idx].pos.h:horiz,src:pc,target:null};}
+function dragMove(e){if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.on){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<10)return;const geo=gridGeo();if(!geo){drag=null;return;}
+    drag.on=true;hintCells=[];document.body.classList.add("dragging");
+    if(drag.from==="tray"){drag.h=horiz;if(drag.src)drag.src.classList.add("dragsrc");}
+    else cellsOf(pieces[drag.idx]).forEach(([y,x])=>{const el=cellEl(y,x);if(el)el.classList.add("lifting");});
+    const g=document.createElement("div");g.className="ghost"+(drag.h?"":" v");const im=pic(pieces[drag.idx].a);
+    g.innerHTML=`<span style="width:${geo.w}px;height:${geo.h}px">${im}</span><span style="width:${geo.w}px;height:${geo.h}px">${im}</span>`;
+    document.body.appendChild(g);drag.ghost=g;drag.gw=drag.h?geo.w*2+4:geo.w;drag.gh=drag.h?geo.h:geo.h*2+4;sfx("pick");}
+  e.preventDefault();const geo=gridGeo();if(!geo)return;
+  const gx=e.clientX,gy=e.clientY-(drag.touch?geo.h*1.05:0);
+  drag.ghost.style.transform=`translate(${gx-drag.gw/2}px,${gy-drag.gh/2}px)`;
+  const fx=drag.h?gx-geo.sx/2:gx,fy=drag.h?gy:gy-geo.sy/2;
+  const c=Math.floor((fx-geo.x+(geo.sx-geo.w)/2)/geo.sx),r=Math.floor((fy-geo.y+(geo.sy-geo.h)/2)/geo.sy);
+  const r2=drag.h?r:r+1,c2=drag.h?c+1:c;
+  document.querySelectorAll(".cell.pv,.cell.pvbad").forEach(el=>el.classList.remove("pv","pvbad"));
+  const in1=r>=0&&c>=0&&r<L.rows&&c<L.cols,in2=r2>=0&&c2>=0&&r2<L.rows&&c2<L.cols;
+  if(!in1&&!in2){drag.target=null;return;}
+  const ok=freeFor(r,c,drag.idx)&&freeFor(r2,c2,drag.idx);drag.target=ok?[r,c]:null;
+  [[r,c,in1],[r2,c2,in2]].forEach(([y,x,inn])=>{if(!inn||board[y][x]==="#")return;const el=cellEl(y,x);if(el)el.classList.add(ok?"pv":"pvbad");});}
+const cellEl=(r,c)=>$("grid").querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
+function endDrag(){if(drag&&drag.ghost)drag.ghost.remove();drag=null;document.body.classList.remove("dragging");
+  document.querySelectorAll(".ghost").forEach(g=>g.remove());}
+function dragUp(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;
+  if(!d.on){drag=null;return;}
+  noClickUntil=Date.now()+400;endDrag();const p=pieces[d.idx];
+  if(d.target){const [r,c]=d.target;
+    if(d.from==="grid"){if(p.pos.r===r&&p.pos.c===c&&p.pos.h===d.h){render();markNew(-1);return;}
+      remember();clearTimeout(winT);cellsOf(p).forEach(([y,x])=>board[y][x]=null);p.pos=null;horiz=d.h;placeAt(d.idx,r,c,d.h,true);return;}
+    horiz=d.h;placeAt(d.idx,r,c,d.h);return;}
+  if(d.from==="grid"&&e.type==="pointerup"){const geo=gridGeo(),g=$("grid").getBoundingClientRect();
+    const out=e.clientX<g.left-10||e.clientX>g.right+10||e.clientY<g.top-10||e.clientY>g.bottom+10;
+    if(out){remember();clearTimeout(winT);cellsOf(p).forEach(([y,x])=>board[y][x]=null);p.pos=null;sel=d.idx;sfx("back");setMsg(ANIMALS[p.a].n+"をもどしました");render();markNew(-1);return;}}
+  if(d.from==="tray"){sel=d.idx;}
+  sfx("bad");setMsg("そこには入らないみたい。あいているマスに運ぼう",true);render();markNew(-1);}
+$("tray").addEventListener("pointerdown",dragDown);$("grid").addEventListener("pointerdown",dragDown);
+document.addEventListener("pointermove",dragMove,{passive:false});
+document.addEventListener("pointerup",dragUp);document.addEventListener("pointercancel",dragUp);
+document.addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest("#game"))e.preventDefault();});
 
 /* ヒント:置いた動物と指定席をそのままにして解けるか調べる */
 function solve(){const g=board.map(r=>r.map(v=>v==="#"?"#":v===null?null:pieces[v].a));
@@ -437,8 +602,10 @@ function solve(){const g=board.map(r=>r.map(v=>v==="#"?"#":v===null?null:pieces[
     if(y<0||x<0||y>=L.rows||x>=L.cols)continue;const v=g[y][x];if(v&&v!=="#"&&clash(v,a))return false;}return true;};
   function rec(){if(++steps>600000)return false;let pos=-1;for(let i=0;i<L.rows*L.cols;i++)if(!g[Math.floor(i/L.cols)][i%L.cols]){pos=i;break;}
     if(pos<0)return true;const r=Math.floor(pos/L.cols),c=pos%L.cols;
-    for(let k=0;k<rest.length;k++){if(used[k])continue;const a=rest[k];
-      for(const h of[true,false]){const y=h?r:r+1,x=h?c+1:c;if(y>=L.rows||x>=L.cols||g[y][x])continue;if(!ok(r,c,a))continue;g[r][c]=a;
+    // わかっている答え(L.sol)があれば、その動物と向きを先にためす
+    const gd=L.sol&&L.sol[r+","+c],ks=rest.map((_,k)=>k);if(gd)ks.sort((x,y)=>(rest[y]===gd.a)-(rest[x]===gd.a));
+    for(const k of ks){if(used[k])continue;const a=rest[k];
+      for(const h of(gd&&gd.a===a&&!gd.h?[false,true]:[true,false])){const y=h?r:r+1,x=h?c+1:c;if(y>=L.rows||x>=L.cols||g[y][x])continue;if(!ok(r,c,a))continue;g[r][c]=a;
         if(ok(y,x,a)){g[y][x]=a;used[k]=true;plan.push({a,r,c,h});if(rec())return true;plan.pop();used[k]=false;g[y][x]=null;}g[r][c]=null;}}
     return false;}
   if(conflicts().why.length)return null;return rec()?plan:null;}
@@ -448,7 +615,7 @@ $("hintBtn").onclick=()=>{if(pieces.every(p=>p.pos))return;const plan=solve();
   hintCells=[[s.r,s.c],s.h?[s.r,s.c+1]:[s.r+1,s.c]];sfx("hint");
   sfx("noah");setMsg(`ヒント:${ANIMALS[s.a].n}を光っているところに${s.h?"横":"縦"}向きで置いてみよう`,false,"noah_hint");render();markNew(-1);};
 $("rotBtn").onclick=()=>{sfx("pick");horiz=!horiz;hintCells=[];render();markNew(-1);};
-$("resetBtn").onclick=()=>{sfx("back");start(cur);};
+$("resetBtn").onclick=()=>{sfx("back");begin();};
 
 /* ---------- クリア → 星 → クイズ ---------- */
 const ov=$("ov"),dlg=$("dlg");
@@ -458,37 +625,126 @@ function confetti(){const box=$("confetti");const cols=["#e8a93a","#d9473b","#3f
   for(let i=0;i<46;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%6]};animation-duration:${1.8+Math.random()*1.6}s;animation-delay:${Math.random()*.6}s"></i>`;
   box.innerHTML=h;setTimeout(()=>box.innerHTML="",4200);}
 let earned=0,winT=0;
-function win(){try{window.kTrack&&kTrack("game/noah-ark/end","stage:"+(cur+1));}catch(e){}rainOn(false);faceNow="";setMsg("みんな乗れたね!よくがんばった!",false,"noah_joy");sfx(cur===LEVELS.length-1?"final":"clear");confetti();earned=1+(usedHint?0:1);
+function cheer(){document.querySelectorAll(".cell.placed").forEach(el=>{const im=el.querySelector("img");if(im)im.style.animation=`cheer .55s ease ${((+el.dataset.r)+(+el.dataset.c))*.07}s 2`;});}
+function flyer(a,leaf){const d=document.createElement("div");d.className="flyer";d.innerHTML=`<span>${pic(a)}${leaf?`<img class="leaf" src="${IMG.olive}" alt="">`:""}</span>`;document.body.appendChild(d);setTimeout(()=>d.remove(),2700);}
+function scene(){if(L.ch){flyer("dove",true);return;}
+  if(cur===4)flyer("raven");else if(cur===5)flyer("dove",true);else if(cur===7)$("rainbow").classList.add("show");}
+function win(){try{window.kTrack&&kTrack("game/noah-ark/end",L.ch?"challenge:"+L.ch:"stage:"+(cur+1));}catch(e){}
+  const secs=Math.max(1,Math.round((Date.now()-t0)/1000)),perfect=!usedHint&&miss===0;
+  rainOn(false);faceNow="";setMsg("みんな乗れたね!よくがんばった!",false,"noah_joy");sfx(!L.ch&&cur===LEVELS.length-1?"final":"clear");confetti();cheer();scene();hist=[];$("undoBtn").disabled=true;
+  const sp=pieces;clearTimeout(winT);winT=setTimeout(()=>{if(pieces!==sp||$("game").classList.contains("hidden"))return;if(L.ch)chResult(secs,perfect);else stageResult(perfect);},1500);}
+function stageResult(perfect){earned=1+(usedHint?0:1);
+  if(perfect&&!SAVE.crown[cur]){SAVE.crown[cur]=1;persist();}
   open(`<img src="${IMG.noah_joy}" alt="" style="width:96px;height:96px;object-fit:contain"><h2 style="margin-top:0">ステージクリア!</h2>
     <div class="bigstars" id="bs"><span>★</span><span>★</span><span>★</span></div>
     <div class="starnote">★ クリア<br>${usedHint?"☆ ヒントなしでクリア(つぎはヒントなしに挑戦!)":"★ ヒントなしでクリア"}<br>☆ 聖書クイズに正解すると、もうひとつ!</div>
+    ${perfect?`<p style="font-weight:bold;color:#b27a1c;margin-bottom:0">👑 1回もまちがえなかった!かんぺきクリア!</p>`:(SAVE.crown[cur]?"":`<p class="starnote" style="margin-bottom:0">ヒントなしで、1回もまちがえずにクリアすると👑がもらえるよ</p>`)}
     <div class="row"><button class="btn gold" id="toQuiz"><img src="${IMG.olive}" alt="" style="width:22px;height:22px;vertical-align:-5px"> クックの聖書クイズへ ▶</button></div>`);
-  const sp=dlg.querySelectorAll("#bs span");for(let i=0;i<earned;i++)setTimeout(()=>{sp[i].classList.add("on");sfx("star");},700+i*450);
+  const sp=dlg.querySelectorAll("#bs span");for(let i=0;i<earned;i++)setTimeout(()=>{sp[i].classList.add("on");sfx("star");},500+i*450);
   $("toQuiz").onclick=()=>{sfx("page");quiz();};}
-function quiz(){const order=L.c.map((t,i)=>i).sort(()=>Math.random()-.5);
-  open(`<img id="qCook" src="${IMG.cook_think}" alt="クック" style="width:104px;height:104px;object-fit:contain"><div style="font-size:13px;color:var(--wood);font-weight:bold">クックの聖書クイズ ステージ${cur+1}</div><h2 style="font-size:19px">${L.q}</h2>
-    <div class="choices">${order.map(i=>`<button class="btn" data-i="${i}">${L.c[i]}</button>`).join("")}</div><div id="qres"></div>`);
-  dlg.querySelectorAll(".choices .btn").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===L.a;
-    dlg.querySelectorAll(".choices .btn").forEach(x=>{x.disabled=true;if(+x.dataset.i===L.a)x.classList.add("ok");});
+function quiz(){const qi=(SAVE.qi[cur]||0)%L.qs.length,Q=L.qs[qi];const order=Q.c.map((t,i)=>i).sort(()=>Math.random()-.5);
+  open(`<img id="qCook" src="${IMG.cook_think}" alt="クック" style="width:104px;height:104px;object-fit:contain"><div style="font-size:13px;color:var(--wood);font-weight:bold">クックの聖書クイズ ステージ${cur+1}</div><h2 style="font-size:19px">${Q.q}</h2>
+    <div class="choices">${order.map(i=>`<button class="btn" data-i="${i}">${Q.c[i]}</button>`).join("")}</div><div id="qres"></div>`);
+  dlg.querySelectorAll(".choices .btn").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===Q.a;
+    dlg.querySelectorAll(".choices .btn").forEach(x=>{x.disabled=true;if(+x.dataset.i===Q.a)x.classList.add("ok");});
     if(!ok)b.classList.add("ng");sfx(ok?"correct":"wrong");$("qCook").src=ok?IMG.cook_joy:IMG.cook_sad;if(ok){earned++;setTimeout(()=>sfx("star"),500);}
-    const prev=starsOf(cur);SAVE.stars[cur]=Math.max(prev,earned);let opened=false;
+    const before=totalStars();const prev=starsOf(cur);SAVE.stars[cur]=Math.max(prev,earned);SAVE.qi[cur]=qi+1;let opened=false;
     if(cur+2>SAVE.unlocked&&cur+1<LEVELS.length){SAVE.unlocked=cur+2;opened=true;}
-    let bird=false;if(cur===4&&!SAVE.zukan.includes("raven")){SAVE.zukan.push("raven");bird=true;}persist();
+    const chNew=opened&&SAVE.unlocked===3;
+    let bird=false;if(cur===4&&!SAVE.zukan.includes("raven")){SAVE.zukan.push("raven");bird=true;}
+    const all=LEVELS.length*3,needFin=!SAVE.fin&&before<all&&totalStars()>=all;if(needFin)SAVE.fin=1;persist();
     if(opened)setTimeout(()=>sfx("unlock"),1300);if(bird)setTimeout(()=>{sfx("stamp");toast("raven");},1900);
     const last=cur===LEVELS.length-1;
-    $("qres").innerHTML=`<p style="font-weight:bold;color:${ok?"var(--green)":"var(--red)"}">${ok?"せいかい!★をひとつもらったよ":"ざんねん!こたえは「"+L.c[L.a]+"」"}</p>
+    $("qres").innerHTML=`<p style="font-weight:bold;color:${ok?"var(--green)":"var(--red)"}">${ok?"せいかい!★をひとつもらったよ":"ざんねん!こたえは「"+Q.c[Q.a]+"」"}</p>
       <p style="font-size:13px;margin-top:0">クック:「${ok?"やったね!よく知ってるね!":"だいじょうぶ、いっしょにおぼえよう!"}」</p>
-      <div class="explain">${L.ex}</div>
+      <div class="explain">${Q.ex}</div>
       <div class="bigstars" style="font-size:30px">${"★".repeat(earned).split("").map(()=>'<span class="on">★</span>').join("")}${"<span>★</span>".repeat(3-earned)}</div>
-      ${opened?`<p style="font-weight:bold;color:var(--wood)">🔓 ステージ${cur+2}がひらいたよ!</p>`:""}<div class="row"><button class="btn light" id="qList">ステージ一覧</button>${last?`<button class="btn gold" id="qNext">エピローグへ ▶</button>`:`<button class="btn gold" id="qNext">つぎのお話へ ▶</button>`}</div>`;
-    $("qList").onclick=()=>{close();sfx("pick");renderStages();show("stages");};
-    $("qNext").onclick=()=>{close();sfx("page");if(last)epilogue();else openStory(cur+1);};});}
-function epilogue(){const t=LEVELS.reduce((s,_,i)=>s+starsOf(i),0);confetti();endingOn(true);
+      ${opened?`<p style="font-weight:bold;color:var(--wood)">🔓 ステージ${cur+2}がひらいたよ!</p>`:""}${chNew?`<p style="font-weight:bold;color:var(--wood)">🎲 「クックのチャレンジ」で遊べるようになったよ!</p>`:""}
+      <p class="starnote">クイズは、遊ぶたびにちがう問題が出るよ</p>
+      <div class="row"><button class="btn light" id="qList">ステージ一覧</button>${last?`<button class="btn gold" id="qNext">エピローグへ ▶</button>`:`<button class="btn gold" id="qNext">つぎのお話へ ▶</button>`}</div>`;
+    const go=f=>{close();if(needFin)finale(f);else f();};
+    $("qList").onclick=()=>go(()=>{sfx("pick");renderStages();show("stages");});
+    $("qNext").onclick=()=>go(()=>{sfx("page");if(last)epilogue();else openStory(cur+1);});});}
+
+/* ---------- 星をぜんぶ集めたときの おいわい ---------- */
+function finale(after){const done=()=>{bgmOn();if(after)after();};
+  // おいわいの画面は {漢字|よみ} の書き方なので、ふりがなの辞書で作る
+  const F=t=>((window.furiganaAnnotate&&furiganaAnnotate(t))||t).replace(/<ruby>([^<]*)<rt>([^<]*)<\/rt><\/ruby>/g,"{$1|$2}");
+  if(!window.KFinale){done();return;}bgm.pause();
+  try{KFinale.show({badge:"ALL CLEAR",image:IMG.cook_rainbow,imageAlt:"虹とよろこぶクック",background:IMG.story_rainbow,medal:"/finale/medal.webp",music:"/finale/bgm_finale.mp3",
+    title:F("星をぜんぶ集めたよ!"),
+    sub:F("ノアの物語をさいごまでたどって、箱舟の星をぜんぶ集めたね!きみは、りっぱな箱舟はかせだ!"),
+    stats:[{label:"あつめた ★",value:totalStars(),max:LEVELS.length*3},{label:"👑 かんぺき",value:crowns(),max:LEVELS.length},{label:F("図鑑"),value:SAVE.zukan.length,max:ORDER.length}],
+    verse:F("神さまは、雲の中に虹があらわれるとき、すべての生き物との約束を思い起こすと言われました。"),
+    ref:F("創世記9章16節より"),
+    buttons:[{label:"やったー!",primary:true}],sound:!muted,volume:.6,onClose:done});}catch(e){done();}}
+
+/* ---------- クックのチャレンジ(遊ぶたびにちがうパズル) ---------- */
+const CH={easy:{n:"やさしい",ico:"🌱",rows:3,cols:4,blk:0,p:1,h:3,fix:0},
+  normal:{n:"ふつう",ico:"🌊",rows:4,cols:5,blk:2,p:2,h:4,fix:0},
+  hard:{n:"むずかしい",ico:"⛰️",rows:5,cols:6,blk:4,p:3,h:6,fix:2}};
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const shuf=(arr,rnd)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* 先に答えを1つ作ってから問題にするので、かならず解ける */
+function genLevel(diff,seed){const D=CH[diff],rnd=rng(seed),R=D.rows,C=D.cols;
+  for(let tryN=0;tryN<300;tryN++){
+    const cells=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)cells.push([r,c]);
+    const sh=shuf(cells,rnd),blocked=sh.filter(([r,c])=>(r+c)%2===0).slice(0,D.blk/2).concat(sh.filter(([r,c])=>(r+c)%2===1).slice(0,D.blk/2));
+    const g=Array.from({length:R},()=>Array(C).fill(-1));blocked.forEach(([r,c])=>g[r][c]=-2);
+    const dom=[];let steps=0;
+    const tile=()=>{if(++steps>20000)return false;let r=-1,c=-1;for(let i=0;i<R*C&&r<0;i++)if(g[Math.floor(i/C)][i%C]===-1){r=Math.floor(i/C);c=i%C;}
+      if(r<0)return true;const dirs=rnd()<.5?[true,false]:[false,true];
+      for(const h of dirs){const y=h?r:r+1,x=h?c+1:c;if(y>=R||x>=C||g[y][x]!==-1)continue;const k=dom.length;g[r][c]=k;g[y][x]=k;dom.push({r,c,h});
+        if(tile())return true;dom.pop();g[r][c]=-1;g[y][x]=-1;}
+      return false;};
+    if(!tile())continue;
+    const P=shuf(PUZ.filter(isP),rnd).slice(0,D.p),H=shuf(PUZ.filter(isH),rnd).slice(0,D.h),N=shuf(PUZ.filter(a=>!isP(a)&&!isH(a)),rnd);
+    const pool=shuf(P.concat(H,N.slice(0,dom.length-P.length-H.length)),rnd);if(pool.length!==dom.length)continue;
+    const who=Array(dom.length).fill(null),used=pool.map(()=>false);let st2=0;
+    const okAt=(k,a)=>{const d=dom[k];for(const [r,c] of [[d.r,d.c],d.h?[d.r,d.c+1]:[d.r+1,d.c]])for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){const y=r+dr,x=c+dc;
+      if(y<0||x<0||y>=R||x>=C)continue;const v=g[y][x];if(v<0||v===k||!who[v])continue;if(clash(who[v],a))return false;}return true;};
+    const put=k=>{if(k===dom.length)return true;if(++st2>20000)return false;
+      for(let i=0;i<pool.length;i++){if(used[i]||!okAt(k,pool[i]))continue;used[i]=true;who[k]=pool[i];if(put(k+1))return true;used[i]=false;who[k]=null;}return false;};
+    if(!put(0))continue;
+    const fixed=shuf(dom.map((d,k)=>k).filter(k=>ANIMALS[who[k]].t!=="n"),rnd).slice(0,D.fix).map(k=>{const d=dom[k],second=rnd()<.5;return [second?(d.h?d.r:d.r+1):d.r,second?(d.h?d.c+1:d.c):d.c,who[k]];});
+    const sol={};dom.forEach((d,k)=>sol[d.r+","+d.c]={a:who[k],h:d.h});
+    return {rows:R,cols:C,blocked,fixed,animals:shuf(who,rnd),sol,ch:diff,title:""};}
+  return null;}
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmtTime=s=>s>=60?`${Math.floor(s/60)}分${s%60}秒`:`${s}秒`;
+const chRec=d=>SAVE.ch[d]||(SAVE.ch[d]={n:0,best:0,crown:0});
+function dailyDiff(){const w=new Date().getDay();return (w===0||w===6)?"hard":"normal";}
+function openCh(){const today=ymd(new Date()),dd=dailyDiff(),doneToday=SAVE.daily.d===today;
+  $("cookCh").src=IMG.cook_joy;
+  $("chList").innerHTML=`<button class="st ch daily" id="chDaily"><div class="ico">📅</div><div><small>毎日かわる・${CH[dd].n}</small><b>${doneToday?"✅ ":""}きょうのパズル</b></div><div class="rec">クリア ${SAVE.daily.n||0}日${SAVE.daily.streak>1&&(doneToday||SAVE.daily.d===ymd(new Date(Date.now()-864e5)))?`<br>🔥 ${SAVE.daily.streak}日れんぞく`:""}</div></button>`
+    +Object.keys(CH).map(k=>{const D=CH[k],rc=chRec(k);return `<button class="st ch" data-d="${k}"><div class="ico">${D.ico}</div><div><small>${D.rows}×${D.cols}マス・動物${(D.rows*D.cols-D.blk)/2}組${D.fix?"・🐾指定席":""}</small><b>${D.n}</b></div><div class="rec">クリア ${rc.n}回${rc.crown?`<br>👑 ${rc.crown}回`:""}${rc.best?`<br>ベスト ${fmtTime(rc.best)}`:""}</div></button>`;}).join("");
+  $("chDaily").onclick=()=>{sfx("page");startCh(dd,true);};
+  $("chList").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{sfx("page");startCh(b.dataset.d,false);});
+  show("challenge");}
+function startCh(diff,daily){const now=new Date(),seed=daily?(now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate())*7+3:(Math.random()*2**31)>>>0;
+  const lv=genLevel(diff,seed)||genLevel(diff,seed+1)||genLevel("easy",seed+2);if(!lv)return;
+  lv.daily=daily?ymd(now):"";lv.title=daily?"きょうのパズル":`チャレンジ「${CH[diff].n}」`;cur=-1;L=lv;begin();}
+function chResult(secs,perfect){const rc=chRec(L.ch),newBest=!usedHint&&(!rc.best||secs<rc.best);rc.n++;if(perfect)rc.crown=(rc.crown||0)+1;if(newBest)rc.best=secs;
+  let dayMsg="";
+  if(L.daily&&SAVE.daily.d!==L.daily){const y=ymd(new Date(Date.now()-864e5));SAVE.daily.streak=SAVE.daily.d===y?(SAVE.daily.streak||0)+1:1;SAVE.daily.d=L.daily;SAVE.daily.n=(SAVE.daily.n||0)+1;
+    dayMsg=`<p style="font-weight:bold;color:var(--wood)">📅 きょうのパズル クリア!${SAVE.daily.streak>1?`🔥 ${SAVE.daily.streak}日れんぞく!`:""}<br><span class="starnote">あしたも、あたらしいパズルが出るよ</span></p>`;}
+  persist();if(newBest||perfect)setTimeout(()=>sfx("star"),500);
+  const daily=!!L.daily,diff=L.ch;
+  open(`<img src="${IMG[perfect?"cook_wow":"cook_joy"]}" alt="よろこぶクック" style="width:104px;height:104px;object-fit:contain"><h2 style="margin-top:0">チャレンジ クリア!</h2>
+    <p style="font-size:13px;margin:0">クック:「${perfect?"すごい!1回もまちがえなかったね!":usedHint?"やったね!つぎはヒントなしでできるかな?":"やったね!みんな、なかよく乗れたよ!"}」</p>
+    ${perfect?`<p style="font-weight:bold;color:#b27a1c">👑 かんぺきクリア!</p>`:""}
+    <p>かかった時間 <b>${fmtTime(secs)}</b>${newBest?` <span style="color:var(--red);font-weight:bold">🏅 じこベスト!</span>`:(rc.best?`<br><span class="starnote">ベスト ${fmtTime(rc.best)}</span>`:"")}${usedHint?`<br><span class="starnote">ヒントを使ったときは、ベストにのりません</span>`:""}</p>
+    ${dayMsg}
+    <div class="row"><button class="btn light" id="cBack">もどる</button><button class="btn gold" id="cNext">${daily?"ほかのパズルも遊ぶ ▶":"もう1問 ▶"}</button></div>`);
+  $("cBack").onclick=()=>{close();sfx("pick");openCh();};
+  $("cNext").onclick=()=>{close();sfx("page");if(daily)openCh();else startCh(diff,false);};}
+
+function epilogue(){const t=totalStars();confetti();endingOn(true);
   open(`<img class="dimg" src="${IMG[EPI.img]}" alt="オオカミと子羊がなかよく休む絵">
     <span id="epiMark"></span><div style="font-size:13px;color:var(--wood);font-weight:bold;margin-top:10px">エピローグ</div><h2>${EPI.title}</h2>
     <p style="text-align:left">${EPI.text}</p><div class="ref">📖 ${EPI.ref}<br><small>聖書 新改訳2017©2017新日本聖書刊行会</small></div>
     <div class="cookline"><img src="${IMG.cook_wow}" alt="おどろくクック" id="epiCook"><div class="say"><b>クック</b><br>わあ…オオカミと子羊が、なかよく?ぼくも、その日がとっても楽しみ!</div></div>
-    <p style="font-weight:bold">あつめた星 ★ ${t} / ${LEVELS.length*3}<br>図鑑 ${SAVE.zukan.length} / ${ORDER.length}</p>
+    <p style="font-weight:bold">あつめた星 ★ ${t} / ${LEVELS.length*3}　👑 ${crowns()} / ${LEVELS.length}<br>図鑑 ${SAVE.zukan.length} / ${ORDER.length}</p>
     <div class="row"><button class="btn light" id="eZ">図鑑を見る</button><button class="btn gold" id="eH">タイトルへ</button></div>`);
   setTimeout(()=>{const c=$("epiCook");if(c)c.src=IMG.cook_rainbow;},2200);
   $("eZ").onclick=()=>{close();endingOn(false);renderZukan();show("zukan");};$("eH").onclick=()=>{close();endingOn(false);home();};}
@@ -507,6 +763,7 @@ function renderZukan(){$("zgrid").innerHTML=ORDER.map(a=>{const has=SAVE.zukan.i
 $("heroImg").src=IMG.title;$("bgimg").style.backgroundImage=`url(${IMG.bg})`;$("noahFace").src=IMG.noah;$("cookHome").src=IMG.cook_arkmodel;$("cookZukan").src=IMG.cook_bible;totals();
 }
 </script>
+<script src="/finale.js"></script>
 <script src="furigana.js"></script>
 </body>
 </html>
