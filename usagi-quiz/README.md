@@ -32,3 +32,6 @@
 - 効果音は `assets/sfx/se_<名前>.mp3`(ChatGPT で作成)。サイト共通の `/sfx.js`(`KSfx`)で鳴らし、読みこめていないときは今までの合成音にもどる。`tap` `ok` `ng` `combo` `get`(ヒント) `levelup` `clear`(ファンファーレ)
 - ホーム上部の追加の絵に春・初夏(`hero_spring2` `hero_early2`)を足した。これで6つの場面すべてに2枚ある
 - お知らせのアイコン `ic_note`(着せ替え)・`ic_snow`(冬のイベント)・`ui_check`(ミッション)、ストーリーのなかよしハート `ic_heart` / `ic_heart_off`(Gemini)
+
+## 変更の記録(追加)
+- 2026-12-11 Gemini の定期作成(毎朝の「うさぎクイズ等の優先素材制作」)でできた絵を組み込んだ。ホーム上部の3枚目 `hero_summer3`・`hero_autumn3`・`hero_winter3`・`hero_night3`(日ごとに交代)、アルバム第3〜6章の「もう1枚」`album3b`〜`album6b`(アルバム画面のボタンで切りかえ)。ステージの「夏の木かげ」「月見の丘」の背景も `hero_summer3`・`hero_night3` に。同じ回のアイコン・OGP画像は今のものと同じ役目なので使っていない

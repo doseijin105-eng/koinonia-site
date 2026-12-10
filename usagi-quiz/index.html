@@ -1038,6 +1038,13 @@ html.wc .diffbar{background:#fbf6e8 var(--tex) center/384px}
 .es-skip{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:2;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:6px 16px;font-size:13px}
 .endseq.fin .es-skip{display:none}
 .ending .btn.sm{margin-top:8px}
+
+/* アルバムの「もう1枚」 */
+.aflip{position:relative}
+.aflip .aimg{transition:opacity .18s}
+.aflip .aimg.swap{opacity:0}
+.amore{position:absolute;right:8px;bottom:8px;border:0;border-radius:99px;padding:4px 12px;background:rgba(255,253,246,.92);color:#5b4632;font:700 12px var(--f-body);box-shadow:0 2px 8px rgba(60,40,20,.25);cursor:pointer}
+.amore.on{background:#f6e3a8}
 </style>
 <script src="config.js"></script>
 <script src="/sfx.js"></script>
@@ -2390,10 +2397,11 @@ function storyAlbum(){
   screen.innerHTML=`${backBar("ミミの成長アルバム")}
    <div class="album">${STORY.map((c,i)=>{const n=i+1,on=!!rec.c[n];return `
      <figure class="acard ${on?"":"locked"}">
-       ${on?(ASSETS.img["album"+n]?`<img class="aimg" src="${ASSETS.img["album"+n]}" alt="${esc(c.album[0])}">`:stageHTML(c,{mimi:"",hk:"off",small:true})):`<div class="stage locked small"><span>?</span></div>`}
+       ${on?(ASSETS.img["album"+n]?`<div class="aflip"><img class="aimg" src="${ASSETS.img["album"+n]}" alt="${esc(c.album[0])}">${ASSETS.img["album"+n+"b"]?`<button class="amore" type="button" data-a="${ASSETS.img["album"+n]}" data-b="${ASSETS.img["album"+n+"b"]}" aria-label="もう1まいの写真を見る">もう1枚 ▸</button>`:""}</div>`:stageHTML(c,{mimi:"",hk:"off",small:true})):`<div class="stage locked small"><span>?</span></div>`}
        <figcaption><span class="sseason">第${n}章・${c.label}</span><b>${on?esc(c.album[0]):"まだ見ていない思い出"}</b>${on?`<span>${esc(c.album[1])}</span>`:""}</figcaption>
      </figure>`}).join("")}</div>`;
   $("#back").onclick=()=>{SFX.tap();storyMap()};
+  screen.querySelectorAll(".amore").forEach(b=>b.onclick=()=>{ SFX.tap(); const im=b.parentElement.querySelector(".aimg"), toB=!b.classList.contains("on"); im.classList.add("swap"); setTimeout(()=>{ im.src=toB?b.dataset.b:b.dataset.a; im.classList.remove("swap"); },180); b.classList.toggle("on",toB); b.textContent=toB?"◂ もとの写真":"もう1枚 ▸"; });
   screen.querySelectorAll(".acard:not(.locked) .a-mimi svg, .acard:not(.locked) .a-mimi img").forEach(s=>s.classList.add("is-happy"));
 }
 
@@ -3983,8 +3991,8 @@ function diffBarHTML(){
 
 /* ---- ステージ(30ステージ) ---- */
 const TIERS = [
- {name:"たんぽぽの丘",d:1,season:"spring"},{name:"クローバーの野原",d:2,season:"early"},{name:"夏の木かげ",d:3,season:"summer"},
- {name:"月見の丘",d:4,season:"autumn"},{name:"博士の書庫",d:5,season:"night"}];
+ {name:"たんぽぽの丘",d:1,season:"spring"},{name:"クローバーの野原",d:2,season:"early"},{name:"夏の木かげ",d:3,season:"summer",bg:"hero_summer3"},
+ {name:"月見の丘",d:4,season:"autumn",bg:"hero_night3"},{name:"博士の書庫",d:5,season:"night"}];
 const STAGES_PER = 6, STAGE_N = TIERS.length*STAGES_PER;
 const stageRec = ()=>store.get("stages",{});
 const stageStars = k=>stageRec()[k]||0;
@@ -4016,7 +4024,7 @@ function stageMap(){
    <p class="lede">やさしい★1から、博士級の★5まで、全${STAGE_N}ステージ。5問中4問正解でクリア。各エリアの最後は8問の「試練」(6問正解で突破)。</p>
    <div class="smeta"><span class="chip">${cleared} / ${STAGE_N}クリア</span><span class="chip combo">★ ${stars} / ${STAGE_N*3}</span></div>
    ${TIERS.map((T,ti)=>{const base=ti*STAGES_PER; const open=stageOpen(base+1); return `
-   <section class="tier ${open?"":"locked"}" style="${ASSETS.img["bg_"+T.season]?`--tbg:url('${ASSETS.img["bg_"+T.season]}')`:""}">
+   <section class="tier ${open?"":"locked"}" style="${(ASSETS.img[T.bg]||ASSETS.img["bg_"+T.season])?`--tbg:url('${ASSETS.img[T.bg]||ASSETS.img["bg_"+T.season]}')`:""}">
      <div class="tierh"><span class="tiern">エリア${ti+1}</span><b>${T.name}</b>${starsHTML(T.d)}</div>
      <div class="sgrid">${Array.from({length:STAGES_PER},(_,j)=>{const k=base+j+1, I=stageInfo(k), st=rec[k]||0, op=stageOpen(k);return `
        <button class="stg ${st?"done":""} ${op?"":"locked"} ${k===next?"now":""} ${I.trial?"trial":""}" data-k="${k}" ${op?"":"disabled"} aria-label="ステージ${k}${I.trial?"(試練)":""}${op?"":"(まだ遊べません)"}">
