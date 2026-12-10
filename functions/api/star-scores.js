@@ -1,4 +1,4 @@
-// 星をたどって 〜博士たちの旅〜「みんなのランキング」(むずかしさ「ふつう」で全6ステージをクリアしたときの合計スコア)
+// 星をたどって 〜博士たちの旅〜「みんなのランキング」(むずかしさ「ふつう」で全7ステージをクリアしたときの合計スコア)
 import { getStore } from "../_lib/store.js";
 
 const BOARDS = new Set(["all"]);
@@ -26,8 +26,8 @@ export const onRequest = async ctx => {
     const board = String(b && b.board);
     const name = clean(b && b.name, 12);
     const score = Math.round(Number(b && b.score));
-    // 1ステージは最低1000点、最高 1000 + ★3で1000 + 早さ500 = 2500点。全6ステージで 6000〜15000点
-    if (!BOARDS.has(board) || !name || !Number.isFinite(score) || score < 6000 || score > 15000) return json({ error: "invalid" }, 400);
+    // 1ステージは最低1000点、最高 1000 + ★3で1000 + 早さ500 = 2500点。全7ステージで 7000〜17500点(6ステージだった ころの記録は そのまま残る)
+    if (!BOARDS.has(board) || !name || !Number.isFinite(score) || score < 7000 || score > 17500) return json({ error: "invalid" }, 400);
 
     const ip = req.headers.get("cf-connecting-ip") || "unknown";
     const rlKey = "rl:" + ip.replace(/[^0-9a-fA-F:.]/g, "");
