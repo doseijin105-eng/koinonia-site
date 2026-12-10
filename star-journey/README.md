@@ -43,3 +43,4 @@
   - ランキング:全7ステージの合計(7000〜17500点)に。`functions/api/star-scores.js` のはんいを変えた。6ステージだった ころの記録は そのまま残る
   - セーブ:`starjourney_save_v1` に `shards`・`daily`・`dshard` を足しただけ(古い記録はそのまま読める)
   - テスト:`node --test star-journey/core.test.js`(全ステージが解ける/かけらが別の道にある/きょうの星空が1年ぶん解ける)
+- 2026-12-11 小さなアイコンを絵に(ヒント `ui_hint`、せってい `ui_gear`、ランキング `ui_trophy`、ステージえらび `ui_map`、まだのステージの鍵 `ui_lock`、クリアのリボン `fx_clear`。Gemini)。`ui_sound_on/off` も assets に入れた(まだ使っていない)
