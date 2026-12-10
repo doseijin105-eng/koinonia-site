@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="教会の青年向けに、恋愛・結婚、仕事、こころ、SNS、お金、信仰の継承などについてのキリスト教の研究や調査を、テーマ別に短く紹介するガイドです。">
+<title>キリスト教と青年 研究ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 穏やかで誠実。教会の掲示板に貼られた読みやすい案内。
+IDEA: ステンドグラスのばら窓。花弁ひとつひとつがテーマで、押すとその研究だけが並ぶ。
+PICTURE: 8枚の花弁のばら窓(SVG)。上部の帯の右半分を占める。
+COLOUR and TYPE: 深いワイン色の帯、白い紙面、テーマごとの色ガラス。見出しは Zen Old Mincho、本文は Zen Kaku Gothic New。
+LAYOUT: 帯(題名+窓)→ 説明 → テーマのボタンと検索 → 研究カード1列 → まだ見つかっていないこと → 脚注。
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15101a);--ink:light-dark(#1f1a22,#efe9f1);--mute:light-dark(#5d5563,#b7adbc);--line:light-dark(#e6e0e8,#342b3a);--card:light-dark(#ffffff,#1d1623);--band:light-dark(#6e1c39,#3d0f20);--bandink:#fff6f8;--acc:light-dark(#6e1c39,#f0a7bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+a{color:var(--acc);text-underline-offset:3px}
+h1,h2,h3{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;line-height:1.25;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.15}
+.lead{margin:16px 0 0;font-size:17px;opacity:.92}
+.win{width:100%;max-width:400px;justify-self:center;aspect-ratio:1}
+.win path{cursor:pointer;stroke:#2a0a16;stroke-width:3;transition:opacity .2s}
+.win path:hover,.win path:focus{opacity:.8;outline:none}
+.win text{font-size:15px;fill:#fff;font-weight:700;pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:#2a0a16;stroke-width:3px}
+.note{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin:0 0 14px;color:var(--mute)}
+.note b{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:1000px;margin:0 auto}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--bg)}
+.chip:focus-visible,.search:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;max-width:1000px;margin:10px auto 0}
+.search{font:inherit;font-size:16px;min-height:44px;flex:1 1 220px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.count{color:var(--mute);font-size:14px}
+.list{display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px clamp(16px,3vw,28px);border-top:6px solid var(--c)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.meta .tag{color:var(--ink);font-weight:700}
+.card h3{font-size:clamp(19px,2.4vw,22px);margin-bottom:10px}
+.card dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px}
+.card dt{font-weight:700;color:var(--mute);font-size:14px;padding-top:2px}
+.card dd{margin:0}
+.hint{margin-top:12px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:14px}
+.gaps li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.win{max-width:300px}.card dl{grid-template-columns:1fr;gap:0}.card dt{padding-top:8px}.bar{position:static}}
+@media(prefers-reduced-motion:reduce){.win path{transition:none}}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--bandink);font-weight:700;text-decoration:none;margin-bottom:8px}
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap"><a class="back" href="/#play">← ホームページへ</a></div>
+ <div class="wrap hero">
+  <div>
+   <h1>キリスト教と青年<br>研究ガイド</h1>
+   <p class="lead">恋愛・結婚、仕事、こころ、SNS、お金、信仰の継承。教会の青年(20代前後)が気になるテーマについて、国内外の研究や調査を短く紹介します。窓の色ガラスを押すと、そのテーマの研究だけが並びます。</p>
+  </div>
+  <svg class="win" id="win" viewBox="0 0 400 400" role="group" aria-label="テーマを選ぶ窓"></svg>
+ </div>
+</header>
+
+<section class="band" style="padding-bottom:12px">
+ <div class="wrap">
+  <p class="note"><b>各研究の紹介は、作成者が自分の言葉でまとめたもので、原文の翻訳ではありません。</b>正確な内容は各出典をご覧ください。</p>
+  <p class="note">海外の研究の多くは米国のデータです。日本の教会に当てはめるときは「アメリカではこうだけど、私たちは?」という問いかけとして使うのがおすすめです。また、ほとんどは「相関」を示す研究で、「信仰があれば必ずこうなる」という因果を証明したものではありません。</p>
+ </div>
+</section>
+
+<nav class="bar" aria-label="絞り込み">
+ <div class="chips" id="chips"></div>
+ <div class="tools">
+  <input class="search" id="q" type="search" placeholder="キーワードで探す(例: 結婚、孤独、カトリック)" aria-label="キーワードで探す">
+  <span class="count" id="count" aria-live="polite"></span>
+ </div>
+</nav>
+
+<main class="band">
+ <div class="wrap list" id="list"></div>
+</main>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>まだ見つかっていないこと</h2>
+  <ul class="gaps">
+   <li><b>恋愛・結婚・仕事 × 日本の教会の青年</b>を正面から扱った実証研究は、大学や神学校の紀要、学術データベース、教団や超教派団体の資料を当たっても見つかりませんでした。日本語で出てくるのは、米国の調査の紹介記事や、牧師・信徒のエッセイがほとんどです。</li>
+   <li><b>年齢別の教会データ</b>(教会に20代が何%いるか等)は、公開資料では見つかりませんでした。日本宣教リサーチの有償の「詳細編」や、JEA『宣教ガイド2023』などに載っている可能性があります。</li>
+   <li><b>「宗教2世」</b>の研究は2022年以降増えていますが、新宗教などが中心で、教会のクリスチャン二世を扱った実証研究は見当たりませんでした。</li>
+   <li>東京基督教大学の紀要『キリストと世界』には、青年や信仰継承に関係しそうな論文がありますが、このガイドではまだ紹介していません。</li>
+  </ul>
+  <p class="count">「見つからなかった」は「存在しない」という意味ではありません。ご存じの研究があれば、ぜひ教えてください。</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>このガイドは、教会の青年の分かち合いや学びのきっかけとして作りました。研究の本文や図表は載せていません。詳しくは各出典のリンク先をご覧ください。</p>
+  <p>最終更新: 2026年12月</p>
+ </div>
+</footer>
+
+<script>
+{
+const TH=[
+ {k:'love',n:'恋愛・結婚',c:'#c2185b'},
+ {k:'work',n:'仕事・召命',c:'#1e6fb0'},
+ {k:'mind',n:'こころ・孤独',c:'#2e8b7a'},
+ {k:'sns',n:'SNS・ネット',c:'#6a4fb3'},
+ {k:'money',n:'お金・献金',c:'#c98a12'},
+ {k:'faith',n:'信仰の継承',c:'#b4471f'},
+ {k:'japan',n:'日本の若者と宗教',c:'#4b7d2a'},
+ {k:'stats',n:'教会の統計',c:'#5b6b7a'}
+];
+const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const D=[
+{g:'海外',th:'love',t:'付き合っている二人が「一緒に」信仰生活をすると、関係の質が高い',src:`Aragoni, Stanley, Smith-Acuña, Rhoades (2023) "Religiosity and Relationship Quality in Dating Relationships" <i>Couple and Family Psychology: Research and Practice</i> 12(2), 103–117(紹介記事: ${L('https://www.psychologytoday.com/us/blog/why-bad-looks-good/202501/how-shared-faith-strengthens-dating-relationships','Psychology Today')})`,who:'平均4年ほど真剣に交際している20〜30代のカップル',res:'個人の信仰の強さは「関係へのコミットメント」とだけ関連していた。一方、二人で一緒に礼拝に行くなど「カップルとしての信仰」は、満足度・コミットメント・衝突の少なさのすべてと関連。信仰上の違いが大きいほど満足度が低く、言い争いが多かった。',hint:'「一人で信仰を持っている」ことと「二人で信仰を分かち合う」ことの違いは何だろう?'},
+{g:'海外',th:'love',t:'恋人と信仰について話す男性ほど、性的な関係に慎重',src:`Langlais & Schwanz (2018) "Centrality of Religiosity of Relationships for Affectionate and Sexual Behaviors Among Emerging Adults" <i>Sexuality & Culture</i> 22, 405–421(${L('https://link.springer.com/doi/10.1007/s12119-017-9474-2','Springer')})`,who:'米中西部の18〜29歳284人',res:'恋人と信仰について話したり一緒に信仰活動をしたりする度合いが高いほど、身体的・性的な関わりが少なかった。ただしこの傾向は男性にだけはっきり見られ、女性では差がなかった。'},
+{g:'海外',th:'love',t:'結婚を「神から与えられた聖なるもの」と見る夫婦は、愛情が深い',src:`ボーリンググリーン州立大学 Annette Mahoney 研究室「Sanctification(聖化)」研究(${L('https://www.bgsu.edu/arts-and-sciences/psychology/graduate-program/clinical/the-psychology-of-spirituality-and-family/research-findings/marriage-couples/sanctification.html','BGSU 解説ページ')})。代表論文: Mahoney ほか (1999) <i>Journal of Family Psychology</i> 13, 321–338`,res:'結婚を聖なるものと見る度合いが高い夫婦ほど、愛情を感じ、敵意が少なく、コミュニケーションが良く、満足度が高い。初めての子を迎える164組の追跡では、妊娠中から出産後1年まで、より愛情ある行動が観察された。逆に、聖なるものが裏切られたときは傷が深くなるという面もある。'},
+{g:'海外',th:'love',t:'世界の若いクリスチャンにとって「結婚」は当たり前ではなくなっている',src:`Mark Regnerus (2020) <i>The Future of Christian Marriage</i>, Oxford University Press(${L('https://academic.oup.com/book/36613','OUP')})。日本語の紹介記事: ${L('https://christianpress.jp/?p=25092','クリスチャンプレス「教会は『結婚』を救えるか」(1)')}`,who:'メキシコ、スペイン、ポーランド、ロシア、レバノン、ナイジェリア、米国の7か国で、教会に通う若い独身クリスチャン約200人(平均27歳)にインタビュー',res:'どの国でも、選択肢の多さ、期待の高さ、将来への不安から結婚をためらう傾向が見られた。',hint:'自分たちの「結婚へのためらい」は何から来ている?'},
+{g:'海外',th:'work',t:'大学1年生の4割以上が「キャリアの召命」を感じている',src:`Duffy & Sedlacek (2010) "The Salience of a Career Calling Among College Students" <i>The Career Development Quarterly</i> 59, 27–41(紹介: ${L('https://archive.news.ufl.edu/articles/2010/10/college-students-often-feel-call-to-certain-careers-years-before-graduating.html','フロリダ大学ニュース')})`,who:'大学に入学した約5,500人(平均19歳)',res:'44%が「自分には召命(コーリング)がある」と回答し、約30%は探している途中。意外にも、召命の感覚は「信仰の強さ」とはあまり関係がなく、「人生の意味を探しているか」と強く関係していた。研究を率いたダフィー氏は「今いる場所から召命を築いていける」と述べている(フロリダ大学ニュースより)。'},
+{g:'海外',th:'work',t:'若いクリスチャンは「仕事で人に仕えたい」が、教会からのビジョンが足りない',src:`Barna Group & アビリーン・クリスチャン大学「Christians at Work」調査(2019)(${L('https://www.barna.com/research/millennials-ambition-optimism-work/','Barna')})`,who:'信仰を大切にしている米国の働くクリスチャン1,459人',res:'ミレニアル世代の67%が「自分のスキルで人に仕えたい」(ベビーブーマーは57%)。一方、「教会が仕事で信仰を生きるビジョンを与えてくれる」と強く思うのは46%だけで、上の世代(53〜57%)より低い。',hint:'月曜日の職場と日曜日の礼拝はつながっている?'},
+{g:'海外',th:'mind',t:'10代で礼拝や祈りの習慣があった人は、20代で幸福度が高くうつが少ない',src:`Chen & VanderWeele (2018) "Associations of Religious Upbringing With Subsequent Health and Well-Being From Adolescence to Young Adulthood" <i>American Journal of Epidemiology</i> 187(11), 2355–2364(${L('https://pmc.ncbi.nlm.nih.gov/articles/PMC6211237','PMC')})`,who:'米国の約5,000〜7,000人を、平均14歳から8〜14年間追跡',res:'毎週礼拝に出ていた人は、出ていなかった人に比べて、生活満足度が高く、うつ症状が少なく、ボランティアや赦しの傾向が強く、薬物使用や早い時期の性経験が少なかった。毎日祈る習慣にも似た関連があった。',note:'研究者自身が「因果関係の証明ではない」と述べており、対象は白人が中心。'},
+{g:'海外',th:'mind',t:'Z世代の28%が「いつも孤独」',src:`Barna & Gloo「State of the Church 2025」(${L('https://religionnews.com/2025/05/14/new-research-highlights-trends-in-gen-z-mental-health/','Religion News Service の紹介記事')})`,res:'Z世代の28%が「いつも孤独を感じる」(最年長世代は4%)、26%が「孤立していると感じる」。39%が大事な決断に不安を感じる。85%が「自分たちの世代はネットに時間を使いすぎ」、54%が「対面の関係のほうが価値がある」と強く同意。'},
+{g:'海外',th:'sns',t:'若者はネットで信仰に触れるが、一番信頼するのは身近な人',src:`UCLA Center for Scholars & Storytellers(2026年8月発表、テンプルトン世界慈善財団の助成)(${L('https://newsroom.ucla.edu/releases/gen-alpha-z-trust-parents-faith-leaders-social-media-digital-content-religion-spiritual-matters','UCLA ニュース')})`,who:'16〜24歳の2,000人以上と、14〜24歳約100人のフォーカスグループ(さまざまな宗教・無宗教)',res:'信仰を持つ若者の97%が「ネットのコンテンツに霊的に励まされたことがある」。それでも、信仰を理解するうえで最も信頼するのは教会のリーダーや親など対面の人たち。一方、オンラインで強い信仰コミュニティを持っているのは3分の1未満。',hint:'SNSで励まされた投稿は? それと教会の交わりはどう違う?'},
+{g:'海外',th:'money',t:'気前よく与える人ほど幸せで健康',src:`Christian Smith & Hilary Davidson (2014) <i>The Paradox of Generosity</i>, Oxford University Press。ノートルダム大学「Science of Generosity」研究(${L('https://generosityresearch.nd.edu/news/the-paradox-of-generosity/','紹介ページ')})`,res:'気前のよい人は、そうでない人より幸せで、健康で、回復力がある。ただし収入の10%以上を寄付している米国人は2.7%だけで、約半数は全く寄付していない。',hint:'「与えるほうが幸いである」(使徒20:35)を、データはどう裏づけている?'},
+{g:'海外',th:'faith',t:'教会で育った若者の3分の2が、18〜22歳で一度教会を離れる',src:`Lifeway Research(2019年発表)(${L('https://news.lifeway.com/2019/01/15/most-teenagers-drop-out-of-church-as-young-adults/','Lifeway')})`,who:'高校時代に教会に通っていた23〜30歳の2,002人',res:'66%が18〜22歳の間に少なくとも1年教会を離れた。理由は「進学で引っ越した」(34%)、「教会の人が批判的・偽善的に見えた」(32%)、「教会の人とのつながりを感じなくなった」(29%)など。71%は「意図して離れたわけではない」。離れた人の31%は現在また定期的に通っている。'},
+{g:'海外',th:'faith',t:'高校時代の「大人との関係」が大学での信仰を左右する',src:`Fuller Youth Institute「Sticky Faith」研究(2004〜2010年)(${L('https://fulleryouthinstitute.org/stickyfaith/research','研究概要')})`,who:'米国の高校卒業生を大学3年まで追跡',res:'高校卒業生の約半数が大学で信仰に悩む。初期調査では、大学生の霊的状態と、高校時代の教会での人間関係の質に関連が見られた。成果は書籍『Sticky Faith』『Growing Young』にまとめられている。'},
+{g:'日本',th:'faith',t:'1960年代、上京した若い信徒が教会から「蒸発」した',src:`三好千春 (2009)「1960年代の青少年労働者とカトリック教会」『南山神学』32号, 103–124(${L('https://www.ic.nanzan-u.ac.jp/JINBUN/Christ/NJTS/032-Miyoshi.pdf','PDF')})`,res:'高度経済成長期、地方から都市へ就職した若い信徒が教会とのつながりを失った。『カトリック新聞』によれば1959〜68年に約3.9万人(信徒の約12%)が「行方不明」に。教会の受け入れの取り組みは十分に実らなかった。',hint:'「進学で離れる」という米国の調査と同じ構図が、60年前の日本にもあった。進学・就職で引っ越す仲間を、教会はどう支えられる?'},
+{g:'海外',th:'faith',t:'【米国の最新動向】Z世代が最も教会に通う世代に',src:`Barna Group(2025年9月)(${L('https://barna.com/research/young-adults-lead-resurgence-in-church-attendance','Barna')})`,res:'教会に通うZ世代は月平均1.9回、ミレニアル世代は1.8回で、2020年の約1回からほぼ倍増。上の世代を上回った。'},
+{g:'日本',th:'japan',t:'日本の大学生の約1割が信仰を持ち、半数は「信仰はないが宗教に関心あり」',src:`國學院大學日本文化研究所ほか「第13回学生宗教意識調査報告」(2021年)(${L('https://www2.kokugakuin.ac.jp/oardijcc/archives/pdf/CSATRS2020-full.pdf','PDF')})`,who:'2020年、全国の大学生1,644人',res:'信仰を持つ学生は10.7%。51.9%が「信仰はないが宗教に関心がある」。信仰を持つ学生のうちキリスト教は13.2%。悩みを牧師・神父・シスターに相談したいと答えたのは15.7%。'},
+{g:'日本',th:'japan',t:'首都圏の若者はキリスト教学校を「布教の場」より「道徳教育の場」と見ている',src:`後藤嘉宏ほか (2025)「キリスト教系学校の生徒イメージと設立目的」<i>F1000Research</i> 12:973(英語)(${L('https://pmc.ncbi.nlm.nih.gov/articles/PMC12509204/','PMC')} / ${L('https://f1000research.com/articles/12-973','F1000Research')})`,who:'東京・神奈川の15〜29歳700人(2020年、ウェブ調査)',res:'キリスト教系学校に通った人は、教会のクリスマスやお祈りの経験が多く、キリスト教式の結婚式を「好ましい」と答える割合も高い(51.9% 対 28.3%)。一方で、お盆や初詣にも参加しており、著者らは「トリプルな信仰」と呼ぶ。',note:'ウェブモニター調査で、全国の若者には一般化できない。'},
+{g:'日本',th:'faith',t:'青年クリスチャンに「居場所」と「たまり場」を',src:`岡村直樹 (2022)「日本のクリスチャン青年に『居場所』と『たまり場』を」(${L('https://children.worldea.org/providing-ibasho-and-tamariba-for-japanese-christian-youth','WEA Children\'s Network')}、英語、初出 Japan Update 2022年秋号)`,who:'東京基督教大学の学生30名以上(18〜23歳、思春期以前に信仰を持った人)への聞き取り',res:'一番の苦しさは「同年代のクリスチャンと本音を分かち合えないこと」。信仰の成長に一番影響したのは夏・冬のキャンプや集会。日曜礼拝やキャンプの説教が大きかったと答えた人は一人もいなかった(受け身より、交わりの効果が大きいという意味だと著者は述べる)。著者は、教会離れの最大の理由は塾や部活ではなく、教会に「居場所」「たまり場」がないことかもしれないと提言している。',hint:'あなたにとって教会は居場所?'},
+{g:'日本',th:'faith',t:'ホーリネス系教会の青年の宗教性:「一世」のほうが共同体の得点が高い',src:`松島公望・宮下一博 (2008)「ホーリネス系教会に関わる青年の『キリスト教における宗教性』の発達および援助行動との関連」千葉大学教育学部研究紀要 56巻 47–56頁(${L('https://opac.ll.chiba-u.jp/da/curator/900066885/13482084_56_47.pdf','千葉大学リポジトリ')})`,who:'ホーリネス系教会の青年(分析対象175名)と青年クリスチャン107名への質問紙調査(2002〜2004年)。信念・知識・体験・行動・効果・共同体の6つの面で宗教性を測った',res:'家族にクリスチャンがいるかどうかは宗教性の高さと関係しなかった。家族にクリスチャンがいない「一世」のほうが「共同体」の得点が高かった。年齢で差が出たのは「知識」だけ。宗教性の高さは人助けの行動(援助行動)にはほとんど結びつかなかった。',hint:'二世と一世で、教会のつながりの感じ方は違う?'},
+{g:'日本',th:'faith',t:'信仰の浮き沈み:国際大会で高まり、日本に戻ると下がる',src:`Ngo & Lee (2024) "The Fall, Rise, and Fall of Faith: Catholic Lapsing, Belief, and the New Evangelisation in Japan" <i>Religions</i> 15(11), 1402(英語)(${L('https://mdpi.com/2077-1444/15/11/1402','MDPI Religions')})`,who:'上智大学に通う日本人カトリック学生の民族誌研究(2017〜2019年)。自分の信仰の浮き沈みを線グラフに描いてもらう「信仰グラフ」も使った',res:'世界青年大会(WYD)など国際行事では「世界の教会の一員」という感覚で信仰が高まるが、日本に戻ると少数派の孤立感で再び下がる。信仰が弱まっても、カトリックとしての自己認識は失われない。',hint:'「信仰グラフ」をそのまま青年会のワークに。修養会のあと「熱が冷める」のはなぜ?'},
+{g:'日本',th:'mind',t:'宗教を「心の拠り所」と感じる大学生ほどアイデンティティが確立している',src:`山﨑洋史「宗教観と青年期適応に関する研究」『國學院大學大学院紀要 文学研究科』48輯(2017年)61–77頁(${L('https://k-rain.repo.nii.ac.jp/records/1449','國學院大學 K-RAIN')})`,who:'都内の大学生452名(2013〜2014年)。宗教観と、大学への適応感・アイデンティティの確立との関係',res:'信仰を持つ学生は約1割(48名)。宗教を「安らぎ・心の拠り所」「見守られている」と感じる人ほどアイデンティティが確立している傾向。宗教を「排他・強制」と見る人ほど孤立感が高い。',note:'キリスト教に限った調査ではない。'},
+{g:'日本',th:'japan',t:'キリスト教に触れた大学生の見方はどう変わったか',src:`川又俊則 (2003)「大学生たちが体験したキリスト教:社会調査実習を中心に」『宗教研究』77巻2号 419–437頁(日本宗教学会)(${L('https://www.jstage.jst.go.jp/article/rsjars/77/2/77_KJ00003724067/_article/-char/ja/','J-STAGE')})`,res:'礼拝に出たり信者に話を聞いたりする実習を通して、学生のキリスト教への見方がどう変わったかを分析している。もともと関心の薄い学生が多かったが、実際に触れることで印象が変わった例や、昔通っていた教会を思い出した例が報告されている。',hint:'ノンクリスチャンの友だちはキリスト教をどう見ている?'},
+{g:'日本',th:'love',t:'日米の大学生に、恋愛・職業・教会生活を尋ねた比較',src:`森田美千代「大学生の特徴とニーズをふまえた伝道:日米の場合」(1991年頃)。山口大学リポジトリ所蔵、掲載誌不明(${L('https://ypir.lib.yamaguchi-u.ac.jp/bg/538/files/135829','山口大学リポジトリ')})`,who:'米国の大学生46名と日本のキリスト教大学の学生51名(1989年)。大学教育・親密さ(恋愛や性)・職業・教会生活・価値観を尋ねた',res:'日本の学生は、性・教会・価値観の質問に無回答が目立った。',note:'データは古いが、「恋愛・仕事」を日本の学生に尋ねた数少ない例。'},
+{g:'日本',th:'mind',t:'教義に基づく信仰と教会員同士の関係が強い人ほど幸福感が高い',src:`松島公望・林明明・荒川歩 (2019)「キリスト教信者におけるキリスト教的宗教意識と主観的幸福感との関連」『社会心理学研究』35巻2号 39–49頁(${L('https://www.jstage.jst.go.jp/article/jssp/35/2/35_1730/_article/-char/ja/','J-STAGE')})`,who:'カトリック教会とホーリネス系A教団の信者・指導者 計867名',res:'「教義に基づく信仰」と「教会員同士の関係」が強い人ほど幸福感が高い。信者か指導者かでは差がなかった。',hint:'教会の人間関係は、自分の幸せにどう関わっている?'},
+{g:'日本',th:'faith',t:'内面から信仰を大事にする人は、親がクリスチャンで入信が早い',src:`松谷満 (2002)「宗教性の諸次元とその規定因:キリスト教を事例に」『年報人間科学』23巻2号 175–192頁(大阪大学)(${L('https://ir.library.osaka-u.ac.jp/repo/ouka/all/12475/ahs23-2_175.pdf','大阪大学リポジトリ')})`,who:'阪神地域のプロテスタント教会9か所の信徒(分析321票、2000年調査)',res:'信仰を内面から大事にする度合い(内発的志向性)は、親がクリスチャンであることと入信時期が早いことに関係していた。年齢や性別とは関係しなかった。',hint:'信仰継承や「若いうちの信仰」を考える材料に。'},
+{g:'日本',th:'mind',t:'日本でも宗教性と心の健康に関連がある',src:`松島公望ほか 科研費「宗教性/スピリチュアリティと精神的健康の関連」(2012〜2014年度)(${L('https://kaken.nii.ac.jp/ja/file/KAKENHI-PROJECT-24330185/24330185seika.pdf','KAKEN 研究成果報告書')})`,who:'カトリック・プロテスタント信者を含む約6,600名の調査と、中高生(公立・カトリック系・プロテスタント系の比較)、大学生の分析',res:'日本でも宗教性と心の健康に関連があると総括している。個別の数値は報告書に載っていない。'},
+{g:'日本',th:'love',t:'キリスト教学校の性教育は、避妊・性感染症が中心',src:`町田健一 (2010)「危機に立つキリスト教主義学校の性教育」国際基督教大学『教育研究』52号 1–15頁(${L('https://icu.repo.nii.ac.jp/records/2378','ICU リポジトリ')})`,who:'カトリック学校・キリスト教学校の中等教育104校の回答(2009年)',res:'キリスト教の倫理に基づいて体系的に性教育をしている学校はごく少数。内容は避妊・性感染症が中心。',hint:'恋愛や性について、教会や学校で聞いたことある?'},
+{g:'日本',th:'japan',t:'戦後の大学で、礼拝のあり方が争点になった歴史',src:`齋藤崇徳 (2024)「戦後日本の大学における礼拝」『年報社会学論集』37号 127–138頁(関東社会学会)(${L('https://www.jstage.jst.go.jp/article/kantoh/2024/37/2024_127/_article/-char/ja','J-STAGE')})`,res:'キリスト教系大学が拡大し、信者でない学生が増えるなかで、礼拝のあり方が大学紛争の争点になった歴史をたどる。'},
+{g:'日本',th:'japan',t:'キリスト教学校の卒業生は、なぜ洗礼を受けなかったのか',src:`箕口窓香「中高一貫キリスト教学校が生徒に与えるキリスト教的影響についての質的研究」(東京神学大学、2023年の日本キリスト教教育学会での発表に加筆)(${L('https://www.tuts.ac.jp/shared/pdf/rj14/rj14-10_miguchi.pdf','東京神学大学サイト')})`,who:'関東のプロテスタント系女子校の卒業生31名へのアンケートと、約25歳の5名へのインタビュー',res:'キリスト教は「学校の宗教」で「自分の宗教」にはなっていなかった。洗礼を受けなかった理由は、教義につまずいたからではなく「洗礼を選択肢に入れていなかった」から。洗礼を受けた・考えた人には、教会へ橋渡しをした先輩や教師、仲の良いクリスチャンの友人がいた。'},
+{g:'日本',th:'faith',t:'なぜ教会に人が来ないのか:子どもと大学生の教会出席',src:`長山道「教会をめぐるキリスト教教育の課題:なぜ教会に人が来ないのか」(東京神学大学、2024年1月の教職セミナー発題に加筆、文献研究)(${L('https://tuts.ac.jp/shared/pdf/rj14/rj14-04_nagayama.pdf','東京神学大学サイト')})`,res:'子どもの教会出席は小学4年生以降に急に減り、離れた子の多くは戻らないこと、大学生は初めての教会で歓迎されても毎週通うようにはまずならないことなどを整理している。'},
+{g:'日本',th:'faith',t:'教会・団体・学校に聞いた「次世代育成」アンケート',src:`日本福音同盟(JEA)宣教委員会 宣教研究部門「『次世代育成』に関するアンケート調査報告書」(2019年6月)(${L('https://jeanet.org/wp/wp-content/uploads/2023/03/cc0bc9db90c2d6deaf95d11d40065964.pdf','JEAサイト')})`,who:'JEAに加盟する29教団、232教会、宣教団体13、プロテスタント系の学校37校(2018年)',res:'回答した教会の平均年齢は53.3歳。教会学校など毎週のプログラムがある教会は73.3%で、一番の課題は生徒の出席者確保(54%)。20〜40代向けの結婚支援はカウンセリングが中心で、支援で結婚に至った件数は「0件」が101教会で最も多かった。卒業生がその後教会とつながっているかを調べている学校は、37校中1校だけ。',note:'教会側の回答で、若者本人の声ではない。回答は首都圏に偏っている。'},
+{g:'日本',th:'stats',t:'日本基督教団 2022年度 教勢',src:L('https://www.christiantoday.co.jp/articles/33068/20231216/uccj-yearbook-2024.htm','クリスチャントゥデイ(2023年12月16日)'),res:'信徒総数 157,174人(27年連続減少)、日曜礼拝出席 1教会平均24人、教会学校出席は1教会平均5人。1994〜2022年度で大人の受洗者数と教会学校出席数は最多時の3分の1以下に。'},
+{g:'日本',th:'stats',t:'カトリック教会現勢 2018年',src:L('https://www.christiantoday.co.jp/articles/27155/20190826/statistics-of-the-catholic-church-in-japan-2018.htm','クリスチャントゥデイ(2019年8月26日)'),res:'受洗者は5,018人(幼児2,329人、成人2,689人)。教会学校に通う幼児・小学生は、2006年の14,349人から2018年の8,402人へと約4割減った。'},
+{g:'日本',th:'stats',t:'日本宣教リサーチ(JMR)調査レポート2018年版',src:L('https://www.christiantoday.co.jp/articles/26824/20190510/japan-mission-research-report-2018.htm','クリスチャントゥデイ(2019年5月10日)'),res:'2017年度の信者数は約105万人(人口比0.83%)。2010年度以降、カトリック・正教会・プロテスタントともに減少傾向。年齢別などの詳細は有償の「詳細編」。'},
+{g:'日本',th:'stats',t:'文化庁『宗教年鑑』2022年版',src:`${L('https://www.christiantoday.co.jp/articles/32008/20230216/2022-japan-religion-yearbook.htm','クリスチャントゥデイ(2023年2月16日)')} / ${L('https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/shumu/index.html','文化庁 宗教統計調査')}`,res:'キリスト教系の信者数は1,967,584人(宗教団体の総信者数の1.10%)。各団体の自己申告の数字で、JMRの数字とは数え方が違う。'}
+];
+const thOf=k=>TH.find(x=>x.k===k);
+let cur='all';
+const chips=document.getElementById('chips'),list=document.getElementById('list'),q=document.getElementById('q'),count=document.getElementById('count'),win=document.getElementById('win');
+chips.innerHTML=`<button class="chip" data-k="all" aria-pressed="true">すべて</button>`+TH.map(t=>`<button class="chip" data-k="${t.k}" aria-pressed="false" style="--c:${t.c}"><i></i>${t.n}</button>`).join('')+`<button class="chip" data-k="g:日本" aria-pressed="false">日本の研究だけ</button>`;
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function render(){
+ const w=q.value.trim().toLowerCase();
+ const r=D.filter(d=>(cur==='all'||d.th===cur||cur==='g:'+d.g)&&(!w||strip([d.t,d.src,d.who,d.res,d.hint,d.note].join(' ')).toLowerCase().includes(w)));
+ count.textContent=`${r.length}件の研究`;
+ list.innerHTML=r.length?r.map(d=>{const t=thOf(d.th);return `<article class="card" style="--c:${t.c}"><div class="meta"><span class="tag">${t.n}</span><span>${d.g==='日本'?'日本の研究':'海外の研究'}</span></div><h3>${d.t}</h3><dl>${d.who?`<dt>対象</dt><dd>${d.who}</dd>`:''}<dt>わかったこと</dt><dd>${d.res}</dd>${d.note?`<dt>注意</dt><dd>${d.note}</dd>`:''}<dt>出典</dt><dd>${d.src}</dd></dl>${d.hint?`<div class="hint"><b>分かち合いのヒント:</b> ${d.hint}</div>`:''}</article>`}).join(''):`<p class="empty">見つかりませんでした。別のことばや「すべて」で探してみてください。</p>`;
+ for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.k===cur);
+}
+function pick(k){cur=k;render();if(innerWidth<=600)document.getElementById('list').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;render()}});
+q.addEventListener('input',render);
+const cx=200,cy=200,R=185,r0=58,n=TH.length;
+let s=`<circle cx="200" cy="200" r="196" fill="#2a0a16"/>`;
+TH.forEach((t,i)=>{const a0=(i/n)*2*Math.PI-Math.PI/2-Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2,p=(a,rr)=>`${(cx+rr*Math.cos(a)).toFixed(1)} ${(cy+rr*Math.sin(a)).toFixed(1)}`;
+ s+=`<path tabindex="0" role="button" aria-label="${t.n}の研究を見る" data-k="${t.k}" fill="${t.c}" d="M ${p(a0+.03,r0+6)} L ${p(a0+.03,R-40)} Q ${p(am,R+28)} ${p(a1-.03,R-40)} L ${p(a1-.03,r0+6)} Z"/>`;
+ const lr=(R+r0)/2+8;s+=`<text x="${(cx+lr*Math.cos(am)).toFixed(1)}" y="${(cy+lr*Math.sin(am)+5).toFixed(1)}">${t.n.split('・')[0].replace('日本の若者と宗教','日本の若者').replace('信仰の継承','継承').replace('教会の統計','統計')}</text>`});
+s+=`<circle cx="200" cy="200" r="${r0}" fill="#f6e7b0" stroke="#2a0a16" stroke-width="3"/><path d="M200 162v76M172 190h56" stroke="#6e1c39" stroke-width="9" stroke-linecap="round"/>`;
+win.innerHTML=s;
+win.addEventListener('click',e=>{const p=e.target.closest('path[data-k]');if(p)pick(p.dataset.k)});
+win.addEventListener('keydown',e=>{const p=e.target.closest('path[data-k]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(p.dataset.k)}});
+render();
+}
+</script>
+</body>
+</html>
