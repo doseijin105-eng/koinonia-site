@@ -447,6 +447,19 @@ section.block{padding-block:72px 56px}
 .hero-langs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .hero-langs a{display:inline-flex;align-items:center;min-height:40px;padding:.3em 1em;border-radius:999px;border:1.5px solid #1F3550;background:rgba(255,255,255,.75);color:#1F3550;font-weight:700;font-size:.9rem;text-decoration:none}
 .hero-langs a:hover{background:#fff}
+
+/* ==== 2026-12 見栄え改善: 水彩の挿絵(Gemini)と、ふわっと出る動き ==== */
+.head>div:first-child{position:relative}
+.sec-art{display:block;width:100%;max-width:210px;height:auto;margin-top:30px;filter:drop-shadow(0 10px 18px rgba(31,53,80,.08))}
+@media (min-width:761px){.head>div:first-child{position:sticky;top:96px}}
+@media (max-width:760px){.head>div:first-child{padding-right:112px;min-height:96px}.sec-art{position:absolute;right:0;top:-6px;width:100px;margin:0}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sec-art{opacity:.85}}
+.sunrise-band{display:block;width:100%;height:clamp(120px,22vw,260px);object-fit:cover;object-position:50% 70%;margin-top:72px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%);mask-image:linear-gradient(180deg,transparent 0,#000 38%)}
+.sunrise-band+footer{margin-top:0}
+.js-reveal section.block .body{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js-reveal section.block.seen .body{opacity:1;transform:none}
+@media print{.js-reveal section.block .body{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js-reveal section.block .body{opacity:1;transform:none;transition:none}}
 </style>
 
 <header class="top">
@@ -571,7 +584,7 @@ section.block{padding-block:72px 56px}
 
   <section class="block wrap" id="story">
     <div class="head">
-      <div><p class="eyebrow">TESTIMONY 2</p><h2>弱さの中で</h2></div>
+      <div><p class="eyebrow">TESTIMONY 2</p><h2>弱さの中で</h2><img class="sec-art" src="img/deco/deco_story.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
       <div class="body">
         <div class="story">
           <p>2020年4月、コロナ禍の中で、私はさまざまな困難とプレッシャーを抱えていました。やがてうつ病になり、不眠症にもなり、心も体も壊れて、まったく動けなくなってしまいました。</p>
@@ -591,7 +604,7 @@ section.block{padding-block:72px 56px}
 
   <section class="block wrap" id="gifts">
     <div class="head">
-      <div><p class="eyebrow">GIFTS &amp; GROWTH</p><h2>賜物と、いま学んでいること</h2></div>
+      <div><p class="eyebrow">GIFTS &amp; GROWTH</p><h2>賜物と、いま学んでいること</h2><img class="sec-art" src="img/deco/deco_gifts.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
       <div class="body">
         <p class="why-lead">「自分が孤独だった場所を知っていて、そこに誰かを置き去りにしない」。これまでの歩みを振り返り、自己分析を重ねる中で見えてきた、私の働きの芯です。</p>
         <div class="why-grid four">
@@ -686,7 +699,7 @@ section.block{padding-block:72px 56px}
 
   <section class="block wrap" id="why">
     <div class="head">
-      <div><p class="eyebrow">WHY KOINONIA</p><h2>なぜ、交わりの場なのか</h2></div>
+      <div><p class="eyebrow">WHY KOINONIA</p><h2>なぜ、交わりの場なのか</h2><img class="sec-art" src="img/deco/deco_why.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
       <div class="body">
         <p class="why-lead">日本の教会には青年が少なく、青年たちは学業や仕事に追われ、ゆっくり語り合える交わりも乏しくなっています。けれども、人格的な深い交わりを求めている青年は、クリスチャンにもノンクリスチャンにもたくさんいます。いちばん大きな課題は、この<b>霊的な渇き</b>です。</p>
         <div class="why-grid four">
@@ -740,7 +753,7 @@ section.block{padding-block:72px 56px}
 
   <section class="block wrap" id="next">
     <div class="head">
-      <div><p class="eyebrow">NEXT STAGE</p><h2>コイノニアの次の段階へ</h2></div>
+      <div><p class="eyebrow">NEXT STAGE</p><h2>コイノニアの次の段階へ</h2><img class="sec-art" src="img/deco/deco_next.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
       <div class="body">
         <p class="why-lead">4年間で32回、160人(のべ622人)の青年が集いました。10回以上参加している中心メンバーは17人になり、申込の3人に1人が「手伝いたい」と申し出てくれています。主がこの交わりを育ててくださったことを感謝しています。</p>
         <p>一方で、率直にお分かちすると課題もあります。2026年は新しい参加者が毎回0〜3人に減り、参加者の約4割は1回きりの参加です。そして企画・運営・送迎・食事の準備まで、働きの多くが私ひとりに集中しています。私には、自分の時間と体で働きを支えすぎてしまう傾向があります。2020年には心身を崩して休職し、2022年度には1年間の休養をいただきました。いまは週1日の休みを守り、2027年3月までは新しい奉仕の依頼をお受けしないことにしています。</p>
@@ -831,7 +844,7 @@ section.block{padding-block:72px 56px}
 
   <section class="block wrap" id="mission">
     <div class="head">
-      <div><p class="eyebrow">MISSION</p><h2>3つのミッション</h2></div>
+      <div><p class="eyebrow">MISSION</p><h2>3つのミッション</h2><img class="sec-art" src="img/deco/deco_mission.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
       <div class="body">
         <blockquote class="verse">自分のいのちを救おうと思う者はそれを失い、わたしと福音のためにいのちを失う者は、それを救うのです。<cite>マルコの福音書 8章35節</cite></blockquote>
       </div>
@@ -860,7 +873,7 @@ section.block{padding-block:72px 56px}
 
   <section class="block wrap" id="work">
     <div class="head">
-      <div><p class="eyebrow">2026</p><h2>今年の主な奉仕</h2></div>
+      <div><p class="eyebrow">2026</p><h2>今年の主な奉仕</h2><img class="sec-art" src="img/deco/deco_work.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
       <div class="body">
         <div class="two">
           <div>
@@ -1199,6 +1212,7 @@ section.block{padding-block:72px 56px}
   </section>
 </main>
 
+<img class="sunrise-band" src="img/deco/band_sunrise.webp" alt="" width="1600" height="400" loading="lazy" decoding="async">
 <footer>
   <div class="wrap">コイノニア ／ 新井智也師を支える会</div>
 </footer>
@@ -1223,4 +1237,4 @@ pick(c);if(new URLSearchParams(location.search).get('lang')){var s=document.getE
 </script>
 <script src="sheep-game.js"></script>
 
-</body></html>
+<script>(function(){if(!('IntersectionObserver' in window))return;var d=document.documentElement;d.classList.add('js-reveal');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('section.block').forEach(function(s){if(s.getBoundingClientRect().top<innerHeight)s.classList.add('seen');io.observe(s)});addEventListener('hashchange',function(){document.querySelectorAll('section.block').forEach(function(s){s.classList.add('seen')})})})();</script></body></html>
