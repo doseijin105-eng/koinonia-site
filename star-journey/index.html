@@ -121,6 +121,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 @keyframes titleIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @media(max-height:500px){#scArt{display:none!important}.endArt{display:none}}
 @media (prefers-reduced-motion:reduce){#cookPic{transition:none}.stars b{animation:none;transform:none}#title h1{animation:none}}
+.ico-i{width:1.25em;height:1.25em;object-fit:contain;vertical-align:-.28em}
 </style>
 <script src="/analytics.js" defer></script></head>
 <body>
@@ -135,7 +136,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 <div id="bar">
   <img id="cookPic" alt="クック" src="assets/cook_wave.webp">
   <div id="bubble"></div>
-  <div id="tools"><button id="bHint">💡 ヒント</button><button id="bUndo">↩ もどる</button></div>
+  <div id="tools"><button id="bHint"><img class="ico-i" src="assets/ui_hint.webp" alt=""> ヒント</button><button id="bUndo">↩ もどる</button></div>
 </div>
 
 <div class="scr on" id="title">
@@ -143,7 +144,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
   <div class="tag">マタイの<ruby>福音書<rt>ふくいんしょ</rt></ruby> 2<ruby>章<rt>しょう</rt></ruby> × <ruby>土星<rt>どせい</rt></ruby>うさぎのクック</div>
   <div class="row">
     <button class="btn" id="bPlay">▶ あそぶ</button>
-    <button class="btn sub" id="bSet">⚙ せってい</button>
+    <button class="btn sub" id="bSet"><img class="ico-i" src="assets/ui_gear.webp" alt=""> せってい</button>
   </div>
   <div class="foot"><a href="../">← コイノニアのトップへ</a> ・ <a href="../games/">ゲームひろば</a></div>
 </div>
@@ -152,18 +153,18 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
   <h2>🐪 <ruby>旅<rt>たび</rt></ruby>の みち</h2>
   <div class="note" id="mapTot"></div><div class="row" id="mapX"></div>
   <div class="stages" id="stages"></div>
-  <div class="row"><button class="btn sub" id="bBack">← タイトル</button><button class="btn sub" id="bRank" style="display:none">🏆 ランキング</button><button class="btn sub" id="bSet2">⚙ せってい</button></div>
+  <div class="row"><button class="btn sub" id="bBack">← タイトル</button><button class="btn sub" id="bRank" style="display:none"><img class="ico-i" src="assets/ui_trophy.webp" alt=""> ランキング</button><button class="btn sub" id="bSet2"><img class="ico-i" src="assets/ui_gear.webp" alt=""> せってい</button></div>
 </div></div>
 
 <div class="scr dim" id="rankScr"><div class="card">
-  <h2>🏆 みんなのランキング</h2>
+  <h2><img class="ico-i" src="assets/ui_trophy.webp" alt=""> みんなのランキング</h2>
   <p class="note">ぜんぶの ステージの いちばん よい スコアの あわせた かず(むずかしさ「ふつう」)</p>
   <div class="rank" id="rkL2">よみこみ<ruby>中<rt>ちゅう</rt></ruby>…</div>
   <div class="row"><button class="btn sub" id="bRankBack">← もどる</button></div>
 </div></div>
 
 <div class="scr dim" id="setScr"><div class="card">
-  <h2>⚙ せってい</h2>
+  <h2><img class="ico-i" src="assets/ui_gear.webp" alt=""> せってい</h2>
   <div class="row"><span class="lbl">むずかしさ</span><span class="seg" id="segDiff"><button data-v="0">やさしい</button><button data-v="1">ふつう</button></span></div>
   <p class="note" style="text-align:left">やさしい:<ruby>歩<rt>ほ</rt></ruby>すうの きまりなし。<ruby>雲<rt>くも</rt></ruby>と すなあらしが みじかい。ヒントを つかっても ★3まで。<br>ふつう:<ruby>歩<rt>ほ</rt></ruby>すうに きまりあり。ヒントを つかうと ★2まで。ランキングに のせられる。</p>
   <div class="row"><span class="lbl">おと</span><span class="seg" id="segSnd"><button data-v="1">あり</button><button data-v="0">なし</button></span></div>
@@ -192,7 +193,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 <div class="scr dim" id="pauseScr"><div class="card">
   <h2>ひとやすみ</h2>
   <div class="row"><button class="btn" id="bResume">▶ つづける</button></div>
-  <div class="row"><button class="btn sub" id="bRetry">↻ さいしょから</button><button class="btn sub" id="bQuit">🗺 ステージえらび</button></div>
+  <div class="row"><button class="btn sub" id="bRetry">↻ さいしょから</button><button class="btn sub" id="bQuit"><img class="ico-i" src="assets/ui_map.webp" alt=""> ステージえらび</button></div>
 </div></div>
 
 <div class="scr dim" id="result"><div class="card">
@@ -218,7 +219,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
   <div class="ref">マタイの<ruby>福音書<rt>ふくいんしょ</rt></ruby> 2<ruby>章<rt>しょう</rt></ruby>10<ruby>節<rt>せつ</rt></ruby></div>
   <div class="copy">聖書 新改訳2017©2017新日本聖書刊行会</div>
   <div id="eRank" style="display:none"></div>
-  <div class="row"><button class="btn" id="bEndMap">🗺 ステージえらび</button><button class="btn sub" id="bEndTitle">タイトルへ</button></div>
+  <div class="row"><button class="btn" id="bEndMap"><img class="ico-i" src="assets/ui_map.webp" alt=""> ステージえらび</button><button class="btn sub" id="bEndTitle">タイトルへ</button></div>
 </div></div>
 
 <script src="core.js"></script>
@@ -413,7 +414,7 @@ function clear(){playing=false;doneT=performance.now();const n=path.length-1,sec
  save();
  track('end','stage:'+(isD?'daily':SI+1)+' stars:'+stars+(gotK?' shard':''));sfx.clear();FX.rain(W,70);say(['やったね!','すごい!','いえに ついたよ!'][stars-1],'victory');
  const myRun=runId;setTimeout(function fin(){if(myRun!==runId)return;if(paused){setTimeout(fin,300);return}const last=SI===5;
-  $('rH').innerHTML=R('🎉 '+stName(SI)+' クリア!');$('rS').innerHTML=Array.from({length:stars},(_,k)=>'<b style="animation-delay:'+(.25+k*.35)+'s">★</b>').join('')+'<i>'+'★'.repeat(3-stars)+'</i>';for(let k=0;k<stars;k++)setTimeout(()=>{if(myRun===runId&&mode==='result')sfx.star(k)},250+k*350);
+  $('rH').innerHTML='<img src="assets/fx_clear.webp" alt="" style="display:block;width:min(200px,50vw);margin:0 auto -6px">'+R(stName(SI)+' クリア!');$('rS').innerHTML=Array.from({length:stars},(_,k)=>'<b style="animation-delay:'+(.25+k*.35)+'s">★</b>').join('')+'<i>'+'★'.repeat(3-stars)+'</i>';for(let k=0;k<stars;k++)setTimeout(()=>{if(myRun===runId&&mode==='result')sfx.star(k)},250+k*350);
   $('rT').innerHTML=R(n+' {歩|ほ}で ついたよ(いちばん みじかい {道|みち}は '+opt+' {歩|ほ})'+(hintUsed?'<br><span class="note">ヒントを つかったので ★2まで</span>':'')+(easy()||isD?'':'<br><span class="note">スコア '+score+'</span>')+(gotK?'<br><b style="color:#2f86e0">✦ {星|ほし}の かけらを {見|み}つけた!</b>'+(newK>=0?'<br><span class="note">「{星|ほし}の ことば」が 1まい ひらいたよ</span>':''):G.shard>=0?'<br><span class="note">✦ {星|ほし}の かけらは、べつの {道|みち}に あるよ</span>':'')+(isD?'<br><span class="note">'+(SV.daily.streak>1?SV.daily.streak+'{日|にち} つづけて クリア!':'あしたも あたらしい {星空|ほしぞら}が まってるよ')+'</span>':''));
   const btns=[['↻ もういちど',()=>startStage(SI)]];
   if(newK>=0)btns.push(['📖 ことばを {見|み}る',()=>openBook(newK)]);
@@ -562,7 +563,7 @@ $('bEndMap').onclick=()=>openMap();$('bEndTitle').onclick=()=>show('title');
 /* ---------- ステージえらび ---------- */
 function totals(){let stars=0,score=0,all=true;C.STAGES.forEach((s,i)=>{const b=SV.best[i];stars+=b?b.stars:0;score+=b?b.score:0;if(!b||!b.score)all=false});return{stars,score,all}}
 function openMap(){runId++;move=null;G=null;const box=$('stages');box.innerHTML='';C.STAGES.forEach((st,i)=>{const b=SV.best[i],open=i===0||(SV.best[i-1]&&SV.best[i-1].stars&&(i<6||SV.fin));const el=document.createElement('button');el.className='stg'+(open?'':' lock')+(i===5?' last':'');
-  el.innerHTML='<span class="ic">'+(open?MEDAL(i):'🔒')+'</span><span><b>'+R((i+1)+'. '+st.name)+'</b><span class="st">'+'★'.repeat(b?b.stars:0)+'<span style="color:#cfc4ad">'+'★'.repeat(3-(b?b.stars:0))+'</span><span class="kk'+(SV.shards[i]?' on':'')+'">✦</span></span></span>';
+  el.innerHTML='<span class="ic">'+(open?MEDAL(i):'<img src="assets/ui_lock.webp" alt="まだ" style="width:70%;height:70%;object-fit:contain;opacity:.85">')+'</span><span><b>'+R((i+1)+'. '+st.name)+'</b><span class="st">'+'★'.repeat(b?b.stars:0)+'<span style="color:#cfc4ad">'+'★'.repeat(3-(b?b.stars:0))+'</span><span class="kk'+(SV.shards[i]?' on':'')+'">✦</span></span></span>';
   if(open)el.onclick=()=>{au();sfx.ui();flow(i)};box.appendChild(el)});
  const t=totals();$('mapTot').innerHTML=R('あつめた {星|ほし} ★'+t.stars+' / '+C.STAGES.length*3+' ・ かけら ✦'+bookCount()+' / 8')+(SV.fin?' ・ <a href="#" id="aFin">さいごの おはなしを もういちど</a>':'');
  const a=$('aFin');if(a)a.onclick=e=>{e.preventDefault();startOffer()};
@@ -601,7 +602,7 @@ $('bSetBack').onclick=()=>setFrom==='map'?openMap():show('title');
 const API='/api/star-scores';let rankOK=false;
 try{fetch(API+'?board=all').then(r=>r.ok&&(r.headers.get('content-type')||'').includes('json')?r.json():Promise.reject()).then(rows=>{if(Array.isArray(rows)){rankOK=true;if(mode==='map')$('bRank').style.display=''}}).catch(()=>{})}catch(e){}
 function loadRank(el,me){fetch(API+'?board=all').then(r=>r.json()).then(rows=>{el.innerHTML=rows.slice(0,30).map((r,i)=>'<div class="'+(r.name===me?'me':'')+'"><span>'+(i+1)+'.</span><span>'+esc(r.name)+'</span><span>'+(r.score|0)+'</span></div>').join('')||'まだ だれも いないよ。さいしょの ひとりに なろう!'}).catch(()=>{el.textContent='よみこめませんでした'})}
-function showRank(box,score){box.innerHTML='<b>🏆 みんなのランキング</b><div class="rank" id="rkL">'+R('よみこみ{中|ちゅう}…')+'</div><div class="row"><input id="nick" maxlength="12" placeholder="ニックネーム" autocomplete="off"><button class="btn sub" id="bSend">のせる</button></div><div class="copy" id="rkM">スコア '+score+'。ニックネームで いれてね(ほんとうの なまえは いれないでね)</div>';
+function showRank(box,score){box.innerHTML='<b><img class=\"ico-i\" src=\"assets/ui_trophy.webp\" alt=\"\"> みんなのランキング</b><div class="rank" id="rkL">'+R('よみこみ{中|ちゅう}…')+'</div><div class="row"><input id="nick" maxlength="12" placeholder="ニックネーム" autocomplete="off"><button class="btn sub" id="bSend">のせる</button></div><div class="copy" id="rkM">スコア '+score+'。ニックネームで いれてね(ほんとうの なまえは いれないでね)</div>';
  loadRank($('rkL'),SV.name);const nk=$('nick');nk.value=SV.name||'';
  $('bSend').onclick=()=>{const name=nk.value.replace(/[\u0000-\u001f<>&"'`\\]/g,'').trim().slice(0,12);if(!name){$('rkM').textContent='ニックネームを いれてね';return}
   $('bSend').disabled=true;SV.name=name;save();
