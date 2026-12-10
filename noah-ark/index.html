@@ -435,7 +435,9 @@ function totals(){const t=totalStars();$("totalStars").textContent=`★ ${t} / $
 function home(){totals();show("home");}
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{sfx("pick");home();});
 $("goRules").onclick=()=>{sfx("page");wake();show("rules");};
-$("goStages").onclick=()=>{sfx("page");wake();renderStages();show("stages");};
+$("goStages").onclick=()=>{sfx("page");wake();renderStages();show("stages");
+  // この更新より前に星をぜんぶ集めていた人には、ステージ一覧を開いたときに1回だけ おいわいを出す
+  if(!SAVE.fin&&totalStars()>=LEVELS.length*3){SAVE.fin=1;persist();finale();}};
 $("goZukan").onclick=()=>{sfx("page");wake();renderZukan();show("zukan");};
 $("goCh").onclick=()=>{wake();if(!chOpen()){sfx("wrong");open(`<img src="${IMG.cook_think}" alt="クック" style="width:96px;height:96px;object-fit:contain"><h2>もうすこし!</h2><p>ステージ2をクリアすると、クックのチャレンジで遊べるよ。</p><div class="row"><button class="btn" id="zc">とじる</button></div>`);$("zc").onclick=close;return;}sfx("page");openCh();};
 $("finAgain").onclick=()=>{wake();finale();};
