@@ -99,6 +99,14 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .gift svg{display:block;width:46px;height:46px;margin:0 auto 2px}
 .gift:disabled{opacity:.35;box-shadow:none;transform:translateY(4px)}
 #offer{justify-content:flex-end}#offer>.card{margin:auto auto max(5vh,12px)}
+.kk{color:#cfc4ad;margin-left:6px;font-size:1.05em}.kk.on{color:#3d8fe0;text-shadow:0 0 6px #9fd0ff}
+#shd{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:2px solid #1d2142;background:#fff8e0;color:#cfc4ad;font-size:20px;font-weight:900;margin-right:6px}
+#shd.on{color:#2f86e0;background:#e8f4ff;text-shadow:0 0 6px #9fd0ff}
+#book>.card{max-width:560px;max-height:90vh;overflow:auto}
+.vs{border:2px solid #1d2142;border-radius:12px;padding:8px 12px;margin:7px 0;text-align:left;background:#fff;line-height:2}
+.vs.lock{background:#f1ead8;color:#9a8f78}.vs small{display:block;color:#8a6a2a;font-weight:700;line-height:1.6}
+.vs.new{box-shadow:0 0 0 3px #ffd84a}
+#mapX{margin-top:8px;flex-wrap:wrap}
 .mdl{width:1.7em;height:1.7em;vertical-align:middle;object-fit:contain}
 .big .mdl{width:92px;height:92px}.stg .ic .mdl{width:44px;height:44px}
 .gim{display:block;width:100%;height:100%;object-fit:contain}
@@ -120,7 +128,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 
 <div id="hud">
   <div id="hudName"></div>
-  <div id="gifts"><span id="gi1"></span><span id="gi2"></span><span id="gi4"></span></div>
+  <span id="shd" title="星のかけら">✦</span><div id="gifts"><span id="gi1"></span><span id="gi2"></span><span id="gi4"></span></div>
   <div id="steps"></div>
   <button id="pause" aria-label="ポーズ">Ⅱ</button>
 </div>
@@ -142,7 +150,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 
 <div class="scr dim" id="map"><div class="card" style="max-width:640px">
   <h2>🐪 <ruby>旅<rt>たび</rt></ruby>の みち</h2>
-  <div class="note" id="mapTot"></div>
+  <div class="note" id="mapTot"></div><div class="row" id="mapX"></div>
   <div class="stages" id="stages"></div>
   <div class="row"><button class="btn sub" id="bBack">← タイトル</button><button class="btn sub" id="bRank" style="display:none">🏆 ランキング</button><button class="btn sub" id="bSet2">⚙ せってい</button></div>
 </div></div>
@@ -225,7 +233,7 @@ const track=(k,v)=>{try{window.kTrack&&kTrack('game/star-journey/'+k,v)}catch(e)
 
 /* ---------- セーブ(このブラウザだけ) ---------- */
 const KEY='starjourney_save_v1';
-let SV={diff:0,snd:1,best:{},seen:{},name:'',fin:0};
+let SV={diff:0,snd:1,best:{},seen:{},name:'',fin:0,shards:{},daily:{},dshard:0};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')SV=Object.assign(SV,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}};
 
@@ -239,7 +247,7 @@ GIFT[1].f='gift_gold';GIFT[2].f='gift_frank';GIFT[4].f='gift_myrrh';
 function giftInto(el,k){const i=new Image();i.className='gim';i.alt='';i.onerror=()=>{i.insertAdjacentHTML('afterend',GIFT[k].svg);i.remove()};i.src='assets/'+GIFT[k].f+'.webp';el.prepend(i)}
 [1,2,4].forEach(k=>giftInto($('gi'+k),k));
 const giftPic=k=>FX.img(GIFT[k].f)||(GIFT_IMG[k].complete?GIFT_IMG[k]:null);
-const MEDAL=i=>'<img class="mdl" src="assets/medal_'+(i+1)+'.webp" alt="" onerror="this.replaceWith(document.createTextNode(\''+C.STAGES[i].ic+'\'))">';
+const MEDAL=i=>i==='d'?'🌠':'<img class="mdl" src="assets/medal_'+(i+1)+'.webp" alt="" onerror="this.replaceWith(document.createTextNode(\''+C.STAGES[i].ic+'\'))">';
 FX.preload(['bg_sky','bg_east','bg_desert','magi_r','magi_b','magi_g','house','tent','cloud','title_wide','title_tall']);
 const GIFT_IMG={};[1,2,4].forEach(k=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(GIFT[k].svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" '));GIFT_IMG[k]=i});
 
@@ -282,10 +290,11 @@ const sfx={
 FX.setOn(SV.snd);FX.bgm('bgm_title');
 
 /* ---------- がめん ---------- */
-const SCR=['title','map','rankScr','setScr','scene','brief','pauseScr','result','offer','ending'];
+document.body.insertAdjacentHTML('beforeend','<div class="scr dim" id="book"><div class="card"><h2 id="bkH"></h2><div class="note" id="bkN"></div><div id="bkL"></div><div class="copy">聖書 新改訳2017©2017新日本聖書刊行会</div><div class="row"><button class="btn sub" id="bBkBack">← もどる</button></div></div></div>');
+const SCR=['title','map','rankScr','setScr','scene','brief','pauseScr','result','offer','ending','book'];
 let mode='title';
 function show(id){SCR.forEach(s=>$(s).classList.toggle('on',s===id));const play=id==='play';$('hud').classList.toggle('on',play||id==='pauseScr');$('bar').classList.toggle('on',play);if(id!=='pauseScr')mode=id;
- if(id==='title'||id==='map'||id==='rankScr'||id==='setScr')FX.bgm('bgm_title');else if(id==='offer'||id==='ending')FX.bgm('bgm_home');else if(id==='play'||id==='brief')FX.bgm(SI>=5?'bgm_home':'bgm_journey')}
+ if(id==='title'||id==='map'||id==='rankScr'||id==='setScr')FX.bgm('bgm_title');else if(id==='offer'||id==='ending')FX.bgm('bgm_home');else if(id==='play'||id==='brief')FX.bgm(SI===5?'bgm_home':'bgm_journey')}
 
 /* ---------- 夜空の絵 ---------- */
 const cv=$('c'),c=cv.getContext('2d');
@@ -305,7 +314,13 @@ function sky(t,warm){const im=FX.img('bg_sky');
  else{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060b2a');g.addColorStop(.6,'#16205a');g.addColorStop(1,warm?'#4a2f5e':'#2b2a62');c.fillStyle=g;c.fillRect(0,0,W,H)}
  FX.drawBack(c);
  for(const s of SKY){const a=.35+.45*Math.sin(t*s.s+s.p);c.fillStyle='rgba(255,255,240,'+a.toFixed(3)+')';c.beginPath();c.arc(s.x*W,s.y*H,s.r,0,7);c.fill()}}
-let BGNAME='bg_desert';const BGS=['bg_east','bg_desert','bg_storm','bg_jerusalem','bg_desert','bg_bethlehem'];
+let BGNAME='bg_desert';const BGS=['bg_east','bg_desert','bg_storm','bg_jerusalem','bg_desert','bg_bethlehem','bg_east'];
+// きょうの星空(日がわりの1問)。日づけの数から、いつも同じ問題ができる
+const dayNum=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+const DAY=dayNum(new Date()),YDAY=dayNum(new Date(Date.now()-864e5));let DAILY=null;
+const stg=i=>i==='d'?(DAILY||(DAILY=C.daily(DAY))):C.STAGES[i];
+const bgOf=i=>i==='d'?BGS[DAY%6]:BGS[i];
+const stName=i=>i==='d'?'きょうの {星空|ほしぞら}':'ステージ'+(i+1);
 function dunes(){const im=FX.img(BGNAME);
  if(im){const s=Math.max(W/im.naturalWidth,H*(H>W?.4:.3)/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;c.drawImage(im,(W-w)/2,H-h,w,h);return}
  c.fillStyle='rgba(58,40,70,.9)';c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=20)c.lineTo(x,H-28-Math.sin(x*.012)*14-Math.sin(x*.031)*6);c.lineTo(W,H);c.fill();
@@ -351,19 +366,20 @@ function visible(i){const n=G.nodes[i];return !(n.t==='o'&&!pal)}
 function edgeTo(a,b){const x=G.adj[a].find(o=>o.to===b);return x?x.e:null}
 function steppable(i,t){const e=edgeTo(cur(),i);if(!e||!visible(i)||!C.canStep(G,path,got,pal,i))return false;if(cloudHidden(G.nodes[i],t))return false;if(e.storm&&stormPh(t).on)return false;return true}
 
-function hud(){const st=G.st;$('hudName').innerHTML=MEDAL(SI)+' '+R(st.name);
+function hud(){const st=G.st;const sh=$('shd');sh.style.display=G.shard>=0?'':'none';sh.classList.toggle('on',path.includes(G.shard));$('hudName').innerHTML=MEDAL(SI)+' '+R(st.name);
  [1,2,4].forEach(k=>{const el=$('gi'+k);const need=(G.need&k)||((SV.got||0)&k);el.className=(G.need&k)?(got&k?'got':''):'no'});
  const n=path.length-1;$('steps').innerHTML=easy()?n+' <ruby>歩<rt>ほ</rt></ruby>':'あと '+(limit-n)+' <ruby>歩<rt>ほ</rt></ruby>'}
 
-function startStage(i){runId++;SI=i;BGNAME=BGS[i];FX.clearFx();G=C.build(C.STAGES[i]);layout();path=[G.start];recalc();const s=C.solve(G,path,30);opt=s?s.length:6;limit=opt+3;hintUsed=false;hintNode=-1;move=null;tGame=0;playing=true;paused=false;doneT=0;appearT=-9;face1=port?1:-1;
- hud();show('play');layout();track('start','stage:'+(i+1));
- const first={1:'まずは {左|ひだり}どなりの {星|ほし}を タップしてね。',2:'{黄金|おうごん}の {星|ほし}を とおってから、いえへ いこう!',3:'すなあらしの あいだは、すなの {上|うえ}の {道|みち}は とおれないよ。',4:'まずは エルサレムの {宮殿|きゅうでん}へ いこう!',5:'{没薬|もつやく}を ひろって、いえへ いこう。くもと すなに {気|き}をつけて!',6:'さいごの {道|みち}だよ。いえの {上|うえ}の {大|おお}きな {星|ほし}を めざそう!'}[i+1];
+function startStage(i){runId++;SI=i;BGNAME=bgOf(i);FX.clearFx();G=C.build(stg(i));layout();path=[G.start];recalc();const L=C.stepLimit(G);opt=L.opt;limit=L.limit;hintUsed=false;hintNode=-1;move=null;tGame=0;playing=true;paused=false;doneT=0;appearT=-9;face1=port?1:(G.st.home?1:-1);
+ hud();show('play');layout();track('start','stage:'+(i==='d'?'daily':i+1));
+ const first={1:'まずは {左|ひだり}どなりの {星|ほし}を タップしてね。',2:'{黄金|おうごん}の {星|ほし}を とおってから、いえへ いこう!',3:'すなあらしの あいだは、すなの {上|うえ}の {道|みち}は とおれないよ。',4:'まずは エルサレムの {宮殿|きゅうでん}へ いこう!',5:'{没薬|もつやく}を ひろって、いえへ いこう。くもと すなに {気|き}をつけて!',6:'さいごの {道|みち}だよ。いえの {上|うえ}の {大|おお}きな {星|ほし}を めざそう!',7:'{赤|あか}い {星|ほし}は {宮殿|きゅうでん}の そば。とおれないよ。{東|ひがし}の {国|くに}の てんまくまで {帰|かえ}ろう!',d:'きょうの {星空|ほしぞら}だよ。✦ {星|ほし}の かけらも さがしてみてね!'}[i==='d'?'d':i+1];
  say(port&&i===0?'まずは {下|した}どなりの {星|ほし}を タップしてね。いちばん {下|した}の いえが ゴールだよ。':first,i===0?'wave':'default')}
 
 function tryStep(i){if(!playing||paused||move)return;const t=tGame;
  if(i===cur())return;
  if(path.length>1&&i===path[path.length-2]){undo();return}
  if(path.includes(i)){sfx.no();say('いちど とおった {星|ほし}には もどれないよ。↩ で もどろう','think');return}
+ if(G.nodes[i].t==='x'){sfx.no();say('{宮殿|きゅうでん}の そばは とおれないよ。べつの {道|みち}を さがそう','think');return}
  const e=edgeTo(cur(),i);
  if(!e){sfx.no();say('{光|ひか}っている となりの {星|ほし}を えらんでね','think');return}
  if(i===G.goal&&(got&G.need)!==G.need){sfx.no();say('まだ '+[1,2,4].filter(k=>(G.need&k)&&!(got&k)).map(k=>GIFT[k].n).join('と ')+'を ひろってないよ!','sad');return}
@@ -375,7 +391,8 @@ function tryStep(i){if(!playing||paused||move)return;const t=tGame;
  move={from:cur(),to:i,t:0};path.push(i);hintNode=-1;sfx.step(path.length);hud()}
 
 function arrive(i){const n=G.nodes[i];recalc();const pp=P(n);FX.burst(pp[0],pp[1],n.t==='G'?40:14,'255,236,170',n.t==='G'?220:120);
- if(n.item){const el=$('gi'+n.item),r=el.getBoundingClientRect();FX.fly(giftPic(n.item),pp[0],pp[1]-cell*.3,r.left+r.width/2,r.top+r.height/2,cell*.6);FX.burst(pp[0],pp[1],22,'255,214,90',170);sfx.gift();say(GIFT[n.item].n+'を ひろった! ','cheer')}
+ if(n.t==='k'){FX.burst(pp[0],pp[1],34,'170,220,255',200,1.2);sfx.gift();say('✦ {星|ほし}の かけらを {見|み}つけた! このまま ゴールまで いこう','cheer')}
+ else if(n.item){const el=$('gi'+n.item),r=el.getBoundingClientRect();FX.fly(giftPic(n.item),pp[0],pp[1]-cell*.3,r.left+r.width/2,r.top+r.height/2,cell*.6);FX.burst(pp[0],pp[1],22,'255,214,90',170);sfx.gift();say(GIFT[n.item].n+'を ひろった! ','cheer')}
  else if(i===G.palace){sfx.appear();appearT=tGame;FX.burst(pp[0],pp[1],36,'220,200,255',200,1.2);G.nodes.forEach(m=>{if(m.t==='o'){const q=P(m);FX.burst(q[0],q[1],10,'255,255,230',90,1.4)}});say('ヘロデ{王|おう}は「{見|み}つけたら しらせてくれ」と いったよ。……ベツレヘムへの {星|ほし}が {見|み}えてきた!','wow')}
  else if(i!==G.goal){const left=C.solve(G,path,30);if(!left)say('この{先|さき}は すすめないみたい。↩ で もどろう','think');else if(!easy()&&path.length-1>=limit)say('ラクダが つかれちゃった。↩ で もどって、もっと {近|ちか}い {道|みち}を さがそう','sad');else if(performance.now()-sayT>2600)say(['いいね!','その ちょうし!','{星|ほし}が {光|ひか}ってるよ!','あと すこし!'][path.length%4],'default')}
  hud();if(i===G.goal)clear()}
@@ -389,13 +406,18 @@ function hint(){if(!playing||paused||move)return;au();const s=C.solve(G,path,30)
 
 function clear(){playing=false;doneT=performance.now();const n=path.length-1,sec=tGame;let stars=n<=opt?3:n<=opt+2?2:1;if(hintUsed)stars=Math.min(stars,2);
  const score=1000+(stars-1)*500+Math.max(0,Math.round(500-sec*8));
- const b=SV.best[SI]||{stars:0,score:0};const nb={stars:Math.max(b.stars,stars),score:easy()?b.score:Math.max(b.score,score)};SV.best[SI]=nb;save();
- track('end','stage:'+(SI+1)+' stars:'+stars);sfx.clear();FX.rain(W,70);say(['やったね!','すごい!','いえに ついたよ!'][stars-1],'victory');
- const myRun=runId;setTimeout(function fin(){if(myRun!==runId)return;if(paused){setTimeout(fin,300);return}const last=SI===C.STAGES.length-1;
-  $('rH').innerHTML=R('🎉 ステージ'+(SI+1)+' クリア!');$('rS').innerHTML=Array.from({length:stars},(_,k)=>'<b style="animation-delay:'+(.25+k*.35)+'s">★</b>').join('')+'<i>'+'★'.repeat(3-stars)+'</i>';for(let k=0;k<stars;k++)setTimeout(()=>{if(myRun===runId&&mode==='result')sfx.star(k)},250+k*350);
-  $('rT').innerHTML=R(n+' {歩|ほ}で ついたよ(いちばん みじかい {道|みち}は '+opt+' {歩|ほ})'+(hintUsed?'<br><span class="note">ヒントを つかったので ★2まで</span>':'')+(easy()?'':'<br><span class="note">スコア '+score+'</span>'));
+ const isD=SI==='d',gotK=G.shard>=0&&path.includes(G.shard);let newK=-1;
+ if(isD){const d=SV.daily||{};const first=d.d!==DAY;if(first)SV.daily={d:DAY,stars,k:gotK?1:0,streak:d.d===YDAY?(d.streak||0)+1:1};else{d.stars=Math.max(d.stars||0,stars);if(gotK)d.k=1;SV.daily=d}
+  if(gotK&&!SV.dshard){SV.dshard=1;newK=7}}
+ else{const b=SV.best[SI]||{stars:0,score:0};SV.best[SI]={stars:Math.max(b.stars,stars),score:easy()?b.score:Math.max(b.score,score)};if(gotK&&!SV.shards[SI]){SV.shards[SI]=1;newK=SI}}
+ save();
+ track('end','stage:'+(isD?'daily':SI+1)+' stars:'+stars+(gotK?' shard':''));sfx.clear();FX.rain(W,70);say(['やったね!','すごい!','いえに ついたよ!'][stars-1],'victory');
+ const myRun=runId;setTimeout(function fin(){if(myRun!==runId)return;if(paused){setTimeout(fin,300);return}const last=SI===5;
+  $('rH').innerHTML=R('🎉 '+stName(SI)+' クリア!');$('rS').innerHTML=Array.from({length:stars},(_,k)=>'<b style="animation-delay:'+(.25+k*.35)+'s">★</b>').join('')+'<i>'+'★'.repeat(3-stars)+'</i>';for(let k=0;k<stars;k++)setTimeout(()=>{if(myRun===runId&&mode==='result')sfx.star(k)},250+k*350);
+  $('rT').innerHTML=R(n+' {歩|ほ}で ついたよ(いちばん みじかい {道|みち}は '+opt+' {歩|ほ})'+(hintUsed?'<br><span class="note">ヒントを つかったので ★2まで</span>':'')+(easy()||isD?'':'<br><span class="note">スコア '+score+'</span>')+(gotK?'<br><b style="color:#2f86e0">✦ {星|ほし}の かけらを {見|み}つけた!</b>'+(newK>=0?'<br><span class="note">「{星|ほし}の ことば」が 1まい ひらいたよ</span>':''):G.shard>=0?'<br><span class="note">✦ {星|ほし}の かけらは、べつの {道|みち}に あるよ</span>':'')+(isD?'<br><span class="note">'+(SV.daily.streak>1?SV.daily.streak+'{日|にち} つづけて クリア!':'あしたも あたらしい {星空|ほしぞら}が まってるよ')+'</span>':''));
   const btns=[['↻ もういちど',()=>startStage(SI)]];
-  if(last)btns.push(['つづきへ ▶',()=>startOffer(),1]);else btns.push(['🗺 えらぶ',()=>openMap()],['つぎへ ▶',()=>flow(SI+1),1]);
+  if(newK>=0)btns.push(['📖 ことばを {見|み}る',()=>openBook(newK)]);
+  if(last)btns.push(['つづきへ ▶',()=>startOffer(),1]);else if(isD)btns.push(['🗺 えらぶ',()=>openMap(),1]);else if(SI===6)btns.push(['🗺 えらぶ',()=>openMap()],['おわりへ ▶',()=>playScene(SCENES.fin3,ending,'story8'),1]);else btns.push(['🗺 えらぶ',()=>openMap()],['つぎへ ▶',()=>flow(SI+1),1]);
   const rb=$('rB');rb.innerHTML='';btns.forEach(([t,fn,main])=>{const x=document.createElement('button');x.className='btn'+(main?'':' sub');x.innerHTML=R(t);x.onclick=()=>{au();sfx.ui();fn()};rb.appendChild(x)});show('result')},1500)}
 
 /* ---------- 描く ---------- */
@@ -407,6 +429,7 @@ function drawGame(t,dt){sky(t,false);dunes();if(!G)return;
  G.storm.forEach(([x,y])=>{const p=P({x,y});const a=sp.on?.55:sp.warn?.3:.14;c.fillStyle='rgba(222,170,98,'+a+')';c.beginPath();c.ellipse(p[0],p[1],cell*.55,cell*.6,0,0,7);c.fill();
   if(sp.on||sp.warn){c.strokeStyle='rgba(255,220,160,'+(sp.on?.8:.4)+')';c.lineWidth=2;for(let k=0;k<4;k++){const a2=t*5+k*1.6;c.beginPath();c.arc(p[0]+Math.cos(a2)*cell*.15,p[1]+Math.sin(a2*1.3)*cell*.2,cell*.18+k*3,a2,a2+2);c.stroke()}}});
  if(sp.on!==lastStorm){if(sp.on)sfx.wind();lastStorm=sp.on}
+ if(G.herod){const hp=P({x:G.herod[0],y:G.herod[1]});glow(hp[0],hp[1],cell*1.15,'rgba(255,90,70,'+(.2+.08*Math.sin(t*2))+')');c.globalAlpha=.9;palace(hp[0],hp[1]+cell*.3,cell/58);c.globalAlpha=1}
  // 線
  G.edges.forEach(e=>{if(!visible(e.a)||!visible(e.b))return;const a=P(G.nodes[e.a]),b=P(G.nodes[e.b]);c.lineWidth=e.storm?3:2;c.setLineDash(e.storm?[6,6]:[2,7]);c.strokeStyle=e.storm?(sp.on?'rgba(255,140,80,.85)':'rgba(240,200,140,.5)'):'rgba(200,210,255,.28)';c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()});
  c.setLineDash([]);
@@ -422,7 +445,9 @@ function drawGame(t,dt){sky(t,false);dunes();if(!G)return;
   const app=n.t==='o'?Math.min(1,(t-appearT)/1.2):1;
   if(app<1){c.save();c.globalAlpha=Math.max(0,app)}
   const onPath=path.includes(i),can=playing&&!move&&steppable(i,t),hid=cloudHidden(n,t);
-  if(n.t==='S'){tent(x,y+cell*.22,cell/70);}
+  if(n.t==='S'){if(G.st.home)house(x,y+cell*.2,cell/66,true);else tent(x,y+cell*.22,cell/70);}
+  else if(n.t==='G'&&G.st.home){glow(x,y,cell*.7,'rgba(255,240,180,.6)');tent(x,y+cell*.26,cell/58)}
+  else if(n.t==='x'){glow(x,y,r0*2.2,'rgba(255,80,60,.35)');c.fillStyle='rgba(190,90,90,.75)';starShape(x,y,r0*.8,0);c.fill();c.strokeStyle='rgba(90,20,20,.8)';c.lineWidth=2;c.beginPath();c.moveTo(x-r0*.45,y-r0*.45);c.lineTo(x+r0*.45,y+r0*.45);c.moveTo(x+r0*.45,y-r0*.45);c.lineTo(x-r0*.45,y+r0*.45);c.stroke()}
   else if(n.t==='G'){const locked=(got&G.need)!==G.need||!pal;glow(x,y-cell*.55,cell*.9,'rgba(255,240,180,.75)');c.fillStyle='#fffbe0';starShape(x,y-cell*.62,cell*.26,t*.3);c.fill();
    c.strokeStyle='rgba(255,240,180,.55)';c.lineWidth=2;for(let k=0;k<8;k++){const a=k*Math.PI/4+t*.2;c.beginPath();c.moveTo(x+Math.cos(a)*cell*.3,y-cell*.62+Math.sin(a)*cell*.3);c.lineTo(x+Math.cos(a)*cell*(.46+.06*Math.sin(t*3+k)),y-cell*.62+Math.sin(a)*cell*(.46+.06*Math.sin(t*3+k)));c.stroke()}
    house(x,y+cell*.2,cell/62,!locked);}
@@ -430,6 +455,7 @@ function drawGame(t,dt){sky(t,false);dunes();if(!G)return;
   else{const pulse=can?1+.18*Math.sin(t*6):1,rr=r0*(onPath?1.15:can?1.25*pulse:.85);
    glow(x,y,rr*2.6,onPath?'rgba(255,214,90,.75)':can?'rgba(255,240,180,.7)':'rgba(200,210,255,.35)');
    c.fillStyle=onPath?'#ffd84a':can?'#fffbe0':'#cfd6ff';starShape(x,y,rr,0);c.fill();c.strokeStyle=onPath?'#8a5a00':'rgba(40,40,90,.6)';c.lineWidth=1.5;c.stroke();
+   if(n.t==='k'&&!onPath){const ky=y-rr*2.1+Math.sin(t*3+i)*cell*.04,kr=Math.max(11,cell*.19);glow(x,ky,kr*2.4,'rgba(150,210,255,.75)');c.fillStyle='#dff1ff';c.strokeStyle='#2f86e0';c.lineWidth=2;c.beginPath();for(let q=0;q<8;q++){const a=q*Math.PI/4+t*.6,r2=q%2?kr*.38:kr;c.lineTo(x+Math.cos(a)*r2,ky+Math.sin(a)*r2)}c.closePath();c.fill();c.stroke()}
    if(n.item&&!(got&n.item)){const im=giftPic(n.item),gs=cell*.5,by=Math.sin(t*3+i)*cell*.03;if(im)c.drawImage(im,x+rr*.2,y-rr*2.3+by,gs,gs)}}
   if(i===hintNode){c.strokeStyle='rgba(255,255,140,'+(.6+.4*Math.sin(t*8))+')';c.lineWidth=4;c.beginPath();c.arc(x,y,r0*2.2+4*Math.sin(t*8),0,7);c.stroke()}
   if(n.t==='c'){const per=5.6,ph=((t+n.i*1.37)%per),hidLen=easy()?1.5:2.3,start=per-hidLen;let off;
@@ -496,6 +522,10 @@ const SCENES={
     ['default','さいごの おくりもの、{没薬|もつやく}を ひろおう。くもと すなあらしに {気|き}をつけてね。','']],
  5:[['wow','{星|ほし}は、{幼子|おさなご}の いる ところの {上|うえ}まで すすんで、とまったよ。','マタイの{福音書|ふくいんしょ} 2{章|しょう}9{節|せつ}より'],
     ['cheer','もうすぐ だね! さいごの {道|みち}を つないで、いえへ いこう。','']],
+ 6:[['pray','{博士|はかせ}たちは、{夢|ゆめ}で「ヘロデの ところへ もどらないように」と {警告|けいこく}されたよ。','マタイの{福音書|ふくいんしょ} 2{章|しょう}12{節|せつ}より'],
+    ['default','それで、べつの {道|みち}から じぶんの {国|くに}へ {帰|かえ}って いったんだ。','マタイの{福音書|ふくいんしょ} 2{章|しょう}12{節|せつ}より'],
+    ['think','こんどは ベツレヘムから {東|ひがし}へ すすむよ。エルサレムの {宮殿|きゅうでん}の そばの {赤|あか}い {星|ほし}は とおれないからね。','(とおれない {星|ほし}は ゲームの オリジナル)']],
+ fin3:[['victory','べつの {道|みち}から、{博士|はかせ}たちは じぶんの {国|くに}へ {帰|かえ}って いったよ。さいごまで みちびいてくれて、ありがとう!','マタイの{福音書|ふくいんしょ} 2{章|しょう}12{節|せつ}より']],
  fin1:[['pray','{博士|はかせ}たちは {家|いえ}に はいり、{母|はは}マリアと いっしょに いる {幼子|おさなご}を {見|み}て、ひれふして {礼拝|れいはい}したよ。','マタイの{福音書|ふくいんしょ} 2{章|しょう}11{節|せつ}より']],
  fin2:[['cheer','{博士|はかせ}たちは、いちばん よい ものを ささげたんだね。','マタイの{福音書|ふくいんしょ} 2{章|しょう}11{節|せつ}より'],
     ['default','{夢|ゆめ}で「ヘロデの ところへ もどっては いけない」と つげられた {博士|はかせ}たちは、べつの {道|みち}から じぶんの {国|くに}へ かえって いったよ。','マタイの{福音書|ふくいんしょ} 2{章|しょう}12{節|せつ}より'],
@@ -505,36 +535,58 @@ const HOW=['ひかっている {星|ほし}を タップすると、ラクダが
  '{乳香|にゅうこう}を ひろって いえへ。すなあらしが やむのを まつか、まわり{道|みち}を するか、えらんでね。',
  'まずは エルサレムの {宮殿|きゅうでん}へ。そこで ベツレヘムへの {星|ほし}が あらわれるよ。',
  '{没薬|もつやく}を ひろって いえへ いこう。',
- 'いえの {上|うえ}の {大|おお}きな {星|ほし}まで、{星|ほし}を つなごう。'];
+ 'いえの {上|うえ}の {大|おお}きな {星|ほし}まで、{星|ほし}を つなごう。',
+ 'ベツレヘムから {東|ひがし}の {国|くに}へ {帰|かえ}ろう。{赤|あか}い {星|ほし}({宮殿|きゅうでん}の そば)は とおれないよ。'];
+const HOW_D='まいにち かわる {星空|ほしぞら}だよ。ゴールまで {星|ほし}を つないでね。✦ {星|ほし}の かけらも どこかに あるよ。';
 let scQ=[],scDone=null;
 function playScene(lines,then,art){scQ=lines.slice();scDone=then;const a=$('scArt');a.style.display='none';if(art){a.onload=()=>{a.style.display='block'};a.onerror=()=>{a.style.display='none'};a.src='assets/'+art+'.webp'}show('scene');nextLine()}
 function nextLine(){const l=scQ.shift();if(!l){const f=scDone;scDone=null;f&&f();return}$('scPic').src=face(l[0]);$('scTxt').innerHTML=R(l[1]);$('scRef').innerHTML=R(l[2]||'');$('scCopy').textContent=/節/.test(l[2]||'')?'聖書 新改訳2017©2017新日本聖書刊行会':''}
 $('scBox').onclick=e=>{if(e.target.id==='bScSkip')return;au();sfx.ui();nextLine()};
 $('bScSkip').onclick=e=>{e.stopPropagation();scQ=[];nextLine()};
 
-function flow(i){const go=()=>brief(i);if(!SV.seen[i]){SV.seen[i]=1;save();playScene(SCENES[i],go,'story'+(i+1))}else go()}
-function brief(i){runId++;move=null;SI=i;G=C.build(C.STAGES[i]);layout();path=[G.start];recalc();playing=false;const st=C.STAGES[i];$('brIc').innerHTML=MEDAL(i);BGNAME=BGS[i];$('brH').innerHTML=R('ステージ'+(i+1)+' '+st.name);$('brR').innerHTML=R(st.ref);$('brHow').innerHTML=R(HOW[i]);
- const b=SV.best[i];$('brBest').innerHTML=b&&b.stars?'これまで いちばん:'+'★'.repeat(b.stars)+(b.score?' スコア '+b.score:''):'';show('brief')}
+function flow(i){const go=()=>brief(i);if(!SV.seen[i]){SV.seen[i]=1;save();playScene(SCENES[i],go,'story'+(i===6?8:i+1))}else go()}
+function brief(i){runId++;move=null;SI=i;const isD=i==='d',st=stg(i);G=C.build(st);layout();path=[G.start];recalc();playing=false;$('brIc').innerHTML=MEDAL(i);BGNAME=bgOf(i);$('brH').innerHTML=R(isD?st.name:'ステージ'+(i+1)+' '+st.name);$('brR').innerHTML=R(st.ref);$('brHow').innerHTML=R(isD?HOW_D:HOW[i]);$('bBrScene').style.display=isD?'none':'';
+ const b=isD?(SV.daily&&SV.daily.d===DAY?SV.daily:null):SV.best[i];$('brBest').innerHTML=(b&&b.stars?(isD?'きょうの きろく:':'これまで いちばん:')+'★'.repeat(b.stars)+(b.score?' スコア '+b.score:''):'')+(G.shard>=0?' <span class="kk'+((isD?b&&b.k:SV.shards[i])?' on':'')+'">✦</span>':'');show('brief')}
 $('bGo').onclick=()=>{au();sfx.ui();startStage(SI)};
 $('bBrBack').onclick=()=>openMap();
-$('bBrScene').onclick=()=>playScene(SCENES[SI],()=>brief(SI),'story'+(SI+1));
+$('bBrScene').onclick=()=>{if(SCENES[SI])playScene(SCENES[SI],()=>brief(SI),'story'+(SI===6?8:SI+1))};
 
 /* ---------- ささげる ---------- */
 let OFX=[],offered=0;
 function startOffer(){FX.bgm('bgm_home');playScene(SCENES.fin1,()=>{offered=0;OFX=[];const box=$('offerBtns');box.innerHTML='';[1,2,4].forEach(k=>{const b=document.createElement('button');b.className='gift';b.innerHTML=R(GIFT[k].n);giftInto(b,k);b.onclick=()=>{au();b.disabled=true;const r=b.getBoundingClientRect();OFX.push({k,x:r.left+r.width/2,y:r.top,t:0});sfx.offer(offered);offered++;
   if(offered===3)setTimeout(()=>{sfx.clear();FX.rain(W,60);playScene(SCENES.fin2,ending,'story7')},1700)};box.appendChild(b)});show('offer')},'story7')}
-function ending(){SV.fin=1;save();track('end','finale');const tot=totals();$('eT').innerHTML=R('{博士|はかせ}たちを ベツレヘムまで みちびいたよ! {星|ほし}の かず ★'+tot.stars+' / 18');show('ending');FX.rain(W,90);
- const er=$('eRank');if(rankOK&&tot.all&&!easy()){er.style.display='block';showRank(er,tot.score)}else if(rankOK&&easy()){er.style.display='block';er.innerHTML='<div class="note">むずかしさ「ふつう」で ぜんぶ クリアすると、ランキングに のせられるよ</div>'}else er.style.display='none'}
+function ending(){SV.fin=1;save();track('end','finale');const tot=totals();$('eT').innerHTML=R('{博士|はかせ}たちを ベツレヘムまで みちびいたよ! {星|ほし}の かず ★'+tot.stars+' / '+C.STAGES.length*3+(SV.best[6]?'':'<br><b>ステージ7「べつの {道|みち}から {帰|かえ}ろう」が ひらいたよ!</b>'));show('ending');FX.rain(W,90);
+ const er=$('eRank');if(rankOK&&tot.all&&!easy()){er.style.display='block';showRank(er,tot.score)}else if(rankOK){er.style.display='block';er.innerHTML='<div class="note">むずかしさ「ふつう」で ステージ7まで ぜんぶ クリアすると、ランキングに のせられるよ</div>'}else er.style.display='none'}
 $('bEndMap').onclick=()=>openMap();$('bEndTitle').onclick=()=>show('title');
 
 /* ---------- ステージえらび ---------- */
 function totals(){let stars=0,score=0,all=true;C.STAGES.forEach((s,i)=>{const b=SV.best[i];stars+=b?b.stars:0;score+=b?b.score:0;if(!b||!b.score)all=false});return{stars,score,all}}
-function openMap(){runId++;move=null;G=null;const box=$('stages');box.innerHTML='';C.STAGES.forEach((st,i)=>{const b=SV.best[i],open=i===0||(SV.best[i-1]&&SV.best[i-1].stars);const el=document.createElement('button');el.className='stg'+(open?'':' lock')+(i===C.STAGES.length-1?' last':'');
-  el.innerHTML='<span class="ic">'+(open?MEDAL(i):'🔒')+'</span><span><b>'+R((i+1)+'. '+st.name)+'</b><span class="st">'+'★'.repeat(b?b.stars:0)+'<span style="color:#cfc4ad">'+'★'.repeat(3-(b?b.stars:0))+'</span></span></span>';
+function openMap(){runId++;move=null;G=null;const box=$('stages');box.innerHTML='';C.STAGES.forEach((st,i)=>{const b=SV.best[i],open=i===0||(SV.best[i-1]&&SV.best[i-1].stars&&(i<6||SV.fin));const el=document.createElement('button');el.className='stg'+(open?'':' lock')+(i===5?' last':'');
+  el.innerHTML='<span class="ic">'+(open?MEDAL(i):'🔒')+'</span><span><b>'+R((i+1)+'. '+st.name)+'</b><span class="st">'+'★'.repeat(b?b.stars:0)+'<span style="color:#cfc4ad">'+'★'.repeat(3-(b?b.stars:0))+'</span><span class="kk'+(SV.shards[i]?' on':'')+'">✦</span></span></span>';
   if(open)el.onclick=()=>{au();sfx.ui();flow(i)};box.appendChild(el)});
- const t=totals();$('mapTot').innerHTML=R('あつめた {星|ほし} ★'+t.stars+' / 18')+(SV.fin?' ・ <a href="#" id="aFin">さいごの おはなしを もういちど</a>':'');
+ const t=totals();$('mapTot').innerHTML=R('あつめた {星|ほし} ★'+t.stars+' / '+C.STAGES.length*3+' ・ かけら ✦'+bookCount()+' / 8')+(SV.fin?' ・ <a href="#" id="aFin">さいごの おはなしを もういちど</a>':'');
  const a=$('aFin');if(a)a.onclick=e=>{e.preventDefault();startOffer()};
+ const mx=$('mapX'),dd=SV.daily&&SV.daily.d===DAY?SV.daily:null;mx.innerHTML='';
+ [[R('🌠 きょうの {星空|ほしぞら}')+(dd?' ✓':''),()=>brief('d'),!!SV.best[0]],[R('📖 {星|ほし}の ことば'),()=>openBook(-1),true]].forEach(([h,fn,ok])=>{const x=document.createElement('button');x.className='btn sub';x.innerHTML=h;x.disabled=!ok;if(!ok)x.title='ステージ1を クリアすると あそべるよ';x.onclick=()=>{au();sfx.ui();fn()};mx.appendChild(x)});
  $('bRank').style.display=rankOK?'':'none';show('map')}
+
+/* ---------- 聖書の 星の ことば(星のかけらで ひらく) ---------- */
+// 本文は そのままの引用ではなく、子ども向けの言いかえ。箇所を しめす
+const VERSES=[
+ ['{創世記|そうせいき} 15{章|しょう}5{節|せつ}より','{神|かみ}さまは アブラムを {外|そと}に つれ{出|だ}して いわれたよ。「{天|てん}を {見上|みあ}げて、{星|ほし}を かぞえて ごらん。あなたの {子孫|しそん}は、あのように なる。」'],
+ ['{詩篇|しへん} 19{篇|へん}1{節|せつ}より','{天|てん}は {神|かみ}さまの {栄光|えいこう}を かたり、{大空|おおぞら}は {神|かみ}さまの {手|て}の わざを つげ{知|し}らせて いる。'],
+ ['{詩篇|しへん} 147{篇|へん}4{節|せつ}より','{主|しゅ}は {星|ほし}の {数|かず}を かぞえ、その すべてに {名|な}を つけて おられる。'],
+ ['{詩篇|しへん} 8{篇|へん}3〜4{節|せつ}より','{神|かみ}さまが つくられた {月|つき}や {星|ほし}を {見|み}ると、ふしぎに {思|おも}う。こんなに {小|ちい}さな {人|ひと}を、{神|かみ}さまは {心|こころ}に とめて くださるのだから。'],
+ ['イザヤ{書|しょ} 40{章|しょう}26{節|せつ}より','{目|め}を {高|たか}く {上|あ}げて、だれが これらの {星|ほし}を つくったかを {見|み}なさい。{神|かみ}さまは その ひとつ ひとつを {名|な}で よばれる。ひとつも かける ことが ない。'],
+ ['{民数記|みんすうき} 24{章|しょう}17{節|せつ}より','ずっと むかし、「ヤコブから ひとつの {星|ほし}が {進|すす}み{出|で}る」と つげられて いたよ。'],
+ ['ダニエル{書|しょ} 12{章|しょう}3{節|せつ}より','{多|おお}くの {人|ひと}を {正|ただ}しい {道|みち}に みちびいた {人|ひと}は、いつまでも {星|ほし}のように かがやく。'],
+ ['ヨハネの{黙示録|もくしろく} 22{章|しょう}16{節|せつ}より','イエスさまは いわれたよ。「わたしは、かがやく {明|あ}けの {明星|みょうじょう}です。」']];
+const hasVerse=k=>k===7?!!SV.dshard:!!SV.shards[k];
+function bookCount(){let n=0;for(let k=0;k<8;k++)if(hasVerse(k))n++;return n}
+function openBook(hl){$('bkH').innerHTML=R('📖 {聖書|せいしょ}の {星|ほし}の ことば');$('bkN').innerHTML=R('✦ {星|ほし}の かけらを {見|み}つけると、1まいずつ ひらくよ('+bookCount()+' / 8)');
+ $('bkL').innerHTML=VERSES.map((v,k)=>hasVerse(k)?'<div class="vs'+(k===hl?' new':'')+'">'+R(v[1])+'<small>'+R(v[0])+'</small></div>':'<div class="vs lock">✦ '+R(k===7?'「きょうの {星空|ほしぞら}」の かけらで ひらく':'ステージ'+(k+1)+'の かけらで ひらく')+'</div>').join('');
+ show('book');const n=$('bkL').querySelector('.new');if(n)n.scrollIntoView({block:'center'})}
+$('bBkBack').onclick=()=>{au();sfx.ui();openMap()};
 $('bPlay').onclick=()=>{au();sfx.ui();if(!SV.seen[0])flow(0);else openMap()};
 $('bBack').onclick=()=>show('title');
 
@@ -558,7 +610,7 @@ function showRank(box,score){box.innerHTML='<b>🏆 みんなのランキング<
 $('bRank').onclick=()=>{$('rkL2').innerHTML=R('よみこみ{中|ちゅう}…');show('rankScr');loadRank($('rkL2'),SV.name)};$('bRankBack').onclick=()=>openMap();
 
 /* 確かめる用 */
-window.__game={startStage,get G(){return G},get path(){return path},tryStep,solve:()=>C.solve(G,path,30),get mode(){return mode}};
+window.__game={solveK:()=>C.solve(G,path,30,G.shard),brief,openMap,openBook,get SV(){return SV},startStage,get G(){return G},get path(){return path},tryStep,solve:()=>C.solve(G,path,30),get mode(){return mode}};
 resize();requestAnimationFrame(loop);
 }
 </script>
