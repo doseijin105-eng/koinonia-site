@@ -33,7 +33,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .btn.sub{background:#fff;font-size:16px;min-width:0;padding:8px 18px;min-height:44px}
 .btn:disabled{opacity:.45}
 .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
-#title{justify-content:flex-start;padding-top:max(6vh,18px)}
+#title{justify-content:flex-start;padding-top:max(6vh,18px);background:#2a1a0c url(assets/title_wide.webp) 62% 100%/cover no-repeat}
 #title .row{margin-top:auto;margin-bottom:max(3vh,10px)}
 .tag{background:rgba(255,246,226,.95);border:3px solid #3a2412;border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px;margin-top:14px;line-height:1.9}
 .foot{font-size:12px;color:#fff;text-shadow:0 1px 2px #000;margin-bottom:6px;text-align:center}
@@ -116,7 +116,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 </div>
 <div id="lane">
   <div id="bubble"></div>
-  <img id="cookPic" alt="クック" src="/star-journey/assets/cook_default.webp">
+  <img id="cookPic" alt="クック" src="assets/cook_drum.webp">
 </div>
 
 <div class="scr on" id="title">
@@ -237,7 +237,7 @@ const STORY={
   {f:'default',t:'でも {神|かみ}さまは ヨシュアに、「エリコを あなたの {手|て}に わたした」と {言|い}われたよ。',ref:'ヨシュア{記|き} 6{章|しょう}2{節|せつ}より'},
   {f:'wow',t:'そして ふしぎな {作戦|さくせん}を おしえてくださった。{六日|むいか}の あいだ、{毎日|まいにち} 1{回|かい} {町|まち}の まわりを まわる。{七日目|なのかめ}は 7{回|かい} まわって、{角笛|つのぶえ}が なったら ときの{声|こえ}を あげる。',ref:'ヨシュア{記|き} 6{章|しょう}3〜5{節|せつ}より'},
   {f:'pray',t:'ヨシュアは {民|たみ}に {命|めい}じたよ。',q:'あなたがたは、ときの{声|こえ}をあげてはならない。あなたがたの{声|こえ}を{聞|き}かせてはならない。また{口|くち}からことばを{出|だ}してはならない。',ref:'ヨシュア{記|き} 6{章|しょう}10{節|せつ}(一部)',copy:1},
-  {f:'cheer',t:'ぼくは {行列|ぎょうれつ}の うしろで たいこを たたくよ。{金|きん}の まるが たいこに かさなったら タップ!「しー」の まるは たたかないで、だまって {歩|ある}こうね。'}
+  {f:'drum',t:'ぼくは {行列|ぎょうれつ}の うしろで たいこを たたくよ。{金|きん}の まるが たいこに かさなったら タップ!「しー」の まるは たたかないで、だまって {歩|ある}こうね。'}
  ],
  d1:[{f:'default',t:'{次|つぎ}の{日|ひ}も {祭司|さいし}たちは {主|しゅ}の{箱|はこ}を かついで、{角笛|つのぶえ}を ふきながら {町|まち}を 1{回|かい} まわったよ。',ref:'ヨシュア{記|き} 6{章|しょう}12〜14{節|せつ}より'}],
  d2:[{f:'think',t:'みんな だまって {歩|ある}いた。{城壁|じょうへき}は びくとも しない。それでも、{神|かみ}さまの ことばを {信|しん}じて {歩|ある}いたんだ。'}],
@@ -262,8 +262,8 @@ const storyOf=d=>d===0?STORY.intro:STORY['d'+d];
 
 /* ---------- クック ---------- */
 const FACES=['wave','default','think','cheer','victory','pray','wow','sad'];
-const face=f=>'/star-journey/assets/cook_'+(FACES.includes(f)?f:'default')+'.webp';
-FACES.forEach(f=>{const i=new Image();i.src=face(f)});
+const face=f=>f==='drum'?'assets/cook_drum.webp':'/star-journey/assets/cook_'+(FACES.includes(f)?f:'default')+'.webp';
+FACES.concat('drum').forEach(f=>{const i=new Image();i.src=face(f)});
 let bubT=0;
 function say(txt,f,pop){$('bubble').innerHTML=R(txt);$('bubble').classList.add('on');bubT=performance.now();if(f)$('cookPic').src=face(f);if(pop){const p=$('cookPic');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}}
 
@@ -432,7 +432,7 @@ let DAY=0,run=null,ended=false,hitFx=0,lastLap=-1,finT=0,loopOn=false;
 function startDay(d){au();DAY=d;const ch=C.chart(d,!SV.diff);run=C.run(ch);ended=false;fall=0;disarray=0;dust=[];pops=[];finT=0;lastLap=-1;hitFx=0;
  SCHED=buildSched(ch);show('play');layout();
  $('hudDay').innerHTML=dayName(d)+' <span style="font-size:12px">'+R(DAYINFO[d].sub)+'</span>';$('hudScore').textContent='0';
- $('cookPic').src=face('default');$('bubble').classList.remove('on');
+ $('cookPic').src=face('drum');$('bubble').classList.remove('on');
  // かぞえ(1・2・3・4)が lead秒あとに はじまるように 時計を合わせる
  const lead=1.0,first=ch.beats[0].t;
  if(AC){LAT=AC.outputLatency||AC.baseLatency||0;T0=AC.currentTime-LAT+lead-first}else{pPausedAt=0;pT0=performance.now()/1000+lead-first}
