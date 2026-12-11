@@ -94,7 +94,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .rank{margin:6px 0;font-size:14px;text-align:left;background:#fff;border:2px solid #c9b48a;border-radius:12px;padding:6px 10px;max-height:190px;overflow:auto}
 .rank div{display:flex;gap:8px;line-height:1.7}.rank .me{font-weight:800;color:#a35d00}
 .rank span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#nick{font:inherit;font-size:16px;border:3px solid #3a2412;border-radius:999px;padding:8px 14px;width:11em;text-align:center;min-height:44px}
+#rkBox .nick,#rRank .nick{font:inherit;font-size:16px;border:3px solid #3a2412;border-radius:999px;padding:8px 14px;width:11em;text-align:center;min-height:44px}
 .tbl{display:grid;grid-template-columns:auto auto;gap:2px 14px;justify-content:center;font-size:15px;margin:6px 0}
 .tbl span:nth-child(odd){text-align:right;color:#6d5a44}
 .tbl span:nth-child(even){text-align:left;font-weight:800}
@@ -508,17 +508,17 @@ function collapse(){fall=.001;shake=1;flash=.6;if(AC)SND.rumble(AC.currentTime);
 function finish(){if(ended)return;ended=true;run.update(1e9);const r=run.result(),d=DAY;
  const first=!SV.stars[d];SV.stars[d]=Math.max(SV.stars[d]||0,r.stars);if(SV.diff)SV.best[d]=Math.max(SV.best[d]||0,r.score);SV.un=Math.max(SV.un,Math.min(7,d+2));save();
  track('end','day'+(d+1)+(SV.diff?'':'-easy'));
- $('rH').innerHTML=dayName(d)+' '+(d===6?'{城壁|じょうへき}が くずれた!':'1しゅう {歩|ある}いた!').replace(/\{([^|{}]+)\|([^{}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+ $('rH').innerHTML=dayName(d)+' '+R(d===6?'{城壁|じょうへき}が くずれた!':'1しゅう {歩|ある}いた!');
  $('rS').innerHTML=[0,1,2].map(i=>i<r.stars?'<b style="animation-delay:'+(i*.25)+'s">★</b>':'<i>★</i>').join('');
  [0,1,2].forEach(i=>i<r.stars&&setTimeout(()=>SND.star&&AC&&SND.star(i),250*i+200));
  const rows=[['スコア',r.score+(SV.diff&&SV.best[d]===r.score&&r.score?' 🎉':'')],['そろい{度|ど}',Math.round(r.rate*100)+'%'],['ぴったり',r.perfect],['いいね',r.good],['ずれた',r.miss],['だまって {待|ま}てた',r.hushKept+' / '+r.hush],['いちばん つづいた',r.maxCombo]];
  if(d===6)rows.push(['ときの{声|こえ}',r.shout+'{回|かい}']);
- $('rT').innerHTML=rows.map(x=>'<span>'+R(x[0])+'</span><span>'+x[1]+'</span>').join('');
+ $('rT').innerHTML=rows.map(x=>'<span>'+R(x[0])+'</span><span>'+R(x[1])+'</span>').join('');
  $('rMsg').innerHTML=R(r.stars===3?'みんなの {足|あし}が ぴったり そろったよ!':r.hushBroken?'「しー」の ところで たたいちゃったね。だまって {待|ま}つのも {信仰|しんこう}だよ。':r.stars===2?'いい {行進|こうしん}だったよ! ★3を めざそう。':'さいごまで {歩|ある}けたね! {金|きん}の まるが たいこに かさなる ところを ねらおう。');
  if(!SV.diff)$('rMsg').innerHTML+='<br><span class="note">'+R('ランキングは むずかしさ「ふつう」で のせられるよ')+'</span>';
  const btn=(id,txt,cls)=>'<button class="btn'+(cls?' '+cls:'')+'" id="'+id+'">'+R(txt)+'</button>';
  let html=btn('bRAgain','↻ もう{一度|いちど}','sub')+btn('bRMap','🗺 {日|ひ}を えらぶ','sub');
- if(d===6)html+=btn('bREnd','📜 さいごの おはなし');else html+=btn('bRNext','▶ '+DAYINFO[d+1].name.replace(/\{([^|{}]+)\|[^{}]+\}/g,'$1')+'へ');
+ if(d===6)html+=btn('bREnd','📜 さいごの おはなし');else html+=btn('bRNext','▶ '+DAYINFO[d+1].name+'へ');
  $('rB').innerHTML=html;$('rRank').innerHTML='';
  const tot=totalScore();if(SV.diff&&tot&&rankOK)showRank($('rRank'),tot);
  const go=()=>{show('result');SND.fan&&AC&&SND.fan();$('bRAgain').onclick=()=>{sfx.ui();brief(d)};$('bRMap').onclick=()=>{sfx.ui();openMap()};
@@ -553,7 +553,7 @@ $('bEndTitle').onclick=()=>{sfx.ui();fall=0;show('title')};
 
 /* ---------- せってい ---------- */
 let setFrom='title';
-function openSet(from){if(from)setFrom=from;['segDiff','segSnd'].forEach(id=>[...$(id).children].forEach(b=>b.classList.toggle('on',String(id==='segDiff'?SV.diff:SV.snd)===b.dataset.v)));$('offV').textContent=(SV.off>0?'+':'')+SV.off+' ミリ{秒|びょう}'.replace(/\{([^|{}]+)\|[^{}]+\}/g,'$1');show('setScr')}
+function openSet(from){if(from)setFrom=from;['segDiff','segSnd'].forEach(id=>[...$(id).children].forEach(b=>b.classList.toggle('on',String(id==='segDiff'?SV.diff:SV.snd)===b.dataset.v)));$('offV').innerHTML=R((SV.off>0?'+':'')+SV.off+' ミリ{秒|びょう}');show('setScr')}
 ['segDiff','segSnd'].forEach(id=>[...$(id).children].forEach(b=>b.onclick=()=>{au();if(id==='segDiff')SV.diff=+b.dataset.v;else{SV.snd=+b.dataset.v;setVol()}save();sfx.ui();openSet()}));
 $('bOffM').onclick=()=>{SV.off=Math.max(-150,SV.off-10);save();sfx.ui();openSet()};
 $('bOffP').onclick=()=>{SV.off=Math.min(250,SV.off+10);save();sfx.ui();openSet()};
@@ -564,13 +564,15 @@ $('bSetBack').onclick=()=>{sfx.ui();setFrom==='map'?openMap():show('title')};
 const API='/api/jericho-scores';let rankOK=false;
 try{fetch(API+'?board=all').then(r=>r.ok&&(r.headers.get('content-type')||'').includes('json')?r.json():Promise.reject()).then(rows=>{if(Array.isArray(rows)){rankOK=true;if(mode==='map')$('bRank').style.display=''}}).catch(()=>{})}catch(e){}
 function loadRank(el,me){fetch(API+'?board=all').then(r=>r.json()).then(rows=>{el.innerHTML=rows.slice(0,30).map((r,i)=>'<div class="'+(r.name===me?'me':'')+'"><span>'+(i+1)+'.</span><span>'+esc(r.name)+'</span><span>'+(r.score|0)+'</span></div>').join('')||'まだ だれも いないよ。さいしょの ひとりに なろう!'}).catch(()=>{el.textContent='よみこめませんでした'})}
-function showRank(box,score){box.innerHTML='<b>🏆 みんなのランキング</b><div class="rank" id="rkL">'+R('よみこみ{中|ちゅう}…')+'</div>'+(score?'<div class="row"><input id="nick" maxlength="12" placeholder="ニックネーム" autocomplete="off"><button class="btn sub" id="bSend">のせる</button></div><div class="copy" id="rkM">'+R('{七日間|なのかかん}の スコア '+score+'。ニックネームで いれてね(ほんとうの なまえは いれないでね)')+'</div>':'<div class="copy">'+R('{七日間|なのかかん} ぜんぶを「ふつう」で {歩|ある}くと のせられるよ')+'</div>');
- loadRank($('rkL'),SV.name);if(!score)return;const nk=$('nick');nk.value=SV.name||'';
+// ランキングは 1か所だけに出す(ほかの場所の ものは けす)。中の要素は box の中から さがす
+function showRank(box,score){['rkBox','rRank'].forEach(id=>{if($(id)!==box)$(id).innerHTML=''});
+ box.innerHTML='<b>🏆 みんなのランキング</b><div class="rank rkL">'+R('よみこみ{中|ちゅう}…')+'</div>'+(score?'<div class="row"><input class="nick" maxlength="12" placeholder="ニックネーム" autocomplete="off"><button class="btn sub rkSend">のせる</button></div><div class="copy rkM">'+R('{七日間|なのかかん}の スコア '+score+'。ニックネームで いれてね(ほんとうの なまえは いれないでね)')+'</div>':'<div class="copy">'+R('{七日間|なのかかん} ぜんぶを「ふつう」で {歩|ある}くと のせられるよ')+'</div>');
+ const q=c=>box.querySelector('.'+c),list=q('rkL');loadRank(list,SV.name);if(!score)return;const nk=q('nick'),bt=q('rkSend'),msg=q('rkM');nk.value=SV.name||'';
  nk.addEventListener('pointerdown',e=>e.stopPropagation());
- $('bSend').onclick=()=>{const name=nk.value.replace(/[\u0000-\u001f<>&"'`\\]/g,'').trim().slice(0,12);if(!name){$('rkM').textContent='ニックネームを いれてね';return}
-  $('bSend').disabled=true;SV.name=name;save();
+ bt.onclick=()=>{const name=nk.value.replace(/[\u0000-\u001f<>&"'`\\]/g,'').trim().slice(0,12);if(!name){msg.textContent='ニックネームを いれてね';return}
+  bt.disabled=true;SV.name=name;save();
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({board:'all',name,score})}).then(r=>r.json()).then(j=>{
-   $('rkM').innerHTML=R(j.ok?(j.improved?'のせたよ! いま '+j.rank+'い':'まえの きろくの ほうが {上|うえ}だったよ('+j.rank+'い)'):'のせられませんでした。すこし まってから ためしてね');if(!j.ok)$('bSend').disabled=false;loadRank($('rkL'),name)}).catch(()=>{$('rkM').textContent='のせられませんでした';$('bSend').disabled=false})}}
+   msg.innerHTML=R(j.ok?(j.improved?'のせたよ! いま '+j.rank+'い':'まえの きろくの ほうが {上|うえ}だったよ('+j.rank+'い)'):'のせられませんでした。すこし まってから ためしてね');if(!j.ok)bt.disabled=false;loadRank(list,name)}).catch(()=>{msg.textContent='のせられませんでした';bt.disabled=false})}}
 $('bRank').onclick=()=>{sfx.ui();show('rankScr');showRank($('rkBox'),totalScore())};$('bRankBack').onclick=()=>{sfx.ui();openMap()};
 
 /* 確かめる用 */
