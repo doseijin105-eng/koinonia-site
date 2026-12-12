@@ -40,7 +40,7 @@ jobs:
               }
               return r.fulfill({json:[{name:'テスト',wpm:120}]});
             });
-            await page.goto(root+'games/#ranking=typing');
+            await page.goto(root+'games/#ranking=typing',{waitUntil:'domcontentloaded'});
             await page.waitForSelector('#rank-out .pod');
             assert.equal(requests.length,3);
             assert.equal(await page.locator('#st-avg').innerText().then(v=>v.split('/')[0].trim()),'4.2');
@@ -52,12 +52,21 @@ jobs:
             console.log('HUB_OK');
             await page.goto(root+'typing/');
             await page.tap('[onclick="initGameAndAudio(true)"]');
-            await page.waitForFunction(()=>!currentBgm.paused);
+            await page.waitForFunction(()=>currentBgm&&!currentBgm.paused);
             await page.tap('#sound-toggle');
             await page.waitForFunction(()=>currentBgm.paused);
             await page.tap('#sound-toggle');
             await page.waitForFunction(()=>!currentBgm.paused);
             console.log('BGM_OK',await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('bgm_')).map(r=>r.name)));
+            await page.tap('#continue-adventure');
+            await page.waitForFunction(()=>currentBgm.src.endsWith('/bgm_map.mp3')&&!currentBgm.paused);
+            for(let n=0;n<3;n++){
+              await page.waitForTimeout(650);
+              await page.keyboard.type(await page.locator('#verse-romaji').textContent());
+            }
+            await page.waitForSelector('#screen-result');
+            await page.waitForFunction(()=>currentBgm.src.endsWith('/bgm_result.mp3')&&!currentBgm.paused);
+            console.log('TYPING_RESULT_OK');
             await page.goto(root+'usagi-quiz/');
             await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:14000});
             const title=await page.title();
@@ -73,6 +82,7 @@ jobs:
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
       - name: Test the review API using temporary SQLite
+        if: always()
         run: |
           node --input-type=module <<'JS'
           import { DatabaseSync } from 'node:sqlite';
@@ -103,3 +113,18 @@ jobs:
           assert.equal(detail.items[0].pid,undefined);
           console.log('REVIEW_SQL_OK');
           JS
+      - name: Compare review endpoints
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import requests,time,statistics
+          origins=['https://koinonia-nagoya.pages.dev','https://d66b6d81.koinonia-nagoya.pages.dev']
+          for origin in origins:
+              times=[]
+              for i in range(3):
+                  start=time.monotonic()
+                  r=requests.get(origin+'/api/reviews',timeout=12)
+                  times.append(round(1000*(time.monotonic()-start)))
+                  print('API response',origin,r.status_code,times[-1],len(r.json()) if r.ok else 'N/A')
+              print('MEDIAN',origin,statistics.median(times))
+          PY
