@@ -510,8 +510,18 @@
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   let audioCtx;
   
-  const bgms = { menu: new Audio('bgm_menu.mp3'), map: new Audio('bgm_map.mp3'), boss: new Audio('bgm_boss.mp3'), time: new Audio('bgm_time.mp3'), result: new Audio('bgm_result.mp3') };
-  Object.values(bgms).forEach(bgm => { bgm.loop = true; bgm.volume = globalVolume; });
+  const bgms = {};
+  function track(name) {
+    if (!bgms[name]) {
+      const audio = new Audio();
+      audio.preload = 'none';
+      audio.loop = true;
+      audio.volume = globalVolume;
+      audio.src = 'bgm_' + name + '.mp3';
+      bgms[name] = audio;
+    }
+    return bgms[name];
+  }
   let currentBgm = null;
 
   function changeVolume(val) {
@@ -527,16 +537,17 @@
     else if (isSoundOn) {
       if(!audioCtx) { audioCtx = new AudioContext(); }
       if(audioCtx.state === 'suspended') audioCtx.resume();
-      if (currentBgm && currentGameMode !== '') { currentBgm.play().catch(e => {}); } 
+      if (currentBgm) { currentBgm.play().catch(e => {}); } 
       else { playBGM('menu'); }
     }
   }
 
   function playBGM(name) {
-    if(!isSoundOn) { currentBgm = bgms[name]; return; }
-    if (currentBgm && currentBgm !== bgms[name]) { currentBgm.pause(); currentBgm.currentTime = 0; }
-    if (bgms[name] && currentBgm !== bgms[name]) {
-      currentBgm = bgms[name]; const promise = currentBgm.play();
+    const next = track(name);
+    if (currentBgm !== next && currentBgm) { currentBgm.pause(); currentBgm.currentTime = 0; }
+    currentBgm = next;
+    if (isSoundOn && currentBgm.paused) {
+      const promise = currentBgm.play();
       if(promise !== undefined) promise.catch(e => {});
     }
   }

@@ -55,3 +55,5 @@
 - 曲:タイトル・章えらび `assets/music/bgm_title.mp3`、章クリア `jingle_clear.mp3`(8秒。Gemini)
 - 効果音 `assets/sfx/se_*.mp3`(ChatGPT):ジャンプ・呼ぶ・石投げ・鈴・ダメージ・お世話・つぎへ。`SE()` で鳴らし、読めないときは今までの合成音。サイト共通の `/sfx.js`
 - 称号のメダル `title_medal`、まだの称号の鍵 `ui_lock`、隠れ子羊のしるし `ic_lamb`
+
+幅の狭いスマホでは、操作ボタンを押しやすい大きさに保ち、横幅に合わせて折り返します。

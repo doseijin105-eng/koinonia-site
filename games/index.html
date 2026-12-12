@@ -106,6 +106,11 @@ header nav a:hover,header nav a[aria-current]{color:var(--ink)}
 
 /* sections */
 section.block{padding-block:72px 24px;scroll-margin-top:64px}
+@media (max-width:480px){
+  header.top .wrap{flex-wrap:wrap;gap:0 8px;padding-top:4px}
+  header.top nav{order:1;flex:0 0 100%;justify-content:center}
+  section.block{scroll-margin-top:100px}
+}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .sec-head h2{font-size:clamp(1.45rem,2.8vw,2rem);margin-top:4px}
 .sec-head h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,#3D8FE0,#5CC0E8)}
@@ -180,7 +185,7 @@ section.block{padding-block:72px 24px;scroll-margin-top:64px}
 
 /* reviews */
 .rv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
-@media (max-width:860px){.rv{grid-template-columns:1fr}}
+@media (max-width:860px){.rv{grid-template-columns:minmax(0,1fr)}.rv>*{min-width:0}}
 .rv-pick{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .rv-pick label{font-family:var(--f-head);font-weight:700}
 select{font:inherit;min-height:46px;padding:0 2.2em 0 .9em;border-radius:12px;border:2px solid var(--line);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235A6E84' stroke-width='2'/%3E%3C/svg%3E") right .8em center no-repeat;color:var(--ink);appearance:none;max-width:100%}
@@ -221,6 +226,7 @@ textarea{min-height:96px;resize:vertical}
 .tagpick label{position:relative}
 .tagpick input{position:absolute;opacity:0}
 .tagpick span{display:inline-flex;align-items:center;min-height:38px;padding:0 .9em;border-radius:999px;border:2px solid var(--line);background:var(--paper);font-size:.84rem;font-weight:700;cursor:pointer}
+.tagpick input:disabled+span{opacity:.55;cursor:default}
 .tagpick input:checked+span{background:var(--leaf);border-color:var(--leaf);color:#fff}
 .tagpick input:focus-visible+span{outline:3px solid #1E6CB8;outline-offset:2px}
 .msg{font-size:.9rem;font-weight:700;min-height:1.4em}
@@ -351,7 +357,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
           </div>
         </fieldset>
         <fieldset class="field">
-          <legend>どうだった?(いくつでも)</legend>
+          <legend>どうだった?(4つまで)</legend>
           <div class="tagpick" id="rv-tags"></div>
         </fieldset>
         <label class="field">
@@ -451,7 +457,7 @@ var GAMES=[
    {k:"exam-adv",label:"{検定|けんてい} {上級|じょうきゅう}",q:"board=exam-adv",val:"score",unit:"{点|てん}"}]},
  {id:"star-journey",video:1,short:"{星|ほし}をたどって",name:"{星|ほし}をたどって 〜{博士|はかせ}たちの{旅|たび}〜",url:"../star-journey/",ref:"マタイの{福音書|ふくいんしょ}2{章|しょう}",img:"star-journey",tags:["kids","learn","rank"],meta:["{道|みち}さがしパズル","{小学生|しょうがくせい}から"],badge:"NEW",
   desc:"{夜空|よぞら}の{星|ほし}をタップしてつなぎ、{東|ひがし}の{博士|はかせ}たちをベツレヘムの{家|いえ}まで{導|みちび}こう。{黄金|おうごん}・{乳香|にゅうこう}・{没薬|もつやく}を{集|あつ}めて、{幼子|おさなご}にささげるクリスマスのお{話|はなし}。{土星|どせい}うさぎのクックが{案内|あんない}します。",
-  api:"/api/star-scores",boards:[{k:"all",label:"{全|ぜん}6ステージの{合計|ごうけい}(ふつう)",q:"board=all",val:"score",unit:"{点|てん}"}]},
+  api:"/api/star-scores",boards:[{k:"all",label:"{全|ぜん}7ステージの{合計|ごうけい}(ふつう)",q:"board=all",val:"score",unit:"{点|てん}"}]},
  {id:"noah-ark",video:1,short:"ノアの{箱舟|はこぶね}",name:"ノアの{箱舟|はこぶね}パズル",url:"../noah-ark/",ref:"{創世記|そうせいき}6〜9{章|しょう}",img:"noah-ark",tags:["kids","learn"],meta:["パズル","{小学生|しょうがくせい}から"],badge:"NEW",
   desc:"2ひき1{組|くみ}の{動物|どうぶつ}を、{肉食|にくしょく}と{草食|そうしょく}がとなりにならないように{箱舟|はこぶね}に{並|なら}べよう。{絵本|えほん}で{物語|ものがたり}を{読|よ}み、クリアしたらクックの{聖書|せいしょ}クイズ。{全|ぜん}8ステージと{動物|どうぶつ}{図鑑|ずかん}つき。"},
  {id:"news",name:"こどもクリスチャンニュース",url:"https://claude.ai/artifact/XKqeADZNgetL9HQr3uBxe7",ext:true,ref:"{毎朝|まいあさ}とどく{新聞|しんぶん}",img:"news",tags:["learn","kids"],meta:["{読|よ}みもの","{読|よ}み{上|あ}げつき"],
@@ -462,7 +468,7 @@ var GAMES=[
 var TAGS=["たのしい","むずかしい","やさしい","{絵|え}がすき","{音楽|おんがく}がすき","{聖書|せいしょ}がわかった","また{遊|あそ}びたい","{家族|かぞく}と{遊|あそ}んだ"];
 var byId={};GAMES.forEach(function(g){byId[g.id]=g});
 var online=/^https?:$/.test(location.protocol);
-var summary={};
+var summaryRequest=0;
 
 function starStr(n){n=Math.round(n);var s="";for(var i=1;i<=5;i++)s+=i<=n?"★":'<span class="off">★</span>';return '<span class="stars" aria-label="星'+n+'つ">'+s+"</span>"}
 function fmt(v){return typeof v==="number"&&v%1?v.toFixed(1):String(v)}
@@ -505,6 +511,7 @@ document.addEventListener("click",function(e){
 });
 
 /* ===== ランキング ===== */
+var rankRequest=0;
 var RG=GAMES.filter(function(g){return g.api}),cur={g:RG[0],b:RG[0].boards[0]},cache={};
 $("#rank-games").innerHTML=RG.map(function(g){return '<button type="button" class="rg" role="tab" aria-selected="false" data-g="'+g.id+'"><img src="../img/games/'+g.img+'.webp" alt="" width="100" height="62" loading="lazy">'+"<span>"+R(g.short||g.name)+"</span></button>"}).join("");
 $("#rank-games").addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(b)pickRank(b.dataset.g,true)});
@@ -520,7 +527,7 @@ function drawRankHead(){
 function drawBoards(){var g=cur.g;$("#rank-boards").innerHTML=g.boards.length>1?g.boards.map(function(b){return '<button type="button" class="chip" role="tab" data-b="'+b.k+'" aria-selected="'+(b===cur.b)+'">'+R(b.label)+"</button>"}).join(""):""}
 function rowVal(b,r){var v=r[b.val];return '<span class="sc">'+esc(fmt(v))+" "+R(b.unit)+(b.sub&&b.sub(r)?"<small>"+R(b.sub(r))+"</small>":"")+"</span>"}
 function loadRank(showAll){
-  var g=cur.g,b=cur.b,key=g.id+":"+b.k,out=$("#rank-out");
+  var g=cur.g,b=cur.b,key=g.id+":"+b.k,out=$("#rank-out"),request=++rankRequest;
   if(!online){out.innerHTML='<p class="empty">'+R("{本番|ほんばん}のサイトで{開|ひら}くと、ランキングが{見|み}られます。")+"</p>";return}
   var draw=function(rows){
     rows=(rows||[]).filter(function(r){return r&&r.name!=null&&r[b.val]!=null});
@@ -534,39 +541,46 @@ function loadRank(showAll){
   };
   if(cache[key]){draw(cache[key]);return}
   out.innerHTML='<p class="empty">'+R("{読|よ}みこみ{中|ちゅう}…")+"</p>";
-  getJSON(g.api+(b.q?"?"+b.q:"")).then(function(rows){cache[key]=rows;if(cur.g===g&&cur.b===b)draw(rows)}).catch(function(){out.innerHTML='<p class="empty">'+R("ランキングを{読|よ}みこめませんでした。しばらくしてから、もう{一度|いちど}{開|ひら}いてください。")+"</p>"});
+  getJSON(g.api+(b.q?"?"+b.q:"")).then(function(rows){if(request!==rankRequest)return;cache[key]=rows;draw(rows)}).catch(function(){if(request!==rankRequest)return;out.innerHTML='<p class="empty">'+R("ランキングを{読|よ}みこめませんでした。しばらくしてから、もう{一度|いちど}{開|ひら}いてください。")+"</p>"});
 }
-drawRankHead();loadRank();
-
 /* ===== 感想 ===== */
-var sel=$("#rv-game"),rvGame=GAMES[0];
+var sel=$("#rv-game"),rvGame=GAMES[0],reviewRequest=0;
 sel.innerHTML=GAMES.map(function(g){return '<option value="'+g.id+'">'+esc(plain(g.name))+"</option>"}).join("");
 $("#rv-tags").innerHTML=TAGS.map(function(t){return '<label><input type="checkbox" value="'+esc(plain(t))+'"><span>'+R(t)+"</span></label>"}).join("");
+$("#rv-tags").addEventListener("change",function(){
+  var full=this.querySelectorAll("input:checked").length>=4;
+  this.querySelectorAll("input").forEach(function(input){input.disabled=full&&!input.checked});
+});
 sel.addEventListener("change",function(){pickReview(sel.value)});
-function pickReview(id){rvGame=byId[id]||GAMES[0];sel.value=rvGame.id;$("#rv-form-game").innerHTML=R(rvGame.name);loadReviews()}
+function pickReview(id){$("#rv-msg").textContent="";rvGame=byId[id]||GAMES[0];sel.value=rvGame.id;$("#rv-form-game").innerHTML=R(rvGame.name);loadReviews()}
 function drawSum(d){
-  var items=d.items||[],dist=[0,0,0,0,0,0];items.forEach(function(r){dist[r.stars]++});var n=items.length||1;
+  var dist=d.distribution||[0,0,0,0,0,0],n=d.count||1;
+  if(!d.distribution)(d.items||[]).forEach(function(item){dist[item.stars]++});
   $("#rv-sum").innerHTML='<div class="rv-avg"><b>'+(d.count?d.avg.toFixed(1):"–")+"</b>"+starStr(d.avg||0)+"<span>"+d.count+R("{件|けん}の{感想|かんそう}")+"</span></div>"+
    '<div class="dist">'+[5,4,3,2,1].map(function(s){return "<div><span>★"+s+'</span><i><span style="width:'+Math.round(dist[s]/n*100)+'%"></span></i><span>'+dist[s]+"</span></div>"}).join("")+"</div>";
 }
 function loadReviews(){
-  var g=rvGame,list=$("#rv-list");
+  var g=rvGame,list=$("#rv-list"),request=++reviewRequest;
+  $("#rv-sum").innerHTML="";
   if(!online){drawSum({avg:0,count:0,items:[]});list.innerHTML="";$("#rv-offline").hidden=false;return}
   list.innerHTML='<p class="empty">'+R("{読|よ}みこみ{中|ちゅう}…")+"</p>";
   getJSON("/api/reviews?game="+encodeURIComponent(g.id)).then(function(d){
-    if(g!==rvGame)return;drawSum(d);
+    if(request!==reviewRequest)return;$("#rv-offline").hidden=true;drawSum(d);
     list.innerHTML=d.items.length?d.items.map(function(r){
       var dt=new Date(r.at),ds=isNaN(dt)?"":(dt.getFullYear()+"/"+(dt.getMonth()+1)+"/"+dt.getDate());
       return '<article class="rv-item"><div class="rv-top"><b>'+esc(r.name)+"</b>"+starStr(r.stars)+'<time datetime="'+esc(r.at)+'">'+ds+"</time></div>"+(r.text?"<p>"+esc(r.text)+"</p>":"")+(r.tags&&r.tags.length?'<ul class="rv-tags">'+r.tags.map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+"</ul>":"")+"</article>";
     }).join(""):'<p class="empty">'+R("まだ{感想|かんそう}がありません。さいしょの{感想|かんそう}を{書|か}いてみよう!")+"</p>";
-  }).catch(function(){drawSum({avg:0,count:0,items:[]});list.innerHTML="";$("#rv-offline").hidden=false});
+  }).catch(function(){if(request!==reviewRequest)return;$("#rv-sum").innerHTML="";list.innerHTML="";$("#rv-offline").hidden=false});
 }
 function loadSummary(){
   if(!online){$("#rv-offline").hidden=false;return}
-  getJSON("/api/reviews").then(function(s){summary=s;var tot=0,sum=0;
-    Object.keys(s).forEach(function(id){var x=s[id];tot+=x.count;sum+=x.avg*x.count;var el=document.querySelector('[data-rate="'+id+'"]');
+  var request=++summaryRequest;
+  getJSON("/api/reviews").then(function(s){
+    if(request!==summaryRequest)return;
+    var tot=0,sum=0;
+    Object.keys(s).forEach(function(id){var x=s[id];tot+=x.count;sum+=typeof x.totalStars==="number"?x.totalStars:x.avg*x.count;var el=document.querySelector('[data-rate="'+id+'"]');
       if(el&&x.count){el.hidden=false;el.innerHTML="<i>★</i>"+x.avg.toFixed(1)+' <small>('+x.count+")</small>"}});
-    $("#st-reviews").innerHTML=tot+"<small>件</small>";$("#st-avg").innerHTML=(tot?(sum/tot).toFixed(1):"–")+"<small>/5</small>";
+    $("#st-reviews").innerHTML=tot+"<small>件</small>";$("#st-avg").innerHTML=(tot?(Math.round(sum*10/tot)/10).toFixed(1):"–")+"<small>/5</small>";
   }).catch(function(){});
 }
 var NK="koinonia-nick",PK="koinonia-review-pid";
@@ -581,18 +595,28 @@ $("#rv-form").addEventListener("submit",function(e){
   if(!online){msg.className="msg ng";msg.innerHTML=R("いまは{送|おく}れません。{本番|ほんばん}のサイトで{開|ひら}いてください。");return}
   var tags=[].slice.call(document.querySelectorAll("#rv-tags input:checked")).map(function(x){return x.value});
   try{localStorage.setItem(NK,name)}catch(e){}
+  var game=rvGame,button=this.querySelector('button[type="submit"]');
+  if(button.disabled)return;
+  button.disabled=true;
   msg.innerHTML=R("{送|おく}っています…");
-  fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:rvGame.id,pid:pid(),name:name,stars:+st.value,text:text,tags:tags})})
+  fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:game.id,pid:pid(),name:name,stars:+st.value,text:text,tags:tags})})
    .then(function(r){return r.json().then(function(d){return{ok:r.ok,status:r.status,d:d}})})
    .then(function(x){
-     if(x.ok){window.kTrack&&kTrack("hub/review-sent/"+rvGame.id);msg.className="msg ok";msg.innerHTML=R("ありがとう!{感想|かんそう}がとどきました。");$("#rv-text").value="";$("#rv-count").textContent="0";loadReviews();loadSummary();return}
+     if(x.ok){window.kTrack&&kTrack("hub/review-sent/"+game.id);loadSummary();if(game!==rvGame)return;msg.className="msg ok";msg.innerHTML=R("ありがとう!{感想|かんそう}がとどきました。");if($("#rv-text").value.trim()===text){$("#rv-text").value="";$("#rv-count").textContent="0"}loadReviews();return}
+     if(game!==rvGame)return;
      msg.className="msg ng";
      msg.innerHTML=R(x.status===429?"{少|すこ}し{待|ま}ってから、もう{一度|いちど}{送|おく}ってね。":x.d&&x.d.error==="words"?"{使|つか}えないことば(リンク・{連絡先|れんらくさき}・らんぼうなことば)が{入|はい}っています。":"{送|おく}れませんでした。{入力|にゅうりょく}を{確|たし}かめてね。");
-   }).catch(function(){msg.className="msg ng";msg.innerHTML=R("{送|おく}れませんでした。しばらくしてから、もう{一度|いちど}{試|ため}してね。")});
+   }).catch(function(){if(game!==rvGame)return;msg.className="msg ng";msg.innerHTML=R("{送|おく}れませんでした。しばらくしてから、もう{一度|いちど}{試|ため}してね。")}).finally(function(){button.disabled=false});
 });
-pickReview(GAMES[0].id);loadSummary();
+
 /* #ranking=typing / #reviews=goliath で、そのゲームを開いた状態にする */
-if(location.hash){var h=location.hash.slice(1).split("=");if(h[1]){if(h[0]==="ranking")pickRank(h[1]);if(h[0]==="reviews")pickReview(h[1]);var sec=document.getElementById(h[0]);if(sec)setTimeout(function(){sec.scrollIntoView()},50)}}
+var h=location.hash.slice(1).split("="), target=byId[h[1]];
+pickRank(h[0]==="ranking"&&target&&target.api?target.id:RG[0].id);
+pickReview(h[0]==="reviews"&&target?target.id:GAMES[0].id);
+loadSummary();
+if(target&&(h[0]==="ranking"||h[0]==="reviews")){
+  var section=document.getElementById(h[0]);setTimeout(function(){section.scrollIntoView()},50);
+}
 })();
 </script>
 </body>
