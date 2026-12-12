@@ -22,69 +22,56 @@ jobs:
           const { chromium }=require('playwright');
           (async()=>{
             const b=await chromium.launch({executablePath:process.env.CHROME_PATH});
-            const paths={'games/':'[data-f="kids"]','ichido800/':'#bStory','goliath/':'#bPlay','shepherd/':'#start','star-journey/':'#bPlay','bible-quiz/':'#goDaily','usagi-quiz/':'#tstart','noah-ark/':'#goStages','typing/':'[onclick="initGameAndAudio(false)"]','#game':'#g-start'};
-            for(const width of [390,320,768,844]){
-              const ctx=await b.newContext({viewport:{width,height:width===844?390:844},hasTouch:true,serviceWorkers:'block'});
-              await ctx.route('**/*',r=>{let u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.abort();if(u.pathname.startsWith('/api/'))return r.fulfill({json:u.pathname==='/api/reviews'?(u.search?{avg:0,count:0,items:[],distribution:[0,0,0,0,0,0]}:{}):[]});return r.continue()});
-              await ctx.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{document.documentElement.style.scrollBehavior='auto'}));
-              for(const [path,selector] of Object.entries(paths)){
-                const p=await ctx.newPage(),errors=[],missing=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()===404)missing.push(new URL(r.url()).pathname)});
-                p.setDefaultTimeout(3500);
-                await p.goto('http://127.0.0.1:4173/'+path,{waitUntil:'domcontentloaded',timeout:12000});
-                const measure=()=>p.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,domMs:Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)}));
-                const before=await measure();let clicked;
-                const tap=async s=>{const btn=p.locator(s).filter({visible:true}).first();if(s==='#tstart'){const rect=await btn.boundingBox();await p.touchscreen.tap(rect.x+rect.width/2,rect.y+rect.height/2);await p.waitForTimeout(650)}else await btn.tap({timeout:3000});clicked.push(s);await p.waitForTimeout(150)};
-                clicked=[];
-                const steps={'ichido800/':['#bNew','#bNext','.choice','#bGo'],'goliath/':['.stg','#bScSkip:visible,#bGo:visible'],'star-journey/':['#bScSkip','#bGo'],'bible-quiz/':['#choices button','#next'],'usagi-quiz/':['[data-go=daily]','.choice','#next'],'noah-ark/':['.st','#storyGo','#hintBtn'],'typing/':['#continue-adventure'],'#game':['#g-hint'],'games/':['[data-rank=shepherd]','[data-review=noah-ark]'],'shepherd/':['#fresh','#pause','#pause']};
-                try{
-                  if(path==='#game')await p.locator(selector).evaluate(e=>e.scrollIntoView({block:'center'}));
-                  await tap(selector);
-                  for(const sel of steps[path])await tap(sel);
-                  if(path==='goliath/'&&await p.locator('#bGo').isVisible())await tap('#bGo');
-                  if(path==='usagi-quiz/'||path==='bible-quiz/'){
-                    for(let n=0;n<4;n++){await tap(path==='usagi-quiz/'?'.choice':'#choices button');await tap('#next')}
-                  }
-                  if(path==='games/'){
-                    const tags=p.locator('#rv-tags label');
-                    for(let n=0;n<4;n++)await tags.nth(n).tap();
-                    clicked.push('disabled '+await p.locator('#rv-tags input:disabled').count());
-                    await tags.first().tap();
-                    clicked.push('enabled '+await p.locator('#rv-tags input:enabled').count());
-                  }
-                  if(path==='typing/'){
-                    await p.waitForTimeout(800);
-                    for(let n=0;n<3;n++){
-                      const v=await p.locator('#verse-romaji').textContent();
-                      if(!v)break;
-                      await p.keyboard.type(v);await p.waitForTimeout(450);
-                    }
-                    clicked.push(await p.locator('#screen-result').isVisible()?'result':'no result');
-                  }
-                }catch(e){clicked.push('FAIL '+String(e).slice(-340))}
-                const after=await measure();
-                const off=before.overflow||after.overflow?await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>[e.tagName,e.id,e.className?.toString().slice(0,35),Math.round(e.getBoundingClientRect().right)])):[];
-                console.log('TEST',JSON.stringify({width,path,before,after,clicked,errors,missing,off}));await p.close();
+            const context=await b.newContext({viewport:{width:390,height:844},hasTouch:true});
+            const page=await context.newPage();
+            page.setDefaultTimeout(6000);
+            const root='http://127.0.0.1:4173/';
+            const assert=require('node:assert/strict');
+            const requests=[];
+            await context.route('**/*',r=>{
+              const u=new URL(r.request().url());
+              if(u.hostname!=='127.0.0.1')return r.abort();
+              if(!u.pathname.startsWith('/api/'))return r.continue();
+              requests.push(u.pathname+u.search);
+              if(u.pathname==='/api/reviews'){
+                if(r.request().method()==='POST')return r.fulfill({json:{ok:true}});
+                if(u.search)return r.fulfill({json:{avg:4.2,count:41,distribution:[0,8,0,0,0,33],items:[]}});
+                return r.fulfill({json:{typing:{avg:4.2,count:41,totalStars:173}}});
               }
-              await ctx.close();
-            }
+              return r.fulfill({json:[{name:'テスト',wpm:120}]});
+            });
+            await page.goto(root+'games/#ranking=typing');
+            await page.waitForSelector('#rank-out .pod');
+            assert.equal(requests.length,3);
+            assert.equal(await page.locator('#st-avg').innerText().then(v=>v.split('/')[0].trim()),'4.2');
+            await page.locator('label[for=s5]').tap();
+            await page.fill('#rv-name','テスト');
+            await page.fill('#rv-text','たのしい');
+            await page.tap('#rv-form button[type=submit]');
+            await page.waitForSelector('#rv-msg.ok');
+            console.log('HUB_OK');
+            await page.goto(root+'typing/');
+            await page.tap('[onclick="initGameAndAudio(true)"]');
+            await page.waitForFunction(()=>!currentBgm.paused);
+            await page.tap('#sound-toggle');
+            await page.waitForFunction(()=>currentBgm.paused);
+            await page.tap('#sound-toggle');
+            await page.waitForFunction(()=>!currentBgm.paused);
+            console.log('BGM_OK',await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('bgm_')).map(r=>r.name)));
+            await page.goto(root+'usagi-quiz/');
+            await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:14000});
+            const title=await page.title();
+            await page.goto(root+'usagi-quiz/guide.html');
+            assert.notEqual(title,await page.title());
+            await page.waitForTimeout(600);
+            await context.setOffline(true);
+            await page.goto(root+'usagi-quiz/',{waitUntil:'domcontentloaded'});
+            assert.equal(await page.title(),title);
+            console.log('OFFLINE_OK');
+            await context.close();
             await b.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
-      - name: Check public game pages and read-only API responses
-        run: |
-          python3 - <<'PY'
-          import requests, concurrent.futures as cf, time
-          origin='https://koinonia-nagoya.pages.dev/'
-          paths=['games/','ichido800/','typing/','shepherd/','goliath/','bible-quiz/','usagi-quiz/','star-journey/','noah-ark/','']
-          apis=['api/ikki-scores?board=ta','api/typing-scores?board=60','api/shepherd-scores','api/goliath-scores?board=ch','api/bible-scores','api/sheep-scores','api/usagi-scores?board=trivia','api/star-scores?board=all','api/reviews','api/reviews?game=typing']
-          def check(path):
-              t=time.monotonic()
-              try:
-                  r=requests.get(origin+path,timeout=12)
-                  print('PUBLIC',path,r.status_code,len(r.content),round(1000*(time.monotonic()-t)),type(r.json()).__name__ if 'api/' in path else 'page')
-              except Exception as e: print('UNKNOWN',path,type(e).__name__)
-          with cf.ThreadPoolExecutor(4) as ex: list(ex.map(check,paths+apis))
-          PY
       - name: Test the review API using temporary SQLite
         run: |
           node --input-type=module <<'JS'
@@ -109,7 +96,7 @@ jobs:
           assert.equal((await call('',body)).status,429);
           assert.equal((await call('',{...body,stars:0})).status,400);
           const data=await (await call()).json();
-          assert.equal(data.typing.avg,5);assert.equal(data.typing.count,1);
+          assert.equal(data.typing.totalStars,5);assert.equal(data.typing.avg,5);assert.equal(data.typing.count,1);
           assert.equal(Object.keys(data).length,11);
           const detail=await (await call('?game=typing')).json();
           assert.equal(detail.distribution[5],1);assert.equal(detail.items.length,1);

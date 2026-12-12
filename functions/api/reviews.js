@@ -17,8 +17,9 @@ const BAD = /(https?:|www\.|\.com|\.jp|\.net|@|[0-9０-９]{6,}|line\s*id|死ね
 
 const summary = rows => {
   const count = rows.length;
-  const avg = count ? Math.round((rows.reduce((t, r) => t + r.stars, 0) / count) * 10) / 10 : 0;
-  return { avg, count };
+  const totalStars = rows.reduce((total, row) => total + row.stars, 0);
+  const avg = count ? Math.round(totalStars * 10 / count) / 10 : 0;
+  return { avg, count, totalStars };
 };
 const pub = r => ({ id: r.id, name: r.name, stars: r.stars, text: r.text, tags: r.tags, at: r.at });
 

@@ -468,7 +468,7 @@ var GAMES=[
 var TAGS=["たのしい","むずかしい","やさしい","{絵|え}がすき","{音楽|おんがく}がすき","{聖書|せいしょ}がわかった","また{遊|あそ}びたい","{家族|かぞく}と{遊|あそ}んだ"];
 var byId={};GAMES.forEach(function(g){byId[g.id]=g});
 var online=/^https?:$/.test(location.protocol);
-var summary={};
+var summaryRequest=0;
 
 function starStr(n){n=Math.round(n);var s="";for(var i=1;i<=5;i++)s+=i<=n?"★":'<span class="off">★</span>';return '<span class="stars" aria-label="星'+n+'つ">'+s+"</span>"}
 function fmt(v){return typeof v==="number"&&v%1?v.toFixed(1):String(v)}
@@ -511,6 +511,7 @@ document.addEventListener("click",function(e){
 });
 
 /* ===== ランキング ===== */
+var rankRequest=0;
 var RG=GAMES.filter(function(g){return g.api}),cur={g:RG[0],b:RG[0].boards[0]},cache={};
 $("#rank-games").innerHTML=RG.map(function(g){return '<button type="button" class="rg" role="tab" aria-selected="false" data-g="'+g.id+'"><img src="../img/games/'+g.img+'.webp" alt="" width="100" height="62" loading="lazy">'+"<span>"+R(g.short||g.name)+"</span></button>"}).join("");
 $("#rank-games").addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(b)pickRank(b.dataset.g,true)});
@@ -526,7 +527,7 @@ function drawRankHead(){
 function drawBoards(){var g=cur.g;$("#rank-boards").innerHTML=g.boards.length>1?g.boards.map(function(b){return '<button type="button" class="chip" role="tab" data-b="'+b.k+'" aria-selected="'+(b===cur.b)+'">'+R(b.label)+"</button>"}).join(""):""}
 function rowVal(b,r){var v=r[b.val];return '<span class="sc">'+esc(fmt(v))+" "+R(b.unit)+(b.sub&&b.sub(r)?"<small>"+R(b.sub(r))+"</small>":"")+"</span>"}
 function loadRank(showAll){
-  var g=cur.g,b=cur.b,key=g.id+":"+b.k,out=$("#rank-out");
+  var g=cur.g,b=cur.b,key=g.id+":"+b.k,out=$("#rank-out"),request=++rankRequest;
   if(!online){out.innerHTML='<p class="empty">'+R("{本番|ほんばん}のサイトで{開|ひら}くと、ランキングが{見|み}られます。")+"</p>";return}
   var draw=function(rows){
     rows=(rows||[]).filter(function(r){return r&&r.name!=null&&r[b.val]!=null});
@@ -540,7 +541,7 @@ function loadRank(showAll){
   };
   if(cache[key]){draw(cache[key]);return}
   out.innerHTML='<p class="empty">'+R("{読|よ}みこみ{中|ちゅう}…")+"</p>";
-  getJSON(g.api+(b.q?"?"+b.q:"")).then(function(rows){cache[key]=rows;if(cur.g===g&&cur.b===b)draw(rows)}).catch(function(){if(cur.g!==g||cur.b!==b)return;out.innerHTML='<p class="empty">'+R("ランキングを{読|よ}みこめませんでした。しばらくしてから、もう{一度|いちど}{開|ひら}いてください。")+"</p>"});
+  getJSON(g.api+(b.q?"?"+b.q:"")).then(function(rows){if(request!==rankRequest)return;cache[key]=rows;draw(rows)}).catch(function(){if(request!==rankRequest)return;out.innerHTML='<p class="empty">'+R("ランキングを{読|よ}みこめませんでした。しばらくしてから、もう{一度|いちど}{開|ひら}いてください。")+"</p>"});
 }
 /* ===== 感想 ===== */
 var sel=$("#rv-game"),rvGame=GAMES[0],reviewRequest=0;
@@ -554,6 +555,7 @@ sel.addEventListener("change",function(){pickReview(sel.value)});
 function pickReview(id){$("#rv-msg").textContent="";rvGame=byId[id]||GAMES[0];sel.value=rvGame.id;$("#rv-form-game").innerHTML=R(rvGame.name);loadReviews()}
 function drawSum(d){
   var dist=d.distribution||[0,0,0,0,0,0],n=d.count||1;
+  if(!d.distribution)(d.items||[]).forEach(function(item){dist[item.stars]++});
   $("#rv-sum").innerHTML='<div class="rv-avg"><b>'+(d.count?d.avg.toFixed(1):"–")+"</b>"+starStr(d.avg||0)+"<span>"+d.count+R("{件|けん}の{感想|かんそう}")+"</span></div>"+
    '<div class="dist">'+[5,4,3,2,1].map(function(s){return "<div><span>★"+s+'</span><i><span style="width:'+Math.round(dist[s]/n*100)+'%"></span></i><span>'+dist[s]+"</span></div>"}).join("")+"</div>";
 }
@@ -572,10 +574,13 @@ function loadReviews(){
 }
 function loadSummary(){
   if(!online){$("#rv-offline").hidden=false;return}
-  getJSON("/api/reviews").then(function(s){summary=s;var tot=0,sum=0;
-    Object.keys(s).forEach(function(id){var x=s[id];tot+=x.count;sum+=x.avg*x.count;var el=document.querySelector('[data-rate="'+id+'"]');
+  var request=++summaryRequest;
+  getJSON("/api/reviews").then(function(s){
+    if(request!==summaryRequest)return;
+    var tot=0,sum=0;
+    Object.keys(s).forEach(function(id){var x=s[id];tot+=x.count;sum+=typeof x.totalStars==="number"?x.totalStars:x.avg*x.count;var el=document.querySelector('[data-rate="'+id+'"]');
       if(el&&x.count){el.hidden=false;el.innerHTML="<i>★</i>"+x.avg.toFixed(1)+' <small>('+x.count+")</small>"}});
-    $("#st-reviews").innerHTML=tot+"<small>件</small>";$("#st-avg").innerHTML=(tot?(sum/tot).toFixed(1):"–")+"<small>/5</small>";
+    $("#st-reviews").innerHTML=tot+"<small>件</small>";$("#st-avg").innerHTML=(tot?(Math.round(sum*10/tot)/10).toFixed(1):"–")+"<small>/5</small>";
   }).catch(function(){});
 }
 var NK="koinonia-nick",PK="koinonia-review-pid";
