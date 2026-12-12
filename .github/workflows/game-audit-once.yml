@@ -1,0 +1,41 @@
+name: Game audit browser check
+on:
+  push:
+    branches: ['chatgpt/game-hub-audit-20261212']
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node --test bible-quiz/tests/core.test.mjs star-journey/core.test.js
+          npm install --prefix "$RUNNER_TEMP/qa" playwright@1.56.1
+          "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium --with-deps
+          python3 -m http.server 4173 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          cd "$RUNNER_TEMP/qa"
+          node <<'JS'
+          const { chromium }=require('playwright');
+          (async()=>{
+            const b=await chromium.launch();
+            const paths={'games/':'[data-f="kids"]','ichido800/':'#bNew','goliath/':'#bPlay','shepherd/':'#start','star-journey/':'#bPlay','bible-quiz/':'#introStart, #startBtn','usagi-quiz/':'button','noah-ark/':'#goStages','typing/':'[onclick="initGameAndAudio(false)"]','#game':'#g-start'};
+            for(const width of [320,390,768]){
+              const ctx=await b.newContext({viewport:{width,height:844},hasTouch:true,serviceWorkers:'block'});
+              await ctx.route('**/*',r=>{let u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.abort();if(u.pathname.startsWith('/api/'))return r.fulfill({json:u.pathname==='/api/reviews'?(u.search?{avg:0,count:0,items:[],distribution:[0,0,0,0,0,0]}:{}):[]});return r.continue()});
+              for(const [path,selector] of Object.entries(paths)){
+                const p=await ctx.newPage(),errors=[],missing=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()===404)missing.push(new URL(r.url()).pathname)});
+                await p.goto('http://127.0.0.1:4173/'+path,{waitUntil:'load'});
+                const measure=()=>p.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,domMs:Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)}));
+                const before=await measure();let clicked;
+                try{const btn=p.locator(selector).filter({visible:true}).first();clicked=await btn.innerText({timeout:3000});await btn.tap({timeout:3000});await p.waitForTimeout(400)}catch(e){clicked='UNVERIFIED '+String(e).slice(0,180)}
+                console.log(JSON.stringify({width,path,before,after:await measure(),clicked,errors,missing}));await p.close();
+              }
+              await ctx.close();
+            }
+            await b.close();
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
