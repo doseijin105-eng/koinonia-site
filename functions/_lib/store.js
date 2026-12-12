@@ -23,6 +23,19 @@ export function getStore(env, name) {
       if (v == null) return null;
       try { return JSON.parse(v); } catch { return null; }
     },
+    async getMany(keys) {
+      if (!keys.length) return {};
+      await init(db);
+      const placeholders = keys.map(() => "?").join(", ");
+      const { results } = await db.prepare(
+        "SELECT key, value FROM kv WHERE store = ? AND key IN (" + placeholders + ")"
+      ).bind(name, ...keys).all();
+      const values = {};
+      for (const row of results) {
+        try { values[row.key] = JSON.parse(row.value); } catch { values[row.key] = null; }
+      }
+      return values;
+    },
     async setJSON(key, data) {
       await init(db);
       await db

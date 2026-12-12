@@ -31,12 +31,15 @@ export const onRequest = async ctx => {
     const game = url.searchParams.get("game");
     if (!game) {
       const out = {};
-      for (const g of GAMES) out[g] = summary((await store.get("r:" + g, { type: "json" })) || []);
+      const records = await store.getMany(Array.from(GAMES, g => "r:" + g));
+      for (const g of GAMES) out[g] = summary(records["r:" + g] || []);
       return json(out);
     }
     if (!GAMES.has(game)) return json({ error: "game" }, 400);
     const rows = (await store.get("r:" + game, { type: "json" })) || [];
-    return json({ ...summary(rows), items: rows.slice(0, 30).map(pub) });
+    const distribution = [0, 0, 0, 0, 0, 0];
+    for (const row of rows) distribution[row.stars]++;
+    return json({ ...summary(rows), distribution, items: rows.slice(0, 30).map(pub) });
   }
 
   if (req.method === "POST") {
@@ -63,8 +66,9 @@ export const onRequest = async ctx => {
     const rows = ((await store.get(key, { type: "json" })) || []).filter(r => r.pid !== pid);
     const id = now.toString(36) + Math.random().toString(36).slice(2, 6);
     rows.unshift({ id, pid, name, stars, text, tags, at: new Date(now).toISOString() });
-    await store.setJSON(key, rows.slice(0, KEEP));
-    return json({ ok: true, ...summary(rows) });
+    const kept = rows.slice(0, KEEP);
+    await store.setJSON(key, kept);
+    return json({ ok: true, ...summary(kept) });
   }
 
   if (req.method === "DELETE") {
