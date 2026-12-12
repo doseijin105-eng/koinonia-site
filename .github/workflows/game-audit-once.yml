@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   chromium:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -15,13 +15,13 @@ jobs:
       - run: |
           node --test bible-quiz/tests/core.test.mjs star-journey/core.test.js
           npm install --prefix "$RUNNER_TEMP/qa" playwright@1.56.1
-          "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium --with-deps
+          export CHROME_PATH="$(command -v google-chrome)"
           python3 -m http.server 4173 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
           cd "$RUNNER_TEMP/qa"
           node <<'JS'
           const { chromium }=require('playwright');
           (async()=>{
-            const b=await chromium.launch();
+            const b=await chromium.launch({executablePath:process.env.CHROME_PATH});
             const paths={'games/':'[data-f="kids"]','ichido800/':'#bNew','goliath/':'#bPlay','shepherd/':'#start','star-journey/':'#bPlay','bible-quiz/':'#introStart, #startBtn','usagi-quiz/':'button','noah-ark/':'#goStages','typing/':'[onclick="initGameAndAudio(false)"]','#game':'#g-start'};
             for(const width of [320,390,768]){
               const ctx=await b.newContext({viewport:{width,height:844},hasTouch:true,serviceWorkers:'block'});
@@ -32,10 +32,27 @@ jobs:
                 const measure=()=>p.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,domMs:Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)}));
                 const before=await measure();let clicked;
                 try{const btn=p.locator(selector).filter({visible:true}).first();clicked=await btn.innerText({timeout:3000});await btn.tap({timeout:3000});await p.waitForTimeout(400)}catch(e){clicked='UNVERIFIED '+String(e).slice(0,180)}
-                console.log(JSON.stringify({width,path,before,after:await measure(),clicked,errors,missing}));await p.close();
+                console.log(JSON.stringify({width,path,before,after:await measure(),clicked,errors,missing,buttons:width===390?(await p.locator("button:visible").evaluateAll(es=>es.slice(0,14).map(e=>[e.id,e.innerText.slice(0,24)]))):[]}));await p.close();
               }
               await ctx.close();
             }
             await b.close();
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
+      - name: Published links and timing
+        run: |
+          python3 - <<'PY'
+          import pathlib,requests,concurrent.futures as cf
+          from html.parser import HTMLParser
+          links={'https://claude.ai/artifact/XKqeADZNgetL9HQr3uBxe7','https://elah-david-and-goliath.doseijin105.chatgpt.site'}
+          class A(HTMLParser):
+              def handle_starttag(self,t,attrs):
+                  u=dict(attrs).get('href') or ''
+                  if t=='a' and u.startswith(('http://','https://')): links.add(u)
+          for p in pathlib.Path('.').rglob('*.html'): A().feed(p.read_text())
+          def check(u):
+              try:
+                  with requests.get(u,stream=True,timeout=(5,8)) as r: print('LINK',r.status_code,u)
+              except requests.RequestException as e: print('LINK_UNKNOWN',u,type(e).__name__)
+          with cf.ThreadPoolExecutor(6) as ex: list(ex.map(check,sorted(links)))
+          PY
