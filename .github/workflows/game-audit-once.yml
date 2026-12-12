@@ -22,37 +22,40 @@ jobs:
           const { chromium }=require('playwright');
           (async()=>{
             const b=await chromium.launch({executablePath:process.env.CHROME_PATH});
-            const paths={'games/':'[data-f="kids"]','ichido800/':'#bNew','goliath/':'#bPlay','shepherd/':'#start','star-journey/':'#bPlay','bible-quiz/':'#introStart, #startBtn','usagi-quiz/':'button','noah-ark/':'#goStages','typing/':'[onclick="initGameAndAudio(false)"]','#game':'#g-start'};
-            for(const width of [320,390,768]){
-              const ctx=await b.newContext({viewport:{width,height:844},hasTouch:true,serviceWorkers:'block'});
+            const paths={'games/':'[data-f="kids"]','ichido800/':'#bStory','goliath/':'#bPlay','shepherd/':'#start','star-journey/':'#bPlay','bible-quiz/':'#goDaily','usagi-quiz/':'#tstart','noah-ark/':'#goStages','typing/':'[onclick="initGameAndAudio(false)"]','#game':'#g-start'};
+            for(const width of [320,390,768,844]){
+              const ctx=await b.newContext({viewport:{width,height:width===844?390:844},hasTouch:true,serviceWorkers:'block'});
               await ctx.route('**/*',r=>{let u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.abort();if(u.pathname.startsWith('/api/'))return r.fulfill({json:u.pathname==='/api/reviews'?(u.search?{avg:0,count:0,items:[],distribution:[0,0,0,0,0,0]}:{}):[]});return r.continue()});
+              await ctx.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{document.documentElement.style.scrollBehavior='auto'}));
               for(const [path,selector] of Object.entries(paths)){
                 const p=await ctx.newPage(),errors=[],missing=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()===404)missing.push(new URL(r.url()).pathname)});
                 await p.goto('http://127.0.0.1:4173/'+path,{waitUntil:'load'});
                 const measure=()=>p.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,domMs:Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)}));
                 const before=await measure();let clicked;
-                try{const btn=p.locator(selector).filter({visible:true}).first();clicked=await btn.innerText({timeout:3000});await btn.tap({timeout:3000});await p.waitForTimeout(400)}catch(e){clicked='UNVERIFIED '+String(e).slice(0,180)}
-                console.log(JSON.stringify({width,path,before,after:await measure(),clicked,errors,missing,buttons:width===390?(await p.locator("button:visible").evaluateAll(es=>es.slice(0,14).map(e=>[e.id,e.innerText.slice(0,24)]))):[]}));await p.close();
+                const tap=async s=>{const btn=p.locator(s).filter({visible:true}).first();await btn.tap({timeout:2300});clicked.push(s);await p.waitForTimeout(150)};
+                clicked=[];
+                const steps={'ichido800/':['#bNew','#bNext','.choice','#bGo'],'goliath/':['.stg','#bScSkip:visible,#bGo:visible'],'star-journey/':['#bScSkip','#bGo'],'bible-quiz/':['#choices button','#next'],'usagi-quiz/':['[data-go=daily]','.choice','#next'],'noah-ark/':['.st','#storyGo','#hintBtn'],'typing/':['#continue-adventure'],'#game':['#g-hint'],'games/':['[data-rank=typing]','[data-review=noah-ark]'],'shepherd/':['#pause']};
+                try{
+                  if(path==='#game')await p.locator(selector).evaluate(e=>e.scrollIntoView({block:'center'}));
+                  await tap(selector);
+                  for(const sel of steps[path])await tap(sel);
+                  if(path==='goliath/'&&await p.locator('#bGo').isVisible())await tap('#bGo');
+                  if(path==='typing/'){
+                    await p.waitForTimeout(800);
+                    for(let n=0;n<3;n++){
+                      const v=await p.locator('#verse-romaji').textContent();
+                      if(!v)break;
+                      await p.keyboard.type(v);await p.waitForTimeout(450);
+                    }
+                    clicked.push(await p.locator('#screen-result').isVisible()?'result':'no result');
+                  }
+                }catch(e){clicked.push('FAIL '+String(e).slice(-340))}
+                const after=await measure();
+                const off=before.overflow||after.overflow?await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>[e.tagName,e.id,e.className?.toString().slice(0,35),Math.round(e.getBoundingClientRect().right)])):[];
+                console.log('TEST',JSON.stringify({width,path,before,after,clicked,errors,missing,off}));await p.close();
               }
               await ctx.close();
             }
             await b.close();
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
-      - name: Published links and timing
-        run: |
-          python3 - <<'PY'
-          import pathlib,requests,concurrent.futures as cf
-          from html.parser import HTMLParser
-          links={'https://claude.ai/artifact/XKqeADZNgetL9HQr3uBxe7','https://elah-david-and-goliath.doseijin105.chatgpt.site'}
-          class A(HTMLParser):
-              def handle_starttag(self,t,attrs):
-                  u=dict(attrs).get('href') or ''
-                  if t=='a' and u.startswith(('http://','https://')): links.add(u)
-          for p in pathlib.Path('.').rglob('*.html'): A().feed(p.read_text())
-          def check(u):
-              try:
-                  with requests.get(u,stream=True,timeout=(5,8)) as r: print('LINK',r.status_code,u)
-              except requests.RequestException as e: print('LINK_UNKNOWN',u,type(e).__name__)
-          with cf.ThreadPoolExecutor(6) as ex: list(ex.map(check,sorted(links)))
-          PY
