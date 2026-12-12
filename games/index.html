@@ -226,6 +226,7 @@ textarea{min-height:96px;resize:vertical}
 .tagpick label{position:relative}
 .tagpick input{position:absolute;opacity:0}
 .tagpick span{display:inline-flex;align-items:center;min-height:38px;padding:0 .9em;border-radius:999px;border:2px solid var(--line);background:var(--paper);font-size:.84rem;font-weight:700;cursor:pointer}
+.tagpick input:disabled+span{opacity:.55;cursor:default}
 .tagpick input:checked+span{background:var(--leaf);border-color:var(--leaf);color:#fff}
 .tagpick input:focus-visible+span{outline:3px solid #1E6CB8;outline-offset:2px}
 .msg{font-size:.9rem;font-weight:700;min-height:1.4em}
@@ -356,7 +357,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
           </div>
         </fieldset>
         <fieldset class="field">
-          <legend>どうだった?(いくつでも)</legend>
+          <legend>どうだった?(4つまで)</legend>
           <div class="tagpick" id="rv-tags"></div>
         </fieldset>
         <label class="field">
@@ -545,6 +546,10 @@ function loadRank(showAll){
 var sel=$("#rv-game"),rvGame=GAMES[0],reviewRequest=0;
 sel.innerHTML=GAMES.map(function(g){return '<option value="'+g.id+'">'+esc(plain(g.name))+"</option>"}).join("");
 $("#rv-tags").innerHTML=TAGS.map(function(t){return '<label><input type="checkbox" value="'+esc(plain(t))+'"><span>'+R(t)+"</span></label>"}).join("");
+$("#rv-tags").addEventListener("change",function(){
+  var full=this.querySelectorAll("input:checked").length>=4;
+  this.querySelectorAll("input").forEach(function(input){input.disabled=full&&!input.checked});
+});
 sel.addEventListener("change",function(){pickReview(sel.value)});
 function pickReview(id){$("#rv-msg").textContent="";rvGame=byId[id]||GAMES[0];sel.value=rvGame.id;$("#rv-form-game").innerHTML=R(rvGame.name);loadReviews()}
 function drawSum(d){
