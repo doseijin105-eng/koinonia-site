@@ -131,6 +131,16 @@
   <div class="stages" id="chList"></div>
   <p class="chnote">時間はクリアしたあとに分かるよ。あせらず、ゆっくり考えてね。</p>
 </section>
+<style>
+  .chrank{grid-column:1/-1;text-align:center!important;justify-content:center}
+  .rkbox{background:#fff8e6;border-radius:12px;padding:10px;margin-top:10px;font-size:14px}
+  .rkbox input{font:inherit;padding:8px;border:2px solid var(--line);border-radius:10px;width:11em;max-width:100%}
+  .rkl{list-style:none;padding:0;margin:8px 0 0;text-align:left;font-size:14px;counter-reset:rk}
+  .rkl li{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:8px;counter-increment:rk}
+  .rkl li::before{content:counter(rk) ".";min-width:2em}
+  .rkl li span:first-child{flex:1;overflow-wrap:anywhere}
+  .rkl li.me{background:#ffe9b0;font-weight:bold}
+</style>
 
 <!-- ===== 物語(絵本ページ) ===== -->
 <style>
@@ -718,7 +728,9 @@ function openCh(){const today=ymd(new Date()),dd=dailyDiff(),doneToday=SAVE.dail
   $("cookCh").src=IMG.cook_joy;
   $("chList").innerHTML=`<button class="st ch daily" id="chDaily"><div class="ico">📅</div><div><small>毎日かわる・${CH[dd].n}</small><b>${doneToday?"✅ ":""}きょうのパズル</b></div><div class="rec">クリア ${SAVE.daily.n||0}日${SAVE.daily.streak>1&&(doneToday||SAVE.daily.d===ymd(new Date(Date.now()-864e5)))?`<br>🔥 ${SAVE.daily.streak}日れんぞく`:""}</div></button>`
     +Object.keys(CH).map(k=>{const D=CH[k],rc=chRec(k);return `<button class="st ch" data-d="${k}"><div class="ico">${D.ico}</div><div><small>${D.rows}×${D.cols}マス・動物${(D.rows*D.cols-D.blk)/2}組${D.fix?"・🐾指定席":""}</small><b>${D.n}</b></div><div class="rec">クリア ${rc.n}回${rc.crown?`<br>👑 ${rc.crown}回`:""}${rc.best?`<br>ベスト ${fmtTime(rc.best)}`:""}</div></button>`;}).join("");
+  if(rankOK)$("chList").insertAdjacentHTML("beforeend",`<button class="btn light chrank" id="chRank">🏆 きょうのパズル みんなのランキング</button>`);
   $("chDaily").onclick=()=>{sfx("page");startCh(dd,true);};
+  if($("chRank"))$("chRank").onclick=()=>{sfx("pick");openRank();};
   $("chList").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{sfx("page");startCh(b.dataset.d,false);});
   show("challenge");}
 function startCh(diff,daily){const now=new Date(),seed=daily?(now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate())*7+3:(Math.random()*2**31)>>>0;
@@ -735,7 +747,9 @@ function chResult(secs,perfect){const rc=chRec(L.ch),newBest=!usedHint&&(!rc.bes
     ${perfect?`<p style="font-weight:bold;color:#b27a1c">👑 かんぺきクリア!</p>`:""}
     <p>かかった時間 <b>${fmtTime(secs)}</b>${newBest?` <span style="color:var(--red);font-weight:bold">🏅 じこベスト!</span>`:(rc.best?`<br><span class="starnote">ベスト ${fmtTime(rc.best)}</span>`:"")}${usedHint?`<br><span class="starnote">ヒントを使ったときは、ベストにのりません</span>`:""}</p>
     ${dayMsg}
+    ${dayMsg&&rankOK?rankForm():""}
     <div class="row"><button class="btn light" id="cBack">もどる</button><button class="btn gold" id="cNext">${daily?"ほかのパズルも遊ぶ ▶":"もう1問 ▶"}</button></div>`);
+  if(dayMsg&&rankOK)rankBind(L.daily,secs,usedHint);
   $("cBack").onclick=()=>{close();sfx("pick");openCh();};
   $("cNext").onclick=()=>{close();sfx("page");if(daily)openCh();else startCh(diff,false);};}
 
@@ -759,6 +773,29 @@ function renderZukan(){$("zgrid").innerHTML=ORDER.map(a=>{const has=SAVE.zukan.i
       <div class="box"><b><img src="${IMG.cook_bible}" alt="" style="width:30px;height:30px;vertical-align:-9px"> クックがしらべた 聖書の中の${x.n}</b><br>${x.v}<br><small>(${x.r})<br>聖書 新改訳2017©2017新日本聖書刊行会</small></div>
       <div class="box"><b>🔎 まめちしき</b><br>${x.f}</div></div>
       <div class="row"><button class="btn" id="zc">とじる</button></div>`);$("zc").onclick=close;});}
+
+/* ---------- みんなのランキング(きょうのパズルだけ)。/api に届かないときは かくす ----------
+   ヒントを使わずに解いた人が上、その中で早い順。のせられるのは その日はじめてクリアしたときだけ */
+const NAPI="/api/noah-scores";let rankOK=false;
+function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
+const escH=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const getNick=()=>{try{return localStorage.getItem("koinonia-nick")||""}catch(e){return ""}};
+try{if(/^https?:$/.test(location.protocol))fetch(NAPI,{cache:"no-store"}).then(r=>r.ok&&(r.headers.get("content-type")||"").includes("json")?r.json():Promise.reject()).then(j=>{if(Array.isArray(j)){rankOK=true;if(!$("challenge").classList.contains("hidden"))openCh();}}).catch(()=>{});}catch(e){}
+function rankList(day,el,me){fetch(NAPI+"?day="+day,{cache:"no-store"}).then(r=>r.json()).then(rows=>{if(!el.isConnected)return;
+  el.innerHTML=rows.length?`<ol class="rkl">${rows.slice(0,20).map(r=>`<li${me&&r.name===me?' class="me"':""}><span>${escH(r.name)}</span><span>${fmtTime(r.time|0)}${r.hint?" 💡":""}</span></li>`).join("")}</ol>`:`<p class="starnote">まだ だれも のせていないよ。さいしょの1人になろう!</p>`;})
+  .catch(()=>{if(el.isConnected)el.innerHTML=`<p class="starnote">ランキングを読みこめませんでした</p>`;});}
+function rankForm(){return `<div class="rkbox"><b>🏆 きょうのパズル みんなのランキング</b><br><span class="starnote">ニックネームだけが のります。本名は 入れないでね</span><br>
+  <input id="rkName" maxlength="12" placeholder="ニックネーム" autocomplete="off"> <button class="btn gold" id="rkSend">のせる</button><div id="rkMsg" class="starnote"></div><div id="rkList"></div></div>`;}
+function rankBind(day,secs,hint){const inp=$("rkName");inp.value=getNick();
+  $("rkSend").onclick=()=>{const name=inp.value.replace(/[\u0000-\u001f<>&"'`\\]/g,"").trim().slice(0,12);if(!name){$("rkMsg").textContent="ニックネームを いれてね";inp.focus();return;}
+    $("rkSend").disabled=true;try{localStorage.setItem("koinonia-nick",name)}catch(e){}
+    fetch(NAPI,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({day,name,time:secs,hint:hint?1:0,id:kDev()})}).then(r=>r.json()).then(j=>{
+      $("rkMsg").textContent=j.ok?(j.improved?`のせたよ! いま ${j.rank}い`:`まえの きろくの ほうが 上だったよ(${j.rank}い)`):"のせられませんでした。すこし まってから ためしてね";
+      if(!j.ok)$("rkSend").disabled=false;rankList(day,$("rkList"),name);})
+    .catch(()=>{$("rkMsg").textContent="のせられませんでした";$("rkSend").disabled=false;});};}
+function openRank(){const day=ymd(new Date());
+  open(`<h2 style="margin-top:0">🏆 きょうのパズル<br>みんなのランキング</h2><p class="starnote">ヒントを使わずに解いた人が上、その中で早い順です。💡はヒントを使った記録</p><div id="rkList"><p class="starnote">読みこみ中…</p></div><div class="row"><button class="btn gold" id="rkClose">とじる</button></div>`);
+  $("rkClose").onclick=()=>{close();sfx("pick");};rankList(day,$("rkList"),getNick());}
 
 $("heroImg").src=IMG.title;$("bgimg").style.backgroundImage=`url(${IMG.bg})`;$("noahFace").src=IMG.noah;$("cookHome").src=IMG.cook_arkmodel;$("cookZukan").src=IMG.cook_bible;totals();
 }
