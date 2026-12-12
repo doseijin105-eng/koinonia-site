@@ -2,6 +2,7 @@
 // ふつう(5ラウンド)は "board"、100匹モード(?mode=100 / mode:"100")は "board100"、
 // スマホの群れモード(10→20→30匹、?mode=flock / mode:"flock")は "boardflock" に分けて保存
 import { getStore } from "../_lib/store.js";
+import { pidOf, upsert } from "../_lib/rank.js";
 
 const KEEP = 300;
 const HDR = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
@@ -39,16 +40,9 @@ export const onRequest = async ctx => {
 
     const ent = { name, time, lang, created_at: new Date(now).toISOString() };
     const rows = (await store.get(key, { type: "json" })) || [];
-    const i = rows.findIndex(r => r.name === name);
-    if (i >= 0) {
-      if (rows[i].time <= time) return json({ ok: true, improved: false, rank: i + 1 });
-      rows.splice(i, 1);
-    }
-    rows.push(ent);
-    rows.sort(cmp);
-    const kept = rows.slice(0, KEEP);
-    await store.setJSON(key, kept);
-    return json({ ok: true, improved: true, rank: kept.findIndex(r => r.name === name) + 1 });
+    const res = upsert(rows, ent, await pidOf(b && b.id), (x, y) => x.time < y.time, cmp, KEEP);
+    if (res.improved) await store.setJSON(key, res.rows);
+    return json({ ok: true, improved: res.improved, rank: res.rank });
   }
 
   return json({ error: "method" }, 405);

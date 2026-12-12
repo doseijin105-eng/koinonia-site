@@ -599,13 +599,15 @@ $('bSetBack').onclick=()=>setFrom==='map'?openMap():show('title');
 
 /* ---------- みんなのランキング。/api に届かないときは かくす ---------- */
 const API='/api/star-scores';let rankOK=false;
+function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
+
 try{fetch(API+'?board=all').then(r=>r.ok&&(r.headers.get('content-type')||'').includes('json')?r.json():Promise.reject()).then(rows=>{if(Array.isArray(rows)){rankOK=true;if(mode==='map')$('bRank').style.display=''}}).catch(()=>{})}catch(e){}
 function loadRank(el,me){fetch(API+'?board=all').then(r=>r.json()).then(rows=>{el.innerHTML=rows.slice(0,30).map((r,i)=>'<div class="'+(r.name===me?'me':'')+'"><span>'+(i+1)+'.</span><span>'+esc(r.name)+'</span><span>'+(r.score|0)+'</span></div>').join('')||'まだ だれも いないよ。さいしょの ひとりに なろう!'}).catch(()=>{el.textContent='よみこめませんでした'})}
 function showRank(box,score){box.innerHTML='<b>🏆 みんなのランキング</b><div class="rank" id="rkL">'+R('よみこみ{中|ちゅう}…')+'</div><div class="row"><input id="nick" maxlength="12" placeholder="ニックネーム" autocomplete="off"><button class="btn sub" id="bSend">のせる</button></div><div class="copy" id="rkM">スコア '+score+'。ニックネームで いれてね(ほんとうの なまえは いれないでね)</div>';
  loadRank($('rkL'),SV.name);const nk=$('nick');nk.value=SV.name||'';
  $('bSend').onclick=()=>{const name=nk.value.replace(/[\u0000-\u001f<>&"'`\\]/g,'').trim().slice(0,12);if(!name){$('rkM').textContent='ニックネームを いれてね';return}
   $('bSend').disabled=true;SV.name=name;save();
-  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({board:'all',name,score})}).then(r=>r.json()).then(j=>{
+  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({board:'all',name,score,id:kDev()})}).then(r=>r.json()).then(j=>{
    $('rkM').innerHTML=R(j.ok?(j.improved?'のせたよ! いま '+j.rank+'い':'まえの きろくの ほうが {上|うえ}だったよ('+j.rank+'い)'):'のせられませんでした。すこし まってから ためしてね');if(!j.ok)$('bSend').disabled=false;loadRank($('rkL'),name)}).catch(()=>{$('rkM').textContent='のせられませんでした';$('bSend').disabled=false})}}
 $('bRank').onclick=()=>{$('rkL2').innerHTML=R('よみこみ{中|ちゅう}…');show('rankScr');loadRank($('rkL2'),SV.name)};$('bRankBack').onclick=()=>openMap();
 
