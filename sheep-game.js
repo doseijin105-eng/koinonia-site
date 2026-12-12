@@ -84,6 +84,8 @@
   function rbPlain(s){return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,'$2');}
 
   /* ---------- みんなのランキング(/api/sheep-scores) ---------- */
+  /* 端末の目印(ゲームひろばの感想と共通)。同じニックネームでも端末ごとに別の行になる */
+  function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
   var RK={
     ja:{rank:'みんなのランキング(合計タイム)',ph:'ニックネーム(12文字まで)',send:'ランキングに登録',note:'ニックネームと合計タイムだけが表示されます。本名は入れないでください。',done:'登録しました!いまは {r} 位',kept:'自己ベストはそのまま({r} 位)',load:'読み込み中…',off:'いまはランキングにつながりません',empty:'まだ記録がありません。最初の1人になろう!',need:'ニックネームを入れてください',fail:'登録できませんでした。少し待ってもう一度お試しください'},
     en:{rank:'Leaderboard (total time)',ph:'Nickname (up to 12 characters)',send:'Add to leaderboard',note:'Only your nickname and total time are shown. Please do not use your real name.',done:'Added! You are #{r}',kept:'Your best time stays (#{r})',load:'Loading…',off:'The leaderboard is not available right now',empty:'No records yet. Be the first!',need:'Please enter a nickname',fail:'Could not add your score. Please wait a moment and try again'},
@@ -122,7 +124,7 @@
         if(!nk){msg.textContent=R.need;inp.focus();return;}
         me=nk;try{localStorage.setItem(nickKey,nk);}catch(e){}
         go.disabled=true;
-        fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nk,time:Math.round(total*10)/10,lang:L,mode:mode})})
+        fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nk,time:Math.round(total*10)/10,lang:L,mode:mode,id:kDev()})})
           .then(function(r){if(!r.ok)throw 0;return r.json();})
           .then(function(res){form.hidden=true;msg.textContent=f(res.improved?R.done:R.kept,{r:res.rank});load();})
           .catch(function(){go.disabled=false;msg.textContent=R.fail;});

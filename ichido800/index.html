@@ -872,8 +872,9 @@ function taRank(t){return t<30?'S':t<45?'A':t<65?'B':'C';}
 function nameBox(){return `<input id="nm" maxlength="8" value="${esc(save.name)}" placeholder="ニックネーム" style="font:inherit;font-size:20px;padding:8px 12px;border-radius:12px;border:2px solid #d9b98a;width:70%;text-align:center"><br><span style="font-size:11.5px;color:#7a6650">${ruby(save.diff===0?'「やさしい」の{記録|きろく}は このたんまつだけに のこります。ほんとうの{名前|なまえ}は いれないでね':'みんなのランキングにも のります。ほんとうの{名前|なまえ}は いれないでね')}</span><br>`;}
 function readName(){const nm=(document.getElementById('nm').value||'').trim().slice(0,8)||'ゆうし';save.name=nm;return nm;}
 const NETAPI='/api/ikki-scores';
+function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
 async function netList(board){const r=await fetch(NETAPI+'?board='+board,{cache:'no-store'});if(!r.ok)throw new Error('load');return r.json();}
-function netPost(board,ent){if(save.diff===0)return Promise.resolve(null);try{return fetch(NETAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({board,name:ent.name,score:ent.score,time:ent.time,sec:ent.sec,wave:ent.wave,char:CH()})}).then(r=>r.ok?r.json():null).catch(()=>null);}catch(e){return Promise.resolve(null);}}
+function netPost(board,ent){if(save.diff===0)return Promise.resolve(null);try{return fetch(NETAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({board,name:ent.name,score:ent.score,time:ent.time,sec:ent.sec,wave:ent.wave,char:CH(),id:kDev()})}).then(r=>r.ok?r.json():null).catch(()=>null);}catch(e){return Promise.resolve(null);}}
 function pushRank(ent){ent.id=Date.now();ent.date=new Date().toLocaleDateString('ja-JP');save.rank.push(ent);save.rank=save.rank.slice(-90);persist();return ent.id;}
 function showTAResult(){
   const t=+finalT.toFixed(1),rk=taRank(t);unlock('ta');if(rk==='S')unlock('taS');addCoins(100);persist();

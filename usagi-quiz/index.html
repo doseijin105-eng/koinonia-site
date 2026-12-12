@@ -3408,6 +3408,7 @@ function initBoard(){
       /* ウェブサイト版: サイトのランキング(/api/usagi-scores、Cloudflare Pages Functions) */
       if(!/^https?:$/.test(location.protocol)) return Board;
       const api = "/api/usagi-scores";
+      function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
       const list = async (b,period)=>{
         const r = await fetch(`${api}?board=${encodeURIComponent(b)}`,{cache:"no-store"});
         if(!r.ok) throw new Error("load");
@@ -3418,7 +3419,7 @@ function initBoard(){
       try{ await list("trivia","all"); }catch(e){ return Board; }
       Board = {available:true, canPost:true, kind:"web", all:list,
         submit: async (b,nick,score)=>{
-          const r = await fetch(api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({board:b,name:nick,score})});
+          const r = await fetch(api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({board:b,name:nick,score,id:kDev()})});
           if(!r.ok) throw new Error("post");
           const res = await r.json();
           const all = await list(b,"all"), mine = all.find(x=>x.name===nick);
