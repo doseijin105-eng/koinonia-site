@@ -35,6 +35,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
 #title{justify-content:flex-start;padding-top:max(6vh,18px);background:#2a1a0c url(assets/title_wide.webp) 62% 100%/cover no-repeat}
 #title .row{margin-top:auto;margin-bottom:max(3vh,10px)}
+@media (orientation:portrait){#title{background-image:url(assets/title_tall.webp);background-position:50% 100%}}
 .tag{background:rgba(255,246,226,.95);border:3px solid #3a2412;border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px;margin-top:14px;line-height:1.9}
 .foot{font-size:12px;color:#fff;text-shadow:0 1px 2px #000;margin-bottom:6px;text-align:center}
 .foot a{color:#fff;display:inline-block;padding:12px 6px}
@@ -81,7 +82,8 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 #bubble{position:absolute;left:8px;bottom:calc(112px + env(safe-area-inset-bottom));max-width:min(78vw,420px);background:#fff6e2;border:3px solid #3a2412;border-radius:14px;padding:4px 12px;font-size:15px;line-height:1.8;font-weight:700;opacity:0;transition:opacity .25s}
 #bubble.on{opacity:1}
 /* おはなし */
-#scene{justify-content:flex-end;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#scene{justify-content:flex-end;padding-bottom:max(14px,env(safe-area-inset-bottom));background:#2a1a0c 50% 30%/cover no-repeat}
+#ending{background:linear-gradient(rgba(40,16,4,.35),rgba(40,16,4,.35)),#2a1a0c url(assets/story_fall.webp) 50% 40%/cover no-repeat}
 #scBox{max-width:720px;text-align:left;display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin:0 auto}
 #scPic{width:110px;height:110px;object-fit:contain;flex:0 0 auto}
 #scBody{flex:1;min-width:0}
@@ -237,7 +239,7 @@ const STORY={
   {f:'default',t:'でも {神|かみ}さまは ヨシュアに、「エリコを あなたの {手|て}に わたした」と {言|い}われたよ。',ref:'ヨシュア{記|き} 6{章|しょう}2{節|せつ}より'},
   {f:'wow',t:'そして ふしぎな {作戦|さくせん}を おしえてくださった。{六日|むいか}の あいだ、{毎日|まいにち} 1{回|かい} {町|まち}の まわりを まわる。{七日目|なのかめ}は 7{回|かい} まわって、{角笛|つのぶえ}が なったら ときの{声|こえ}を あげる。',ref:'ヨシュア{記|き} 6{章|しょう}3〜5{節|せつ}より'},
   {f:'pray',t:'ヨシュアは {民|たみ}に {命|めい}じたよ。',q:'あなたがたは、ときの{声|こえ}をあげてはならない。あなたがたの{声|こえ}を{聞|き}かせてはならない。また{口|くち}からことばを{出|だ}してはならない。',ref:'ヨシュア{記|き} 6{章|しょう}10{節|せつ}(一部)',copy:1},
-  {f:'drum',t:'ぼくは {行列|ぎょうれつ}の うしろで たいこを たたくよ。{金|きん}の まるが たいこに かさなったら タップ!「しー」の まるは たたかないで、だまって {歩|ある}こうね。'}
+  {f:'drum',p:'march',t:'ぼくは {行列|ぎょうれつ}の うしろで たいこを たたくよ。{金|きん}の まるが たいこに かさなったら タップ!「しー」の まるは たたかないで、だまって {歩|ある}こうね。'}
  ],
  d1:[{f:'default',t:'{次|つぎ}の{日|ひ}も {祭司|さいし}たちは {主|しゅ}の{箱|はこ}を かついで、{角笛|つのぶえ}を ふきながら {町|まち}を 1{回|かい} まわったよ。',ref:'ヨシュア{記|き} 6{章|しょう}12〜14{節|せつ}より'}],
  d2:[{f:'think',t:'みんな だまって {歩|ある}いた。{城壁|じょうへき}は びくとも しない。それでも、{神|かみ}さまの ことばを {信|しん}じて {歩|ある}いたんだ。'}],
@@ -250,9 +252,12 @@ const STORY={
   {f:'cheer',t:'1しゅう ごとに はやく なるよ。さいごの つのぶえで タップ! そのあと いっぱい タップして、ときの{声|こえ}を あげよう!'}
  ]
 };
+// おはなしの うしろの 絵(Geminiで作成)
+const PIC={intro:'city',d1:'march',d2:'march',d3:'march',d4:'march',d5:'march',d6:'dawn'};
+Object.keys(PIC).forEach(k=>{STORY[k].pic=PIC[k];const i=new Image();i.src='assets/story_'+PIC[k]+'.webp'});
 let SC=null,scI=0,scDone=null;
 function scene(list,done){SC=list;scI=0;scDone=done;show('scene');drawScene()}
-function drawScene(){const s=SC[scI];$('scPic').src=face(s.f);
+function drawScene(){const s=SC[scI];$('scPic').src=face(s.f);const pic=s.p||SC.pic;$('scene').style.backgroundImage=pic?'url(assets/story_'+pic+'.webp)':'';
  $('scTxt').innerHTML=R(s.t)+(s.q?'<q>'+R(s.q)+'</q>':'');$('scRef').innerHTML=s.ref?R(s.ref):'';$('scCopy').textContent=s.copy?COPY:'';
  $('bScNext').innerHTML=scI<SC.length-1?'つぎへ ▶':'はじめる ▶'}
 function scNext(){sfx.ui();if(scI<SC.length-1){scI++;drawScene()}else{const d=scDone;scDone=null;d&&d()}}
