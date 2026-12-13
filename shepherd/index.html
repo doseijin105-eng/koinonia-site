@@ -429,7 +429,9 @@ function storyNext(skip){if(!story)return;if(!skip&&story.i<story.lines.length-1
 let lastPts={pts:0,best:0};
 function chapterPts(stars,bells,avg,lambFound,sec){let v=stars*1000+bells*100+Math.round(avg)*10+(lambFound?500:0)+Math.max(0,Math.round((240-sec)*2));if(EASY())v=Math.round(v*.7);return Math.min(6780,v)}
 const totalPts=()=>{let t=0;for(let i=0;i<NS;i++)t+=(best[i]&&best[i].pts)||0;return t};
-const API='/api/shepherd-scores';let rankOK=false;let nickName='';try{nickName=localStorage.getItem('shepherdName')||''}catch(e){}
+const API='/api/shepherd-scores';let rankOK=false;
+function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
+let nickName='';try{nickName=localStorage.getItem('shepherdName')||''}catch(e){}
 const esc=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 try{fetch(API).then(r=>r.ok&&(r.headers.get('content-type')||'').includes('json')?r.json():Promise.reject()).then(rows=>{if(Array.isArray(rows))rankOK=true}).catch(()=>{})}catch(e){}
 function loadRank(me){fetch(API).then(r=>r.json()).then(rows=>{const el=$('rkL');if(!el)return;
@@ -440,7 +442,7 @@ function bindRank(){if(!rankOK)return;loadRank(nickName);const nk=$('nick');if(!
  $('bSend').onclick=()=>{const name=nk.value.replace(/[\u0000-\u001f<>&"'`\\]/g,'').trim().slice(0,12);if(!name){$('rkM').textContent='ニックネームを いれてね';return}
   $('bSend').disabled=true;nickName=name;try{localStorage.setItem('shepherdName',name)}catch(e){}
   const ch=[];let stars=0;for(let i=0;i<NS;i++){const b=best[i]||{};ch.push(b.pts||0);stars+=b.pts?(b.stars||0):0}
-  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,ch,stars})}).then(r=>r.json()).then(j=>{
+  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,ch,stars,id:kDev()})}).then(r=>r.json()).then(j=>{
    $('rkM').textContent=j.ok?(j.improved?'のせたよ! いま '+j.rank+'い':'まえの きろくの ほうが 上だったよ('+j.rank+'い)'):'のせられませんでした。すこし まってから ためしてね';if(!j.ok)$('bSend').disabled=false;loadRank(name)}).catch(()=>{$('rkM').textContent='のせられませんでした';$('bSend').disabled=false})}}
 function finish(){running=false;jingleClear();window.kTrack&&kTrack('game/shepherd/clear', 'level:' + level);modal='win';held.left=held.right=false;tell('{牧草地|ぼくそうち}に{到着|とうちゃく}しました！');
  const total=bells.length,avg=sheep.reduce((a,s)=>a+s.energy,0)/5;

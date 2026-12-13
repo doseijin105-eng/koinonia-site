@@ -2,6 +2,7 @@
 // 1つの章のポイント = ★×1000 + 鈴×100 + 羊の元気(平均)×10 + 隠れ子羊500 + はやく着いたボーナス(最大480)。
 // 「やさしい」で出したポイントは7割になります(ゲームの画面側で計算)。
 import { getStore } from "../_lib/store.js";
+import { pidOf, upsert } from "../_lib/rank.js";
 
 const NS = 7;          // 章の数
 const CH_MAX = 6800;   // 1つの章で出せるのは 3000+1800+1000+500+480 = 6780 まで
@@ -43,16 +44,10 @@ export const onRequest = async ctx => {
 
     const key = "b:pts";
     const rows = (await store.get(key, { type: "json" })) || [];
-    const i = rows.findIndex(r => r.name === name);
-    if (i >= 0) {
-      if (rows[i].score >= score) return json({ ok: true, improved: false, rank: i + 1 });
-      rows.splice(i, 1);
-    }
-    rows.push({ name, score, stars, cleared, created_at: new Date(now).toISOString() });
-    rows.sort(cmp);
-    const kept = rows.slice(0, KEEP);
-    await store.setJSON(key, kept);
-    return json({ ok: true, improved: true, rank: kept.findIndex(r => r.name === name) + 1 });
+    const ent = { name, score, stars, cleared, created_at: new Date(now).toISOString() };
+    const res = upsert(rows, ent, await pidOf(b && b.id), (x, y) => x.score > y.score, cmp, KEEP);
+    if (res.improved) await store.setJSON(key, res.rows);
+    return json({ ok: true, improved: res.improved, rank: res.rank });
   }
 
   return json({ error: "method" }, 405);

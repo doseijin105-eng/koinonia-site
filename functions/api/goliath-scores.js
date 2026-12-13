@@ -1,5 +1,6 @@
 // ダビデとゴリヤテ 〜五つの石〜「みんなのランキング」(まとあてチャレンジ 60秒のスコア)
 import { getStore } from "../_lib/store.js";
+import { pidOf, upsert } from "../_lib/rank.js";
 
 const BOARDS = new Set(["ch"]);
 const KEEP = 300;
@@ -39,16 +40,10 @@ export const onRequest = async ctx => {
 
     const key = "b:" + board;
     const rows = (await store.get(key, { type: "json" })) || [];
-    const i = rows.findIndex(r => r.name === name);
-    if (i >= 0) {
-      if (rows[i].score >= score) return json({ ok: true, improved: false, rank: i + 1 });
-      rows.splice(i, 1);
-    }
-    rows.push({ name, score, diff, created_at: new Date(now).toISOString() });
-    rows.sort(cmp);
-    const kept = rows.slice(0, KEEP);
-    await store.setJSON(key, kept);
-    return json({ ok: true, improved: true, rank: kept.findIndex(r => r.name === name) + 1 });
+    const ent = { name, score, diff, created_at: new Date(now).toISOString() };
+    const res = upsert(rows, ent, await pidOf(b && b.id), (x, y) => x.score > y.score, cmp, KEEP);
+    if (res.improved) await store.setJSON(key, res.rows);
+    return json({ ok: true, improved: res.improved, rank: res.rank });
   }
 
   return json({ error: "method" }, 405);

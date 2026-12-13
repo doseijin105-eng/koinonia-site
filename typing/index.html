@@ -663,6 +663,7 @@
 
   /* --- みんなのランキング(コイノニアのサイト /api/typing-scores) --- */
   const NET_API = '/api/typing-scores';
+  function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
   let netOn = false, rankScope = 'all', rankMode = 30;
   const escH = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function netNick(){ try { return localStorage.getItem('typingQuestNick') || ''; } catch(e){ return ''; } }
@@ -684,7 +685,7 @@
       try { localStorage.setItem('typingQuestNick', nk); } catch(e){}
       btn.disabled = true; msg.textContent = 'のせています…';
       try {
-        const r = await fetch(NET_API, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ board:String(mode), name:nk, wpm, title:getTitleInfo(wpm).title }) });
+        const r = await fetch(NET_API, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ board:String(mode), name:nk, wpm, title:getTitleInfo(wpm).title, id:kDev() }) });
         if (!r.ok) throw 0;
         const res = await r.json();
         msg.textContent = res.improved ? `のせたよ!いまは ${res.rank}い` : `じこベストは そのまま(${res.rank}い)`;

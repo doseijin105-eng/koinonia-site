@@ -1,6 +1,7 @@
 // モフ博士のうさぎクイズ「みんなのランキング」
 // Cloudflare D1 にボードごとのスコアを保存します。
 import { getStore } from "../_lib/store.js";
+import { pidOf, upsert } from "../_lib/rank.js";
 
 const BOARDS = new Set(["trivia", "photo", "peek", "survival", "exam-intro", "exam-basic", "exam-mid", "exam-adv", "tf", "shigusa", "boss", "winter"]);
 const RANK_MAX = 1000;
@@ -39,15 +40,11 @@ export const onRequest = async ctx => {
 
     const key = "b:" + board;
     const rows = (await store.get(key, { type: "json" })) || [];
-    const i = rows.findIndex(r => r.name === name);
-    if (i >= 0) {
-      if (rows[i].score >= score) return json({ ok: true, improved: false });
-      rows.splice(i, 1);
-    }
-    rows.push({ name, score, created_at: new Date(now).toISOString() });
-    rows.sort((a, b) => b.score - a.score || a.created_at.localeCompare(b.created_at));
-    await store.setJSON(key, rows.slice(0, KEEP));
-    return json({ ok: true, improved: true });
+    const ent = { name, score, created_at: new Date(now).toISOString() };
+    const sort = (a, b) => b.score - a.score || a.created_at.localeCompare(b.created_at);
+    const res = upsert(rows, ent, await pidOf(body && body.id), (x, y) => x.score > y.score, sort, KEEP);
+    if (res.improved) await store.setJSON(key, res.rows);
+    return json({ ok: true, improved: res.improved, rank: res.rank });
   }
 
   return json({ error: "method" }, 405);
