@@ -17,7 +17,7 @@
 
 ## 作り
 - ファイル:`index.html`(HTML5 canvas)+ `assets/`(絵 `.webp`)
-- 絵:`assets/` の webp(背景 `bg_field`、タイトル `title_art`、顔 `face_philip|face_andrew|face_boy`、挿絵 `story1〜6`、`bread` `fish` `crumb` `basket_bread|fish|crumb|empty` `bird1|2`)。2026-12-14 に Gemini で作った絵に差しかえた(元の絵はドライブ「ゲーム素材_五つのパン(2026-12-14)」。story6 と face_andrew は `_v2` を使用)。前の仮の絵は `tools/five-loaves-art/art.py` → `render.js` で作れる。差しかえるときは同じ名前の webp にする(道具とキャラクターは背景を透明に、まわりの余白を切り詰める)。絵が読めないときは、コードで描いた絵で遊べる。人々(男の人・女の人・子ども・お年寄り)はコードで描いている
+- 絵:`assets/` の webp(背景 `bg_field`、タイトル `title_art`、顔 `face_philip|face_andrew|face_boy`、挿絵 `story1〜6`、`bread` `fish` `crumb` `basket_bread|fish|crumb|empty` `bird1|2`)。2026-12-14 に Gemini で作った絵に差しかえた(元の絵はドライブ「ゲーム素材_五つのパン(2026-12-14)」。story6 と face_andrew は `_v2` を使用)。同じ日に Gemini で2枚を直した:story6 はかごが13個あったので手前の1つを消して12個に、story4 は左手前の白い服の男の人がイエスさまに見えないよう頭巾をかぶせた(直した絵はドライブ「新しいゲーム(試作)」のドキュメントにある)。前の仮の絵は `tools/five-loaves-art/art.py` → `render.js` で作れる。差しかえるときは同じ名前の webp にする(道具とキャラクターは背景を透明に、まわりの余白を切り詰める)。絵が読めないときは、コードで描いた絵で遊べる。人々(男の人・女の人・子ども・お年寄り)はコードで描いている
 - クックはほかのゲームの絵を使う(`/noah-ark/assets/cook_*.webp`、`/star-journey/assets/cook_*.webp`)
 - 音:BGM はプレイ中 `assets/music/bgm_play.mp3`(The Tiptoe Trail)、エンディング `assets/music/bgm_end.mp3`(Closing the Garden Gate)。どちらも Gemini で作った曲を 96kbps にしたもの。タイトルとステージえらびは `羊飼いの旅` の曲(`/shepherd/assets/music/bgm_title.mp3`)のまま、効果音は `ノアの箱舟パズル`・`羊飼いの旅` のもの(`/sfx.js` で鳴らす。鳴らせないときはその場で作る音)
 - 画面の流れ:タイトル → ステージえらび → 物語(会話) → プレイ → けっか → クックの聖書クイズ(1ステージ1問) → ステージえらび。ステージ6のクイズのあとにエンディング(はじめての時は `/finale.js` のおいわい演出)
