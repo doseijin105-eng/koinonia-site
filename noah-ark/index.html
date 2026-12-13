@@ -49,7 +49,7 @@
 <script src="/analytics.js" defer></script>
 </head>
 <body>
-<button class="snd" id="sndBtn" aria-label="音のオン・オフ">🔊</button>
+<button class="snd" id="sndBtn" aria-label="音のオン・オフ"><img class="ico-i" src="assets/ui_sound_on.webp" alt=""></button>
 <div class="bgimg" id="bgimg"></div>
 <audio id="bgm" loop preload="auto"></audio>
 <audio id="ending" loop preload="none"></audio>
@@ -70,8 +70,8 @@
   <div class="menu">
     <button class="btn gold wide" id="goStages">▶ ぼうけんをはじめる</button>
     <button class="btn wide" id="goCh">🎲 クックのチャレンジ</button>
-    <button class="btn light wide" id="goZukan">📖 どうぶつ図鑑</button>
-    <button class="btn light wide" id="goRules">❓ あそびかた</button>
+    <button class="btn light wide" id="goZukan"><img class="ico-i" src="assets/ic_zukan.webp" alt=""> どうぶつ図鑑</button>
+    <button class="btn light wide" id="goRules"><img class="ico-i" src="assets/ic_rules.webp" alt=""> あそびかた</button>
     <button class="btn light wide hidden" id="finAgain">🎉 おいわいを もう一度 見る</button>
   </div>
   <div class="homelinks"><a href="../">← コイノニアのトップへ</a><a href="../games/">ゲームひろば</a></div>
@@ -164,7 +164,9 @@
   .cell{aspect-ratio:1;background:var(--deck);border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;user-select:none}
   .cell img{width:88%;height:88%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(110,72,38,.25))}
   .cell.fix img{opacity:.28;filter:grayscale(.3)}
-  .cell.fix::before{content:"🐾";position:absolute;left:3px;top:1px;font-size:11px;opacity:.7}
+  .cell.fix::before{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;background:url(assets/ic_paw.webp) center/contain no-repeat;opacity:.75}
+  .ico-i{width:1.25em;height:1.25em;object-fit:contain;vertical-align:-.28em}
+  #sndBtn .ico-i{width:1.4em;height:1.4em;vertical-align:middle}
   .cell.placed{background:#fff6e4}.cell.placed img{animation:pop .3s ease}
   @keyframes pop{0%{transform:scale(.3) translateY(-12px)}70%{transform:scale(1.12)}}
   .cell.block{background:repeating-linear-gradient(90deg,#7b512c 0 8px,#6a4423 8px 16px);cursor:default}
@@ -250,7 +252,7 @@
   <div class="controls">
     <button class="btn light" id="rotBtn">↻ 回転(横)</button>
     <button class="btn light" id="undoBtn">↩ 1手もどす</button>
-    <button class="btn light" id="hintBtn">💡 ヒント</button>
+    <button class="btn light" id="hintBtn"><img class="ico-i" src="assets/ui_hint.webp" alt=""> ヒント</button>
     <button class="btn light" id="resetBtn">やりなおす</button>
   </div>
   <div class="tray" id="tray"></div>
@@ -403,7 +405,7 @@ function loadSfx(){const c=ac();if(!c||sfxLoaded)return;sfxLoaded=true;
 function sfx(k){loadSfx();if(muted)return;const c=ac();if(!c||!BUF[k])return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.8;s.buffer=BUF[k];s.connect(g);g.connect(c.destination);s.start();}
 const bgm=$("bgm");bgm.volume=.32;if(BGM)bgm.src=BGM;
 function bgmOn(){if(muted||!BGM)return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}
-function sndUI(){$("sndBtn").textContent=muted?"🔇":"🔊";}
+function sndUI(){$("sndBtn").innerHTML=`<img class="ico-i" src="assets/${muted?"ui_sound_off":"ui_sound_on"}.webp" alt="">`;}
 $("sndBtn").onclick=()=>{muted=!muted;try{localStorage.setItem("arkMuted",muted?"1":"0");}catch(e){}sndUI();if(muted){bgm.pause();endA.pause();rainOn(false);}else{ac();loadSfx();if(ov.classList.contains("show")&&$("epiMark"))endingOn(true);else bgmOn();if(!$("game").classList.contains("hidden")&&L&&L.rain&&!pieces.every(p=>p.pos))rainOn(true);}};
 sndUI();
 function wake(){ac();loadSfx();bgmOn();}
@@ -445,8 +447,8 @@ $("finAgain").onclick=()=>{wake();finale();};
 function renderStages(){
   const done=starsOf(LEVELS.length-1)>0;
   $("stageList").innerHTML=LEVELS.map((l,i)=>{const lock=i+1>SAVE.unlocked;const s=starsOf(i);
-    return `<button class="st" data-i="${i}"${lock?" disabled":""}><img src="${IMG[l.img]}" alt=""><div><small>ステージ${i+1}・${l.chap}</small><b>${lock?"🔒 ":""}${SAVE.crown[i]?"👑 ":""}${l.title}</b></div><div class="stars">${"★".repeat(s)}<span style="color:#d9cdb8">${"★".repeat(3-s)}</span></div></button>`;}).join("")
-    +`<button class="st epi" id="epiBtn"${done?"":" disabled"}><img src="${IMG[EPI.img]}" alt=""><div><small>エピローグ</small><b>${done?"":"🔒 "}${EPI.title}</b></div><div></div></button>`;
+    return `<button class="st" data-i="${i}"${lock?" disabled":""}><img src="${IMG[l.img]}" alt=""><div><small>ステージ${i+1}・${l.chap}</small><b>${lock?'<img class="ico-i" src="assets/ui_lock.webp" alt="まだ"> ':""}${SAVE.crown[i]?"👑 ":""}${l.title}</b></div><div class="stars">${"★".repeat(s)}<span style="color:#d9cdb8">${"★".repeat(3-s)}</span></div></button>`;}).join("")
+    +`<button class="st epi" id="epiBtn"${done?"":" disabled"}><img src="${IMG[EPI.img]}" alt=""><div><small>エピローグ</small><b>${done?"":'<img class="ico-i" src="assets/ui_lock.webp" alt="まだ"> '}${EPI.title}</b></div><div></div></button>`;
   document.querySelectorAll(".st[data-i]").forEach(b=>b.onclick=()=>{sfx("page");openStory(+b.dataset.i);});
   $("epiBtn").onclick=()=>{sfx("page");epilogue();};
 }
@@ -757,7 +759,7 @@ function renderZukan(){$("zgrid").innerHTML=ORDER.map(a=>{const has=SAVE.zukan.i
     if(!SAVE.zukan.includes(a)){sfx("wrong");open(`<h2>まだ見つけていません</h2><p>${ANIMALS[a].bonus?"第5話のクイズに答えると、図鑑にのります。":"パズルでこの動物を箱舟に乗せると、図鑑にのります。"}</p><div class="row"><button class="btn" id="zc">とじる</button></div>`);$("zc").onclick=close;return;}
     sfx("page");open(`<div class="zcard">${pic(a)}<h3>${x.n}</h3><span class="tag ${x.t}">${TN[x.t]}</span>
       <div class="box"><b><img src="${IMG.cook_bible}" alt="" style="width:30px;height:30px;vertical-align:-9px"> クックがしらべた 聖書の中の${x.n}</b><br>${x.v}<br><small>(${x.r})<br>聖書 新改訳2017©2017新日本聖書刊行会</small></div>
-      <div class="box"><b>🔎 まめちしき</b><br>${x.f}</div></div>
+      <div class="box"><b><img class="ico-i" src="assets/ic_tips.webp" alt=""> まめちしき</b><br>${x.f}</div></div>
       <div class="row"><button class="btn" id="zc">とじる</button></div>`);$("zc").onclick=close;});}
 
 $("heroImg").src=IMG.title;$("bgimg").style.backgroundImage=`url(${IMG.bg})`;$("noahFace").src=IMG.noah;$("cookHome").src=IMG.cook_arkmodel;$("cookZukan").src=IMG.cook_bible;totals();

@@ -44,3 +44,4 @@ python3 tools/furigana/make_furi_js.py /tmp/noah_dict.json tools/furigana/overri
 - チャレンジ用の背景(朝・夕方・星空の海)と、チャレンジ用のBGM(明るく軽い曲)
 - 飛んでいるはと・からす(つばさを広げた横向き。いまは止まっている絵を飛ばしている)
 - 👑 王冠のアイコン(いまは絵文字)
+- 2026-12-11 小さなアイコンを絵に(音ボタン `ui_sound_on/off`、ヒント `ui_hint`、図鑑 `ic_zukan`、あそびかた `ic_rules`、鍵 `ui_lock`、指定席の足あと `ic_paw`、まめちしき `ic_tips`。Gemini)。`fx_star_on/off` `ui_unlock` `ic_rainbow` も assets に入れた(まだ使っていない)
