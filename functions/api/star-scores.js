@@ -1,5 +1,6 @@
 // 星をたどって 〜博士たちの旅〜「みんなのランキング」(むずかしさ「ふつう」で全7ステージをクリアしたときの合計スコア)
 import { getStore } from "../_lib/store.js";
+import { pidOf, upsert } from "../_lib/rank.js";
 
 const BOARDS = new Set(["all"]);
 const KEEP = 300;
@@ -26,7 +27,7 @@ export const onRequest = async ctx => {
     const board = String(b && b.board);
     const name = clean(b && b.name, 12);
     const score = Math.round(Number(b && b.score));
-    // 1ステージは最低1000点、最高 1000 + ★3で1000 + 早さ500 = 2500点。全7ステージで 7000〜17500点(6ステージだった ころの記録は そのまま残る)
+    // 1ステージは最低1000点、最高 1000 + ★3で1000 + 早さ500 = 2500点。全7ステージで 7000〜17500点
     if (!BOARDS.has(board) || !name || !Number.isFinite(score) || score < 7000 || score > 17500) return json({ error: "invalid" }, 400);
 
     const ip = req.headers.get("cf-connecting-ip") || "unknown";
@@ -38,16 +39,10 @@ export const onRequest = async ctx => {
 
     const key = "b:" + board;
     const rows = (await store.get(key, { type: "json" })) || [];
-    const i = rows.findIndex(r => r.name === name);
-    if (i >= 0) {
-      if (rows[i].score >= score) return json({ ok: true, improved: false, rank: i + 1 });
-      rows.splice(i, 1);
-    }
-    rows.push({ name, score, created_at: new Date(now).toISOString() });
-    rows.sort(cmp);
-    const kept = rows.slice(0, KEEP);
-    await store.setJSON(key, kept);
-    return json({ ok: true, improved: true, rank: kept.findIndex(r => r.name === name) + 1 });
+    const ent = { name, score, created_at: new Date(now).toISOString() };
+    const res = upsert(rows, ent, await pidOf(b && b.id), (x, y) => x.score > y.score, cmp, KEEP);
+    if (res.improved) await store.setJSON(key, res.rows);
+    return json({ ok: true, improved: res.improved, rank: res.rank });
   }
 
   return json({ error: "method" }, 405);
