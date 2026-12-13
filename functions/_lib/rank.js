@@ -21,11 +21,13 @@ export function upsert(rows, ent, pid, beats, sort, keep) {
   const findMe = list => list.findIndex(r => (pid ? r.pid === pid : legacy(r)));
   const out = rows.slice();
 
-  let i = findMe(out);
+  const i = findMe(out);
   if (i >= 0) {
     if (!beats(ent, out[i])) return { rows: out, improved: false, rank: i + 1 };
     out.splice(i, 1);
-  } else if (pid) {
+  }
+  // 端末の行があってもなくても、新しい記録が昔の行に並んだ(こえた)ら、昔の行はこの端末の行として引き継ぐ。
+  if (pid) {
     const j = out.findIndex(legacy);
     if (j >= 0 && !beats(out[j], ent)) out.splice(j, 1);
   }
