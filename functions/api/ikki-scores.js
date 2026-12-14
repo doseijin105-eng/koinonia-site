@@ -1,6 +1,7 @@
 // 一騎当八百「みんなのランキング」(タイムアタック・サバイバル・畑を守れ・ベツレヘムの水・勇士の試練)
 // Cloudflare D1 にボードごとの記録を保存します。
 import { getStore } from "../_lib/store.js";
+import { pidOf, upsert } from "../_lib/rank.js";
 
 const KEEP = 300;
 const HDR = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
@@ -57,20 +58,10 @@ export const onRequest = async ctx => {
     ent.created_at = new Date(now).toISOString();
     const key = "b:" + board, cmp = ORDER[board];
     const rows = (await store.get(key, { type: "json" })) || [];
-    const i = rows.findIndex(r => r.name === name);
-    if (i >= 0) {
-      if (cmp(rows[i], ent) <= 0) {
-        const rank = rows.findIndex(r => r.name === name) + 1;
-        return json({ ok: true, improved: false, rank });
-      }
-      rows.splice(i, 1);
-    }
-    rows.push(ent);
-    rows.sort((x, y) => cmp(x, y) || x.created_at.localeCompare(y.created_at));
-    const kept = rows.slice(0, KEEP);
-    await store.setJSON(key, kept);
-    const rank = kept.findIndex(r => r.name === name) + 1;
-    return json({ ok: true, improved: true, rank });
+    const sort = (x, y) => cmp(x, y) || x.created_at.localeCompare(y.created_at);
+    const res = upsert(rows, ent, await pidOf(b && b.id), (x, y) => cmp(x, y) < 0, sort, KEEP);
+    if (res.improved) await store.setJSON(key, res.rows);
+    return json({ ok: true, improved: res.improved, rank: res.rank });
   }
 
   return json({ error: "method" }, 405);

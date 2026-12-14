@@ -158,6 +158,15 @@ window.USAGI_ASSETS = {
     hero_autumn2: "assets/hero_autumn2.jpg",
     hero_winter2: "assets/hero_winter2.jpg",
     hero_night2:  "assets/hero_night2.jpg",
+    // Gemini の定期作成(2026-12-07〜10):ホーム上部の3枚目と、アルバムのもう1枚
+    hero_summer3: "assets/hero_summer3.jpg",
+    hero_autumn3: "assets/hero_autumn3.jpg",
+    hero_winter3: "assets/hero_winter3.jpg",
+    hero_night3:  "assets/hero_night3.jpg",
+    album3b: "assets/album3b.jpg",
+    album4b: "assets/album4b.jpg",
+    album5b: "assets/album5b.jpg",
+    album6b: "assets/album6b.jpg",
     hero_spring2: "assets/hero_spring2.jpg",
     hero_early2:  "assets/hero_early2.jpg",
     // 小さなアイコン(2026-12-09、Gemini)
