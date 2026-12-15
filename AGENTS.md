@@ -25,6 +25,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `noah-ark/` | ノアの箱舟パズル | `noah-ark/README.md` |
 | `five-loaves/` | 五つのパンと二匹の魚 〜みんなに とどけよう〜 | `five-loaves/README.md` |
 | `joseph/` | ヨセフの七つの倉 | `joseph/README.md` |
+| `midnight-song/` | 真夜中のうた 〜扉がひらいた、そのあとで〜 | `midnight-song/README.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
 | `functions/api/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.js`)。保存先は Cloudflare D1 | このファイルの 6 |
 | `finale.js` | ぜんぶクリアの おいわい演出(花火・ファンファーレ)。`typing/`・`bible-quiz/` で使う | `docs/games/finale.md` |
