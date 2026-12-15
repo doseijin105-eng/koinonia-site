@@ -21,6 +21,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `bible-quiz/` | 聖書クイズ | `bible-quiz/README.md` |
 | `typing/` | みことばタイピングクエスト! | `typing/README.md` |
 | `star-journey/` | 星をたどって 〜博士たちの旅〜 | `star-journey/README.md` |
+| `jericho/` | エリコの城壁 〜七日目のラッパ〜 | `jericho/README.md` |
 | `noah-ark/` | ノアの箱舟パズル | `noah-ark/README.md` |
 | `five-loaves/` | 五つのパンと二匹の魚 〜みんなに とどけよう〜 | `five-loaves/README.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
