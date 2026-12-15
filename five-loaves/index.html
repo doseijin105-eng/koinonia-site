@@ -39,7 +39,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .copy{font-size:11px;color:#7b5a3c;margin-top:8px;line-height:1.6}
 .cook{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 4px 0 rgba(74,47,26,.25))}
 .cook.sm{width:84px;height:84px}
-.hero{width:min(70vw,330px);height:auto;filter:drop-shadow(0 6px 0 rgba(74,47,26,.18))}
+.hero{width:auto;height:min(42vh,300px);max-width:min(70vw,330px);object-fit:contain;filter:drop-shadow(0 6px 0 rgba(74,47,26,.18))}
 .title-art .hero+.cook{margin-left:-36px}
 .sill{display:block;width:100%;aspect-ratio:800/420;object-fit:cover;border:3px solid #4a2f1a;border-radius:14px;margin:0 0 6px;background:#cdeefc}
 .title-box{margin:auto;max-width:560px;width:100%;text-align:center}
@@ -211,7 +211,7 @@ let AC=null;
 function beep(f,d,type,vol){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(vol||.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const FALL={pick:()=>beep(660,.08),give:()=>beep(880,.1),ok:()=>{beep(784,.12);setTimeout(()=>beep(1047,.18),90)},ng:()=>beep(220,.2,'square',.06),star:()=>beep(1319,.25),clear:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*110)),page:()=>beep(520,.06),unlock:()=>beep(990,.3),tap:()=>beep(700,.05),bell:()=>beep(1568,.15,'sine')};
 function se(k,v){if(SV.mute)return;if(!(window.KSfx&&KSfx.play(SFX[k],v==null?.55:v)))FALL[k]&&FALL[k]()}
-const BGM={title:'/shepherd/assets/music/bgm_title.mp3',play:'/shepherd/assets/music/bgm_field.mp3',end:'/shepherd/assets/music/bgm_epilogue.mp3'};
+const BGM={title:'/shepherd/assets/music/bgm_title.mp3',play:'assets/music/bgm_play.mp3',end:'assets/music/bgm_end.mp3'};
 const bgm=new Audio();bgm.loop=true;bgm.volume=.35;let bgmKey='';
 function music(k){if(bgmKey===k&&!bgm.paused)return;bgmKey=k;if(SV.mute){bgm.pause();return}bgm.src=BGM[k];bgm.play().catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(!SV.mute&&bgmKey)bgm.play().catch(()=>{});if(document.hidden&&mode==='play')pauseGame()});
