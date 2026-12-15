@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ゲームひろば ― みんなの感想とランキング|コイノニア</title>
+<link rel="icon" href="/img/logo/koinonia-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <meta name="description" content="新井智也がつくった聖書のゲームを一か所に。遊んだ人の感想と星の数、ゲームごとの「みんなのランキング」が見られます。">
 <meta name="theme-color" content="#F7FBFF">
 <meta property="og:title" content="ゲームひろば ― みんなの感想とランキング">
 <meta property="og:description" content="聖書のゲームの感想とランキングが見られるページです。">
 <meta property="og:image" content="https://koinonia-nagoya.pages.dev/img/games/shepherd.webp">
-<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho+B1:wght@600&family=EB+Garamond:ital,wght@1,500&display=swap">
@@ -57,7 +59,7 @@ header.top nav{min-width:0;flex:1;display:flex;justify-content:flex-end}
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
 .brand{font-family:var(--f-head);font-weight:900;font-size:1.1rem;text-decoration:none;display:flex;align-items:baseline;gap:.5em;white-space:nowrap}
-.brand small{font-family:var(--f-greek);font-style:italic;font-weight:500;color:var(--sun-ink);font-size:1rem}
+.brand small{font-family:var(--f-greek);font-style:italic;font-weight:500;color:var(--sun-ink);font-size:1rem}.brand-mark{width:30px;height:30px;align-self:center;flex:none}
 header nav ul{list-style:none;display:flex;gap:4px 14px;margin:0;padding:0;font-size:.92rem}
 header nav a{text-decoration:none;color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 header nav a:hover,header nav a[aria-current]{color:var(--ink)}
@@ -247,7 +249,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../">コイノニア<small>κοινωνία</small></a>
+    <a class="brand" href="../"><img class="brand-mark" src="/img/logo/koinonia-mark.svg" alt="" width="30" height="30">コイノニア<small>κοινωνία</small></a>
     <nav aria-label="ゲームひろば">
       <ul>
         <li><a href="#games">ゲーム</a></li>
