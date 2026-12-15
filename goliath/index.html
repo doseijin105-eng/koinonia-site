@@ -885,6 +885,8 @@ function result(h,stars,txt,btns,card){$('rC').style.display=card?'block':'none'
 
 /* ---------- みんなのランキング(まとあてチャレンジ)。/api に届かないときは かくす ---------- */
 const API='/api/goliath-scores';let rankOK=false;
+function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
+
 const esc=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 try{fetch(API+'?board=ch').then(r=>r.ok&&(r.headers.get('content-type')||'').includes('json')?r.json():Promise.reject()).then(rows=>{if(Array.isArray(rows))rankOK=true}).catch(()=>{})}catch(e){}
 function loadRank(me){fetch(API+'?board=ch').then(r=>r.json()).then(rows=>{const el=$('rkL');if(!el)return;
@@ -894,7 +896,7 @@ function showRank(score){if(!rankOK)return;const el=$('rR');el.style.display='bl
  loadRank(SV.name);const nk=$('nick');if(!nk)return;nk.value=SV.name||'';
  $('bSend').onclick=()=>{const name=nk.value.replace(/[\u0000-\u001f<>&"'`\\]/g,'').trim().slice(0,12);if(!name){$('rkM').textContent='ニックネームを いれてね';return}
   $('bSend').disabled=true;SV.name=name;save();
-  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({board:'ch',name,score,diff:SV.diff})}).then(r=>r.json()).then(j=>{
+  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({board:'ch',name,score,diff:SV.diff,id:kDev()})}).then(r=>r.json()).then(j=>{
    $('rkM').textContent=j.ok?(j.improved?'のせたよ! いま '+j.rank+'い':'まえの きろくの ほうが 上だったよ('+j.rank+'い)'):'のせられませんでした。すこし まってから ためしてね';if(!j.ok)$('bSend').disabled=false;loadRank(name)}).catch(()=>{$('rkM').textContent='のせられませんでした';$('bSend').disabled=false})}}
 
 /* ---------- 絵:Gemini で作った絵(assets/)。読みこめないときはコードの絵で代用 ---------- */

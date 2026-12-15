@@ -108,7 +108,7 @@ window.pokeMascot = function () {
 };
 
 window.playBGM = function (name) {
-  const next=bgms[name]; if (!next) return;
+  const next=track(name);
   if (currentBgm !== next) { if(currentBgm) {currentBgm.pause();currentBgm.currentTime=0;} currentBgm=next; }
   if (isSoundOn && !questState.paused) currentBgm.play().catch(()=>{});
 };
@@ -463,8 +463,7 @@ for(const stage of mapStages)if(!stampsData.some(s=>s.id===stage.id))stampsData.
 for(const boss of bossStages)if(!stampsData.some(s=>s.id===boss.id))stampsData.push({id:boss.id,title:boss.name});
 el('join-room-id').setAttribute('aria-label','部屋の4つの数字');el('join-room-id').inputMode='numeric';
 syncInteractiveCards();
-// Prepare saves before the start buttons can be used; audio need not block readiness.
-Object.values(bgms).forEach(audio=>{audio.preload='none';});
+// Prepare saves before the start buttons can be used.
 window.onload=null;
 loadData();
 if(/[?&]finale\b/.test(location.search))setTimeout(()=>showJourneyFinale(false),500);   // おためし:URLに ?finale で演出だけ見られる

@@ -3408,20 +3408,27 @@ function initBoard(){
       /* ウェブサイト版: サイトのランキング(/api/usagi-scores、Cloudflare Pages Functions) */
       if(!/^https?:$/.test(location.protocol)) return Board;
       const api = "/api/usagi-scores";
+      function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
+      /* この端末の行の目印(サーバーの functions/_lib/rank.js の pidOf と同じ計算)。同じニックネームの別の人の行を「あなた」にしないため */
+      const myPidP = (async()=>{ try{ const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("koinonia-rank:"+kDev())); return [...new Uint8Array(h)].slice(0,6).map(x=>x.toString(16).padStart(2,"0")).join(""); }catch(e){ return ""; } })();
       const list = async (b,period)=>{
         const r = await fetch(`${api}?board=${encodeURIComponent(b)}`,{cache:"no-store"});
         if(!r.ok) throw new Error("load");
         let rows = await r.json();
+        const myPid = await myPidP, nick = store.get("nick","");
+        /* 端末の行があればそれだけが自分。まだなければ、目印のない昔の同じニックネームの行を自分とみなす */
+        const hasMine = !!myPid && rows.some(x=>x.pid===myPid);
+        const isMe = x => hasMine ? x.pid===myPid : (!x.pid && x.name===nick);
         if(period==="week"){ const ws=weekStartISO(); rows = rows.filter(x=>(x.created_at||"")>=ws); }
-        return rows.map(x=>({name:x.name,score:x.score,at:x.created_at,me:x.name===store.get("nick","")}));
+        return rows.map(x=>({name:x.name,score:x.score,at:x.created_at,me:isMe(x)}));
       };
       try{ await list("trivia","all"); }catch(e){ return Board; }
       Board = {available:true, canPost:true, kind:"web", all:list,
         submit: async (b,nick,score)=>{
-          const r = await fetch(api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({board:b,name:nick,score})});
+          const r = await fetch(api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({board:b,name:nick,score,id:kDev()})});
           if(!r.ok) throw new Error("post");
           const res = await r.json();
-          const all = await list(b,"all"), mine = all.find(x=>x.name===nick);
+          const all = await list(b,"all"), mine = all.find(x=>x.me);
           return {improved:res.improved!==false, best:mine?mine.score:score};
         }};
       return Board;

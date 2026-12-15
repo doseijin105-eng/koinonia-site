@@ -510,8 +510,18 @@
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   let audioCtx;
   
-  const bgms = { menu: new Audio('bgm_menu.mp3'), map: new Audio('bgm_map.mp3'), boss: new Audio('bgm_boss.mp3'), time: new Audio('bgm_time.mp3'), result: new Audio('bgm_result.mp3') };
-  Object.values(bgms).forEach(bgm => { bgm.loop = true; bgm.volume = globalVolume; });
+  const bgms = {};
+  function track(name) {
+    if (!bgms[name]) {
+      const audio = new Audio();
+      audio.preload = 'none';
+      audio.loop = true;
+      audio.volume = globalVolume;
+      audio.src = 'bgm_' + name + '.mp3';
+      bgms[name] = audio;
+    }
+    return bgms[name];
+  }
   let currentBgm = null;
 
   function changeVolume(val) {
@@ -527,16 +537,17 @@
     else if (isSoundOn) {
       if(!audioCtx) { audioCtx = new AudioContext(); }
       if(audioCtx.state === 'suspended') audioCtx.resume();
-      if (currentBgm && currentGameMode !== '') { currentBgm.play().catch(e => {}); } 
+      if (currentBgm) { currentBgm.play().catch(e => {}); } 
       else { playBGM('menu'); }
     }
   }
 
   function playBGM(name) {
-    if(!isSoundOn) { currentBgm = bgms[name]; return; }
-    if (currentBgm && currentBgm !== bgms[name]) { currentBgm.pause(); currentBgm.currentTime = 0; }
-    if (bgms[name] && currentBgm !== bgms[name]) {
-      currentBgm = bgms[name]; const promise = currentBgm.play();
+    const next = track(name);
+    if (currentBgm !== next && currentBgm) { currentBgm.pause(); currentBgm.currentTime = 0; }
+    currentBgm = next;
+    if (isSoundOn && currentBgm.paused) {
+      const promise = currentBgm.play();
       if(promise !== undefined) promise.catch(e => {});
     }
   }
@@ -652,6 +663,7 @@
 
   /* --- みんなのランキング(コイノニアのサイト /api/typing-scores) --- */
   const NET_API = '/api/typing-scores';
+  function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
   let netOn = false, rankScope = 'all', rankMode = 30;
   const escH = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function netNick(){ try { return localStorage.getItem('typingQuestNick') || ''; } catch(e){ return ''; } }
@@ -673,7 +685,7 @@
       try { localStorage.setItem('typingQuestNick', nk); } catch(e){}
       btn.disabled = true; msg.textContent = 'のせています…';
       try {
-        const r = await fetch(NET_API, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ board:String(mode), name:nk, wpm, title:getTitleInfo(wpm).title }) });
+        const r = await fetch(NET_API, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ board:String(mode), name:nk, wpm, title:getTitleInfo(wpm).title, id:kDev() }) });
         if (!r.ok) throw 0;
         const res = await r.json();
         msg.textContent = res.improved ? `のせたよ!いまは ${res.rank}い` : `じこベストは そのまま(${res.rank}い)`;
