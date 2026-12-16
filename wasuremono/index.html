@@ -136,6 +136,9 @@ body.stopped .wheel,body.stopped .ties,body.stopped .pass,body.stopped #scene>sv
 @media (max-height:620px){#scene{max-height:36dvh}#panel{min-height:88px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #scene::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.55;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.22'/></svg>")}
+
+#bSkip{position:absolute;right:12px;top:-54px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #6b5137;background:rgba(20,14,9,.85);color:var(--amber);font:inherit;font-size:13px;cursor:pointer;z-index:3}
+.logv p{margin:0 0 .7em;line-height:1.7}.logv .lg-n{color:#8f8170}.logv .lg-t b{display:block;font-size:12px;color:var(--amber);margin-bottom:2px}
 </style>
 <script src="/analytics.js" defer></script>
 </head>
@@ -143,7 +146,7 @@ body.stopped .wheel,body.stopped .ties,body.stopped .pass,body.stopped #scene>sv
 <div id="app">
   <header id="top"><button id="bMenu" aria-label="メニュー">☰</button><div id="where"></div><div id="clock"></div><button id="bSnd" aria-label="音の入り切り">♪</button></header>
   <div id="scene"></div>
-  <div id="panel"><div id="who" hidden></div><div id="text"></div><div id="next" hidden>▼ つぎへ</div></div>
+  <div id="panel"><div id="who" hidden></div><div id="text"></div><div id="next" hidden>▼ つぎへ</div><button id="bSkip" hidden>結末を早送り ▶▶</button></div>
   <div id="acts"></div>
   <nav id="nav" hidden><button data-n="map">車内図</button><button data-n="note">推理帳</button><button data-n="hint">ヒント</button><button data-n="ret">返却</button></nav>
 </div>
@@ -475,9 +478,9 @@ const SAVE='shinonome_wasuremono_v1';
 const LOCN={map:'車内図',desk:'忘れ物係の机',lounge:'ラウンジ',corr:'通路',wash:'洗面所',deck:'デッキ',r1:'①号室',r2:'②号室',r3:'③号室',r4:'④号室',r5:'⑤号室',r6:'⑥号室'};
 const ROOMP={r1:'K',r2:'F',r3:'W',r4:'H',r5:'Y',r6:'A'};
 let S, mem=null;
-function fresh(){ return {v:1,mode:'title',loc:'desk',seen:{},flip:{},st:{},links:{},flags:{},grid:{},hello:{},hintLv:{},hints:0,wrong:0,ms:0,ans:{o:{},lie:'',proof:''},cleared:false}; }
+function fresh(){ return {v:1,mode:'title',loc:'desk',seen:{},flip:{},st:{},links:{},flags:{},grid:{},hello:{},hintLv:{},hints:0,wrong:0,ms:0,ans:{o:{},lie:'',proof:''},cleared:false,log:[]}; }
 function save(){ const s=JSON.stringify(S); mem=s; try{ localStorage.setItem(SAVE,s); }catch(e){} }
-function load(){ let s=null; try{ s=localStorage.getItem(SAVE); }catch(e){} s=s||mem; if(!s) return null; try{ const o=JSON.parse(s); return o&&o.v===1?o:null; }catch(e){ return null; } }
+function load(){ let s=null; try{ s=localStorage.getItem(SAVE); }catch(e){} s=s||mem; if(!s) return null; try{ const o=JSON.parse(s); if(o&&o.v===1){ if(!Array.isArray(o.log)) o.log=[]; return o; } return null; }catch(e){ return null; } }
 let tick=Date.now(); setInterval(()=>{ const n=Date.now(); if(S&&S.mode==='play'&&!document.hidden) S.ms+=Math.min(n-tick,2000); tick=n; },1000);
 
 // ---------- カード
@@ -507,15 +510,16 @@ function renderScene(){ const sc=$('#scene'); sc.className='';
 
 // ---------- 会話(一行ずつ)
 let Q=[], qDone=null, typing=null, full='', curWho='';
-function say(lines,done){ Q=lines.map(l=>typeof l==='string'?(l[0]==='@'&&l.indexOf(':')>0?[l.slice(1,l.indexOf(':')),l.slice(l.indexOf(':')+1)]:['n',l]):l); qDone=done||null; setActs([]); $('#panel').classList.add('live'); nextLine(); }
+function say(lines,done){ Q=lines.map(l=>typeof l==='string'?(l[0]==='@'&&l.indexOf(':')>0?[l.slice(1,l.indexOf(':')),l.slice(l.indexOf(':')+1)]:['n',l]):l); qDone=done||null; setActs([]); $('#panel').classList.add('live'); skipBtn(); nextLine(); }
 function nextLine(){ if(typing){ clearInterval(typing); typing=null; $('#text').textContent=full; $('#next').hidden=false; return; }
   if(!Q.length){ $('#next').hidden=true; $('#panel').classList.remove('live'); const d=qDone; qDone=null; if(d) d(); return; }
   const l=Q.shift(); if(l[0]==='@'){ cmd(l[1],nextLine); return; } showLine(l[0],l[1]); }
-function showLine(who,txt){ const w=$('#who'); curWho=who; if(who==='n'){ w.hidden=true; $('#text').className='narr'; } else { w.hidden=false; w.textContent=D.people[who]?D.people[who].name:who; $('#text').className='talk'; }
+function logLine(who,txt){ if(!S||!txt) return; if(!S.log) S.log=[]; const L=S.log, last=L[L.length-1]; if(last&&last[0]===who&&last[1]===txt) return; L.push([who,txt]); if(L.length>150) L.splice(0,L.length-150); }
+function showLine(who,txt){ logLine(who,txt); skipBtn(); const w=$('#who'); curWho=who; if(who==='n'){ w.hidden=true; $('#text').className='narr'; } else { w.hidden=false; w.textContent=D.people[who]?D.people[who].name:who; $('#text').className='talk'; }
   full=txt; let i=0; const t=$('#text'); t.textContent=''; $('#next').hidden=true;
   typing=setInterval(()=>{ i+=2; t.textContent=full.slice(0,i); if(i>=full.length){ clearInterval(typing); typing=null; $('#next').hidden=false; } },34); }
 function still(text,who){ // 会話でない一言を出して、そのまま操作を待つ
-  if(typing){ clearInterval(typing); typing=null; } Q=[]; qDone=null; $('#panel').classList.remove('live'); const w=$('#who'); if(who){ w.hidden=false; w.textContent=D.people[who].name; $('#text').className='talk'; } else { w.hidden=true; $('#text').className='narr'; } $('#text').textContent=text; $('#next').hidden=true; }
+  if(text&&text.length>12) logLine(who||'n',text); skipBtn(); if(typing){ clearInterval(typing); typing=null; } Q=[]; qDone=null; $('#panel').classList.remove('live'); const w=$('#who'); if(who){ w.hidden=false; w.textContent=D.people[who].name; $('#text').className='talk'; } else { w.hidden=true; $('#text').className='narr'; } $('#text').textContent=text; $('#next').hidden=true; }
 $('#panel').addEventListener('click',()=>{ if($('#panel').classList.contains('live')){ nextLine(); } });
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&$('#panel').classList.contains('live')&&$('#modal').hidden&&document.activeElement.tagName!=='BUTTON'&&document.activeElement.tagName!=='SELECT'){ e.preventDefault(); nextLine(); } });
 function titleCard(t,cb){ const c=$('#card'); c.innerHTML='<div>'+t+'</div>'; c.hidden=false; c.classList.add('on'); setTimeout(()=>{ c.classList.remove('on'); setTimeout(()=>{ c.hidden=true; cb(); },700); },2100); }
@@ -707,7 +711,7 @@ function ret(){ AU.sfx('page'); const a=S.ans, ps='KFWHYA'.split('');
     S.cleared=true; S.mode='ending'; save(); AU.sfx('re'); closeModal(); $('#nav').hidden=true; say(D.ending,()=>{}); }; }
 
 // ---------- 結末・タイトル・メニュー
-function endScreen(){ window.kTrack&&kTrack('game/wasuremono/end'); const min=Math.max(1,Math.round(S.ms/60000)); S.mode='done'; save();
+function endScreen(){ window.kTrack&&kTrack('game/wasuremono/end'); $('#bSkip').hidden=true; const min=Math.max(1,Math.round(S.ms/60000)); S.mode='done'; save();
   const b=modal('<h2>午前零時の忘れ物係</h2><p class="sub">おわり</p><div class="paper"><p>かかった時間:およそ '+min+' 分</p><p>開いたヒント:'+S.hints+' 段</p><p>考えなおした回数:'+S.wrong+' 回</p></div><h3>もう一度乗る人へ</h3><div class="paper">'+D.after.map(t=>'<p>・'+t+'</p>').join('')+'</div><div class="row"><button class="act key" id="bAgain">最初の窓から、もう一度</button><button class="act ghost" id="bStay">車内にもどる</button></div>','lock');
   b.querySelector('.x').hidden=true; b.querySelector('#bAgain').onclick=()=>{ const keep=S.flags.easyWipe; S=fresh(); S.cleared=true; S.mode='title'; S.flags.second=1; S.flags.easyWipe=keep; save(); closeModal(); AU.setRunning(true); document.body.classList.remove('stopped'); title(); };
   b.querySelector('#bStay').onclick=()=>{ closeModal(); S.mode='play'; AU.setRunning(true); document.body.classList.remove('stopped'); $('#nav').hidden=false; goto('map'); }; }
@@ -719,15 +723,22 @@ function begin(){ window.kTrack&&kTrack('game/wasuremono/start'); AU.start(); do
   say(P.a,()=>wipeGlass('open',()=>say(P.b,()=>{ S.mode='play'; S.flags.last='desk'; $('#nav').hidden=false; save(); goto('desk'); toast('下のボタンで調べる・「車内図」で移動'); }))); }
 function resume(){ AU.start(); AU.setRunning(true); document.body.classList.remove('title','stopped'); $('#nav').hidden=false; goto(S.loc||'desk'); }
 function howto(){ modal('<h2>あそびかた</h2><div class="paper"><p>あなたは寝台急行〈しののめ〉の忘れ物係。六つの忘れ物を、六人の乗客に正しく返します。</p><p>・<b>車内図</b>:部屋にふれて移動。</p><p>・<b>調べる</b>:場面の下のボタン。品物は「係の机」の盆にあり、<b>裏返せます</b>。</p><p>・<b>話す</b>:一人から二つの証言。偽りは十二枚のうち一枚だけ。</p><p>・<b>推理帳</b>:「結ぶ」で証言と物証を線でつなぐと、裏づけが取れます。</p><p>・<b>見せる</b>:証拠を二つえらんで乗客に見せると、言葉の意味が変わることがあります。</p><p>・<b>窓</b>:曇ったガラスは、指やマウスでなぞってぬぐえます。</p><p>・<b>返却</b>:六つの持ち主と偽りの証言を決めて答えます。まちがえても調査は消えません。</p><p>・<b>ヒント</b>:見る場所→くらべる物→考え方、の三段階。</p><p>進み具合は自動で保存されます。</p></div>'); }
-function menu(){ const b=modal('<h2>メニュー</h2><div class="row colrow"><button class="act" id="mSnd">音:'+(AU.isOn()?'入':'切')+'</button><button class="act" id="mHow">あそびかた</button><button class="act" id="mRule">忘れ物係の心得</button><button class="act" id="mEasy">窓をボタンでぬぐう:'+(S.flags.easyWipe?'入':'切')+'</button><button class="act ghost" id="mNew">はじめからやり直す</button></div>');
-  b.querySelector('#mSnd').onclick=()=>{ AU.start(); AU.setOn(!AU.isOn()); snd(); menu(); }; b.querySelector('#mHow').onclick=howto; b.querySelector('#mRule').onclick=rules; b.querySelector('#mEasy').onclick=()=>{ S.flags.easyWipe=S.flags.easyWipe?0:1; if(S.mode==='play') save(); menu(); };
+function menu(){ const b=modal('<h2>メニュー</h2><div class="row colrow"><button class="act" id="mSnd">音:'+(AU.isOn()?'入':'切')+'</button><button class="act" id="mHow">あそびかた</button><button class="act" id="mLog">会話を読み返す</button><button class="act" id="mRule">忘れ物係の心得</button><button class="act" id="mEasy">窓をボタンでぬぐう:'+(S.flags.easyWipe?'入':'切')+'</button><button class="act ghost" id="mNew">はじめからやり直す</button></div>');
+  b.querySelector('#mSnd').onclick=()=>{ AU.start(); AU.setOn(!AU.isOn()); snd(); menu(); }; b.querySelector('#mHow').onclick=howto; b.querySelector('#mRule').onclick=rules; b.querySelector('#mLog').onclick=logView; b.querySelector('#mEasy').onclick=()=>{ S.flags.easyWipe=S.flags.easyWipe?0:1; if(S.mode==='play') save(); menu(); };
   b.querySelector('#mNew').onclick=()=>{ const x=modal('<h2>はじめから</h2><p class="sub">調べたことは、すべて消えます。よろしいですか。</p><div class="row"><button class="act key" id="yes">はじめからやり直す</button><button class="act ghost" id="no">やめる</button></div>'); x.querySelector('#yes').onclick=()=>{ try{ localStorage.removeItem(SAVE); }catch(e){} mem=null; S=fresh(); closeModal(); AU.setRunning(true); document.body.classList.remove('stopped'); title(); }; x.querySelector('#no').onclick=closeModal; }; }
+function logView(){ AU.sfx('page'); const L=(S&&S.log)||[]; const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const body=L.length?L.map(l=>l[0]==='n'?'<p class="lg-n">'+esc(l[1])+'</p>':'<p class="lg-t"><b>'+esc(D.people[l[0]]?D.people[l[0]].name:l[0])+'</b>'+esc(l[1])+'</p>').join(''):'<p>まだ、だれとも話していない。</p>';
+  const b=modal('<h2>会話を読み返す</h2><p class="sub">これまでの会話と、調べて分かったこと(新しいものが下)。</p><div class="paper logv">'+body+'</div>'); b.scrollTop=b.scrollHeight; }
+// 二度目の結末は早送りできる
+function skipBtn(){ const k=$('#bSkip'); if(k) k.hidden=!(S&&S.mode==='ending'&&S.flags&&S.flags.second); }
+function skipEnding(){ if(!(S.mode==='ending'&&S.flags.second)) return; AU.sfx('tap'); if(typing){ clearInterval(typing); typing=null; } Q=[]; qDone=null; $('#panel').classList.remove('live'); if(!$('#modal').hidden) closeModal(); AU.setRunning(true); document.body.classList.remove('stopped'); $('#bSkip').hidden=true; endScreen(); }
 function snd(){ $('#bSnd').textContent=AU.isOn()?'♪':'♪̸'; $('#bSnd').classList.toggle('off',!AU.isOn()); }
+$('#bSkip').onclick=e=>{ e.stopPropagation(); skipEnding(); };
 $('#bSnd').onclick=()=>{ AU.start(); AU.setOn(!AU.isOn()); snd(); }; $('#bMenu').onclick=()=>{ AU.sfx('tap'); menu(); };
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{ if($('#panel').classList.contains('live')) return; AU.sfx('tap'); const n=b.getAttribute('data-n'); if(n==='map') goto('map'); else if(n==='note') note(); else if(n==='hint') hint(); else ret(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#modal').hidden&&!$('#mbox').classList.contains('lock')) closeModal(); });
 // 自動テスト用の窓口(遊びには影響しない)
-window.__game={get S(){return S;},goto,give,tryLink,present,judge,note,ret,hint,wipeCur:()=>wipe.cur,say,windowOf,tray,itemView,closeModal,talkMenu,begin,title,hintCond};
+window.__game={get S(){return S;},goto,give,tryLink,present,judge,note,ret,hint,wipeCur:()=>wipe.cur,say,windowOf,tray,itemView,closeModal,talkMenu,begin,title,hintCond,logView,skipEnding};
 S=fresh(); title();
 })();
 </script>
