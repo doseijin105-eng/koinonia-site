@@ -1,0 +1,234 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ルツと黄金の穂 ｜ ベツレヘムの麦畑</title>
+<script src="/analytics.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff2c9;background:#152f32;font: bold 15px "Yu Gothic",sans-serif;text-align:center;min-height:100svh;display:grid;place-items:center;background-image:radial-gradient(ellipse at top,#426452,transparent 75%)}main{width:min(100%,530px,calc(100svh - 260px));min-width:min(100%,310px);padding:8px 12px 14px}canvas{display:block;width:100%;image-rendering:pixelated;touch-action:none}button{font:inherit;cursor:pointer;color:inherit;background:#315255;border:1px solid #61817b;box-shadow:0 3px #102527;border-radius:10px;min-height:44px;min-width:44px;padding:6px 12px;touch-action:manipulation}rt{font-size:.55em;letter-spacing:0}button:hover{filter:brightness(1.16)}button:active{transform:translateY(2px)}button:disabled{opacity:.45;cursor:auto}header,nav,#stats{display:flex;align-items:center;justify-content:space-between;gap:5px}header{font-size:13px;margin-bottom:7px}header button{min-height:44px;padding:4px 10px}header b{color:#ffda85;letter-spacing:2px}#stats{font-size:14px;margin:8px 3px}strong{color:#ffda78}#note{font-size:14px;min-height:40px;display:grid;place-items:center;margin:4px 0;line-height:1.45}nav button{flex:1;padding:5px 0;font-size:14px}#field{cursor:pointer}#view{overflow:hidden;border-radius:16px 16px 5px 5px;box-shadow:0 6px 15px #071e2266}dialog{color:#533423;background:#fff1c8;border:4px solid #d89a4e;outline:2px solid #523a29;border-radius:20px;width:min(92%,430px);padding:20px;box-shadow:0 15px 45px #09182088}dialog::backdrop{background:#071d2399}dialog button{color:white;background:#28635a;border:0;margin:5px}p{line-height:1.8;font-size:15px;text-align:left}h1,h2{font-family:serif;margin:8px 0}small{letter-spacing:2px;color:#945425}#cover{border-radius:10px;margin:14px 0}button.gold{background:#ffcf64;color:#55331e;box-shadow:0 4px #a86532;padding:10px 24px}#grid{display:grid;grid-template-columns:repeat(4,1fr);margin:12px auto}#grid button{padding:5px 0;margin:3px}#grid span{display:block;font-size:11px;color:#ffda78}#grid .gold span{color:#69472a}
+@media(max-height:690px){#sky{display:none}main{width:min(100%,calc(100svh - 195px))}}
+@media(orientation:landscape) and (max-height:540px){main{width:96%;max-width:750px;display:grid;grid-template-columns:min(51%,93svh) 1fr;gap:10px;align-items:center}#view{grid-area:1/1/6/2}nav{flex-wrap:wrap}nav button{min-width:42%}}
+</style>
+<main><header><button id=map>畑一<ruby>覧<rt>らん</rt></ruby></button><b>ルツと黄金の<ruby>穂<rt>ほ</rt></ruby></b><button id=sound>音 ♪</button></header>
+<div id=stats></div><div id=view><canvas id=sky width=240 height=54></canvas><canvas id=field width=480 height=480 aria-label="麦畑。矢印キーかスワイプで移動"></canvas></div><div id=note aria-live=polite></div><nav><button id=undo>↶ 一手<ruby>戻<rt>もど</rt></ruby>る</button><button id=reset>やり直す</button><button id=hint>ヒント</button><button id=help>遊び方</button></nav></main>
+<dialog id=pop></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),pop=$('pop'),field=$('field'),ctx=field.getContext('2d'),sky=$('sky')
+const stages=["R.*........*...B","R..*..#.....B.*.","..*#*.....R.#.B.","*#..R.*B.....*#.",".R##.*B....*....*.#.#....","**.##.R.....*..*....#..#B","*.B..R.*..*.+.#+.*##....#","##.*.R......#.*+.*.B+.#.*",".B##*#..#..**.+**....+R..","#*......##...+..#.*.#+*#......*.*RB.","#.*...B.......#...*#...#...#*R+#**+.",".R+..*..*##..#.**...+.+....#B*.*.#.#","+..R...*...*B.#.*#...*+*##.*.#....##",".#.....##*+...###..#...*..R..**..+...B#....*+.*..",".+.++...*#.#...*..*##..###R.*#......*....*..B.*#.",".#*...*..R.#..#..*..#+*..*....##B.+*..+.*...#*##."]
+
+const dirs=[[0,-1],[1,0],[0,1],[-1,0]]
+function parse(s){
+ let n=Math.sqrt(s.length),w=[],a=s.indexOf('R'),b=s.indexOf('B')
+ for(let i=0;i<s.length;i++)if(s[i]=='*')w.push(i)
+ return {n,s,w,a,b,all:(1<<w.length)-1}
+}
+function move(g,p,m,d){
+ const {n,s,b,w,all}=g,[dx,dy]=dirs[d]
+ let path=[]
+ for(;;){
+ let x=p%n+dx,y=Math.floor(p/n)+dy,q=y*n+x
+ if(x<0||x>=n||y<0||y>=n||s[q]=='#')break
+ p=q;path.push(q)
+ let i=w.indexOf(q);if(i>=0)m|=1<<i
+ if(s[q]=='+'||q==b&&m==all)break
+ }
+ return {p,m,path}
+}
+function solve(g,p=g.a,m=0){
+ let queue=[[p,m,'']],seen=new Set([m*64+p])
+ for(let i=0;i<queue.length;i++){
+ let [x,y,r]=queue[i]
+ if(x==g.b&&y==g.all)return r
+ for(let d=0;d<4;d++){
+ let t=move(g,x,y,d),k=t.m*64+t.p
+ if(!seen.has(k)){seen.add(k);queue.push([t.p,t.m,r+d])}
+ }
+ }
+ return null
+}
+
+let c=ctx
+function box(x,y,w,h,f){c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function oval(x,y,w,h,f){for(let j=-h;j<=h;j++){let a=Math.round(w*Math.sqrt(1-j*j/h/h));box(x-a,y+j,2*a+1,1,f)}}
+const ink='#553327',light='#fff6cb',leaves='#375746'
+function sprite(lines,x,y,z,pal,rev=false){
+ lines.forEach((row,j)=>[...row].forEach((v,i)=>{if(pal[v])box(x+(rev?row.length-1-i:i)*z,y+j*z,z,z,pal[v])}))
+}
+function ruth(x,y,z,rev,step){
+ sprite(['.....kkkkkk.....','...kkwwwwwwkk...','..kwwwwwwwgggk..','.kwwggkkkkkkgk..','.kwgkkbbbbbbkkk.','.kwgkbbkssssskk.','kwwkbbsksksksk..','kwgkkbsssssssk..','kgggkksrrsssk...','.kkgttkkkkkk....','..kttllwwtkakk..','..ktssttwttkyyk.','..kkssttwtkyyyk.','.ktttllwwtkookk.','.kddttllwtkkk...','kddddtttwttdk...','.kkkkkkkkkkk....',step?'..kkk.....kkk...':'...kkk..kkk.....'],x-8*z,y-9*z,z,{k:'#432738',w:'#fffce3',g:'#f1b77d',b:'#80412d',s:'#ffbf80',r:'#eb7854',t:'#168e87',l:'#52d3b0',d:'#1b5766',a:'#af6736',y:'#ffcb50',o:'#bb6927'},rev)
+}
+function wheat(x,y,z){
+ sprite(['.........k..','......k.kyk.','......kykwk.','...k..kyyok.','...kykkoykk.','...kyykykyyk','..k.koyyyokk','..kykkyykk..','..kyyykyyok.','...koyyokk..','....kyk.....','...kyk......','..kyk.......','.kk.........'],x-z*6,y-z*7,z,{k:'#87431b',y:'#ffcf23',w:'#ffffbf',o:'#ea8117'})
+}
+function landscape(canvas,t,hero=false){
+ c=canvas.getContext('2d')
+ let seed=193,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ let k=hero?24:0
+ c.save();c.translate(0,k)
+ let colors=[['#68bccc','#a0dbd0','#ffe49a','#f2ba62'],['#68accc','#94d8de','#ffe8b2','#e9b759'],['#be8096','#f89f77','#ffd482','#e98c43'],['#594e83','#ad7299','#ffab7e','#d97656']][Math.floor(level/4)]
+ for(let i=0;i<4;i++)box(0,-k+i*(8+k/4),240,10+Math.ceil(k/4),colors[i])
+ oval(158,20-k/3,16,16,'#ffe997');oval(158,20-k/3,12,12,'#fff9ca')
+ for(let i=0;i<7;i++){let x=(rand()*290+t*.002)%290-30,y=rand()*21-k*.6;oval(x,y,13,1,light);oval(x+3,y-2,6,2,light)}
+ for(let i=0;i<240;i++){
+ let h=26+Math.sin(i/19)*4+Math.sin(i/8)*2
+ box(i,h,1,31,'#a48e77');box(i,31+Math.cos(i/24)*5,1,24,'#838751')
+ }
+ for(let i=0;i<23;i++){
+ let x=28+rand()*70,y=22+rand()*9-Math.sin((x-28)/70*Math.PI)*9
+ box(x,y,10,12,'#ffdb97');box(x+6,y,4,12,'#cb855a');box(x-1,y,12,1,light);box(x+2,y+3,2,4,ink)
+ }
+ for(let i=0;i<240;i++){let y=34+Math.sin(i/27)*4;box(i,y,1,28,'#526d49');box(i,39+Math.cos(i/21)*3,1,20,colors[3])}
+ for(let i=0;i<15;i++){let x=rand()*240;oval(x,35+Math.sin(x/27)*4,2,4+Math.floor(rand()*9),leaves)}
+ for(let i=0;i<850;i++)box(rand()*240,43+rand()*20,2,1,rand()<.5?'#bd6e30':'#ffdf68')
+ for(let x of [8,218,236]){
+ box(x,16,5,33,ink)
+ for(let i=0;i<27;i++){let a=x+rand()*30-15,b=7+rand()*14;oval(a,b,8,6,leaves);oval(a-2,b-4,7,5,'#667b38');oval(a-3,b-6,4,2,'#9ba43e')}
+ }
+ for(let i=0;i<4;i++){let x=109+i*8,y=8+Math.sin(i*4+t*.003)*2;box(x,y,2,1,ink);box(x+2,y+1,1,1,ink);box(x+3,y,2,1,ink)}
+ for(let i=0;i<3;i++){let x=142+i*19,y=43+i%2*4;box(x-3,y,7,5,ink);oval(x,y,6,3,light);box(x+4,y-3,4,4,ink)}
+ if(hero){for(let i=0;i<35;i++){let x=rand()*240;if(Math.abs(x-92)>22)wheat(x,56+rand()*9,1)}ruth(92,34,3,false,false)}
+ c.restore();c=ctx
+}
+function bundle(x,y,z){
+ sprite(['...k.k.k.k...','..kykykykyk..','.koywywywyok.','.kywywywywyk.','..koyyyyook..','..kkrrrrrkk..','..krrrrrrrk..','..kkrrkrrkk..','.koyyykyyyok.','.kywyoyoywyk.','koywyoyoywyok','kyoyoyoyoyoyk','kkkkkkkkkkkkk'],x-z*6.5,y-z*6.5,z,{k:ink,o:'#a95d24',r:'#bb4032',y:'#ed9b2f',w:'#ffdc75'})
+}
+function basket(x,y,z,done){
+ sprite(['....kkkkk....','...kw...wk...','..kw.....wk..','..k.......k..','kkkkkkkkkkkkk','kyyyyyyyyyyyk','kookooookoook','.kyyykyyykyk.','.kooyoyoyook.','..kkkkkkkkk..'],x-z*6.5,y-z*4,z,{k:ink,w:light,y:done?'#96ffbe':'#ffc269',o:done?'#328570':'#bd6538'})
+}
+const cell=()=>448/g.n,xy=i=>[16+(i%g.n+.5)*cell(),16+(Math.floor(i/g.n)+.5)*cell()]
+function draw(t){
+ let z=cell(),s=Math.floor(z/20),a=anim,v=a?Math.min(1,(t-a.start)/a.time):0
+ if(a&&v>=1){finish();a=null}
+ let mask=m
+ if(a){let j=Math.floor(v*a.path.length);for(let q of a.path.slice(0,j))mask|=1<<g.w.indexOf(q)&g.all}
+ box(0,0,480,480,'#68402d');box(4,4,472,470,'#c27b36');box(8,8,464,462,'#ffce65')
+ for(let i=0;i<g.s.length;i++){
+ let [x,y]=xy(i),l=Math.round(x-z/2),u=Math.round(y-z/2),w=Math.round(x+z/2)-l,h=Math.round(y+z/2)-u
+ box(l,u,w,h,'#cc8f49');box(l+1,u+1,w-2,h-2,(i%g.n+Math.floor(i/g.n))%2?'#f5c774':'#ffdb90')
+ box(l+2,u+2,w-4,3,'#ffe9a0')
+ for(let j=0;j<5;j++)box(l+6+(i*47+j*23)%(w-16),u+9+(j*39+i*17)%(h-18),5,3,'#dc9d54')
+ if(g.s[i]=='+'){oval(x,y,23,20,'#859a4d');for(let j=0;j<5;j++)oval(x+Math.cos(j*1.257)*12,y+Math.sin(j*1.257)*12,9,9,'#d74361');oval(x,y,7,7,light)}
+ if(i==g.b){if(mask==g.all)oval(x,y,28,28,'#caffae');basket(x,y,s,mask==g.all)}
+ if(g.s[i]=='#'){oval(x,y+5*s,7*s,2*s,'#aa6f34');bundle(x,y,s)}
+ if(g.s[i]=='*'&&!(mask>>g.w.indexOf(i)&1)){
+ oval(x,y,s*7,s*7,'#ffe99e');wheat(x,y+2*Math.sin(t/315+i),s)
+ let f=3+Math.round(2*Math.sin(t/250+i));box(x-s*4-f,y-s*4,2*f,2,'white');box(x-s*4,y-s*4-f,2,2*f,'white')
+ }
+ }
+ let [x,y]=xy(p)
+ if(a){let [X,Y]=xy(a.p);x+=(X-x)*v;y+=(Y-y)*v}
+ if(!a)for(let d=0;d<4;d++){
+ let r=move(g,p,m,d)
+ if(!r.path.length)continue
+ if(guide===d)for(let q of r.path){let [X,Y]=xy(q);oval(X,Y,7,7,'#007674');oval(X,Y,4,4,light)}
+ c.save();c.translate(x,y);c.rotate(d*Math.PI/2);c.translate(0,-z*.47)
+ for(let j=0;j<8;j++)box(-j,j,2*j+1,2,guide===d?'#00857a':'#814626');c.restore()
+ }
+ oval(x,y+z*.34,s*7,s*2,'#94532b88')
+ ruth(x,y+(a?Math.sin(v*a.path.length*Math.PI)*4:Math.sin(t/450)*1.4),s,left,a&&Math.floor(v*a.path.length*3)%2)
+ for(let b of sparks){let v=(t-b.t)/620;if(v<0||v>1)continue;box(b.x+b.dx*v,b.y-65*v+55*v*v,6,6,b.color)}
+ sparks=sparks.filter(b=>t-b.t<630)
+}
+
+let level=0,g,p,m,hist,anim,guide,left,sparks=[],best=[],par,ac,on=true,mode='title',beat=0
+try{best=JSON.parse(localStorage.ruth16||'[]')}catch{}
+function tone(n,delay=0,len=.5,vol=.06){
+ if(!ac||!on)return
+ let o=ac.createOscillator(),v=ac.createGain(),u=ac.currentTime+delay
+ o.type='triangle';o.frequency.value=220*2**(n/12);o.connect(v);v.connect(ac.destination)
+ v.gain.setValueAtTime(.0001,u);v.gain.exponentialRampToValueAtTime(vol,u+.015);v.gain.exponentialRampToValueAtTime(.0001,u+len);o.start(u);o.stop(u+len)
+}
+function audio(){try{ac??=new AudioContext();if(ac.state=='suspended')ac.resume()}catch{}}
+setInterval(()=>{
+ if(!on||!ac||document.hidden||pop.open)return
+ let i=beat++%32,r=[0,-5,-2,-7][Math.floor(i/8)]
+ if(!(i%4))tone(r-12,0,1.6,.03)
+ let n=[12,19,24,28,26,24,19,16,17,21,24,28,29,28,24,21,19,22,26,29,31,29,26,22,14,18,21,26,24,21,18,14][i]
+ if(i%8!=7)tone(n,0,1.1,.018)
+},360)
+let chapters=[
+['ふたりの旅','ルツ記 1章','夫を<ruby>亡<rt>な</rt></ruby>くしたルツは、同じく夫を<ruby>亡<rt>な</rt></ruby>くしたしゅうとめのナオミといっしょに、モアブからベツレヘムへやってきました。ちょうど、大麦の<ruby>刈<rt>か</rt></ruby>り入れが始まるころでした。'],
+['ひとつぶずつ','ルツ記 2章1〜7節','ふたりの食べ物を求めて、ルツは<ruby>刈<rt>か</rt></ruby>り入れをする人たちの後ろで、地面に残った<ruby>穂<rt>ほ</rt></ruby>を拾いました。そこは、たまたまナオミの親<ruby>戚<rt>せき</rt></ruby>のボアズの畑でした。'],
+['木かげのひと休み','ルツ記 2章8〜14節','ボアズは、ルツがナオミのためにしてきたことを聞いていました。<ruby>彼<rt>かれ</rt></ruby>はルツが安心して働けるようにし、水を飲めるようにして、食事の輪にも<ruby>招<rt>まね</rt></ruby>きました。'],
+['残された<ruby>穂<rt>ほ</rt></ruby>','ルツ記 2章15〜18節','ボアズは働く人たちに、束からも<ruby>穂<rt>ほ</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>いて、ルツのために残しておくように伝えました。夕方まで拾ったルツは、麦と、食べきれずに取っておいた食べ物をナオミに<ruby>届<rt>とど</rt></ruby>けました。'],
+['食<ruby>卓<rt>たく</rt></ruby>のむこうに','ルツ記 2章19節〜4章','ナオミはルツを気にかけてくれた人のために祝福を願いました。やがてルツとボアズは結<ruby>婚<rt>こん</rt></ruby>し、オベデが生まれます。ナオミが<ruby>胸<rt>むね</rt></ruby>に<ruby>抱<rt>だ</rt></ruby>いたこの子は、後にダビデ王のおじいさんとなります。']]
+function modal(type,html){
+ mode=type;pop.innerHTML=html;if(!pop.open)pop.showModal()
+ let cover=$('cover');if(cover)landscape(cover,0,true)
+}
+const cover='<canvas id=cover width=240 height=84></canvas>',btn=(label,id='go')=>'<button class=gold id='+id+'>'+label+'</button>'
+function closePop(){pop.close();mode='play'}
+function title(){
+ let next=best.findIndex(x=>!x);if(next<0)next=best.length
+ modal('title','<small>ルツ記　◆　全16面</small><h1>ルツと黄金の<ruby>穂<rt>ほ</rt></ruby></h1>'+cover+'<p style="text-align:center">ひとすべりで、どこまで拾える？<br>麦を集めて、ナオミのもとへ。</p>'+btn(next&&next<16?'第'+(next+1)+'面から続ける':'旅をはじめる')+'<button id=select>畑一<ruby>覧<rt>らん</rt></ruby></button>')
+ $('go').onclick=()=>{audio();start(next%16,true)};$('select').onclick=map
+}
+function story(k){
+ let [name,ref,body]=chapters[k]
+ modal('story','<small>'+ref+'　・　物語の要約</small><h2>'+name+'</h2>'+cover+'<p>'+body+'</p>'+btn(k==4?'旅の記録を見る':k==0?'遊び方へ':'畑に入る'))
+ $('go').onclick=()=>k==4?record():k==0?help():closePop()
+}
+function score(i){return best[i]?best[i]==solve(parse(stages[i])).length?'★★★':best[i]<=solve(parse(stages[i])).length+2?'★★☆':'★☆☆':'―'}
+function record(){
+ modal('record','<small>旅の記録</small><h2>黄金の麦畑</h2>'+cover+'<p><ruby>収<rt>しゅう</rt></ruby><ruby>穫<rt>かく</rt></ruby>した畑　'+best.filter(Boolean).length+' / 16<br>最短で<ruby>解<rt>と</rt></ruby>いた畑　'+stages.filter((_,i)=>score(i)=='★★★').length+' / 16</p><p>ルツが拾った麦のうち、<ruby>誰<rt>だれ</rt></ruby>かがそっと残してくれた<ruby>穂<rt>ほ</rt></ruby>は、どれだったでしょう。あなたなら、<ruby>誰<rt>だれ</rt></ruby>のために一<ruby>穂<rt>ほ</rt></ruby>を残しますか。</p>'+btn('畑を選ぶ')+'<button id=home>表紙へ</button>')
+ $('go').onclick=map;$('home').onclick=title
+}
+function map(){
+ if(anim)return
+ if(p==g.b&&m==g.all)start(level)
+ modal('map','<small>旅の記録　・　自由に選べます</small><h2>畑一<ruby>覧<rt>らん</rt></ruby></h2><div id=grid>'+stages.map((_,i)=>'<button data-i='+i+' class="'+(i==level?'gold':'')+'">'+(i+1)+'<span>'+score(i)+'</span></button>').join('')+'</div>最短で ★★★　あと2手まで ★★<br><button id=back>今の畑へ</button><button id=read>この章を読む</button>')
+ $('grid').onclick=e=>{let b=e.target.closest('button');if(b){audio();start(+b.dataset.i,true)}}
+ $('back').onclick=closePop;$('read').onclick=()=>story(Math.floor(level/4))
+}
+function help(){
+ if(anim)return
+ modal('help','<h2>麦を集めて、かごへ</h2><canvas id=icons width=300 height=55></canvas><p>① 進みたい方向にスワイプ。ルツは畑の<ruby>端<rt>はし</rt></ruby>か、赤い帯の麦束の手前まで進みます。</p><p>② 光る<ruby>穂<rt>ほ</rt></ruby>を全部拾ったら、緑に光るかごへ。集める前はかごを通り<ruby>抜<rt>ぬ</rt></ruby>けます。</p><p>③ 第7面からは、ピンクの花でも止まれます。</p><p>タップや矢印キーでも<ruby>移<rt>い</rt></ruby>動できます。手数<ruby>制<rt>せい</rt></ruby><ruby>限<rt>げん</rt></ruby>はありません。<ruby>困<rt>こま</rt></ruby>ったら「ヒント」をどうぞ。</p>'+btn('畑に入る'))
+ c=$('icons').getContext('2d');ruth(35,28,3,false,false);wheat(112,28,3);bundle(187,28,3);basket(264,28,3,true);c=ctx;$('go').onclick=closePop
+}
+function start(i,show=false){
+ closePop();level=i;g=parse(stages[i]);p=g.a;m=0;hist=[];anim=null;guide=-1;left=false;par=solve(g).length;sparks=[];update();draw(performance.now());landscape(sky,0)
+ if(show&&i%4==0)story(i/4)
+}
+function update(msg){
+ $('stats').innerHTML='<strong>畑 '+(level+1)+' / 16</strong><span>麦 '+g.w.filter((_,i)=>m>>i&1).length+' / '+g.w.length+'</span><span>'+hist.length+' 手　★ 最短 '+par+' 手</span>'
+ $('undo').disabled=!hist.length
+ $('note').innerHTML=msg||(m==g.all?'全部拾えた！ 緑に光るかごへ行こう':level==6?'ピンクの花の上では、<ruby>途<rt>と</rt></ruby>中で止まれるよ':level==0&&p==g.a&&!m?'右へスワイプしてみよう。光る麦を全部拾って、かごへ！':level==0?'矢印の方向に進んで、残りの麦を拾おう！':level==1?'赤い帯の麦束の手前で止まるよ':'光る麦を全部拾って、かごへ！')
+}
+function step(d){
+ if(anim||pop.open)return
+ audio();let r=move(g,p,m,d);if(!r.path.length){tone(-5);update('そちらは進めないよ。別の方向を選んでね');return}
+ if(d%2)left=d==3
+ guide=-1;let time=100+75*r.path.length,start=performance.now()
+ if(!hist.length)window.kTrack&&kTrack('game/ruth/start')
+ anim={...r,start,time};tone(5,0,.2)
+ r.path.forEach((q,i)=>{let j=g.w.indexOf(q);if(j>=0&&!(m>>j&1)){
+ let [x,y]=xy(q),delay=time*(i+1)/r.path.length;tone(19+i*2,delay/1000,.7,.11)
+ for(let h=0;h<12;h++)sparks.push({x,y:y-Math.random()*32,t:start+delay,dx:Math.random()*100-50,color:h%2?light:'#f49310'})
+ }})
+}
+function finish(){
+ hist.push([p,m]);p=anim.p;m=anim.m;anim=null;update()
+ if(p!=g.b||m!=g.all)return
+ window.kTrack&&kTrack('game/ruth/end')
+ let n=hist.length;best[level]=Math.min(best[level]||999,n);try{localStorage.ruth16=JSON.stringify(best)}catch{}
+ ;[12,16,19,24,28].forEach((x,i)=>tone(x,i*.11,1))
+ modal('win','<small>畑 '+(level+1)+'　<ruby>収<rt>しゅう</rt></ruby><ruby>穫<rt>かく</rt></ruby>完<ruby>了<rt>りょう</rt></ruby></small><h1 style="color:#c97a1b">'+(n==par?'★★★':n<=par+2?'★★☆':'★☆☆')+'</h1><h2>'+(n==par?'最短で<ruby>届<rt>とど</rt></ruby>けたよ！':'かごいっぱいの麦！')+'</h2>今回 '+n+' 手　最短 '+par+' 手　自<ruby>己<rt>こ</rt></ruby>ベスト '+best[level]+' 手<br><br>'+btn(level==15?'物語の結びへ':'次の畑へ')+'<button id=retry>もう一度</button>')
+ $('go').onclick=()=>level==15?story(4):start(level+1,true);$('retry').onclick=()=>start(level)
+}
+$('hint').onclick=()=>{if(anim)return;let r=solve(g,p,m);if(!r)return update('一手<ruby>戻<rt>もど</rt></ruby>ってみよう');guide=+r[0];update('次は '+['↑ 上','→ 右','↓ 下','← 左'][guide]+' へ。ここから最短 '+r.length+' 手')}
+$('undo').onclick=()=>{if(!anim&&hist.length){[p,m]=hist.pop();guide=-1;update();tone(9)}}
+$('reset').onclick=()=>start(level);$('map').onclick=map;$('help').onclick=help
+$('sound').onclick=()=>{audio();on=!on;$('sound').textContent=on?'音 ♪':'音 切';tone(16)}
+pop.oncancel=e=>{e.preventDefault();if(p==g.b&&m==g.all||mode=='win'||mode=='title')return;closePop()}
+let touch
+field.onpointerdown=e=>{field.setPointerCapture(e.pointerId);touch=[e.clientX,e.clientY]}
+field.onpointercancel=()=>touch=null
+field.onpointerup=e=>{
+ if(!touch)return
+ let dx=e.clientX-touch[0],dy=e.clientY-touch[1];touch=null
+ if(Math.hypot(dx,dy)<12){let b=field.getBoundingClientRect(),[x,y]=xy(p);dx=e.clientX-b.left-x*b.width/480;dy=e.clientY-b.top-y*b.width/480;if(Math.hypot(dx,dy)<7)return}
+ step(Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0)
+}
+window.onkeydown=e=>{if(pop.open||e.ctrlKey||e.metaKey)return;let d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);if(d>=0){e.preventDefault();step(d)}if(e.key=='z')$('undo').click();if(e.key=='h')$('hint').click()}
+start(0);title()
+let last=0
+function loop(t){if(!pop.open&&(anim||t-last>50)){draw(t);landscape(sky,t);last=t}requestAnimationFrame(loop)}
+requestAnimationFrame(loop)
+</script></html>
