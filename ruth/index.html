@@ -4,9 +4,9 @@
 *{box-sizing:border-box}body{margin:0;color:#fff2c9;background:#152f32;font: bold 15px "Yu Gothic",sans-serif;text-align:center;min-height:100svh;display:grid;place-items:center;background-image:radial-gradient(ellipse at top,#426452,transparent 75%)}main{width:min(100%,530px,calc(100svh - 260px));min-width:min(100%,310px);padding:8px 12px 14px}canvas{display:block;width:100%;image-rendering:pixelated;touch-action:none}button{font:inherit;cursor:pointer;color:inherit;background:#315255;border:1px solid #61817b;box-shadow:0 3px #102527;border-radius:10px;min-height:44px;min-width:44px;padding:6px 12px;touch-action:manipulation}rt{font-size:.55em;letter-spacing:0}button:hover{filter:brightness(1.16)}button:active{transform:translateY(2px)}button:disabled{opacity:.45;cursor:auto}header,nav,#stats{display:flex;align-items:center;justify-content:space-between;gap:5px}header{font-size:13px;margin-bottom:7px}header button{min-height:44px;padding:4px 10px}header b{color:#ffda85;letter-spacing:2px}#stats{font-size:14px;margin:8px 3px}strong{color:#ffda78}#note{font-size:14px;min-height:40px;display:grid;place-items:center;margin:4px 0;line-height:1.45}nav button{flex:1;padding:5px 0;font-size:14px}#field{cursor:pointer}#view{overflow:hidden;border-radius:16px 16px 5px 5px;box-shadow:0 6px 15px #071e2266}dialog{color:#533423;background:#fff1c8;border:4px solid #d89a4e;outline:2px solid #523a29;border-radius:20px;width:min(92%,430px);padding:20px;box-shadow:0 15px 45px #09182088}dialog::backdrop{background:#071d2399}dialog button{color:white;background:#28635a;border:0;margin:5px}p{line-height:1.8;font-size:15px;text-align:left}h1,h2{font-family:serif;margin:8px 0}small{letter-spacing:2px;color:#945425}#cover{border-radius:10px;margin:14px 0}button.gold{background:#ffcf64;color:#55331e;box-shadow:0 4px #a86532;padding:10px 24px}#grid{display:grid;grid-template-columns:repeat(4,1fr);margin:12px auto}#grid button{padding:5px 0;margin:3px}#grid span{display:block;font-size:11px;color:#ffda78}#grid .gold span{color:#69472a}
 @media(max-height:690px){#sky{display:none}main{width:min(100%,calc(100svh - 195px))}}
 @media(orientation:landscape) and (max-height:540px){main{width:96%;max-width:750px;display:grid;grid-template-columns:min(51%,93svh) 1fr;gap:10px;align-items:center}#view{grid-area:1/1/6/2}nav{flex-wrap:wrap}nav button{min-width:42%}}
-</style>
-<main><header><button id=map>畑一<ruby>覧<rt>らん</rt></ruby></button><b>ルツと黄金の<ruby>穂<rt>ほ</rt></ruby></b><button id=sound>音 ♪</button></header>
-<div id=stats></div><div id=view><canvas id=sky width=240 height=54></canvas><canvas id=field width=480 height=480 aria-label="麦畑。矢印キーかスワイプで移動"></canvas></div><div id=note aria-live=polite></div><nav><button id=undo>↶ 一手<ruby>戻<rt>もど</rt></ruby>る</button><button id=reset>やり直す</button><button id=hint>ヒント</button><button id=help>遊び方</button></nav></main>
+rt{font-size:.55em}#note{line-height:1.8}dialog p{line-height:2.05}@media(max-width:399px){header b{font-size:12px}header button,nav button{font-size:12px;padding-inline:3px}#stats{font-size:12px}#note{font-size:12px}}</style>
+<main><header><button id=map><ruby>畑<rt>はたけ</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby></button><b>ルツと<ruby>黄金<rt>おうごん</rt></ruby>の<ruby>穂<rt>ほ</rt></ruby></b><button id=sound><ruby>音<rt>おと</rt></ruby> ♪</button></header>
+<div id=stats></div><div id=view><canvas id=sky width=240 height=54></canvas><canvas id=field width=480 height=480 aria-label="麦畑。矢印キーかスワイプで移動"></canvas></div><div id=note aria-live=polite></div><nav><button id=undo>↶ <ruby>一手<rt>いって</rt></ruby><ruby>戻<rt>もど</rt></ruby>る</button><button id=reset>やり<ruby>直<rt>なお</rt></ruby>す</button><button id=hint>ヒント</button><button id=help><ruby>遊び方<rt>あそびかた</rt></ruby></button></nav></main>
 <dialog id=pop></dialog>
 <script>
 'use strict'
@@ -144,11 +144,11 @@ setInterval(()=>{
  if(i%8!=7)tone(n,0,1.1,.018)
 },360)
 let chapters=[
-['ふたりの旅','ルツ記 1章','夫を<ruby>亡<rt>な</rt></ruby>くしたルツは、同じく夫を<ruby>亡<rt>な</rt></ruby>くしたしゅうとめのナオミといっしょに、モアブからベツレヘムへやってきました。ちょうど、大麦の<ruby>刈<rt>か</rt></ruby>り入れが始まるころでした。'],
-['ひとつぶずつ','ルツ記 2章1〜7節','ふたりの食べ物を求めて、ルツは<ruby>刈<rt>か</rt></ruby>り入れをする人たちの後ろで、地面に残った<ruby>穂<rt>ほ</rt></ruby>を拾いました。そこは、たまたまナオミの親<ruby>戚<rt>せき</rt></ruby>のボアズの畑でした。'],
-['木かげのひと休み','ルツ記 2章8〜14節','ボアズは、ルツがナオミのためにしてきたことを聞いていました。<ruby>彼<rt>かれ</rt></ruby>はルツが安心して働けるようにし、水を飲めるようにして、食事の輪にも<ruby>招<rt>まね</rt></ruby>きました。'],
-['残された<ruby>穂<rt>ほ</rt></ruby>','ルツ記 2章15〜18節','ボアズは働く人たちに、束からも<ruby>穂<rt>ほ</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>いて、ルツのために残しておくように伝えました。夕方まで拾ったルツは、麦と、食べきれずに取っておいた食べ物をナオミに<ruby>届<rt>とど</rt></ruby>けました。'],
-['食<ruby>卓<rt>たく</rt></ruby>のむこうに','ルツ記 2章19節〜4章','ナオミはルツを気にかけてくれた人のために祝福を願いました。やがてルツとボアズは結<ruby>婚<rt>こん</rt></ruby>し、オベデが生まれます。ナオミが<ruby>胸<rt>むね</rt></ruby>に<ruby>抱<rt>だ</rt></ruby>いたこの子は、後にダビデ王のおじいさんとなります。']]
+['ふたりの<ruby>旅<rt>たび</rt></ruby>','ルツ<ruby>記<rt>き</rt></ruby> 1<ruby>章<rt>しょう</rt></ruby>','<ruby>夫<rt>おっと</rt></ruby>を<ruby>亡<rt>な</rt></ruby>くしたルツは、<ruby>同<rt>おな</rt></ruby>じく<ruby>夫<rt>おっと</rt></ruby>を<ruby>亡<rt>な</rt></ruby>くしたしゅうとめのナオミといっしょに、モアブからベツレヘムへやってきました。ちょうど、<ruby>大麦<rt>おおむぎ</rt></ruby>の<ruby>刈<rt>か</rt></ruby>り<ruby>入<rt>い</rt></ruby>れが<ruby>始<rt>はじ</rt></ruby>まるころでした。'],
+['ひとつぶずつ','ルツ<ruby>記<rt>き</rt></ruby> 2<ruby>章<rt>しょう</rt></ruby>1〜7<ruby>節<rt>せつ</rt></ruby>','ふたりの<ruby>食べ物<rt>たべもの</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めて、ルツは<ruby>刈<rt>か</rt></ruby>り<ruby>入<rt>い</rt></ruby>れをする<ruby>人<rt>ひと</rt></ruby>たちの<ruby>後<rt>うし</rt></ruby>ろで、<ruby>地面<rt>じめん</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>った<ruby>穂<rt>ほ</rt></ruby>を<ruby>拾<rt>ひろ</rt></ruby>いました。そこは、たまたまナオミの<ruby>親<rt>しん</rt></ruby><ruby>戚<rt>せき</rt></ruby>のボアズの<ruby>畑<rt>はたけ</rt></ruby>でした。'],
+['<ruby>木<rt>こ</rt></ruby>かげのひと<ruby>休<rt>やす</rt></ruby>み','ルツ<ruby>記<rt>き</rt></ruby> 2<ruby>章<rt>しょう</rt></ruby>8〜14<ruby>節<rt>せつ</rt></ruby>','ボアズは、ルツがナオミのためにしてきたことを<ruby>聞<rt>き</rt></ruby>いていました。<ruby>彼<rt>かれ</rt></ruby>はルツが<ruby>安心<rt>あんしん</rt></ruby>して<ruby>働<rt>はたら</rt></ruby>けるようにし、<ruby>水<rt>みず</rt></ruby>を<ruby>飲<rt>の</rt></ruby>めるようにして、<ruby>食事<rt>しょくじ</rt></ruby>の<ruby>輪<rt>わ</rt></ruby>にも<ruby>招<rt>まね</rt></ruby>きました。'],
+['<ruby>残<rt>のこ</rt></ruby>された<ruby>穂<rt>ほ</rt></ruby>','ルツ<ruby>記<rt>き</rt></ruby> 2<ruby>章<rt>しょう</rt></ruby>15〜18<ruby>節<rt>せつ</rt></ruby>','ボアズは<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>たちに、<ruby>束<rt>たば</rt></ruby>からも<ruby>穂<rt>ほ</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>いて、ルツのために<ruby>残<rt>のこ</rt></ruby>しておくように伝えました。<ruby>夕方<rt>ゆうがた</rt></ruby>まで<ruby>拾<rt>ひろ</rt></ruby>ったルツは、<ruby>麦<rt>むぎ</rt></ruby>と、<ruby>食<rt>た</rt></ruby>べきれずに<ruby>取<rt>と</rt></ruby>っておいた<ruby>食べ物<rt>たべもの</rt></ruby>をナオミに<ruby>届<rt>とど</rt></ruby>けました。'],
+['<ruby>食卓<rt>しょくたく</rt></ruby>のむこうに','ルツ<ruby>記<rt>き</rt></ruby> 2<ruby>章<rt>しょう</rt></ruby>19<ruby>節<rt>せつ</rt></ruby>〜4<ruby>章<rt>しょう</rt></ruby>','ナオミはルツを<ruby>気<rt>き</rt></ruby>にかけてくれた<ruby>人<rt>ひと</rt></ruby>のために<ruby>祝福<rt>しゅくふく</rt></ruby>を<ruby>願<rt>ねが</rt></ruby>いました。やがてルツとボアズは<ruby>結婚<rt>けっこん</rt></ruby>し、オベデが<ruby>生<rt>う</rt></ruby>まれます。ナオミが<ruby>胸<rt>むね</rt></ruby>に<ruby>抱<rt>だ</rt></ruby>いたこの子は、のちにダビデ<ruby>王<rt>おう</rt></ruby>のおじいさんとなります。']]
 function modal(type,html){
  mode=type;pop.innerHTML=html;if(!pop.open)pop.showModal()
  let cover=$('cover');if(cover)landscape(cover,0,true)
@@ -157,29 +157,29 @@ const cover='<canvas id=cover width=240 height=84></canvas>',btn=(label,id='go')
 function closePop(){pop.close();mode='play'}
 function title(){
  let next=best.findIndex(x=>!x);if(next<0)next=best.length
- modal('title','<small>ルツ記　◆　全16面</small><h1>ルツと黄金の<ruby>穂<rt>ほ</rt></ruby></h1>'+cover+'<p style="text-align:center">ひとすべりで、どこまで拾える？<br>麦を集めて、ナオミのもとへ。</p>'+btn(next&&next<16?'第'+(next+1)+'面から続ける':'旅をはじめる')+'<button id=select>畑一<ruby>覧<rt>らん</rt></ruby></button>')
+ modal('title','<small>ルツ<ruby>記<rt>き</rt></ruby>　◆　<ruby>全<rt>ぜん</rt></ruby>16<ruby>面<rt>めん</rt></ruby></small><h1>ルツと<ruby>黄金<rt>おうごん</rt></ruby>の<ruby>穂<rt>ほ</rt></ruby></h1>'+cover+'<p style="text-align:center">ひとすべりで、どこまで<ruby>拾<rt>ひろ</rt></ruby>える？<br><ruby>麦<rt>むぎ</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めて、ナオミのもとへ。</p>'+btn(next&&next<16?'<ruby>第<rt>だい</rt></ruby>'+(next+1)+'<ruby>面<rt>めん</rt></ruby>から<ruby>続<rt>つづ</rt></ruby>ける':'<ruby>旅<rt>たび</rt></ruby>をはじめる')+'<button id=select><ruby>畑<rt>はたけ</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby></button>')
  $('go').onclick=()=>{audio();start(next%16,true)};$('select').onclick=map
 }
 function story(k){
  let [name,ref,body]=chapters[k]
- modal('story','<small>'+ref+'　・　物語の要約</small><h2>'+name+'</h2>'+cover+'<p>'+body+'</p>'+btn(k==4?'旅の記録を見る':k==0?'遊び方へ':'畑に入る'))
+ modal('story','<small>'+ref+'　・　<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>要約<rt>ようやく</rt></ruby></small><h2>'+name+'</h2>'+cover+'<p>'+body+'</p>'+btn(k==4?'<ruby>旅<rt>たび</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>を<ruby>見<rt>み</rt></ruby>る':k==0?'<ruby>遊び方<rt>あそびかた</rt></ruby>へ':'<ruby>畑<rt>はたけ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る'))
  $('go').onclick=()=>k==4?record():k==0?help():closePop()
 }
 function score(i){return best[i]?best[i]==solve(parse(stages[i])).length?'★★★':best[i]<=solve(parse(stages[i])).length+2?'★★☆':'★☆☆':'―'}
 function record(){
- modal('record','<small>旅の記録</small><h2>黄金の麦畑</h2>'+cover+'<p><ruby>収<rt>しゅう</rt></ruby><ruby>穫<rt>かく</rt></ruby>した畑　'+best.filter(Boolean).length+' / 16<br>最短で<ruby>解<rt>と</rt></ruby>いた畑　'+stages.filter((_,i)=>score(i)=='★★★').length+' / 16</p><p>ルツが拾った麦のうち、<ruby>誰<rt>だれ</rt></ruby>かがそっと残してくれた<ruby>穂<rt>ほ</rt></ruby>は、どれだったでしょう。あなたなら、<ruby>誰<rt>だれ</rt></ruby>のために一<ruby>穂<rt>ほ</rt></ruby>を残しますか。</p>'+btn('畑を選ぶ')+'<button id=home>表紙へ</button>')
+ modal('record','<small><ruby>旅<rt>たび</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby></small><h2><ruby>黄金<rt>おうごん</rt></ruby>の<ruby>麦畑<rt>むぎばたけ</rt></ruby></h2>'+cover+'<p><ruby>収<rt>しゅう</rt></ruby><ruby>穫<rt>かく</rt></ruby>した<ruby>畑<rt>はたけ</rt></ruby>　'+best.filter(Boolean).length+' / 16<br><ruby>最短<rt>さいたん</rt></ruby>で<ruby>解<rt>と</rt></ruby>いた<ruby>畑<rt>はたけ</rt></ruby>　'+stages.filter((_,i)=>score(i)=='★★★').length+' / 16</p><p>ルツが<ruby>拾<rt>ひろ</rt></ruby>った<ruby>麦<rt>むぎ</rt></ruby>のうち、<ruby>誰<rt>だれ</rt></ruby>かがそっと<ruby>残<rt>のこ</rt></ruby>してくれた<ruby>穂<rt>ほ</rt></ruby>は、どれだったでしょう。あなたなら、<ruby>誰<rt>だれ</rt></ruby>のために<ruby>一穂<rt>ひとほ</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>しますか。</p>'+btn('<ruby>畑<rt>はたけ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ')+'<button id=home><ruby>表紙<rt>ひょうし</rt></ruby>へ</button>')
  $('go').onclick=map;$('home').onclick=title
 }
 function map(){
  if(anim)return
  if(p==g.b&&m==g.all)start(level)
- modal('map','<small>旅の記録　・　自由に選べます</small><h2>畑一<ruby>覧<rt>らん</rt></ruby></h2><div id=grid>'+stages.map((_,i)=>'<button data-i='+i+' class="'+(i==level?'gold':'')+'">'+(i+1)+'<span>'+score(i)+'</span></button>').join('')+'</div>最短で ★★★　あと2手まで ★★<br><button id=back>今の畑へ</button><button id=read>この章を読む</button>')
+ modal('map','<small><ruby>旅<rt>たび</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>　・　<ruby>自由<rt>じゆう</rt></ruby>に<ruby>選<rt>えら</rt></ruby>べます</small><h2><ruby>畑<rt>はたけ</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby></h2><div id=grid>'+stages.map((_,i)=>'<button data-i='+i+' class="'+(i==level?'gold':'')+'">'+(i+1)+'<span>'+score(i)+'</span></button>').join('')+'</div><ruby>最短<rt>さいたん</rt></ruby>で ★★★　あと2<ruby>手<rt>て</rt></ruby>まで ★★<br><button id=back><ruby>今<rt>いま</rt></ruby>の<ruby>畑<rt>はたけ</rt></ruby>へ</button><button id=read>この<ruby>章<rt>しょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>む</button>')
  $('grid').onclick=e=>{let b=e.target.closest('button');if(b){audio();start(+b.dataset.i,true)}}
  $('back').onclick=closePop;$('read').onclick=()=>story(Math.floor(level/4))
 }
 function help(){
  if(anim)return
- modal('help','<h2>麦を集めて、かごへ</h2><canvas id=icons width=300 height=55></canvas><p>① 進みたい方向にスワイプ。ルツは畑の<ruby>端<rt>はし</rt></ruby>か、赤い帯の麦束の手前まで進みます。</p><p>② 光る<ruby>穂<rt>ほ</rt></ruby>を全部拾ったら、緑に光るかごへ。集める前はかごを通り<ruby>抜<rt>ぬ</rt></ruby>けます。</p><p>③ 第7面からは、ピンクの花でも止まれます。</p><p>タップや矢印キーでも<ruby>移<rt>い</rt></ruby>動できます。手数<ruby>制<rt>せい</rt></ruby><ruby>限<rt>げん</rt></ruby>はありません。<ruby>困<rt>こま</rt></ruby>ったら「ヒント」をどうぞ。</p>'+btn('畑に入る'))
+ modal('help','<h2><ruby>麦<rt>むぎ</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めて、かごへ</h2><canvas id=icons width=300 height=55></canvas><p>① <ruby>進<rt>すす</rt></ruby>みたい<ruby>方向<rt>ほうこう</rt></ruby>にスワイプ。ルツは<ruby>畑<rt>はたけ</rt></ruby>の<ruby>端<rt>はし</rt></ruby>か、<ruby>赤<rt>あか</rt></ruby>い<ruby>帯<rt>おび</rt></ruby>の<ruby>麦束<rt>むぎたば</rt></ruby>の<ruby>手前<rt>てまえ</rt></ruby>まで<ruby>進<rt>すす</rt></ruby>みます。</p><p>② <ruby>光<rt>ひか</rt></ruby>る<ruby>穂<rt>ほ</rt></ruby>を<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>拾<rt>ひろ</rt></ruby>ったら、<ruby>緑<rt>みどり</rt></ruby>に<ruby>光<rt>ひか</rt></ruby>るかごへ。<ruby>集<rt>あつ</rt></ruby>める<ruby>前<rt>まえ</rt></ruby>はかごを<ruby>通<rt>とお</rt></ruby>り<ruby>抜<rt>ぬ</rt></ruby>けます。</p><p>③ <ruby>第<rt>だい</rt></ruby>7<ruby>面<rt>めん</rt></ruby>からは、ピンクの<ruby>花<rt>はな</rt></ruby>でも<ruby>止<rt>と</rt></ruby>まれます。</p><p>タップや<ruby>矢印<rt>やじるし</rt></ruby>キーでも<ruby>移<rt>い</rt></ruby><ruby>動<rt>どう</rt></ruby>できます。<ruby>手数<rt>てかず</rt></ruby><ruby>制<rt>せい</rt></ruby><ruby>限<rt>げん</rt></ruby>はありません。<ruby>困<rt>こま</rt></ruby>ったら「ヒント」をどうぞ。</p>'+btn('<ruby>畑<rt>はたけ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る'))
  c=$('icons').getContext('2d');ruth(35,28,3,false,false);wheat(112,28,3);bundle(187,28,3);basket(264,28,3,true);c=ctx;$('go').onclick=closePop
 }
 function start(i,show=false){
@@ -187,13 +187,13 @@ function start(i,show=false){
  if(show&&i%4==0)story(i/4)
 }
 function update(msg){
- $('stats').innerHTML='<strong>畑 '+(level+1)+' / 16</strong><span>麦 '+g.w.filter((_,i)=>m>>i&1).length+' / '+g.w.length+'</span><span>'+hist.length+' 手　★ 最短 '+par+' 手</span>'
+ $('stats').innerHTML='<strong><ruby>畑<rt>はたけ</rt></ruby> '+(level+1)+' / 16</strong><span><ruby>麦<rt>むぎ</rt></ruby> '+g.w.filter((_,i)=>m>>i&1).length+' / '+g.w.length+'</span><span>'+hist.length+' <ruby>手<rt>て</rt></ruby>　★ <ruby>最短<rt>さいたん</rt></ruby> '+par+' <ruby>手<rt>て</rt></ruby></span>'
  $('undo').disabled=!hist.length
- $('note').innerHTML=msg||(m==g.all?'全部拾えた！ 緑に光るかごへ行こう':level==6?'ピンクの花の上では、<ruby>途<rt>と</rt></ruby>中で止まれるよ':level==0&&p==g.a&&!m?'右へスワイプしてみよう。光る麦を全部拾って、かごへ！':level==0?'矢印の方向に進んで、残りの麦を拾おう！':level==1?'赤い帯の麦束の手前で止まるよ':'光る麦を全部拾って、かごへ！')
+ $('note').innerHTML=msg||(m==g.all?'<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>拾<rt>ひろ</rt></ruby>えた！ <ruby>緑<rt>みどり</rt></ruby>に<ruby>光<rt>ひか</rt></ruby>るかごへ<ruby>行<rt>い</rt></ruby>こう':level==6?'ピンクの<ruby>花<rt>はな</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>では、<ruby>途<rt>と</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>で<ruby>止<rt>と</rt></ruby>まれるよ':level==0&&p==g.a&&!m?'<ruby>右<rt>みぎ</rt></ruby>へスワイプしてみよう。<ruby>光<rt>ひか</rt></ruby>る<ruby>麦<rt>むぎ</rt></ruby>を<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>拾<rt>ひろ</rt></ruby>って、かごへ！':level==0?'<ruby>矢印<rt>やじるし</rt></ruby>の<ruby>方向<rt>ほうこう</rt></ruby>に<ruby>進<rt>すす</rt></ruby>んで、<ruby>残<rt>のこ</rt></ruby>りの<ruby>麦<rt>むぎ</rt></ruby>を<ruby>拾<rt>ひろ</rt></ruby>おう！':level==1?'<ruby>赤<rt>あか</rt></ruby>い<ruby>帯<rt>おび</rt></ruby>の<ruby>麦束<rt>むぎたば</rt></ruby>の<ruby>手前<rt>てまえ</rt></ruby>で<ruby>止<rt>と</rt></ruby>まるよ':'<ruby>光<rt>ひか</rt></ruby>る<ruby>麦<rt>むぎ</rt></ruby>を<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>拾<rt>ひろ</rt></ruby>って、かごへ！')
 }
 function step(d){
  if(anim||pop.open)return
- audio();let r=move(g,p,m,d);if(!r.path.length){tone(-5);update('そちらは進めないよ。別の方向を選んでね');return}
+ audio();let r=move(g,p,m,d);if(!r.path.length){tone(-5);update('そちらは<ruby>進<rt>すす</rt></ruby>めないよ。別の<ruby>方向<rt>ほうこう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでね');return}
  if(d%2)left=d==3
  guide=-1;let time=100+75*r.path.length,start=performance.now()
  if(!hist.length)window.kTrack&&kTrack('game/ruth/start')
@@ -209,13 +209,13 @@ function finish(){
  window.kTrack&&kTrack('game/ruth/end')
  let n=hist.length;best[level]=Math.min(best[level]||999,n);try{localStorage.ruth16=JSON.stringify(best)}catch{}
  ;[12,16,19,24,28].forEach((x,i)=>tone(x,i*.11,1))
- modal('win','<small>畑 '+(level+1)+'　<ruby>収<rt>しゅう</rt></ruby><ruby>穫<rt>かく</rt></ruby>完<ruby>了<rt>りょう</rt></ruby></small><h1 style="color:#c97a1b">'+(n==par?'★★★':n<=par+2?'★★☆':'★☆☆')+'</h1><h2>'+(n==par?'最短で<ruby>届<rt>とど</rt></ruby>けたよ！':'かごいっぱいの麦！')+'</h2>今回 '+n+' 手　最短 '+par+' 手　自<ruby>己<rt>こ</rt></ruby>ベスト '+best[level]+' 手<br><br>'+btn(level==15?'物語の結びへ':'次の畑へ')+'<button id=retry>もう一度</button>')
+ modal('win','<small><ruby>畑<rt>はたけ</rt></ruby> '+(level+1)+'　<ruby>収<rt>しゅう</rt></ruby><ruby>穫<rt>かく</rt></ruby><ruby>完<rt>かん</rt></ruby><ruby>了<rt>りょう</rt></ruby></small><h1 style="color:#c97a1b">'+(n==par?'★★★':n<=par+2?'★★☆':'★☆☆')+'</h1><h2>'+(n==par?'<ruby>最短<rt>さいたん</rt></ruby>で<ruby>届<rt>とど</rt></ruby>けたよ！':'かごいっぱいの<ruby>麦<rt>むぎ</rt></ruby>！')+'</h2><ruby>今回<rt>こんかい</rt></ruby> '+n+' <ruby>手<rt>て</rt></ruby>　<ruby>最短<rt>さいたん</rt></ruby> '+par+' <ruby>手<rt>て</rt></ruby>　<ruby>自<rt>じ</rt></ruby><ruby>己<rt>こ</rt></ruby>ベスト '+best[level]+' <ruby>手<rt>て</rt></ruby><br><br>'+btn(level==15?'<ruby>物語<rt>ものがたり</rt></ruby>のおわりへ':'<ruby>次<rt>つぎ</rt></ruby>の<ruby>畑<rt>はたけ</rt></ruby>へ')+'<button id=retry>もう<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby></button>')
  $('go').onclick=()=>level==15?story(4):start(level+1,true);$('retry').onclick=()=>start(level)
 }
-$('hint').onclick=()=>{if(anim)return;let r=solve(g,p,m);if(!r)return update('一手<ruby>戻<rt>もど</rt></ruby>ってみよう');guide=+r[0];update('次は '+['↑ 上','→ 右','↓ 下','← 左'][guide]+' へ。ここから最短 '+r.length+' 手')}
+$('hint').onclick=()=>{if(anim)return;let r=solve(g,p,m);if(!r)return update('<ruby>一手<rt>いって</rt></ruby><ruby>戻<rt>もど</rt></ruby>ってみよう');guide=+r[0];update('<ruby>次<rt>つぎ</rt></ruby>は '+['↑ <ruby>上<rt>うえ</rt></ruby>','→ <ruby>右<rt>みぎ</rt></ruby>','↓ <ruby>下<rt>した</rt></ruby>','← <ruby>左<rt>ひだり</rt></ruby>'][guide]+' へ。ここから<ruby>最短<rt>さいたん</rt></ruby> '+r.length+' <ruby>手<rt>て</rt></ruby>')}
 $('undo').onclick=()=>{if(!anim&&hist.length){[p,m]=hist.pop();guide=-1;update();tone(9)}}
 $('reset').onclick=()=>start(level);$('map').onclick=map;$('help').onclick=help
-$('sound').onclick=()=>{audio();on=!on;$('sound').textContent=on?'音 ♪':'音 切';tone(16)}
+$('sound').onclick=()=>{audio();on=!on;$('sound').innerHTML=on?'<ruby>音<rt>おと</rt></ruby> ♪':'<ruby>音<rt>おと</rt></ruby> <ruby>切<rt>き</rt></ruby>';tone(16)}
 pop.oncancel=e=>{e.preventDefault();if(p==g.b&&m==g.all||mode=='win'||mode=='title')return;closePop()}
 let touch
 field.onpointerdown=e=>{field.setPointerCapture(e.pointerId);touch=[e.clientX,e.clientY]}
