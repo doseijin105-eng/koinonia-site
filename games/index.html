@@ -425,6 +425,7 @@ var plain=function(s){return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,"$1")};
 /* ===== ゲームの一覧(新しいゲームはここに1行足す) ===== */
 var GAMES=[
  {id:"dawn153",short:"{夜明|よあ}けの153",name:"{夜明|よあ}けの153",url:"../dawn153/",ref:"ヨハネの{福音書|ふくいんしょ}21{章|しょう}1〜14{節|せつ}",img:"dawn153",tags:["action"],meta:["{連鎖|れんさ}アクション","{小学生|しょうがくせい}から・{全|ぜん}4{章|しょう}"],badge:"NEW",rec:"タイミングを{読|よ}んで、いっきにたくさんの{魚|さかな}をとりたい{人|ひと}に。",desc:"{夜明|よあ}けの{湖|みずうみ}で、{魚|さかな}の{群|む}れをねらってタップ！ {網|あみ}から{光|ひかり}の{輪|わ}がつながるよ。{何回|なんかい}で153{匹|びき}とれるかな？"},
+ {id:"moses",name:"モーセと海の道",url:"../moses/",ref:"出エジプト{記|き}14{章|しょう}",img:"moses",tags:["kids"],meta:["パズル","全12面"],badge:"NEW",desc:"一度動くと、岩か道の{端|はし}まで止まれない！ モーセといっしょに全員をむかえに行き、右上の{旗|はた}をめざそう。いちばん少ない手数でクリアすると王かんがもらえるよ。",rec:"先を読んで道を見つけるのが好きな子に。こまったらヒントを見てみよう。"},
  {id:"ichido800",rec:"アクションゲームが{好|す}きな{中高生|ちゅうこうせい}や{大人|おとな}に。{技|わざ}を{組|く}み{合|あ}わせて{戦|たたか}う{手|て}ごたえの{中|なか}で、ダビデの{勇士|ゆうし}たちの{物語|ものがたり}に{出会|であ}えます。",video:1,short:"{一騎当八百|いっきとうはっぴゃく}",name:"{一騎当八百|いっきとうはっぴゃく} 〜ダビデの{勇士伝|ゆうしでん}〜",url:"../ichido800/",ref:"サムエル{記|き}{第二|だいに}23{章|しょう}",img:"ichido800",tags:["action","rank"],meta:["アクション","{中学生|ちゅうがくせい}から"],badge:"{人気|にんき}",
   desc:"5{人|にん}の{勇士|ゆうし}で、おしよせる{大軍|たいぐん}に{立|た}ち{向|む}かおう。{回転斬|かいてんぎ}り・{投|な}げ{槍|やり}・{必殺技|ひっさつわざ}。ストーリーやサバイバルなどモードもいろいろ。",
   api:"/api/ikki-scores",boards:[
@@ -505,7 +506,7 @@ function cardHTML(g){
   var tgt=g.ext?' target="_blank" rel="noopener"':"";
   var badge=g.badge?'<span class="badge'+(g.badge==="NEW"?" new":g.badge==="おすすめ"?" rec":"")+'">'+R(g.badge)+"</span>":"";
   return '<article class="gcard" data-tags="'+g.tags.join(" ")+'" id="g-'+g.id+'">'+
-   '<a class="gthumb" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+' tabindex="-1" aria-hidden="true"><img src="../img/games/'+g.img+'.webp" alt="" width="800" height="500" loading="lazy">'+badge+(g.video?'<span class="vbadge">▶ '+R("{動画|どうが}")+'</span>':"")+'<span class="rate" hidden data-rate="'+g.id+'"></span></a>'+
+   '<a class="gthumb" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+' tabindex="-1" aria-hidden="true"><img src="../img/games/'+g.img+(g.id==="moses"?".svg":".webp")+'" alt="" width="800" height="500" loading="lazy">'+badge+(g.video?'<span class="vbadge">▶ '+R("{動画|どうが}")+'</span>':"")+'<span class="rate" hidden data-rate="'+g.id+'"></span></a>'+
    '<div class="gbody"><span class="ref">'+R(g.ref)+'</span><h3>'+R(g.name)+'</h3><p>'+R(g.desc)+'</p>'+(g.rec?'<p class="rec"><b>おすすめ</b>'+R(g.rec)+'</p>':'')+
    '<ul class="meta">'+g.meta.map(function(m){return "<li>"+R(m)+"</li>"}).join("")+(g.ext?"<li>"+R("{外|そと}のサイト")+"</li>":"")+'</ul>'+
    '<div class="gact"><a class="btn sun small" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+'>あそぶ →</a>'+
