@@ -184,13 +184,15 @@ textarea{height:110px;font-size:12px;font-family:monospace;resize:none}
 }
 @media (max-height:520px){#sheet{max-height:74%}#hPips{display:none}}
 
+ruby rt{font-size:.5em;font-family:var(--body);font-weight:500;letter-spacing:0}
+.leaf p,.mbox .lead{line-height:2.15}
 </style>
 </head>
 <body>
 <div id="app">
   <canvas id="cv" aria-label="クジラの背中の町"></canvas>
   <div id="grain"></div>
-  <header id="hud" hidden>
+  <header id="hud" hidden data-noruby>
     <div class="hud-top">
       <button class="ib" id="btnMenu" aria-label="メニュー"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
       <div class="hud-title"><b id="hTown"></b><span id="hYear"></span></div>
@@ -201,8 +203,8 @@ textarea{height:110px;font-size:12px;font-family:monospace;resize:none}
   </header>
   <div id="toasts" aria-live="polite"></div>
   <div id="coach" hidden></div>
-  <div id="toolbar" hidden></div>
-  <nav id="bar" hidden>
+  <div id="toolbar" hidden data-noruby></div>
+  <nav id="bar" hidden data-noruby>
     <button class="tab plan" id="tabBuild" data-s="build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-8l8-7 8 7v8z"/><path d="M10 20v-5h4v5"/></svg>たてる</button>
     <button class="tab plan" data-s="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14c2.6 0 4.5 2 4.5 5"/></svg>ひとびと</button>
     <button class="tab plan" data-s="chron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0v15c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v15c2.5-1.5 5-1.5 8 0z"/></svg>年代記</button>
@@ -2970,7 +2972,7 @@ function confirmBox(title, text, yes, cb, extra) {
   G.onModal = k => { closeModal(); if (k !== 'no') cb(k); };
 }
 const HELP = [
-  ['あなたは「潮守(しおもり)」', 'はてしない海を泳ぐ、島のように大きなクジラ。その背中に流れ着いた9人の、町の世話役があなたです。クジラと言葉を交わせるのは、潮守だけ。'],
+  ['あなたは「潮守」', 'はてしない海を泳ぐ、島のように大きなクジラ。その背中に流れ着いた9人の、町の世話役があなたです。クジラと言葉を交わせるのは、潮守だけ。'],
   ['百年を、5年ずつ', '「たてる」で家や畑や店を建て、「5年すすめる」で時が流れます。ぜんぶで20回、百年。住民は自分で歩き、働き、店に通い、友だちを作り、家族を持ち、年をとります。'],
   ['潮と、クジラと', 'クジラが息をするたび、背中は上下します。満潮には低い土地が沈み、干潮には干潟に道が現れます。森を残せばクジラは元気に、町が重くなりすぎると弱ります。'],
   ['ひとりひとりを見る', '住民をタップすると、その人の人生と思い出が見えます。「見守る」を押した人の出来事は、かならずお知らせします。二本指でひろげると暮らしが、ちぢめるとクジラ全体が見えます。']
@@ -3336,5 +3338,6 @@ function boot() {
 if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot(); }
 
 </script>
+<script src="furigana.js"></script>
 </body>
 </html>
