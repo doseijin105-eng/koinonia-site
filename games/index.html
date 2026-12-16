@@ -124,10 +124,11 @@ section.block{padding-block:72px 24px;scroll-margin-top:64px}
 .chip[aria-pressed="true"],.chip[aria-selected="true"]{background:#1F3550;border-color:#1F3550;color:#fff}
 
 /* game cards */
+.cat-h{font-size:1.25rem;margin:8px 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.cat-h small{font-size:.8rem;font-weight:400;opacity:.75}#cat-original{margin-top:40px}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
 .gcard{display:flex;flex-direction:column;background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .2s,box-shadow .2s;min-width:0}
 .gcard:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(31,53,80,.45)}
-.gcard[hidden]{display:none}
+.gcard[hidden],.games[hidden],.cat-h[hidden]{display:none}
 .gthumb{position:relative;display:block;aspect-ratio:8/5;overflow:hidden;background:var(--line)}
 .gthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .gcard:hover .gthumb img{transform:scale(1.05)}
@@ -306,7 +307,10 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
         <button type="button" class="chip" data-f="rank" aria-pressed="false">ランキングあり</button>
       </div>
     </div>
+    <h3 class="cat-h" id="cat-bible"><ruby>聖書<rt>せいしょ</rt></ruby>のゲーム</h3>
     <div class="games" id="game-grid"></div>
+    <h3 class="cat-h" id="cat-original">オリジナルゲーム<small><ruby>聖書<rt>せいしょ</rt></ruby>のお<ruby>話<rt>はなし</rt></ruby>ではない、コイノニアのオリジナル</small></h3>
+    <div class="games" id="game-grid-original"></div>
     <p class="hint" style="margin-top:16px"><ruby>外<rt>そと</rt></ruby>のサイトのゲームは、<ruby>新<rt>あたら</rt></ruby>しいタブで<ruby>開<rt>ひら</rt></ruby>きます。ゲームの<ruby>記録<rt>きろく</rt></ruby>は<ruby>遊<rt>あそ</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>の<ruby>端末<rt>たんまつ</rt></ruby>に<ruby>保存<rt>ほぞん</rt></ruby>されます。</p>
   </section>
 
@@ -473,9 +477,9 @@ var GAMES=[
   desc:"{豊作|ほうさく}の7{年|ねん}、とれた{穀物|こくもつ}をどの{町|まち}の{倉|くら}にしまう? ききんの7{年|ねん}は、{倉|くら}から{道|みち}をなぞって{町|まち}へ{届|とど}けよう。{地図|ちず}は3つ。{土星|どせい}うさぎのクックがヒントをくれます。"},
  {id:"midnight-song",short:"{真夜中|まよなか}のうた",name:"{真夜中|まよなか}のうた 〜{扉|とびら}がひらいた、そのあとで〜",url:"../midnight-song/",ref:"{使徒|しと}の{働|はたら}き16{章|しょう}",img:"midnight-song",tags:["kids", "learn"],meta:["リズムゲーム", "{小学生|しょうがくせい}から"],badge:"NEW",
   desc:"{牢|ろう}の{中|なか}で{賛美|さんび}するパウロとシラス。{歌|うた}をきいて、おなじリズムでタップしよう。{真夜中|まよなか}の{地震|じしん}のあと、{看守|かんしゅ}の{家|いえ}の{食卓|しょくたく}まで。{音|おと}がなくても{光|ひかり}のつぶで{遊|あそ}べます。"},
- {id:"hanabi",short:"{花火|はなび}まで20{秒|びょう}",name:"{花火|はなび}まで、あと20{秒|びょう}。",url:"../hanabi/",ref:"オリジナルゲーム",img:"hanabi",tags:["action"],meta:["{時間|じかん}ループ・パズル", "{小学生|しょうがくせい}{高学年|こうがくねん}から"],badge:"NEW",
+ {id:"hanabi",cat:"original",short:"{花火|はなび}まで20{秒|びょう}",name:"{花火|はなび}まで、あと20{秒|びょう}。",url:"../hanabi/",ref:"オリジナルゲーム",img:"hanabi",tags:["action"],meta:["{時間|じかん}ループ・パズル", "{小学生|しょうがくせい}{高学年|こうがくねん}から"],badge:"NEW",
   desc:"{夏祭|なつまつ}りの{花火|はなび}まで、あと20{秒|びょう}。20{秒|びょう}を{巻|ま}き{戻|もど}して、さっきの{自分|じぶん}と{力|ちから}を{合|あ}わせよう。{全|ぜん}6{面|めん}とエンディング。{聖書|せいしょ}の{題材|だいざい}ではない、オリジナルのアクションパズルです。"},
- {id:"wasuremono",short:"{忘|わす}れ{物係|ものがかり}",name:"{午前零時|ごぜんれいじ}の{忘|わす}れ{物係|ものがかり}",url:"../wasuremono/",ref:"オリジナル{推理|すいり}ゲーム",img:"wasuremono",tags:["learn"],meta:["{推理|すいり}", "{中学生|ちゅうがくせい}から・15〜25{分|ぷん}"],badge:"NEW",
+ {id:"wasuremono",cat:"original",short:"{忘|わす}れ{物係|ものがかり}",name:"{午前零時|ごぜんれいじ}の{忘|わす}れ{物係|ものがかり}",url:"../wasuremono/",ref:"オリジナル{推理|すいり}ゲーム",img:"wasuremono",tags:["learn"],meta:["{推理|すいり}", "{中学生|ちゅうがくせい}から・15〜25{分|ぷん}"],badge:"NEW",
   desc:"{雨|あめ}の{夜|よる}を{走|はし}る{寝台|しんだい}{列車|れっしゃ}。{六|むっ}つの{忘|わす}れ{物|もの}を、{六人|ろくにん}の{乗客|じょうきゃく}に{正|ただ}しく{返|かえ}そう。ただし、{一人|ひとり}だけ{嘘|うそ}をついている。{聖書|せいしょ}の{題材|だいざい}ではない、オリジナルの{推理|すいり}ゲームです。"},
  {id:"news",name:"こどもクリスチャンニュース",url:"https://claude.ai/artifact/XKqeADZNgetL9HQr3uBxe7",ext:true,ref:"{毎朝|まいあさ}とどく{新聞|しんぶん}",img:"news",tags:["learn","kids"],meta:["{読|よ}みもの","{読|よ}み{上|あ}げつき"],
   desc:"{世界|せかい}・{日本|にほん}・{教会|きょうかい}・{聖書|せいしょ}のニュースを、ふりがなつきのやさしいことばで。スタンプカードやことばクイズも。"},
@@ -504,10 +508,12 @@ function cardHTML(g){
    (g.api?'<a class="btn ghost small" href="#ranking" data-track="hub/rank/'+g.id+'" data-rank="'+g.id+'">ランキング</a>':"")+
    '<a class="btn ghost small" href="#reviews" data-track="hub/review/'+g.id+'" data-review="'+g.id+'">'+R("{感想|かんそう}")+'</a></div></div></article>';
 }
-$("#game-grid").innerHTML=GAMES.map(cardHTML).join("");
+$("#game-grid").innerHTML=GAMES.filter(function(g){return g.cat!=="original"}).map(cardHTML).join("");
+$("#game-grid-original").innerHTML=GAMES.filter(function(g){return g.cat==="original"}).map(cardHTML).join("");
+function catHeads(){[["cat-bible","game-grid"],["cat-original","game-grid-original"]].forEach(function(p){var any=[].some.call(document.querySelectorAll("#"+p[1]+" .gcard"),function(c){return !c.hidden});document.getElementById(p[0]).hidden=!any;document.getElementById(p[1]).hidden=!any})}
 document.querySelectorAll(".chips [data-f]").forEach(function(b){b.addEventListener("click",function(){
   var f=b.dataset.f;document.querySelectorAll(".chips [data-f]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-  document.querySelectorAll(".gcard").forEach(function(c){c.hidden=!(f==="all"||c.dataset.tags.split(" ").indexOf(f)>=0)});
+  document.querySelectorAll(".gcard").forEach(function(c){c.hidden=!(f==="all"||c.dataset.tags.split(" ").indexOf(f)>=0)});catHeads();
 })});
 $("#st-games").innerHTML=GAMES.length+"<small>本</small>";
 $("#st-boards").innerHTML=GAMES.filter(function(g){return g.api}).length+"<small>本</small>";
