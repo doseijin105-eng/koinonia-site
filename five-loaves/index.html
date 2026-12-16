@@ -211,7 +211,7 @@ let AC=null;
 function beep(f,d,type,vol){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(vol||.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const FALL={pick:()=>beep(660,.08),give:()=>beep(880,.1),ok:()=>{beep(784,.12);setTimeout(()=>beep(1047,.18),90)},ng:()=>beep(220,.2,'square',.06),star:()=>beep(1319,.25),clear:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*110)),page:()=>beep(520,.06),unlock:()=>beep(990,.3),tap:()=>beep(700,.05),bell:()=>beep(1568,.15,'sine')};
 function se(k,v){if(SV.mute)return;if(!(window.KSfx&&KSfx.play(SFX[k],v==null?.55:v)))FALL[k]&&FALL[k]()}
-const BGM={title:'/shepherd/assets/music/bgm_title.mp3',play:'assets/music/bgm_play.mp3',end:'assets/music/bgm_end.mp3'};
+const BGM={title:'assets/music/bgm_title.mp3',play:'assets/music/bgm_play.mp3',end:'assets/music/bgm_end.mp3'};
 const bgm=new Audio();bgm.loop=true;bgm.volume=.35;let bgmKey='';
 function music(k){if(bgmKey===k&&!bgm.paused)return;bgmKey=k;if(SV.mute){bgm.pause();return}bgm.src=BGM[k];bgm.play().catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(!SV.mute&&bgmKey)bgm.play().catch(()=>{});if(document.hidden&&mode==='play')pauseGame()});
@@ -305,6 +305,8 @@ function pick(a){return a[Math.random()*a.length|0]}
 const IMG={};
 ['bg_field','bread','fish','crumb','basket_bread','basket_fish','basket_crumb','basket_empty','bird1','bird2'].forEach(n=>{const i=new Image();i.onload=()=>{i.ok=true;if(n==='bg_field')bgC=null};i.src='assets/'+n+'.webp';IMG[n]=i});
 const ok=n=>IMG[n]&&IMG[n].ok;
+// 人々の絵(Gemini。1人につき ふつう・しょんぼり・大よろこび の3まい)
+['man','woman','kid','elder'].forEach(k=>['wait','sad','happy'].forEach(m=>{const n='crowd_'+k+'_'+m,i=new Image();i.onload=()=>{i.ok=true};i.src='assets/'+n+'.webp';IMG[n]=i}));
 function img(n,x,y,w,a,ax,ay){const i=IMG[n],h=w*i.naturalHeight/i.naturalWidth;cx.save();cx.translate(x,y);if(a)cx.rotate(a);cx.drawImage(i,-w*(ax==null?.5:ax),-h*(ay==null?.5:ay),w,h);cx.restore()}
 
 /* 背景(空・ガリラヤの湖・草の丘)は1回だけ描いておく。絵があれば下を合わせて敷く */
@@ -352,6 +354,9 @@ const CLOTHS=['#f3ead2','#d8c7a8','#b9d3e8','#f0c9a0','#e9e1f5','#cfe6c4'];
 /* 人:男の人(ひげ・頭の布)、女の人(ベール)、子ども、お年寄り(白いひげ) */
 function drawPerson(x,y,s,p,mood,t){
  const k=p.kind,ks=k==='kid'?.84:1;
+ const cn='crowd_'+k+'_'+(mood==='happy'?'happy':mood==='sad'?'sad':'wait');
+ if(ok(cn)){const i=IMG[cn],h=54*s*ks,w=h*i.naturalWidth/i.naturalHeight,by=y+16*s+(mood==='happy'&&!RM?-Math.abs(Math.sin(t*8+p.ph))*4*s:0);
+  cx.save();cx.translate(x,by);if(p.flip)cx.scale(-1,1);cx.drawImage(i,-w/2,-h,w,h);cx.restore();return}
  cx.save();cx.translate(x,y+(mood==='happy'&&!RM?-Math.abs(Math.sin(t*8+p.ph))*4*s:0));cx.scale(s*ks,s*ks);
  cx.strokeStyle='#4a2f1a';cx.lineWidth=2.2;
  if(k==='woman'){cx.fillStyle=p.cloth;cx.beginPath();cx.moveTo(-12,-14);cx.quadraticCurveTo(-13,-29,0,-29);cx.quadraticCurveTo(13,-29,12,-14);cx.lineTo(15,4);cx.lineTo(-15,4);cx.closePath();cx.fill();cx.stroke()}
@@ -370,7 +375,7 @@ function drawPerson(x,y,s,p,mood,t){
   else{cx.beginPath();cx.arc(0,my+1,1.8,0,7);cx.stroke()}}
  cx.fillStyle='rgba(255,138,122,.45)';cx.beginPath();cx.ellipse(-6.5,-11.5,2.4,1.5,0,0,7);cx.ellipse(6.5,-11.5,2.4,1.5,0,0,7);cx.fill();
  cx.restore()}
-function newPeople(n){const a=[];for(let i=0;i<n;i++)a.push({kind:pick(['man','man','woman','woman','kid','kid','elder']),robe:pick(ROBES),skin:pick(SKINS),hair:pick(['#3b2612','#1d140b','#5a3a1e']),cloth:pick(CLOTHS),ph:Math.random()*6,eat:null});return a}
+function newPeople(n){const a=[];for(let i=0;i<n;i++)a.push({kind:pick(['man','man','woman','woman','kid','kid','elder']),robe:pick(ROBES),skin:pick(SKINS),hair:pick(['#3b2612','#1d140b','#5a3a1e']),cloth:pick(CLOTHS),ph:Math.random()*6,flip:Math.random()<.5,eat:null});return a}
 
 /* ---------- ゲームの状態 ---------- */
 let G=null; // いま遊んでいるステージ
