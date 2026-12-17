@@ -51,7 +51,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .stg{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:3px solid #4a2f1a;border-radius:16px;background:#fff;box-shadow:0 4px 0 #4a2f1a;width:100%}
 .stg b{display:block;font-size:16px;line-height:1.7}
 .stg small{display:block;font-size:12px;color:#7b5a3c;line-height:1.6}
-.stg .no{flex:0 0 46px;height:46px;border-radius:50%;background:#ffb547;border:3px solid #4a2f1a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.stg .no{flex:0 0 52px;height:52px;position:relative;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}.stg .no img{width:52px;height:52px;display:block}.stg .no i{position:absolute;right:-4px;bottom:-3px;min-width:21px;height:21px;padding:0 4px;border-radius:11px;background:#4a2f1a;color:#fff6e0;font-style:normal;font-size:13px;line-height:21px;text-align:center}.h2ic{width:34px;height:34px;vertical-align:-8px;margin-right:4px}
 .stg .st{margin-left:auto;font-size:15px;color:#f2b700;white-space:nowrap;text-shadow:0 1px 0 #4a2f1a}
 .stg[disabled]{opacity:.5}
 .prog{height:16px;border:3px solid #4a2f1a;border-radius:10px;background:#fff;overflow:hidden;margin:6px 0}
@@ -114,7 +114,7 @@ input{font:inherit;font-size:16px;padding:8px;border:3px solid #4a2f1a;border-ra
 
 <!-- ステージえらび -->
 <div class="scr" id="map"><div class="card">
- <h2>ものがたり</h2>
+ <h2><img class="h2ic" src="assets/ic_st_gifts.webp" alt="">ものがたり</h2>
  <p id="mTotal"></p><div class="prog"><i id="mBar"></i></div>
  <div class="stage-list" id="stList"></div>
  <button class="btn blue" id="bEnding" style="display:none">エンディングを みる</button>
@@ -274,7 +274,7 @@ function openTitle(){mode='title';show('title');refreshTitle();music('title')}
 function openMap(){
  mode='map';show('map');music('title');
  const n=fedTotal();$('mTotal').innerHTML=R('{五千人|ごせんにん}まで あと <b>'+(5000-n)+'</b>{人|にん}');$('mBar').style.width=(n/50)+'%';
- $('stList').innerHTML=ST.map((s,i)=>{const lock=i+1>SV.un;return '<button class="stg" data-i="'+i+'"'+(lock?' disabled':'')+'><span class="no">'+(lock?'🔒':i+1)+'</span><span><b>'+R(s.name)+'</b><small>'+R(s.sub+(s.collect?'':' ・ '+s.goal+'{人|にん}'))+'</small></span><span class="st">'+stars(SV.st[i+1])+'</span></button>'}).join('');
+ $('stList').innerHTML=ST.map((s,i)=>{const lock=i+1>SV.un;return '<button class="stg" data-i="'+i+'"'+(lock?' disabled':'')+'><span class="no"><img src="assets/ic_'+(lock?'st_lock':'st'+(i+1))+'.webp" alt="">'+(lock?'':'<i>'+(i+1)+'</i>')+'</span><span><b>'+R(s.name)+'</b><small>'+R(s.sub+(s.collect?'':' ・ '+s.goal+'{人|にん}'))+'</small></span><span class="st">'+stars(SV.st[i+1])+'</span></button>'}).join('');
  $('bEnding').style.display=SV.end?'':'none';
 }
 $('stList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||b.disabled)return;se('tap');openStory(+b.dataset.i)});
