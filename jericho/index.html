@@ -44,7 +44,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .day:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2412}
 .day.lock{opacity:.5;background:#ddd;cursor:default}
 .day.last{background:#ffe9b8;grid-column:1/-1}
-.day .ic{font-size:26px;width:36px;text-align:center}
+.day .ic{font-size:26px;width:40px;height:40px;flex:none;text-align:center}.day .ic img{width:100%;height:100%;display:block}.h2ic{width:30px;height:30px;vertical-align:-6px}
 .day b{display:block;font-size:15px;line-height:1.7}
 .day small{display:block;font-size:12px;line-height:1.6}
 .day .st{font-size:14px;letter-spacing:2px;color:#e08a00}
@@ -100,7 +100,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .tbl{display:grid;grid-template-columns:auto auto;gap:2px 14px;justify-content:center;font-size:15px;margin:6px 0}
 .tbl span:nth-child(odd){text-align:right;color:#6d5a44}
 .tbl span:nth-child(even){text-align:left;font-weight:800}
-@media(max-width:480px){.card{padding:12px 11px}#scPic{width:76px;height:76px}#scTxt{font-size:16px}#cookPic{width:68px;height:68px}.days{grid-template-columns:1fr 1fr;gap:6px}.day{padding:6px 7px;gap:5px}.day .ic{font-size:21px;width:28px}.day b{font-size:13px}}
+@media(max-width:480px){.card{padding:12px 11px}#scPic{width:76px;height:76px}#scTxt{font-size:16px}#cookPic{width:68px;height:68px}.days{grid-template-columns:1fr 1fr;gap:6px}.day{padding:6px 7px;gap:5px}.day .ic{font-size:21px;width:34px;height:34px}.day b{font-size:13px}}
 @media(max-height:500px){.card{padding:10px 14px}p{line-height:1.7;font-size:15px}#cookPic{width:56px;height:56px}}
 @media (prefers-reduced-motion:reduce){#cookPic.pop{animation:none}.stars b{animation:none;transform:none}}
 </style>
@@ -132,7 +132,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 </div>
 
 <div class="scr dim" id="map"><div class="card" style="max-width:640px">
-  <h2>🥁 <ruby>行進<rt>こうしん</rt></ruby>の <ruby>七日間<rt>なのかかん</rt></ruby></h2>
+  <h2><img class="h2ic" src="assets/icon_day3.webp" alt=""> <ruby>行進<rt>こうしん</rt></ruby>の <ruby>七日間<rt>なのかかん</rt></ruby></h2>
   <div class="note" id="mapTot"></div>
   <div class="days" id="days"></div>
   <div class="row"><button class="btn sub" id="bBack">← タイトル</button><button class="btn sub" id="bRank" style="display:none">🏆 ランキング</button><button class="btn sub" id="bSet2">⚙ せってい</button><button class="btn sub" id="bEndAgain" style="display:none">📜 さいごの おはなし</button></div>
@@ -374,7 +374,15 @@ function ground(){const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'
  g.fillStyle='rgba(255,236,190,.35)';ell(CITY.x,CITY.y+CITY.ry*.1,CITY.rx*1.9,CITY.ry*1.9);g.fill()}
 function palm(x,y,s){g.strokeStyle='#7a5530';g.lineWidth=3*s;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+4*s,y-14*s,x+2*s,y-26*s);g.stroke();g.fillStyle='#4f8a3a';
  for(let i=0;i<6;i++){const a=-Math.PI/2+(i-2.5)*.55;g.beginPath();g.ellipse(x+2*s+Math.cos(a)*9*s,y-26*s+Math.sin(a)*5*s,10*s,3*s,a,0,6.28);g.fill()}}
-function wall(t){const {x,y,rx,ry}=CITY,hgt=ry*.42*(1-fall),th=rx*.09;
+// 絵(Gemini)の町と行列。読みこめないときは下のコードの絵を使う
+const SPR={};['city','city_ruins','march_priest_blow','march_priest','march_soldier','march_people','march_ark','icon_day7'].forEach(n=>{const i=new Image();i.src='assets/'+n+'.webp';SPR[n]=i});
+const sprOk=n=>SPR[n]&&SPR[n].complete&&SPR[n].naturalWidth>0;
+let CITY_SQ=1;
+function cityImg(){const {x,y,rx,ry}=CITY,th=rx*.09,ci=SPR.city,w=2*(rx+th)*1.13,k=w/ci.naturalWidth,h=ci.naturalHeight*k*CITY_SQ,left=x-w/2,top=y+ry+th*.9-h;
+ if(fall>0){const ri=SPR.city_ruins;g.drawImage(ri,left+(19-67)*k,top+(185-151)*k*CITY_SQ,ri.naturalWidth*k,ri.naturalHeight*k*CITY_SQ)}
+ if(fall<1){g.globalAlpha=1-fall;g.drawImage(ci,left,top+fall*h*.06,w,h);g.globalAlpha=1}}
+function wall(t){if(sprOk('city')&&sprOk('city_ruins')){cityImg();return}
+ const {x,y,rx,ry}=CITY,hgt=ry*.42*(1-fall),th=rx*.09;
  // 内がわの地面と家
  g.fillStyle='#e2c08a';ell(x,y-hgt,rx,ry);g.fill();
  g.save();ell(x,y-hgt,rx-th*.3,ry-th*.3);g.clip();
@@ -407,7 +415,13 @@ function personAt(m,prog,t,phase){const sp=.15;const a=Math.PI/2+.25+(prog*6.283
  const dz=disarray*(1+Math.sin(t*4+m.j)*.6);const bob=-Math.abs(Math.sin(phase*Math.PI))*3*(1-Math.min(1,disarray));
  return {x:x0+Math.sin(t*3.1+m.j)*dz*7,y:y0+bob+Math.cos(t*2.7+m.j)*dz*4,a}}
 function drawPerson(m,p,t,hornUp){const s=Math.min(1.8,Math.max(.8,CITY.rx/105)),x=p.x,y=p.y;
- g.fillStyle='rgba(60,30,10,.25)';ell(x,y+2*s,7*s,2.5*s);g.fill();
+ g.fillStyle='rgba(60,30,10,.25)';ell(x,y+2*s,(m.t==='ark'?13:7)*s,2.5*s);g.fill();
+ const blow=m.t==='priest'&&(hornUp||phaseHorn(t));
+ const key=m.t==='ark'?'march_ark':m.t==='priest'?(blow?'march_priest_blow':'march_priest'):m.t==='man'?'march_soldier':'march_people';
+ if(sprOk(key)){const im=SPR[key],hh=(m.t==='ark'?34:30)*s,ww=hh*im.naturalWidth/im.naturalHeight,dir=Math.sin(p.a)>0?-1:1;
+  g.save();g.translate(x,y+2*s);g.scale(dir,1);if(m.t==='people'&&m.n%2)g.scale(.92,.92);g.drawImage(im,-ww/2,-hh,ww,hh);g.restore();
+  if(blow){g.strokeStyle='rgba(255,240,180,.85)';g.lineWidth=1.4;const hx=x+dir*ww*.55,hy=y-hh*.72;for(let i=0;i<3;i++){g.beginPath();if(dir>0)g.arc(hx,hy,(3+i*3+(t*12%3))*s,-1.1,.2);else g.arc(hx,hy,(3+i*3+(t*12%3))*s,Math.PI-.2,Math.PI+1.1);g.stroke()}}
+  return}
  if(m.t==='ark'){ // 契約の箱を かつぐ祭司たち
   const ang=p.a+Math.PI/2,c=Math.cos(ang),sn=Math.sin(ang);g.save();g.translate(x,y);g.rotate(Math.atan2(sn*CITY.ry,c*CITY.rx));
   ['#f4f0e6','#f4f0e6'].forEach((col,i)=>{[-1,1].forEach(sd=>{g.fillStyle=col;ell((i?9:-9)*s,sd*8*s,4*s,4*s);g.fill()})});
@@ -437,7 +451,7 @@ function lane(now){const y=LANE.y,h=LANE.h,cy=y+h/2,x0=TX,sp=(W-x0-10)/LOOK();
   const fade=jd?.35:1;g.globalAlpha=fade;
   if(n.kind==='tap'){const r=n.half?12:17;g.fillStyle=jd==='miss'?'#9b8d78':'#ffc94a';ell(nx,cy,r,r);g.fill();g.strokeStyle='#7a4a10';g.lineWidth=3;g.stroke();g.fillStyle='rgba(255,255,255,.6)';ell(nx-r*.3,cy-r*.35,r*.3,r*.22);g.fill()}
   else if(n.kind==='hush'){g.fillStyle=jd==='kept'?'#bfe8b0':jd==='broken'?'#f3b3a8':'#dfe9ff';ell(nx,cy,15,15);g.fill();g.strokeStyle='#6b7fb0';g.lineWidth=2.5;g.setLineDash([4,3]);g.stroke();g.setLineDash([]);g.fillStyle='#3d4d7a';g.font='bold 12px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(jd==='kept'?'✓':'しー',nx,cy+1)}
-  else if(n.kind==='horn'){g.fillStyle='#e8d2a0';roundRect(nx-22,cy-16,44,32,10);g.fill();g.strokeStyle='#7a4a10';g.lineWidth=3;g.stroke();g.strokeStyle='#7a4a10';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(nx-12,cy+6);g.quadraticCurveTo(nx+2,cy+4,nx+12,cy-8);g.stroke();g.lineCap='butt'}
+  else if(n.kind==='horn'){g.fillStyle='#e8d2a0';roundRect(nx-22,cy-16,44,32,10);g.fill();g.strokeStyle='#7a4a10';g.lineWidth=3;g.stroke();if(sprOk('icon_day7'))g.drawImage(SPR.icon_day7,nx-17,cy-17,34,34);else{g.strokeStyle='#7a4a10';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(nx-12,cy+6);g.quadraticCurveTo(nx+2,cy+4,nx+12,cy-8);g.stroke();g.lineCap='butt'}}
   g.globalAlpha=1}
  for(const p of pops){const k=(performance.now()-p.t0)/600;if(k>1)continue;g.globalAlpha=1-k;g.fillStyle=p.col;g.font='800 '+(p.big?26:19)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.strokeStyle='rgba(40,16,4,.8)';g.lineWidth=4;g.strokeText(p.txt,x0+14,y-14-k*24);g.fillText(p.txt,x0+14,y-14-k*24);g.globalAlpha=1}
  pops=pops.filter(p=>performance.now()-p.t0<600)}
@@ -547,7 +561,7 @@ const totalScore=()=>{for(let d=0;d<7;d++)if(!SV.best[d])return 0;let t=0;for(le
 /* ---------- 日を えらぶ ---------- */
 function openMap(){run=null;show('map');$('bRank').style.display=rankOK?'':'none';$('bEndAgain').style.display=SV.fin?'':'none';
  let st=0;for(let d=0;d<7;d++)st+=SV.stars[d]||0;$('mapTot').innerHTML=R('あつめた ★ '+st+' / 21'+(totalScore()?' ・ ランキングの スコア '+totalScore():''));
- $('days').innerHTML=DAYINFO.map((di,d)=>{const lock=d>=SV.un,s=SV.stars[d]||0;return '<button class="day'+(lock?' lock':'')+(d===6?' last':'')+'" data-d="'+d+'"'+(lock?' disabled':'')+'><span class="ic">'+(lock?'🔒':di.ic)+'</span><span><b>'+R(di.name)+'</b><small>'+R(di.sub)+'</small><span class="st">'+'★'.repeat(s)+'<span style="color:#d6c7aa">'+'★'.repeat(3-s)+'</span></span></span></button>'}).join('');
+ $('days').innerHTML=DAYINFO.map((di,d)=>{const lock=d>=SV.un,s=SV.stars[d]||0;return '<button class="day'+(lock?' lock':'')+(d===6?' last':'')+'" data-d="'+d+'"'+(lock?' disabled':'')+'><span class="ic"><img src="assets/icon_'+(lock?'lock':'day'+(d+1))+'.webp" alt=""></span><span><b>'+R(di.name)+'</b><small>'+R(di.sub)+'</small><span class="st">'+'★'.repeat(s)+'<span style="color:#d6c7aa">'+'★'.repeat(3-s)+'</span></span></span></button>'}).join('');
  [...$('days').children].forEach(b=>b.onclick=()=>{if(b.disabled)return;sfx.ui();brief(+b.dataset.d)})}
 function brief(d){DAY=d;const di=DAYINFO[d];$('brIc').textContent=di.ic;$('brH').innerHTML=R(di.name+' 〜'+di.sub+'〜');$('brHow').innerHTML=R(di.how);
  $('lgS').style.display=SV.diff&&d>=2?'':'none';$('lgK').style.display=d===6?'':'none';
@@ -594,7 +608,7 @@ function showRank(box,score){['rkBox','rRank'].forEach(id=>{if($(id)!==box)$(id)
 $('bRank').onclick=()=>{sfx.ui();show('rankScr');showRank($('rkBox'),totalScore())};$('bRankBack').onclick=()=>{sfx.ui();openMap()};
 
 /* 確かめる用 */
-window.__game={startDay,openMap,brief,openEnding,finish,tapNow,songNow,get run(){return run},get SV(){return SV},get mode(){return mode},show,scene,STORY};
+window.__game={startDay,openMap,brief,openEnding,finish,tapNow,songNow,get run(){return run},get SV(){return SV},get mode(){return mode},get fall(){return fall},set fall(v){fall=v},show,scene,STORY};
 resize();requestAnimationFrame(loop);
 }
 </script>
