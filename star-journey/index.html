@@ -248,7 +248,7 @@ function giftInto(el,k){const i=new Image();i.className='gim';i.alt='';i.onerror
 [1,2,4].forEach(k=>giftInto($('gi'+k),k));
 const giftPic=k=>FX.img(GIFT[k].f)||(GIFT_IMG[k].complete?GIFT_IMG[k]:null);
 const MEDAL=i=>i==='d'?'🌠':'<img class="mdl" src="assets/medal_'+(i+1)+'.webp" alt="" onerror="this.replaceWith(document.createTextNode(\''+C.STAGES[i].ic+'\'))">';
-FX.preload(['bg_sky','bg_east','bg_desert','magi_r','magi_b','magi_g','house','tent','cloud','title_wide','title_tall']);
+FX.preload(['bg_sky','bg_east','bg_desert','magi_r','magi_b','magi_g',...['r','b','g'].flatMap(k=>['walk','joy','rest'].map(p=>'magi_'+k+'_'+p)),'house','tent','cloud','title_wide','title_tall']);
 const GIFT_IMG={};[1,2,4].forEach(k=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(GIFT[k].svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" '));GIFT_IMG[k]=i});
 
 /* ---------- クックの絵 ---------- */
@@ -329,8 +329,10 @@ function dunes(){const im=FX.img(BGNAME);
 /* ラクダと博士(コードでかいた絵) */
 const ROBE=['#c8423b','#3a6fc4','#3d9a5b'];
 const MAGI=['magi_r','magi_b','magi_g'];
-function camel(x,y,s,f,ph,robe){const im=FX.img(MAGI[ROBE.indexOf(robe)]);
- if(im){c.save();c.translate(x,y);c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(0,0,30*s,5*s,0,0,7);c.fill();c.scale(-f,1);c.rotate(Math.sin(ph)*.03);const hh=128*s,ww=hh*im.naturalWidth/im.naturalHeight;c.drawImage(im,-ww/2,-hh+3*s,ww,hh);c.restore();return}
+// ps:ポーズ('walk' 歩く / 'joy' よろこぶ / 'rest' すわって休む / なし=立つ)。ポーズの絵が読めないときは立った絵
+const MAGI_REF=367;
+function camel(x,y,s,f,ph,robe,ps,br){const k=ROBE.indexOf(robe);let im=ps?FX.img(MAGI[k]+'_'+ps):null,ref=MAGI_REF;if(!im){im=FX.img(MAGI[k]);ref=360}
+ if(im){c.save();c.translate(x,y);c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(0,0,30*s,5*s,0,0,7);c.fill();c.scale(-f,1);c.rotate(ps==='rest'?0:Math.sin(ph)*.03);if(br)c.scale(1,1+br);const hh=128*s*im.naturalHeight/ref,ww=hh*im.naturalWidth/im.naturalHeight;c.drawImage(im,-ww/2,-hh+3*s,ww,hh);c.restore();return}
  c.save();c.translate(x,y);c.scale(s*f,s);
  const leg=Math.sin(ph)*5;c.strokeStyle='#6b4523';c.lineCap='round';c.lineWidth=5;
  [[-18,leg],[-8,-leg],[12,leg],[20,-leg]].forEach(([lx,d])=>{c.beginPath();c.moveTo(lx,-24);c.lineTo(lx+d,0);c.stroke()});
@@ -356,7 +358,8 @@ function cloudAt(x,y,r,a){const im=FX.img('cloud');if(im){c.save();c.globalAlpha
  c.save();c.globalAlpha=a;c.fillStyle='#d9dcf0';c.strokeStyle='rgba(60,60,110,.6)';c.lineWidth=2;c.beginPath();[[-.55,.1,.45],[0,-.18,.6],[.55,.08,.45],[.2,.25,.42],[-.25,.25,.42]].forEach(([dx,dy,rr])=>{c.moveTo(x+dx*r+rr*r,y+dy*r);c.arc(x+dx*r,y+dy*r,rr*r,0,7)});c.fill();c.restore()}
 
 /* ---------- 遊びの じょうたい ---------- */
-let runId=0,G=null,SI=0,path=[],got=0,pal=false,opt=0,limit=0,hintUsed=false,hintNode=-1,move=null,tGame=0,playing=false,paused=false,lastStorm=false,face1=1,appearT=-9,doneT=0,shake=0;
+let runId=0,G=null,SI=0,path=[],got=0,pal=false,opt=0,limit=0,hintUsed=false,hintNode=-1,move=null,tGame=0,playing=false,paused=false,lastStorm=false,face1=1,appearT=-9,doneT=0,shake=0,joyT=-9,nudgeT=-9,rest=false,idleT=0;
+const joy=()=>{joyT=tGame;rest=false},nudge=()=>{nudgeT=tGame;rest=false},tired=()=>{rest=true};
 const easy=()=>SV.diff==0;
 const cloudHidden=(n,t)=>{if(n.t!=='c')return false;const per=5.6,hid=easy()?1.5:2.3;return ((t+n.i*1.37)%per)>per-hid};
 const stormPh=t=>{const per=6.2,len=easy()?1.6:2.5,q=t%per;return{on:G.st.storm&&q>per-len,warn:G.st.storm&&q>per-len-1&&q<=per-len}};
@@ -370,7 +373,7 @@ function hud(){const st=G.st;const sh=$('shd');sh.style.display=G.shard>=0?'':'n
  [1,2,4].forEach(k=>{const el=$('gi'+k);const need=(G.need&k)||((SV.got||0)&k);el.className=(G.need&k)?(got&k?'got':''):'no'});
  const n=path.length-1;$('steps').innerHTML=easy()?n+' <ruby>歩<rt>ほ</rt></ruby>':'あと '+(limit-n)+' <ruby>歩<rt>ほ</rt></ruby>'}
 
-function startStage(i){runId++;SI=i;BGNAME=bgOf(i);FX.clearFx();G=C.build(stg(i));layout();path=[G.start];recalc();const L=C.stepLimit(G);opt=L.opt;limit=L.limit;hintUsed=false;hintNode=-1;move=null;tGame=0;playing=true;paused=false;doneT=0;appearT=-9;face1=port?1:(G.st.home?1:-1);
+function startStage(i){runId++;SI=i;BGNAME=bgOf(i);FX.clearFx();G=C.build(stg(i));layout();path=[G.start];recalc();const L=C.stepLimit(G);opt=L.opt;limit=L.limit;hintUsed=false;hintNode=-1;move=null;tGame=0;playing=true;paused=false;doneT=0;appearT=-9;joyT=-9;nudgeT=-9;rest=false;idleT=0;face1=port?1:(G.st.home?1:-1);
  hud();show('play');layout();track('start','stage:'+(i==='d'?'daily':i+1));
  const first={1:'まずは {左|ひだり}どなりの {星|ほし}を タップしてね。',2:'{黄金|おうごん}の {星|ほし}を とおってから、いえへ いこう!',3:'すなあらしの あいだは、すなの {上|うえ}の {道|みち}は とおれないよ。',4:'まずは エルサレムの {宮殿|きゅうでん}へ いこう!',5:'{没薬|もつやく}を ひろって、いえへ いこう。くもと すなに {気|き}をつけて!',6:'さいごの {道|みち}だよ。いえの {上|うえ}の {大|おお}きな {星|ほし}を めざそう!',7:'{赤|あか}い {星|ほし}は {宮殿|きゅうでん}の そば。とおれないよ。{東|ひがし}の {国|くに}の てんまくまで {帰|かえ}ろう!',d:'きょうの {星空|ほしぞら}だよ。✦ {星|ほし}の かけらも さがしてみてね!'}[i==='d'?'d':i+1];
  say(port&&i===0?'まずは {下|した}どなりの {星|ほし}を タップしてね。いちばん {下|した}の いえが ゴールだよ。':first,i===0?'wave':'default')}
@@ -378,26 +381,26 @@ function startStage(i){runId++;SI=i;BGNAME=bgOf(i);FX.clearFx();G=C.build(stg(i)
 function tryStep(i){if(!playing||paused||move)return;const t=tGame;
  if(i===cur())return;
  if(path.length>1&&i===path[path.length-2]){undo();return}
- if(path.includes(i)){sfx.no();say('いちど とおった {星|ほし}には もどれないよ。↩ で もどろう','think');return}
- if(G.nodes[i].t==='x'){sfx.no();say('{宮殿|きゅうでん}の そばは とおれないよ。べつの {道|みち}を さがそう','think');return}
+ if(path.includes(i)){sfx.no();nudge();say('いちど とおった {星|ほし}には もどれないよ。↩ で もどろう','think');return}
+ if(G.nodes[i].t==='x'){sfx.no();nudge();say('{宮殿|きゅうでん}の そばは とおれないよ。べつの {道|みち}を さがそう','think');return}
  const e=edgeTo(cur(),i);
- if(!e){sfx.no();say('{光|ひか}っている となりの {星|ほし}を えらんでね','think');return}
- if(i===G.goal&&(got&G.need)!==G.need){sfx.no();say('まだ '+[1,2,4].filter(k=>(G.need&k)&&!(got&k)).map(k=>GIFT[k].n).join('と ')+'を ひろってないよ!','sad');return}
- if(i===G.goal&&!pal){sfx.no();say('まずは エルサレムの {宮殿|きゅうでん}へ!','sad');return}
- if(cloudHidden(G.nodes[i],t)){sfx.no();say('くもで {星|ほし}が かくれてる…。すこし まってみよう','think');return}
- if(e.storm&&stormPh(t).on){sfx.no();shake=.25;say('すなあらしだ! おさまるまで まとう','wow');return}
- if(!easy()&&path.length-1>=limit){sfx.no();say('ラクダが つかれちゃった。↩ で もどって、もっと {近|ちか}い {道|みち}を さがそう','sad');return}
+ if(!e){sfx.no();nudge();say('{光|ひか}っている となりの {星|ほし}を えらんでね','think');return}
+ if(i===G.goal&&(got&G.need)!==G.need){sfx.no();nudge();say('まだ '+[1,2,4].filter(k=>(G.need&k)&&!(got&k)).map(k=>GIFT[k].n).join('と ')+'を ひろってないよ!','sad');return}
+ if(i===G.goal&&!pal){sfx.no();nudge();say('まずは エルサレムの {宮殿|きゅうでん}へ!','sad');return}
+ if(cloudHidden(G.nodes[i],t)){sfx.no();nudge();say('くもで {星|ほし}が かくれてる…。すこし まってみよう','think');return}
+ if(e.storm&&stormPh(t).on){sfx.no();shake=.25;nudge();say('すなあらしだ! おさまるまで まとう','wow');return}
+ if(!easy()&&path.length-1>=limit){sfx.no();tired();say('ラクダが つかれちゃった。↩ で もどって、もっと {近|ちか}い {道|みち}を さがそう','sad');return}
  const a=G.nodes[cur()],b=G.nodes[i];const pa=P(a),pb=P(b);if(Math.abs(pb[0]-pa[0])>4)face1=pb[0]<pa[0]?-1:1;
- move={from:cur(),to:i,t:0};path.push(i);hintNode=-1;sfx.step(path.length);hud()}
+ move={from:cur(),to:i,t:0};rest=false;idleT=0;path.push(i);hintNode=-1;sfx.step(path.length);hud()}
 
 function arrive(i){const n=G.nodes[i];recalc();const pp=P(n);FX.burst(pp[0],pp[1],n.t==='G'?40:14,'255,236,170',n.t==='G'?220:120);
- if(n.t==='k'){FX.burst(pp[0],pp[1],34,'170,220,255',200,1.2);sfx.gift();say('✦ {星|ほし}の かけらを {見|み}つけた! このまま ゴールまで いこう','cheer')}
- else if(n.item){const el=$('gi'+n.item),r=el.getBoundingClientRect();FX.fly(giftPic(n.item),pp[0],pp[1]-cell*.3,r.left+r.width/2,r.top+r.height/2,cell*.6);FX.burst(pp[0],pp[1],22,'255,214,90',170);sfx.gift();say(GIFT[n.item].n+'を ひろった! ','cheer')}
- else if(i===G.palace){sfx.appear();appearT=tGame;FX.burst(pp[0],pp[1],36,'220,200,255',200,1.2);G.nodes.forEach(m=>{if(m.t==='o'){const q=P(m);FX.burst(q[0],q[1],10,'255,255,230',90,1.4)}});say('ヘロデ{王|おう}は「{見|み}つけたら しらせてくれ」と いったよ。……ベツレヘムへの {星|ほし}が {見|み}えてきた!','wow')}
- else if(i!==G.goal){const left=C.solve(G,path,30);if(!left)say('この{先|さき}は すすめないみたい。↩ で もどろう','think');else if(!easy()&&path.length-1>=limit)say('ラクダが つかれちゃった。↩ で もどって、もっと {近|ちか}い {道|みち}を さがそう','sad');else if(performance.now()-sayT>2600)say(['いいね!','その ちょうし!','{星|ほし}が {光|ひか}ってるよ!','あと すこし!'][path.length%4],'default')}
+ if(n.t==='k'){FX.burst(pp[0],pp[1],34,'170,220,255',200,1.2);sfx.gift();joy();say('✦ {星|ほし}の かけらを {見|み}つけた! このまま ゴールまで いこう','cheer')}
+ else if(n.item){const el=$('gi'+n.item),r=el.getBoundingClientRect();FX.fly(giftPic(n.item),pp[0],pp[1]-cell*.3,r.left+r.width/2,r.top+r.height/2,cell*.6);FX.burst(pp[0],pp[1],22,'255,214,90',170);sfx.gift();joy();say(GIFT[n.item].n+'を ひろった! ','cheer')}
+ else if(i===G.palace){sfx.appear();appearT=tGame;joy();FX.burst(pp[0],pp[1],36,'220,200,255',200,1.2);G.nodes.forEach(m=>{if(m.t==='o'){const q=P(m);FX.burst(q[0],q[1],10,'255,255,230',90,1.4)}});say('ヘロデ{王|おう}は「{見|み}つけたら しらせてくれ」と いったよ。……ベツレヘムへの {星|ほし}が {見|み}えてきた!','wow')}
+ else if(i!==G.goal){const left=C.solve(G,path,30);if(!left){tired();say('この{先|さき}は すすめないみたい。↩ で もどろう','think')}else if(!easy()&&path.length-1>=limit){tired();say('ラクダが つかれちゃった。↩ で もどって、もっと {近|ちか}い {道|みち}を さがそう','sad')}else if(performance.now()-sayT>2600)say(['いいね!','その ちょうし!','{星|ほし}が {光|ひか}ってるよ!','あと すこし!'][path.length%4],'default')}
  hud();if(i===G.goal)clear()}
 
-function undo(){if(!playing||paused||move||path.length<2)return;sfx.back();const from=path.pop();recalc();hintNode=-1;move={from,to:cur(),t:0,back:1};hud();say('ひとつ もどったよ','default')}
+function undo(){if(!playing||paused||move||path.length<2)return;sfx.back();rest=false;idleT=0;const from=path.pop();recalc();hintNode=-1;move={from,to:cur(),t:0,back:1};hud();say('ひとつ もどったよ','default')}
 
 function hint(){if(!playing||paused||move)return;au();const s=C.solve(G,path,30);
  if(!s){say('ここからは ゴールに いけないみたい。↩ で もどってみよう','think');return}
@@ -466,7 +469,15 @@ function drawGame(t,dt){sky(t,false);dunes();if(!G)return;
  let cx,cy;if(move){const a=P(G.nodes[move.from]),b=P(G.nodes[move.to]),q=Math.min(1,move.t/.38),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;cx=a[0]+(b[0]-a[0])*e;cy=a[1]+(b[1]-a[1])*e}else[cx,cy]=P(G.nodes[cur()]);
  const s=Math.max(.32,cell/150),ph=move?t*14:0,bob=move?Math.abs(Math.sin(t*14))*2:0;if(move&&Math.random()<.3)FX.dust(cx,cy+cell*.12,face1);
  const bk=port?[0,-1]:[1,0];
- for(let k=2;k>=0;k--){const d=k*cell*(port?.5:.44),ss=s*(1-k*.1);camel(cx-face1*d,cy-k*2-bob+cell*.12,ss,face1,ph+k,ROBE[k])}
+ const won=!playing&&doneT>0,jq=tGame-joyT,nq=tGame-nudgeT,sleepy=rest||(playing&&!move&&idleT>14);
+ for(let k=2;k>=0;k--){const d=k*cell*(port?.5:.44),ss=s*(1-k*.1);let ps=null,hop=0,dx=0,br=0;const jk=jq-k*.12;
+  if(move)ps=Math.floor((ph+k*1.6)/Math.PI)%2?'walk':null; // 足を かえて 歩く
+  else if(won){ps='joy';hop=Math.abs(Math.sin(t*5+k*.9))*cell*.09}
+  else if(jk>=0&&jk<1.4){ps='joy';hop=Math.abs(Math.sin(jk*8))*cell*.1*(1-jk/1.4)}
+  else if(sleepy)ps='rest';
+  else br=Math.sin(t*2.2+k)*.012; // いきをする
+  if(nq<.45){dx=Math.sin(nq*45)*cell*.05*(1-nq/.45)} // くびを ふる
+  camel(cx-face1*d+dx,cy-k*2-bob-hop+cell*.12,ss,face1,ph+k,ROBE[k],ps,br)}
  c.restore()}
 
 function drawTitle(t){const ti=FX.img(H>W?'title_tall':'title_wide');
@@ -474,14 +485,14 @@ function drawTitle(t){const ti=FX.img(H>W?'title_tall':'title_wide');
   for(const s of SKY){if(s.y>.5)continue;const a=.2+.5*Math.max(0,Math.sin(t*s.s+s.p));c.fillStyle='rgba(255,255,240,'+a.toFixed(3)+')';c.beginPath();c.arc(s.x*W,s.y*H,s.r,0,7);c.fill()}
   FX.drawBack(c);return}
  sky(t,true);BGNAME='bg_desert';dunes();const x=W*.5,y=H*.34;glow(x,y,Math.min(W,H)*.35,'rgba(255,240,190,.5)');c.fillStyle='#fffbe0';starShape(x,y,Math.min(W,H)*.05,t*.2);c.fill();
- const s=Math.max(.5,Math.min(W,H)/520);for(let k=0;k<3;k++)camel(W*.5+(k-1)*95*s+Math.sin(t*.5)*6,H-40-k*2,s,-1,t*3+k,ROBE[k])}
+ const s=Math.max(.5,Math.min(W,H)/520);for(let k=0;k<3;k++)camel(W*.5+(k-1)*95*s+Math.sin(t*.5)*6,H-40-k*2-Math.abs(Math.sin(t*3+k*1.6))*2*s,s,-1,t*3+k,ROBE[k],Math.floor((t*3+k*1.6)/Math.PI)%2?'walk':null)}
 
 function drawOffer(t){sky(t,true);BGNAME='bg_bethlehem';dunes();const x=W*.5,y=H*.3,s=Math.min(W,H*.8)/170;glow(x,y-s*40,s*60,'rgba(255,240,180,.75)');c.fillStyle='#fffbe0';starShape(x,y-s*42,s*12,t*.2);c.fill();house(x,y+s*14,s*1.4,true);
  OFX.forEach(o=>{o.t+=1/60;const q=Math.min(1,o.t/1.1);const im=giftPic(o.k);const px=o.x+(x-o.x)*q,py=o.y+(y+s*4-o.y)*q-Math.sin(q*Math.PI)*60;c.globalAlpha=1-q*.8;if(im)c.drawImage(im,px-30,py-30,60,60);c.globalAlpha=1;if(q>=1&&!o.done){o.done=1;FX.burst(x,y,40,'255,236,170',230,1.3)}})}
 
 let lastT=performance.now();
 function loop(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;const t=now/1000;
- if(mode==='play'&&!paused){tGame+=dt;if(move){move.t+=dt;if(move.t>=.38){const m=move;move=null;if(!m.back)arrive(m.to)}}}
+ if(mode==='play'&&!paused){tGame+=dt;if(playing&&!move)idleT+=dt;if(move){move.t+=dt;if(move.t>=.38){const m=move;move=null;if(!m.back)arrive(m.to)}}}
  FX.update(dt,W,H,mode!=='title');
  if(mode==='play'||mode==='result'||mode==='pauseScr'||(mode==='brief'&&G))drawGame(mode==='play'&&!paused?tGame:t,dt);
  else if(mode==='offer'||mode==='ending')drawOffer(t);

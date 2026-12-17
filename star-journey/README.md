@@ -23,7 +23,7 @@
 ## 素材
 - クックの絵:`assets/cook_*.webp`(8ポーズ)
 - 背景:`bg_sky`(夜空)、`bg_east`・`bg_desert`・`bg_storm`・`bg_jerusalem`・`bg_bethlehem`(地平線。上を透明にぼかして、画面の下にそろえて出す)
-- 人物と物(切りぬき):`magi_r`・`magi_b`・`magi_g`(博士とラクダ。左向き)、`house`・`palace`・`tent`・`cloud`、`gift_gold`・`gift_frank`・`gift_myrrh`、`medal_1`〜`medal_6`(ステージのしるし)
+- 人物と物(切りぬき):`magi_r`・`magi_b`・`magi_g`(博士とラクダ。左向き)、ポーズちがい `magi_<r|b|g>_walk`(歩く。立った絵と交互に出して足を動かす)・`_joy`(よろこぶ。かけら・ささげもの・宮殿・クリアのとき)・`_rest`(すわって休む。歩数が足りない・行き止まり・14秒さわらないとき)。ポーズの絵は高さ 367 を立った絵の 360 にそろえて描く(`MAGI_REF`)。読めないときは立った絵、`house`・`palace`・`tent`・`cloud`、`gift_gold`・`gift_frank`・`gift_myrrh`、`medal_1`〜`medal_6`(ステージのしるし)
 - 一枚絵:`title_wide`・`title_tall`(タイトル)、`story1`〜`story6`(ステージ前のおはなし)、`story7`(礼拝の場面とエンディング)
 - 曲(Gemini):`bgm_title`(The First Page Turns)、`bgm_journey`(Lanterns On The Midnight Sands)、`bgm_home`(A Quiet Way Home)。どれも約2分・80kbps
 - 効果音(ChatGPT が Python で合成):`sfx/` の20個(`link1`〜`link8` は星をつなぐたびに音が上がる)
@@ -43,3 +43,4 @@
   - ランキング:全7ステージの合計(7000〜17500点)に。`functions/api/star-scores.js` のはんいを変えた。7ステージにした時点で本番の記録は0件だったので、6ステージの記録とは分けていない(2026-12-13 確認)
   - セーブ:`starjourney_save_v1` に `shards`・`daily`・`dshard` を足しただけ(古い記録はそのまま読める)
   - テスト:`node --test star-journey/core.test.js`(全ステージが解ける/かけらが別の道にある/きょうの星空が1年ぶん解ける)
+- 2026-12-17 博士とラクダに表情と動きを足した。Gemini でポーズちがいの絵を9枚(歩く・よろこぶ・休む×3人。元のシートはプロジェクトのファイル ingame-sozai/star-journey/)。歩くと足が動く、ものを拾うとよろこんで はねる、すすめない星をタップすると首をふる、つかれると すわって休む、待っているあいだは息をする。遊びのきまりとセーブは変えていない
