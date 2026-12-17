@@ -506,7 +506,7 @@ function cardHTML(g){
   var tgt=g.ext?' target="_blank" rel="noopener"':"";
   var badge=g.badge?'<span class="badge'+(g.badge==="NEW"?" new":g.badge==="おすすめ"?" rec":"")+'">'+R(g.badge)+"</span>":"";
   return '<article class="gcard" data-tags="'+g.tags.join(" ")+'" id="g-'+g.id+'">'+
-   '<a class="gthumb" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+' tabindex="-1" aria-hidden="true"><img src="../img/games/'+g.img+(g.id==="moses"?".svg":".webp")+'" alt="" width="800" height="500" loading="lazy">'+badge+(g.video?'<span class="vbadge">▶ '+R("{動画|どうが}")+'</span>':"")+'<span class="rate" hidden data-rate="'+g.id+'"></span></a>'+
+   '<a class="gthumb" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+' tabindex="-1" aria-hidden="true"><img src="../img/games/'+g.img+".webp"+'" alt="" width="800" height="500" loading="lazy">'+badge+(g.video?'<span class="vbadge">▶ '+R("{動画|どうが}")+'</span>':"")+'<span class="rate" hidden data-rate="'+g.id+'"></span></a>'+
    '<div class="gbody"><span class="ref">'+R(g.ref)+'</span><h3>'+R(g.name)+'</h3><p>'+R(g.desc)+'</p>'+(g.rec?'<p class="rec"><b>おすすめ</b>'+R(g.rec)+'</p>':'')+
    '<ul class="meta">'+g.meta.map(function(m){return "<li>"+R(m)+"</li>"}).join("")+(g.ext?"<li>"+R("{外|そと}のサイト")+"</li>":"")+'</ul>'+
    '<div class="gact"><a class="btn sun small" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+'>あそぶ →</a>'+
