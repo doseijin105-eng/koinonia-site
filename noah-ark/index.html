@@ -39,6 +39,7 @@
   .snd{position:fixed;top:10px;right:10px;z-index:30;width:44px;height:44px;border-radius:50%;border:none;background:var(--paper);box-shadow:0 3px 0 var(--line);font-size:20px;cursor:pointer}
   .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-right:50px}
   .bar .title{font-weight:bold;font-size:16px;text-align:center;flex:1}
+  body.night .bar .title,body.night .legend,body.night #challenge>p{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
   .bar .btn{padding:8px 12px;font-size:14px}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   /* ふりがな(furigana.js が自動で付ける) */
@@ -320,7 +321,7 @@
 
 <script>
 {
-const IMG={"story8": "assets/story8.webp", "story4": "assets/story4.webp", "giraffe": "assets/giraffe.webp", "sheep": "assets/sheep.webp", "wolf": "assets/wolf.webp", "camel": "assets/camel.webp", "goat": "assets/goat.webp", "bg": "assets/bg.webp", "story_rainbow": "assets/story_rainbow.webp", "cook_rain": "assets/cook_rain.webp", "cook_olive": "assets/cook_olive.webp", "story6": "assets/story6.webp", "story5": "assets/story5.webp", "title": "assets/title.webp", "noah_sad": "assets/noah_sad.webp", "lion": "assets/lion.webp", "cook_bible": "assets/cook_bible.webp", "story1": "assets/story1.webp", "horse": "assets/horse.webp", "deer": "assets/deer.webp", "cook_joy": "assets/cook_joy.webp", "noah_hint": "assets/noah_hint.webp", "story3": "assets/story3.webp", "raven": "assets/raven.webp", "story7": "assets/story7.webp", "olive": "assets/olive.webp", "cook_arkmodel": "assets/cook_arkmodel.webp", "cook_sad": "assets/cook_sad.webp", "noah": "assets/noah.webp", "cook_think": "assets/cook_think.webp", "rabbit": "assets/rabbit.webp", "cow": "assets/cow.webp", "noah_joy": "assets/noah_joy.webp", "bear": "assets/bear.webp", "cook_rainbow": "assets/cook_rainbow.webp", "dove": "assets/dove.webp", "story2": "assets/story2.webp", "elephant": "assets/elephant.webp", "cook_wow": "assets/cook_wow.webp"}, BGM="assets/bgm.mp3", SND={"hint": "assets/sfx/hint.mp3", "correct": "assets/sfx/correct.mp3", "bad": "assets/sfx/bad.mp3", "unlock": "assets/sfx/unlock.mp3", "noah": "assets/sfx/noah.mp3", "star": "assets/sfx/star.mp3", "stamp": "assets/sfx/stamp.mp3", "thunder": "assets/sfx/thunder.mp3", "wrong": "assets/sfx/wrong.mp3", "place": "assets/sfx/place.mp3", "final": "assets/sfx/final.mp3", "pick": "assets/sfx/pick.mp3", "clear": "assets/sfx/clear.mp3", "back": "assets/sfx/back.mp3", "page": "assets/sfx/page.mp3"}, RAIN="assets/rain.mp3", ENDING="assets/ending.mp3";
+const IMG={"story8": "assets/story8.webp", "story4": "assets/story4.webp", "giraffe": "assets/giraffe.webp", "sheep": "assets/sheep.webp", "wolf": "assets/wolf.webp", "camel": "assets/camel.webp", "goat": "assets/goat.webp", "bg": "assets/bg.webp", "story_rainbow": "assets/story_rainbow.webp", "cook_rain": "assets/cook_rain.webp", "cook_olive": "assets/cook_olive.webp", "story6": "assets/story6.webp", "story5": "assets/story5.webp", "title": "assets/title.webp", "noah_sad": "assets/noah_sad.webp", "lion": "assets/lion.webp", "cook_bible": "assets/cook_bible.webp", "story1": "assets/story1.webp", "horse": "assets/horse.webp", "deer": "assets/deer.webp", "cook_joy": "assets/cook_joy.webp", "noah_hint": "assets/noah_hint.webp", "story3": "assets/story3.webp", "raven": "assets/raven.webp", "story7": "assets/story7.webp", "olive": "assets/olive.webp", "cook_arkmodel": "assets/cook_arkmodel.webp", "cook_sad": "assets/cook_sad.webp", "noah": "assets/noah.webp", "cook_think": "assets/cook_think.webp", "rabbit": "assets/rabbit.webp", "cow": "assets/cow.webp", "noah_joy": "assets/noah_joy.webp", "bear": "assets/bear.webp", "cook_rainbow": "assets/cook_rainbow.webp", "dove": "assets/dove.webp", "story2": "assets/story2.webp", "elephant": "assets/elephant.webp", "cook_wow": "assets/cook_wow.webp", "bg_morning": "assets/bg_morning.webp", "bg_evening": "assets/bg_evening.webp", "bg_night": "assets/bg_night.webp"}, BGM="assets/bgm.mp3", SND={"hint": "assets/sfx/hint.mp3", "correct": "assets/sfx/correct.mp3", "bad": "assets/sfx/bad.mp3", "unlock": "assets/sfx/unlock.mp3", "noah": "assets/sfx/noah.mp3", "star": "assets/sfx/star.mp3", "stamp": "assets/sfx/stamp.mp3", "thunder": "assets/sfx/thunder.mp3", "wrong": "assets/sfx/wrong.mp3", "place": "assets/sfx/place.mp3", "final": "assets/sfx/final.mp3", "pick": "assets/sfx/pick.mp3", "clear": "assets/sfx/clear.mp3", "back": "assets/sfx/back.mp3", "page": "assets/sfx/page.mp3"}, BGM_CH="assets/bgm_challenge.mp3", RAIN="assets/rain.mp3", ENDING="assets/ending.mp3";
 const $=id=>document.getElementById(id);
 
 /* ---------- データ ---------- */
@@ -434,7 +435,12 @@ function endingOn(on){if(on){bgm.pause();if(muted||!ENDING)return;if(!endA.src)e
 
 /* ---------- 画面 ---------- */
 const pic=(a,cls)=>`<img src="${IMG[a]}" alt="${ANIMALS[a]?ANIMALS[a].n:""}"${cls?` class="${cls}"`:""}>`;
-function show(id){["home","rules","stages","challenge","story","game","zukan"].forEach(s=>$(s).classList.toggle("hidden",s!==id));
+// クックのチャレンジの間は、背景(やさしい=朝・ふつう=夕方・むずかしい=星空)と曲を かえる
+const CHBG={easy:"bg_morning",normal:"bg_evening",hard:"bg_night"};let curBg="",curBgm=BGM;
+function chScene(id){const inCh=id==="challenge"||(id==="game"&&L&&L.ch);
+  const bk=inCh?(id==="game"&&CHBG[L.ch]||"bg_morning"):"bg";if(bk!==curBg&&IMG[bk]){curBg=bk;$("bgimg").style.backgroundImage=`url(${IMG[bk]})`;document.body.classList.toggle("night",bk==="bg_night");}
+  const want=inCh&&BGM_CH?BGM_CH:BGM;if(want&&want!==curBgm){const was=!bgm.paused;curBgm=want;bgm.src=want;if(was)bgmOn();}}
+function show(id){["home","rules","stages","challenge","story","game","zukan"].forEach(s=>$(s).classList.toggle("hidden",s!==id));chScene(id);
   if(id!=="game")$("rainbow").classList.remove("show");window.scrollTo(0,0);}
 const starsOf=i=>SAVE.stars[i]||0;
 const totalStars=()=>LEVELS.reduce((s,_,i)=>s+starsOf(i),0);
@@ -797,7 +803,7 @@ function openRank(){const day=ymd(new Date());
   open(`<h2 style="margin-top:0">🏆 きょうのパズル<br>みんなのランキング</h2><p class="starnote">ヒントを使わずに解いた人が上、その中で早い順です。💡はヒントを使った記録</p><div id="rkList"><p class="starnote">読みこみ中…</p></div><div class="row"><button class="btn gold" id="rkClose">とじる</button></div>`);
   $("rkClose").onclick=()=>{close();sfx("pick");};rankList(day,$("rkList"),getNick());}
 
-$("heroImg").src=IMG.title;$("bgimg").style.backgroundImage=`url(${IMG.bg})`;$("noahFace").src=IMG.noah;$("cookHome").src=IMG.cook_arkmodel;$("cookZukan").src=IMG.cook_bible;totals();
+$("heroImg").src=IMG.title;chScene("home");$("noahFace").src=IMG.noah;$("cookHome").src=IMG.cook_arkmodel;$("cookZukan").src=IMG.cook_bible;totals();
 }
 </script>
 <script src="/finale.js"></script>
