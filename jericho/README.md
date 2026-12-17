@@ -43,7 +43,7 @@
 - クックの絵:星をたどっての `/star-journey/assets/cook_*.webp`(8ポーズ)を使う。太鼓をたたくクックだけ `assets/cook_drum.webp`(Geminiで作成、切りぬき)
 - 一枚絵(Gemini、あたたかい水彩の絵本風):`title_wide`(1600×900)・`title_tall`(900×1600、たて画面のタイトル)、`story_city`(門がしまったエリコの町)・`story_march`(だまって まわる行列)・`story_dawn`(七日目の夜明け、角笛とときの声)・`story_fall`(城壁がくずれ、赤いひもの家の家族は無事。エンディングの背景)
 - 曲(Gemini「音楽を作成」、2026-12-16):タイトル・地図・おはなしの画面は `assets/bgm_title.mp3`(The Nomad's Careful Step。Dの短調の ゆっくりした行進)、さいごの おはなしは `assets/bgm_end.mp3`(Celebration at the Gates。Dの長調の よろこびの行進)。くりかえし流し、切りかえはフェード。遊んでいる間と結果の画面では止まり、「せってい」で音を消すと曲も止まる。チャット「エリコの城壁BGM作成」。元のファイルは新井さんのPCの「ダウンロード/jericho_sozai」
-- 遊ぶ画面の絵(Gemini、2026-12-17。同じチャットで続けて作り、白い背景を切りぬいた):`city.webp`(斜め上から見た まるい城壁の町)・`city_ruins.webp`(同じ町で城壁だけ くずれた石の山)、行列 `march_priest_blow`(角笛を吹く祭司)・`march_priest`(角笛を持って歩く祭司)・`march_soldier`(兵士。剣や槍は持たない)・`march_people`(町の人)・`march_ark`(契約の箱を かつぐ祭司4人)。右向きの絵で、左へ歩くときは左右反転
+- 遊ぶ画面の絵(Gemini、2026-12-17。同じチャットで続けて作り、白い背景を切りぬいた):`city.webp`(斜め上から見た まるい城壁の町)・`city_ruins.webp`(同じ町で城壁だけ くずれた石の山)、行列 `march_priest_blow`(角笛を吹く祭司)・`march_priest`(角笛を持って歩く祭司)・`march_soldier`(兵士。剣や槍は持たない)・`march_people`(町の人)・`march_ark`(契約の箱を かつぐ祭司4人)。右向きの絵で、左へ歩くときは左右反転。ポーズちがい(Gemini、2026-12-17):`march_<soldier|people|priest>_shout`(両手を上げて よろこぶ。ときの声のあいだ兵士と町の人、城壁がくずれたあとは祭司も。とびはねる)・`_oops`(口をおさえて あわてる。「しー」をたたいたとき 1.3秒、何人かだけ)。ポーズの絵は高さ160が ふつうの絵の128と同じ大きさ。元のシートはプロジェクトのファイル ingame-sozai/jericho/march_poses_sheet.png
 - 日えらびのアイコン(同じく Gemini、丸いメダル):`icon_day1`(足あと)〜`icon_day7`(角笛)、`icon_lock`(錠前)。`icon_day3`(手太鼓)は「行進の七日間」の見出し、`icon_day7` はレーンの「角笛」の まるにも使う
 - 遊んでいる間の音(太鼓・メロディ・角笛・効果音)は、これまでどおり その場で作る音(WebAudio)
 - 元のファイル:ドライブの「ゲーム制作(素材・管理)/エリコの城壁」。作り方:Geminiの画面に出た絵を そのまま取りこみ(タイトルたて長は2回に分けて つなぎ合わせ)、960×720・1600×900 などの webp にした
