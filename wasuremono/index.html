@@ -29,6 +29,8 @@ button:focus-visible,select:focus-visible,.mroom:focus-visible{outline:2px solid
 #scene.tall{aspect-ratio:9/10;max-height:52vh;max-height:52dvh;display:flex;justify-content:center}
 #scene.tall>svg{width:auto;height:100%;animation:none}
 #scene.titleart{aspect-ratio:4/3;max-height:46vh;max-height:46dvh}
+#scene .tpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 55%;display:block}
+#scene>svg.train-rain{position:absolute;inset:0;animation:none;opacity:.7}
 #panel{flex:none;min-height:104px;padding:12px 18px 22px;position:relative;background:linear-gradient(#120d09,#0d0906);border-bottom:1px solid #2a1e14;user-select:none}
 #panel.live{cursor:pointer}
 #who{font-size:14px;color:var(--amber);margin-bottom:2px;letter-spacing:.1em}
@@ -382,13 +384,8 @@ function behind(kind,w,h,o){ o=o||{}; const p=o.p||('b'+(uid++)); let b='';
   if(o.raw) return b;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${defs(p)}${b}</svg>`;
 }
-function titleArt(){ const p='t'+(uid++);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${defs(p)}<rect width="800" height="450" fill="url(#${p}night)"/>${rain(0,-30,800,480,60,77)}
-   <path d="M0 330 Q200 300 420 322 T800 300 V450 H0Z" fill="#05080d"/>
-   <g class="trainrun"><path d="M-40 318 H640 Q676 318 690 296 L700 262 Q704 244 682 244 H-40Z" fill="#12282c" stroke="#0a1114" stroke-width="2"/><path d="M-40 256 H690" stroke="${C.brass}" stroke-width="2" opacity=".6"/>
-   ${[...Array(9)].map((_,i)=>`<rect x="${20+i*70}" y="266" width="44" height="26" rx="4" fill="#ffca6a"/><rect x="${20+i*70}" y="266" width="44" height="26" rx="4" fill="url(#${p}fog)"/><circle cx="${42+i*70}" cy="279" r="44" fill="url(#${p}lamp)" opacity=".45"/>`).join('')}
-   <circle cx="694" cy="290" r="6" fill="#fff2d0"/><path d="M694 290 L800 270 L800 320Z" fill="#fff2d0" opacity=".12"/></g>
-   <path d="M0 322 H800" stroke="#59646a" stroke-width="3"/></svg>`;
+function titleArt(){ const p='t'+(uid++); // タイトルの絵(Gemini)の上に、雨すじだけ重ねる
+  return `<img class="tpic" src="assets/title.webp" alt="雨の夜を走る夜行列車"><svg class="train-rain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${defs(p)}${rain(0,-30,800,480,40,77)}</svg>`;
 }
 window.ART = {scene,map,item,behind,ticket,ticketBack,titleArt,bust,defs,MAP,SERIF,C};
 })();
