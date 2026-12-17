@@ -191,6 +191,19 @@
   .cell.jl{border-top-right-radius:0;border-bottom-right-radius:0}.cell.jr{border-top-left-radius:0;border-bottom-left-radius:0}
   .cell.jt{border-bottom-left-radius:0;border-bottom-right-radius:0}.cell.jb{border-top-left-radius:0;border-top-right-radius:0}
   @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  /* 動物の表情(動きをへらす設定の端末では動かさない) */
+  @keyframes idle{0%,100%{transform:none}50%{transform:translateY(-1.5px) scaleY(1.04)}}
+  @keyframes scared{0%,100%{transform:none}20%{transform:translate(-2px,-3px) rotate(-7deg)}40%{transform:translate(2px,-4px) rotate(7deg)}60%{transform:translate(-2px,-3px) rotate(-6deg)}80%{transform:translate(1px,-1px) rotate(3deg)}}
+  @keyframes growl{0%,100%{transform:none}30%{transform:scale(1.16) rotate(-5deg)}55%{transform:scale(1.1) rotate(5deg)}}
+  @keyframes peek{0%,84%,100%{transform:none}89%{transform:rotate(-9deg) translateY(-2px)}95%{transform:rotate(7deg)}}
+  @media (prefers-reduced-motion:no-preference){
+    .cell.bad.herb img{animation:scared .6s ease 2!important}
+    .cell.bad.pred img{animation:growl .6s ease 2!important}
+    .piece span img{animation:peek 4.5s ease-in-out infinite}
+    .piece:nth-child(3n+2) span img{animation-delay:1.4s}.piece:nth-child(3n) span img{animation-delay:2.9s}
+    .piece span+span img{animation-delay:.15s}
+    .piece.sel span img{animation:hop .7s ease-in-out infinite}
+  }
   .rain{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.55;
     background-image:linear-gradient(transparent 0 70%,rgba(200,230,255,.9) 70% 100%);background-size:3px 26px;
     -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 19px);mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 19px);
@@ -522,7 +535,8 @@ function render(){const {bad}=conflicts();let h="";
   $("tray").innerHTML=t||'<div class="trayempty">みんな箱舟に乗りました</div>';
   $("rotBtn").textContent="↻ 回転("+(horiz?"横":"縦")+")";$("undoBtn").disabled=!hist.length;}
 // 置いたばかりの動物だけアニメーション
-function markNew(i){document.querySelectorAll(".cell.placed").forEach(el=>{const v=board[+el.dataset.r][+el.dataset.c];if(v!==i){const im=el.querySelector("img");if(im)im.style.animation="none";}});}
+// それ以外の動物は、2ひきいっしょに ゆっくり いきをする(組ごとに すこしずつ ずらす)
+function markNew(i){document.querySelectorAll(".cell.placed").forEach(el=>{const v=board[+el.dataset.r][+el.dataset.c];const im=el.querySelector("img");if(!im)return;const d=(v*.53)%2,idle=w=>`idle 3.4s ease-in-out ${w.toFixed(2)}s infinite`;im.style.animation=v===i?"pop .3s ease, "+idle(.3+d):idle(d);});}
 let noClickUntil=0;
 $("grid").onclick=e=>{if(Date.now()<noClickUntil)return;const el=e.target.closest(".cell");if(el)tapCell(+el.dataset.r,+el.dataset.c);};
 $("tray").onclick=e=>{if(Date.now()<noClickUntil)return;const el=e.target.closest(".piece");if(!el)return;sel=+el.dataset.i;hintCells=[];sfx("pick");
