@@ -274,7 +274,7 @@ function say(txt,f,pop){$('bubble').innerHTML=R(txt);$('bubble').classList.add('
 
 /* ---------- おと(その場で作る音。拍は AudioContext の時計で きざむ) ---------- */
 let AC=null,MG=null;
-function au(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=SV.snd?1:0;MG.connect(AC.destination)}catch(e){AC=null}}if(AC&&AC.state==='suspended'&&mode!=='pauseScr')AC.resume().catch(()=>{})}
+function au(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=SV.snd?1:0;MG.connect(AC.destination)}catch(e){AC=null}}if(AC&&AC.state==='suspended'&&mode!=='pauseScr')AC.resume().catch(()=>{});try{bgmTick()}catch(e){}}
 const setVol=()=>{if(MG)MG.gain.value=SV.snd?1:0};
 function osc(f,at,d,vol,type,f2){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.01);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g);g.connect(MG);o.start(at);o.stop(at+d+.05)}
 let NOISE=null;
@@ -320,33 +320,19 @@ function pump(){if(!SCHED||!AC||!run||mode!=='play')return;const lim=songNow()+.
  while(SCHED.i<SCHED.ev.length&&SCHED.ev[SCHED.i].t<=lim){const e=SCHED.ev[SCHED.i++],at=T0+e.t;if(at<AC.currentTime-.05)continue;
   if(e.k==='click')SND.click(at,e.hi);else if(e.k==='step')SND.step(at);else if(e.k==='bass')SND.bass(e.f,at,e.d);else if(e.k==='pad')SND.pad(e.f,at,e.d);else if(e.k==='mel')SND.mel(e.f,at,e.d);else if(e.k==='horn')SND.horn(at,e.d)}}
 setInterval(pump,25);
-/* ---------- BGM(タイトル・地図・おはなし と さいごの おはなし。その場で作る曲) ---------- */
-// title:D の短調の ゆっくりした行進(92拍/分)。end:D の長調の よろこびの行進(104拍/分)。どちらも8小節をくりかえす
-const N={D3:146.8,F3:174.6,G3:196,A3:220,Bb3:233.1,C4:261.6,Cs4:277.2,D4:293.7,E4:329.6,F4:349.2,Fs4:370,G4:392,A4:440,Bb4:466.2,B4:493.9,C5:523.3,Cs5:554.4,D5:587.3,E5:659.3,F5:698.5};
-const SONG={
- title:{bpm:92,root:[73.4,65.4,58.3,65.4,73.4,87.3,98,55],
-  mel:[[['A4',1],['D5',1],['C5',1],['A4',1]],[['G4',2],['E4',1],['G4',1]],[['F4',1],['G4',1],['A4',1],['Bb4',1]],[['A4',3],['G4',1]],
-       [['A4',1],['D5',1],['E5',1],['F5',1]],[['E5',2],['C5',1],['A4',1]],[['Bb4',1],['A4',1],['G4',1],['Bb4',1]],[['A4',3],[0,1]]]},
- end:{bpm:104,root:[73.4,98,55,73.4,61.7,98,55,73.4],
-  mel:[[['Fs4',1],['A4',1],['D5',2]],[['B4',1],['A4',1],['G4',1],['B4',1]],[['A4',1],['Cs5',1],['E5',1],['Cs5',1]],[['D5',4]],
-       [['D5',1],['Cs5',1],['B4',1],['D5',1]],[['B4',1],['A4',1],['G4',2]],[['A4',1],['B4',1],['Cs5',1],['E5',1]],[['D5',3],[0,1]]]}
-};
-const BGM={name:null,bus:null,t:0,bar:0,loop:0};
-function bTone(dst,f,at,d,vol,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.03);g.gain.setValueAtTime(vol,at+d*.6);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g);g.connect(dst);o.start(at);o.stop(at+d+.05)}
-function bDrum(dst,at,lo){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(lo?120:180,at);o.frequency.exponentialRampToValueAtTime(lo?50:90,at+.2);g.gain.setValueAtTime(lo?.32:.12,at);g.gain.exponentialRampToValueAtTime(.0008,at+.22);o.connect(g);g.connect(dst);o.start(at);o.stop(at+.3)}
-function bBar(s,dst,at,bar,loop,spb){const r=s.root[bar];
- bTone(dst,r,at,spb*1.9,.13,'triangle');bTone(dst,r,at+spb*2,spb*1.9,.11,'triangle');
- [1,1.5,2].forEach((m,i)=>bTone(dst,r*2*m,at,spb*3.9,i===1?.022:.03,'sine'));
- for(let b=0;b<4;b++)bDrum(dst,at+b*spb,b%2===0);
- let x=0;s.mel[bar].forEach(([n,len])=>{if(n){const f=N[n]*(s===SONG.title&&loop%2?.5:1);bTone(dst,f,at+x*spb,spb*len*.92,.075,'triangle');bTone(dst,f*2,at+x*spb,spb*len*.5,.018,'sine')}x+=len})}
-function bgmWant(){if(!SV.snd)return null;if(mode==='ending')return 'end';return ['title','map','rankScr','setScr','scene','brief'].includes(mode)?'title':null}
-function bgmTick(){if(!AC||AC.state!=='running')return;const w=bgmWant();
- if(w!==BGM.name){if(BGM.bus){const b=BGM.bus;b.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(()=>b.disconnect(),1500)}
-  BGM.name=w;BGM.bus=null;if(!w)return;BGM.bus=AC.createGain();BGM.bus.gain.value=0;BGM.bus.gain.setTargetAtTime(.8,AC.currentTime+.4,.4);BGM.bus.connect(MG);
-  BGM.t=AC.currentTime+(w==='end'?1.2:.5);BGM.bar=0;BGM.loop=0}
- if(!w)return;const s=SONG[w],spb=60/s.bpm;
- while(BGM.t<AC.currentTime+.6){bBar(s,BGM.bus,BGM.t,BGM.bar,BGM.loop,spb);BGM.t+=spb*4;if(++BGM.bar>=8){BGM.bar=0;BGM.loop++}}}
-setInterval(bgmTick,150);
+/* ---------- BGM(タイトル・地図・おはなし と さいごの おはなし。Gemini で作った曲) ---------- */
+// title:assets/bgm_title.mp3(Dの短調の ゆっくりした行進)。end:assets/bgm_end.mp3(Dの長調の よろこびの行進)。どちらも くりかえし、切りかえはフェード
+// 曲は Web Audio の音量つまみ(GainNode)を通す。iPhone では <audio> の volume を変えられないため。
+// 再生の開始は タップのとき(au)にも試すので、iPhone の「さわってから音を出す」決まりでも鳴る
+const BGM={name:null,el:{},g:{},lv:{}};
+function bgmEl(n){if(!BGM.el[n]){const a=new Audio('assets/bgm_'+n+'.mp3');a.loop=true;a.preload='auto';BGM.el[n]=a;BGM.lv[n]=0;
+  try{const src=AC.createMediaElementSource(a),g=AC.createGain();g.gain.value=0;src.connect(g);g.connect(MG);BGM.g[n]=g}catch(e){a.volume=0}}return BGM.el[n]}
+function bgmSet(n,v){BGM.lv[n]=v;if(BGM.g[n])BGM.g[n].gain.value=v;else try{BGM.el[n].volume=v}catch(e){}}
+function bgmWant(){if(!SV.snd||document.hidden)return null;if(mode==='ending')return 'end';return ['title','map','rankScr','setScr','scene','brief'].includes(mode)?'title':null}
+function bgmTick(){if(!AC)return;const w=bgmWant();BGM.name=w;
+ if(w){const a=bgmEl(w);if(a.paused&&!a._p){if(BGM.lv[w]<.01)a.currentTime=0;a._p=1;const r=a.play();if(r&&r.then)r.then(()=>{a._p=0},()=>{a._p=0});else a._p=0}}
+ for(const k in BGM.el){const a=BGM.el[k],tgt=k===w?.5:0,v=BGM.lv[k];const nv=Math.max(0,Math.min(1,v+(tgt>v?Math.min(.04,tgt-v):-Math.min(.06,v))));bgmSet(k,nv);if(!tgt&&nv<.005&&!a.paused)a.pause()}}
+setInterval(bgmTick,100);
 
 /* ---------- 時計 ---------- */
 // 音のある時は AudioContext の時計、ないときは performance.now。ポーズ中は止まる
