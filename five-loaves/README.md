@@ -17,7 +17,7 @@
 
 ## 作り
 - ファイル:`index.html`(HTML5 canvas)+ `assets/`(絵 `.webp`)
-- 絵:`assets/` の webp(背景 `bg_field`、タイトル `title_art`、顔 `face_philip|face_andrew|face_boy`、挿絵 `story1〜6`、`bread` `fish` `crumb` `basket_bread|fish|crumb|empty` `bird1|2`)。2026-12-14 に Gemini で作った絵に差しかえた(元の絵はドライブ「ゲーム素材_五つのパン(2026-12-14)」。story6 と face_andrew は `_v2` を使用)。同じ日に Gemini で2枚を直した:story6 はかごが13個あったので手前の1つを消して12個に、story4 は左手前の白い服の男の人がイエスさまに見えないよう頭巾をかぶせた(直した絵はドライブ「新しいゲーム(試作)」のドキュメントにある)。前の仮の絵は `tools/five-loaves-art/art.py` → `render.js` で作れる。差しかえるときは同じ名前の webp にする(道具とキャラクターは背景を透明に、まわりの余白を切り詰める)。絵が読めないときは、コードで描いた絵で遊べる。人々(男の人・女の人・子ども・お年寄り)は 2026-12-16 に Gemini で作った絵 `crowd_<man|woman|kid|elder>_<wait|sad|happy>.webp`(ふつう・しょんぼり・パンをもってよろこぶ。高さ200px)にした。1人ずつ左右をランダムに反転する。絵が読めないときは前のコードの絵にもどる
+- 絵:`assets/` の webp(背景 `bg_field`、タイトル `title_art`、顔 `face_philip|face_andrew|face_boy`(表情ちがい `face_andrew_unsure`=こまった顔・`face_boy_wow`=びっくりして よろこぶ顔。おはなしの行の `img` で えらぶ。2026-12-17 Gemini。元のシートはプロジェクトのファイル ingame-sozai/five-loaves/faces_expr_sheet.png)、挿絵 `story1〜6`、`bread` `fish` `crumb` `basket_bread|fish|crumb|empty` `bird1|2`)。2026-12-14 に Gemini で作った絵に差しかえた(元の絵はドライブ「ゲーム素材_五つのパン(2026-12-14)」。story6 と face_andrew は `_v2` を使用)。同じ日に Gemini で2枚を直した:story6 はかごが13個あったので手前の1つを消して12個に、story4 は左手前の白い服の男の人がイエスさまに見えないよう頭巾をかぶせた(直した絵はドライブ「新しいゲーム(試作)」のドキュメントにある)。前の仮の絵は `tools/five-loaves-art/art.py` → `render.js` で作れる。差しかえるときは同じ名前の webp にする(道具とキャラクターは背景を透明に、まわりの余白を切り詰める)。絵が読めないときは、コードで描いた絵で遊べる。人々(男の人・女の人・子ども・お年寄り)は 2026-12-16 に Gemini で作った絵 `crowd_<man|woman|kid|elder>_<wait|sad|happy>.webp`(ふつう・しょんぼり・パンをもってよろこぶ。高さ200px)にした。1人ずつ左右をランダムに反転する。絵が読めないときは前のコードの絵にもどる
 - ステージえらびのアイコン(2026-12-17 Gemini、丸いメダル):`ic_st1`〜`ic_st6`(パン・魚2匹・輪になって座る人々・あふれるかご・丘いっぱいの人々・パンくずのかご)、まだ開いていないステージは `ic_st_lock`。右下に番号の小さな丸をのせる。「ものがたり」の見出しには `ic_st_gifts`(五つのパンと二匹の魚)
 - クックはほかのゲームの絵を使う(`/noah-ark/assets/cook_*.webp`、`/star-journey/assets/cook_*.webp`)
 - 音:BGM はプレイ中 `assets/music/bgm_play.mp3`(The Tiptoe Trail)、エンディング `assets/music/bgm_end.mp3`(Closing the Garden Gate)。どちらも Gemini で作った曲を 96kbps にしたもの。タイトルとステージえらびは `assets/music/bgm_title.mp3`(丘の上のピクニック。2026-12-16 に Gemini で作った曲、1分49秒)、効果音は `ノアの箱舟パズル`・`羊飼いの旅` のもの(`/sfx.js` で鳴らす。鳴らせないときはその場で作る音)
@@ -64,3 +64,4 @@
 ## テストプレイの記録
 | 日付 | 遊んだ人(年代だけ) | 迷ったところ | 楽しそうだったところ | 直すこと |
 |---|---|---|---|---|
+- 2026-12-17 おはなしの顔に表情を足した(アンデレ=こまった顔、少年=びっくりして よろこぶ顔)。顔は ぽんと はずんで出る。遊ぶ画面の人たちは、待っている人が いきをするように動き、しょんぼりの人が ゆらゆら ゆれる(「動きをへらす」設定の端末では動かない)

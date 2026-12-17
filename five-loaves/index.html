@@ -73,7 +73,9 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 /* 物語 */
 .talk{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:8px 0}
 .face{flex:0 0 64px;height:64px;border-radius:50%;border:3px solid #4a2f1a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;line-height:1.2;text-align:center;overflow:hidden;background:#fff}
-.face img{width:100%;height:100%;object-fit:contain}
+.face img{width:100%;height:100%;object-fit:contain;animation:faceIn .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes faceIn{from{transform:scale(.6) translateY(10px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.face img{animation:none}}
 .bub{flex:1;background:#fff;border:3px solid #4a2f1a;border-radius:16px;padding:8px 12px;font-size:17px;line-height:2}
 .bub .who{display:block;font-size:13px;font-weight:800;color:#a0602a;line-height:1.5}
 .bub .ref{display:block;font-size:12px;color:#7b5a3c;text-align:right;line-height:1.5}
@@ -233,10 +235,10 @@ const STORY=[
  [{w:'narr',t:'イエスさまは、ガリラヤの{湖|みずうみ}の {向|む}こう{岸|ぎし}の {山|やま}に {登|のぼ}られました。{大勢|おおぜい}の{群衆|ぐんしゅう}が ついて{来|き}ました。',ref:'ヨハネ6:1〜3より'},
   {w:'jesus',t:'「どこからパンを{買|か}って{来|き}て、この{人|ひと}たちに{食|た}べさせようか。」',ref:'ヨハネ6:5'},
   {w:'philip',t:'(パンを {買|か}うお{金|かね}が たくさん あっても、ぜんぜん {足|た}りません…。)',ref:'ヨハネ6:7より'},
-  {w:'andrew',t:'「ここに、{大麦|おおむぎ}のパン{五|いつ}つと、{魚|さかな}{二匹|にひき}を{持|も}っている{少年|しょうねん}がいます。でも、こんなに{大勢|おおぜい}の{人々|ひとびと}では、それが{何|なん}になるでしょう。」',ref:'ヨハネ6:9'},
+  {w:'andrew',img:'face_andrew_unsure',t:'「ここに、{大麦|おおむぎ}のパン{五|いつ}つと、{魚|さかな}{二匹|にひき}を{持|も}っている{少年|しょうねん}がいます。でも、こんなに{大勢|おおぜい}の{人々|ひとびと}では、それが{何|なん}になるでしょう。」',ref:'ヨハネ6:9'},
   {w:'cook',img:'wave',t:'きみは {弟子|でし}たちの おてつだい! イエスさまが {祈|いの}られた パンを、みんなに とどけよう。まずは パンからだよ。'}],
  [{w:'narr',t:'イエスさまは パンを{取|と}り、{感謝|かんしゃ}の{祈|いの}りを ささげてから、{座|すわ}っている{人|ひと}たちに {分|わ}け{与|あた}えられました。',ref:'ヨハネ6:11より'},
-  {w:'boy',t:'ぼくの おべんとうが…どんどん くばられていく!'},
+  {w:'boy',img:'face_boy_wow',t:'ぼくの おべんとうが…どんどん くばられていく!'},
   {w:'cook',img:'wow',t:'こんどは {魚|さかな}も あるよ。ふきだしを よく{見|み}て、パンか {魚|さかな}か えらんでね。'}],
  [{w:'narr',t:'{人々|ひとびと}は {青草|あおくさ}の{上|うえ}に、{百人|ひゃくにん}ずつ、{五十人|ごじゅうにん}ずつ まとまって {座|すわ}りました。',ref:'マルコ6:39〜40より'},
   {w:'cook',img:'cheer',t:'{組|くみ}が ふえたよ!「100」の{組|くみ}は たくさん ほしがるから、いそいで とどけよう。'}],
@@ -281,7 +283,7 @@ $('stList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if
 
 /* 物語 */
 let sIdx=0,sStage=0;
-function face(w,img){if(w==='cook')return '<div class="face"><img src="'+COOK[img||'joy']+'" alt="クック"></div>';const c=WHO[w];if(c[2])return '<div class="face" style="background:'+c[1]+'"><img src="assets/'+c[2]+'.webp" alt="'+esc(c[0].replace(/\{([^|]+)\|[^}]+\}/g,'$1'))+'" onerror="this.parentNode.innerHTML=this.alt"></div>';return '<div class="face" style="background:radial-gradient(circle,#fffbe0 30%,'+c[1]+')">'+R(c[0])+'</div>'}
+function face(w,img){if(w==='cook')return '<div class="face"><img src="'+COOK[img||'joy']+'" alt="クック"></div>';const c=WHO[w];if(c[2])return '<div class="face" style="background:'+c[1]+'"><img src="assets/'+(img||c[2])+'.webp" alt="'+esc(c[0].replace(/\{([^|]+)\|[^}]+\}/g,'$1'))+'" onerror="this.parentNode.innerHTML=this.alt"></div>';return '<div class="face" style="background:radial-gradient(circle,#fffbe0 30%,'+c[1]+')">'+R(c[0])+'</div>'}
 function drawStory(){
  const L=STORY[sStage][sIdx];
  $('sTitle').innerHTML=R('ステージ'+(sStage+1)+' '+ST[sStage].name);
@@ -356,7 +358,8 @@ function drawPerson(x,y,s,p,mood,t){
  const k=p.kind,ks=k==='kid'?.84:1;
  const cn='crowd_'+k+'_'+(mood==='happy'?'happy':mood==='sad'?'sad':'wait');
  if(ok(cn)){const i=IMG[cn],h=54*s*ks,w=h*i.naturalWidth/i.naturalHeight,by=y+16*s+(mood==='happy'&&!RM?-Math.abs(Math.sin(t*8+p.ph))*4*s:0);
-  cx.save();cx.translate(x,by);if(p.flip)cx.scale(-1,1);cx.drawImage(i,-w/2,-h,w,h);cx.restore();return}
+  cx.save();cx.translate(x+(mood==='sad'&&!RM?Math.sin(t*2.4+p.ph)*1.2*s:0),by);if(p.flip)cx.scale(-1,1);
+  if(!RM){if(mood==='sad')cx.rotate(Math.sin(t*2.4+p.ph)*.035);else if(mood!=='happy')cx.scale(1,1+Math.sin(t*2+p.ph*3)*.012)} /* まつ人は いきをする、おなかが すいた人は ゆらゆら */cx.drawImage(i,-w/2,-h,w,h);cx.restore();return}
  cx.save();cx.translate(x,y+(mood==='happy'&&!RM?-Math.abs(Math.sin(t*8+p.ph))*4*s:0));cx.scale(s*ks,s*ks);
  cx.strokeStyle='#4a2f1a';cx.lineWidth=2.2;
  if(k==='woman'){cx.fillStyle=p.cloth;cx.beginPath();cx.moveTo(-12,-14);cx.quadraticCurveTo(-13,-29,0,-29);cx.quadraticCurveTo(13,-29,12,-14);cx.lineTo(15,4);cx.lineTo(-15,4);cx.closePath();cx.fill();cx.stroke()}
