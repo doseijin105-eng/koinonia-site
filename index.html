@@ -464,78 +464,118 @@ section.block{padding-block:72px 56px}
 @media print{.js-reveal section.block .body{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.js-reveal section.block .body{opacity:1;transform:none;transition:none}}
 </style>
+<style>
+/* 2026-12 トップページ改修案: 交わり・参加を先に、支援と既存機能への道を維持 */
+:root{scroll-padding-top:110px}
+header.top .wrap{gap:14px;flex-wrap:nowrap;max-width:1220px}
+header.top nav{flex:1;min-width:0}
+header.top nav ul{justify-content:flex-end;gap:4px 14px;flex-wrap:wrap}
+header.top nav a{font-size:.88rem;white-space:nowrap;color:var(--ink)}
+header.top .support-nav{background:var(--sun-soft);border-radius:999px;padding-inline:14px;color:var(--sun-ink)}
+header.top .lang-btn{display:inline-flex;min-height:44px}
+.home-hero{background:#fff8ed}
+.home-hero::before{display:none}
+.home-hero .wrap{max-width:1220px;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,76px);align-items:center;padding-block:clamp(40px,6vw,88px)}
+.home-hero .wrap>.home-photo{grid-column:2;grid-row:1;margin:0;min-width:0}
+.home-intro{min-width:0}
+.home-kicker{font-weight:700;color:#526954;font-size:.88rem}
+.home-kicker span{font-family:var(--f-greek);font-style:italic}
+.home-hero h1{font-size:clamp(2.4rem,4.8vw,4.2rem);line-height:1.24;letter-spacing:-.04em;max-width:none;margin:20px 0}
+.home-hero h1 span{display:block;white-space:nowrap}
+.home-hero .lead{font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.95}
+.home-hero .cta{margin-top:24px;gap:10px}
+.home-hero .btn{font-size:.95rem}
+.home-ministry{font-size:.88rem;line-height:1.75;color:#526273;margin-top:20px;max-width:38em}
+.home-ministry a{font-weight:700;text-underline-offset:3px}
+.home-photo img{width:100%;aspect-ratio:5/4;object-fit:cover;display:block;border-radius:24px;box-shadow:0 20px 45px -22px #3d302250}
+.home-photo figcaption{font-size:.82rem;color:#5A6E84;margin-top:8px;text-align:right}
+.home-gather{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 32px;margin-block:32px;padding:26px clamp(18px,4vw,38px);background:var(--paper);border:1px solid var(--line);border-radius:24px;max-width:min(1080px,calc(100% - 32px))}
+.home-gather h2{font-size:1.5rem;margin-bottom:6px}
+.home-gather .home-textlink{grid-column:2;justify-self:center;font-size:.88rem;color:var(--sun-ink)}
+.home-gather .btn{white-space:normal;text-align:center}
+.welcome{padding-block:36px 12px}
+.welcome-heading{max-width:42rem;margin-bottom:18px}
+.welcome-heading h2{font-size:1.8rem;margin-bottom:8px}
+.welcome-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.welcome-grid article{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:18px;padding:20px}
+.welcome-grid h3{font-size:1.1rem;margin-bottom:8px}
+.welcome-grid p{font-size:.95rem;line-height:1.85}
+.welcome-grid a{color:var(--sun-ink)}
+.welcome-verse{margin-top:20px}
+.welcome-verse .hero-verse{max-width:100%;background:var(--verse-bg);border-radius:0 12px 12px 0;color:var(--ink);padding:14px 18px;margin:0}
+.welcome-verse .hero-verse cite{color:var(--muted)}
+.home-language .hero-langs a{color:var(--ink);background:var(--paper);border-color:var(--line)}
+.home-language .hero-langs p{color:var(--ink)}
+.head h2{overflow-wrap:anywhere}
+@media(max-width:1000px){header.top .wrap{flex-wrap:wrap;gap:2px 10px}header.top nav{order:3;flex-basis:100%}header.top nav ul{justify-content:center;gap:2px 9px;flex-wrap:wrap;overflow:visible;white-space:normal}header.top .lang-btn{margin-left:auto}:root{scroll-padding-top:150px}}
+@media(max-width:760px){header.top{position:relative}:root{scroll-padding-top:12px}.home-hero .wrap{grid-template-columns:1fr;padding-block:32px 24px;gap:24px}.home-hero .wrap>.home-photo{grid-column:1;grid-row:2}.home-hero h1{font-size:clamp(2rem,7.2vw,3.4rem);margin-block:14px}.home-hero .home-photo img{aspect-ratio:16/10;max-height:300px}.home-gather{grid-template-columns:1fr;margin-block:20px;gap:12px}.home-gather .home-textlink{grid-column:1;justify-self:start}.welcome-grid{grid-template-columns:1fr}.welcome{padding-top:24px}.head>div:first-child:not(:has(.sec-art)){padding-right:0;min-height:0}}
+@media(max-width:420px){header.top nav ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px}header.top nav a{font-size:.76rem;justify-content:center;padding-inline:2px;width:100%}header.top .support-nav{padding-inline:3px}.home-hero .cta .btn{flex:1 1 auto;padding-inline:12px}.home-hero h1 span{white-space:normal}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .home-hero{background:#202b30}:root:not([data-theme="light"]) .home-hero .wrap,:root:not([data-theme="light"]) .home-hero h1,:root:not([data-theme="light"]) .home-hero .lead{color:#F7F0E4}:root:not([data-theme="light"]) .home-kicker,:root:not([data-theme="light"]) .home-ministry,:root:not([data-theme="light"]) .home-photo figcaption{color:#CEDBD5}}
+:root[data-theme="dark"] .home-hero{background:#202b30}:root[data-theme="dark"] .home-hero .wrap,:root[data-theme="dark"] .home-hero h1,:root[data-theme="dark"] .home-hero .lead{color:#F7F0E4}:root[data-theme="dark"] .home-kicker,:root[data-theme="dark"] .home-ministry,:root[data-theme="dark"] .home-photo figcaption{color:#CEDBD5}
+</style>
 
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><img class="brand-mark" src="/img/logo/koinonia-mark.svg" alt="" width="30" height="30">コイノニア<small>κοινωνία</small></a>
-    <nav aria-label="ページ内">
-      <ul>
-        <li><a href="#about">新井智也について</a></li>
-        <li><a href="#why">なぜ交わりか</a></li>
-        <li><a href="#koinonia">コイノニア</a></li>
-        <li><a href="#need">お願い</a></li>
-        <li><a href="#give">献金で支える</a></li>
-        <li><a href="#prayer">祈りの課題</a></li>
-        <li><a href="#play">あそぶ</a></li>
-        <li><a href="games/">ゲームひろば</a></li>
-        <li><a href="#english" lang="en">English</a></li>
-        <li><a href="#languages" lang="en">Languages</a></li>
-      </ul>
-    </nav>
+    <nav aria-label="ページ内"><ul>
+<li><a href="#welcome">初めての方へ</a></li><li><a href="#gatherings">集まりの予定</a></li><li><a href="report.html">活動記録</a></li><li><a href="games/">ゲームひろば</a></li><li><a class="support-nav" href="#give">祈りと献金</a></li>
+</ul></nav>
     <a class="lang-btn" href="#languages" lang="en" aria-label="Language / 言語"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Language</span></a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <img class="bg" src="img/hero.jpg" alt="">
+  <section class="hero home-hero">
     <div class="wrap">
-      <p class="greek" lang="el">κοινωνία</p>
-      <p class="greek-note">コイノニア ― ギリシャ語で「交わり」</p>
-      <h1>食卓を囲み、賛美し、<br>御言葉と祈りを分かち合う。</h1>
-      <p class="lead">名古屋を拠点に、子ども・中高生・学生・青年に寄り添い、助けを必要とする教会に仕える牧師、新井智也の働きです。教会や教団の枠を越えて青年が安心して集える「コイノニア」は、4年間で160人の青年の居場所になりました。この交わりを続けるために、祈りと献金で支えてください。</p>
-      <blockquote class="hero-verse">彼らはいつも、使徒たちの教えを守り、交わりを持ち、パンを裂き、祈りをしていた。<cite>使徒の働き 2章42節</cite></blockquote>
-      <div class="cta">
-        <a class="btn sun" href="#give">献金で支える</a>
-        <a class="btn line" href="#koinonia">コイノニアを知る</a>
+      <div class="home-intro">
+        <p class="home-kicker">コイノニア <span lang="el">κοινωνία</span> — 名古屋の青年の交わり</p>
+        <h1><span>一緒に、ごはんを</span><span>食べませんか。</span></h1>
+        <p class="lead">教会や教団の枠を越えて、青年たちが集まる場所。食卓を囲み、賛美し、聖書を開いて、一緒に祈る時間です。</p>
+        <div class="cta"><a class="btn sun" href="#gatherings">次の集まりを見る</a><a class="btn line" href="#welcome">初めての方へ</a></div>
+        <p class="home-ministry">牧師・新井智也の働きとして、子ども・中高生・学生・青年に寄り添い、教会に仕えています。<a href="#about">働きについて</a></p>
       </div>
-      <div class="hero-langs" lang="en">
-        <p>Read in your language</p>
-        <ul>
-          <li><a href="en/" lang="en">English</a></li>
-          <li><a href="ko/" lang="ko">한국어</a></li>
-          <li><a href="zh-hant/" lang="zh-hant">繁體中文</a></li>
-          <li><a href="zh-hans/" lang="zh-hans">简体中文</a></li>
-          <li><a href="es/" lang="es">Español</a></li>
-          <li><a href="pt/" lang="pt">Português</a></li>
-          <li><a href="id/" lang="id">Bahasa Indonesia</a></li>
-          <li><a href="tl/" lang="tl">Tagalog</a></li>
+      <figure class="home-photo"><img src="img/table.jpg" alt="長いテーブルを囲んで食事をする青年たち" fetchpriority="high"><figcaption>食事会のひととき</figcaption></figure>
+    </div>
+  </section>
+  <section class="home-gather wrap" id="gatherings" aria-labelledby="gather-title">
+    <div><p class="eyebrow">集まりの予定</p><h2 id="gather-title">次の集まりへ</h2><p>開催日・会場・参加費・申込方法はお問い合わせください。</p></div>
+    <a class="btn sun" href="#contact">参加について問い合わせる</a>
+    <a class="home-textlink" href="report.html">これまでの活動を見る →</a>
+  </section>
+  <section class="welcome wrap" id="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-heading"><h2 id="welcome-title">初めての方へ</h2><p>一緒に食事をしながら、ゆっくり話し、聖書や祈りを分かち合います。</p></div>
+    <div class="welcome-grid"><article><h3>どんな集まり？</h3><p>食事会、合宿・お泊り会、賛美や分かち合いの時間があります。</p></article><article><h3>参加してみたい</h3><p>一人での参加や、教会に通っていない方も、参加についてお気軽にお問い合わせください。</p></article><article><h3>どんな雰囲気？</h3><p>安心して話せる場所を目指しています。<a href="#koinonia">写真と参加者の声を見る</a></p></article></div>
+    <div class="welcome-verse"><blockquote class="hero-verse">彼らはいつも、使徒たちの教えを守り、交わりを持ち、パンを裂き、祈りをしていた。<cite>使徒の働き 2章42節</cite></blockquote></div>
+  </section>
+
+
+  <section class="block wrap" id="koinonia">
+    <div class="head">
+      <div><p class="eyebrow">KOINONIA</p><h2>コイノニア</h2></div>
+      <div class="body">
+        <p>コイノニアは、教会や教団の枠を越えて青年たちが集い、食卓を囲み、賛美し、御言葉と祈りを分かち合う場です。信仰に孤独を覚える青年が、自分の弱さを出しても受け入れられ、安心して交われる場所でありたいと願っています。</p>
+        <div class="photos">
+          <figure><div class="photo"><img src="img/table.jpg" alt="長いテーブルを囲んで食事をする青年たち"></div><figcaption>食事会のひととき</figcaption></figure>
+          <figure><div class="photo"><img src="img/worship.jpg" alt="輪になって座り賛美する青年たちの後ろ姿"></div><figcaption>賛美と祈りの時間</figcaption></figure>
+        </div>
+        <ul class="table-list">
+          <li><b>合宿・お泊り会</b><span>金曜の夕方から土曜まで。賛美、メッセージと分かち合い、祈り会、夕食、銭湯、深夜ラーメン</span></li>
+          <li><b>年末・年始合宿</b><span>年の変わり目を共に過ごし、祈りつつ新しい一年を始めます</span></li>
+          <li><b>食事会</b><span>夜に食卓を囲み、賛美やメッセージ、分かち合いのときを持ちます</span></li>
+          <li><b>各地での開催</b><span>コイノニアin東京、岐阜・長野での合宿、伊勢志摩旅行など</span></li>
         </ul>
-      </div>
-      <a class="hero-progress" href="#need" aria-label="毎月の支えの達成率 33%。詳しく見る">
-        <span class="hp-label">毎月の支え　<b>目標30万円のうち約10万円</b></span>
-        <span class="hp-bar" aria-hidden="true"><span style="width:33%"></span></span>
-        <span class="hp-pct">33%　あと20万円 →</span>
-      </a>
-      <div class="hero-photos" aria-hidden="true">
-        <img class="hp-main" src="img/church-cross.jpg" alt="" width="900" height="1125">
-        <img class="hp-sub" src="img/stained-cross.jpg" alt="" width="1600" height="640">
-        <span class="hp-badge">名古屋・朝日聖書教会から</span>
+        <p>2025年7月の合宿は申込43人で過去最多に。アンケートでは毎回6〜8割の方が「このような集まりはとても必要」と答えています。</p>
+        <div class="voices">
+          <blockquote>お互いに聖書の土台があるので、教会では言いづらい事を話せる。<cite>2025年7月 合宿</cite></blockquote>
+          <blockquote>色々と話をするなかで、みんな似たようなことに悩んだりしてるんだなって言うことが分かって安心しました。<cite>2026年 年始お泊り会</cite></blockquote>
+          <blockquote>この時期に合宿に参加できて、自分が今年1年、クリスチャンとしてこう歩んでいこうという指標が立てられた気がしています。<cite>2025年 年始お泊り会</cite></blockquote>
+          <blockquote>深夜まで交わりを共にして下さっていながら、誰よりも早く起きて食事の準備をしてくださる姿を見て尊敬しています。<cite>2025年 年始お泊り会</cite></blockquote>
+        </div>
+        <p class="more-link"><a class="btn line" href="report.html">4年間の活動報告を詳しく読む →</a></p>
+        <blockquote class="verse">見よ。なんという幸せ　なんという楽しさだろう。兄弟たちが一つになって　ともに生きることは。<cite>詩篇 133篇1節</cite></blockquote>
       </div>
     </div>
   </section>
-
-  <div class="facts">
-    <div class="wrap">
-      <ul>
-        <li><div class="num">32<span>回</span></div><p>コイノニアの開催回数<br>(2022年10月〜2026年9月)</p></li>
-        <li><div class="num">622<span>人</span></div><p>のべ参加者数<br>(参加者は160人)</p></li>
-        <li><div class="num">10<span>教会以上</span></div><p>2026年に礼拝説教で奉仕した教会</p></li>
-        <li><div class="num">週1〜2<span>日</span></div><p>KGK協力者として学内訪問、<br>地区のイベント・集会に参加</p></li>
-      </ul>
-    </div>
-  </div>
-
   <section class="block wrap" id="about">
     <div class="head">
       <div><p class="eyebrow">ABOUT</p><h2>新井智也について</h2></div>
@@ -726,33 +766,7 @@ section.block{padding-block:72px 56px}
     </div>
   </section>
 
-  <section class="block wrap" id="koinonia">
-    <div class="head">
-      <div><p class="eyebrow">KOINONIA</p><h2>コイノニア</h2></div>
-      <div class="body">
-        <p>コイノニアは、教会や教団の枠を越えて青年たちが集い、食卓を囲み、賛美し、御言葉と祈りを分かち合う場です。信仰に孤独を覚える青年が、自分の弱さを出しても受け入れられ、安心して交われる場所でありたいと願っています。</p>
-        <div class="photos">
-          <figure><div class="photo"><img src="img/table.jpg" alt="長いテーブルを囲んで食事をする青年たち"></div><figcaption>食事会のひととき</figcaption></figure>
-          <figure><div class="photo"><img src="img/worship.jpg" alt="輪になって座り賛美する青年たちの後ろ姿"></div><figcaption>賛美と祈りの時間</figcaption></figure>
-        </div>
-        <ul class="table-list">
-          <li><b>合宿・お泊り会</b><span>金曜の夕方から土曜まで。賛美、メッセージと分かち合い、祈り会、夕食、銭湯、深夜ラーメン</span></li>
-          <li><b>年末・年始合宿</b><span>年の変わり目を共に過ごし、祈りつつ新しい一年を始めます</span></li>
-          <li><b>食事会</b><span>夜に食卓を囲み、賛美やメッセージ、分かち合いのときを持ちます</span></li>
-          <li><b>各地での開催</b><span>コイノニアin東京、岐阜・長野での合宿、伊勢志摩旅行など</span></li>
-        </ul>
-        <p>2025年7月の合宿は申込43人で過去最多に。アンケートでは毎回6〜8割の方が「このような集まりはとても必要」と答えています。</p>
-        <div class="voices">
-          <blockquote>お互いに聖書の土台があるので、教会では言いづらい事を話せる。<cite>2025年7月 合宿</cite></blockquote>
-          <blockquote>色々と話をするなかで、みんな似たようなことに悩んだりしてるんだなって言うことが分かって安心しました。<cite>2026年 年始お泊り会</cite></blockquote>
-          <blockquote>この時期に合宿に参加できて、自分が今年1年、クリスチャンとしてこう歩んでいこうという指標が立てられた気がしています。<cite>2025年 年始お泊り会</cite></blockquote>
-          <blockquote>深夜まで交わりを共にして下さっていながら、誰よりも早く起きて食事の準備をしてくださる姿を見て尊敬しています。<cite>2025年 年始お泊り会</cite></blockquote>
-        </div>
-        <p class="more-link"><a class="btn line" href="report.html">4年間の活動報告を詳しく読む →</a></p>
-        <blockquote class="verse">見よ。なんという幸せ　なんという楽しさだろう。兄弟たちが一つになって　ともに生きることは。<cite>詩篇 133篇1節</cite></blockquote>
-      </div>
-    </div>
-  </section>
+
 
   <section class="block wrap" id="next">
     <div class="head">
@@ -911,6 +925,17 @@ section.block{padding-block:72px 56px}
       </div>
     </div>
   </section>
+
+  <div class="facts">
+    <div class="wrap">
+      <ul>
+        <li><div class="num">32<span>回</span></div><p>コイノニアの開催回数<br>(2022年10月〜2026年9月)</p></li>
+        <li><div class="num">622<span>人</span></div><p>のべ参加者数<br>(参加者は160人)</p></li>
+        <li><div class="num">10<span>教会以上</span></div><p>2026年に礼拝説教で奉仕した教会</p></li>
+        <li><div class="num">週1〜2<span>日</span></div><p>KGK協力者として学内訪問、<br>地区のイベント・集会に参加</p></li>
+      </ul>
+    </div>
+  </div>
 
   <section class="block wrap" id="need">
     <div class="head">
@@ -1091,6 +1116,19 @@ section.block{padding-block:72px 56px}
     </div>
   </section>
 
+  <div class="wrap home-language">      <div class="hero-langs" lang="en">
+        <p>Read in your language</p>
+        <ul>
+          <li><a href="en/" lang="en">English</a></li>
+          <li><a href="ko/" lang="ko">한국어</a></li>
+          <li><a href="zh-hant/" lang="zh-hant">繁體中文</a></li>
+          <li><a href="zh-hans/" lang="zh-hans">简体中文</a></li>
+          <li><a href="es/" lang="es">Español</a></li>
+          <li><a href="pt/" lang="pt">Português</a></li>
+          <li><a href="id/" lang="id">Bahasa Indonesia</a></li>
+          <li><a href="tl/" lang="tl">Tagalog</a></li>
+        </ul>
+      </div></div>
   <section class="block wrap" id="languages">
     <div class="head">
       <div><p class="eyebrow">LANGUAGES</p><h2>多言語のご案内</h2></div>
