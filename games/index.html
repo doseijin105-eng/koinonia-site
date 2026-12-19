@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ゲームひろば ― みんなの感想とランキング|コイノニア</title>
+<link rel="icon" href="/img/logo/koinonia-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <meta name="description" content="新井智也がつくった聖書のゲームを一か所に。遊んだ人の感想と星の数、ゲームごとの「みんなのランキング」が見られます。">
 <meta name="theme-color" content="#F7FBFF">
 <meta property="og:title" content="ゲームひろば ― みんなの感想とランキング">
 <meta property="og:description" content="聖書のゲームの感想とランキングが見られるページです。">
 <meta property="og:image" content="https://koinonia-nagoya.pages.dev/img/games/shepherd.webp">
-<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho+B1:wght@600&family=EB+Garamond:ital,wght@1,500&display=swap">
@@ -57,7 +59,7 @@ header.top nav{min-width:0;flex:1;display:flex;justify-content:flex-end}
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
 .brand{font-family:var(--f-head);font-weight:900;font-size:1.1rem;text-decoration:none;display:flex;align-items:baseline;gap:.5em;white-space:nowrap}
-.brand small{font-family:var(--f-greek);font-style:italic;font-weight:500;color:var(--sun-ink);font-size:1rem}
+.brand small{font-family:var(--f-greek);font-style:italic;font-weight:500;color:var(--sun-ink);font-size:1rem}.brand-mark{width:30px;height:30px;align-self:center;flex:none}
 header nav ul{list-style:none;display:flex;gap:4px 14px;margin:0;padding:0;font-size:.92rem}
 header nav a{text-decoration:none;color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 header nav a:hover,header nav a[aria-current]{color:var(--ink)}
@@ -106,6 +108,11 @@ header nav a:hover,header nav a[aria-current]{color:var(--ink)}
 
 /* sections */
 section.block{padding-block:72px 24px;scroll-margin-top:64px}
+@media (max-width:480px){
+  header.top .wrap{flex-wrap:wrap;gap:0 8px;padding-top:4px}
+  header.top nav{order:1;flex:0 0 100%;justify-content:center}
+  section.block{scroll-margin-top:100px}
+}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .sec-head h2{font-size:clamp(1.45rem,2.8vw,2rem);margin-top:4px}
 .sec-head h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,#3D8FE0,#5CC0E8)}
@@ -117,10 +124,11 @@ section.block{padding-block:72px 24px;scroll-margin-top:64px}
 .chip[aria-pressed="true"],.chip[aria-selected="true"]{background:#1F3550;border-color:#1F3550;color:#fff}
 
 /* game cards */
+.cat-h{font-size:1.25rem;margin:8px 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.cat-h small{font-size:.8rem;font-weight:400;opacity:.75}#cat-original{margin-top:40px}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
 .gcard{display:flex;flex-direction:column;background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .2s,box-shadow .2s;min-width:0}
 .gcard:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(31,53,80,.45)}
-.gcard[hidden]{display:none}
+.gcard[hidden],.games[hidden],.cat-h[hidden]{display:none}
 .gthumb{position:relative;display:block;aspect-ratio:8/5;overflow:hidden;background:var(--line)}
 .gthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .gcard:hover .gthumb img{transform:scale(1.05)}
@@ -180,7 +188,7 @@ section.block{padding-block:72px 24px;scroll-margin-top:64px}
 
 /* reviews */
 .rv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
-@media (max-width:860px){.rv{grid-template-columns:1fr}}
+@media (max-width:860px){.rv{grid-template-columns:minmax(0,1fr)}.rv>*{min-width:0}}
 .rv-pick{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .rv-pick label{font-family:var(--f-head);font-weight:700}
 select{font:inherit;min-height:46px;padding:0 2.2em 0 .9em;border-radius:12px;border:2px solid var(--line);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235A6E84' stroke-width='2'/%3E%3C/svg%3E") right .8em center no-repeat;color:var(--ink);appearance:none;max-width:100%}
@@ -221,6 +229,7 @@ textarea{min-height:96px;resize:vertical}
 .tagpick label{position:relative}
 .tagpick input{position:absolute;opacity:0}
 .tagpick span{display:inline-flex;align-items:center;min-height:38px;padding:0 .9em;border-radius:999px;border:2px solid var(--line);background:var(--paper);font-size:.84rem;font-weight:700;cursor:pointer}
+.tagpick input:disabled+span{opacity:.55;cursor:default}
 .tagpick input:checked+span{background:var(--leaf);border-color:var(--leaf);color:#fff}
 .tagpick input:focus-visible+span{outline:3px solid #1E6CB8;outline-offset:2px}
 .msg{font-size:.9rem;font-weight:700;min-height:1.4em}
@@ -241,7 +250,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../">コイノニア<small>κοινωνία</small></a>
+    <a class="brand" href="../"><img class="brand-mark" src="/img/logo/koinonia-mark.svg" alt="" width="30" height="30">コイノニア<small>κοινωνία</small></a>
     <nav aria-label="ゲームひろば">
       <ul>
         <li><a href="#games">ゲーム</a></li>
@@ -298,7 +307,10 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
         <button type="button" class="chip" data-f="rank" aria-pressed="false">ランキングあり</button>
       </div>
     </div>
+    <h3 class="cat-h" id="cat-bible"><ruby>聖書<rt>せいしょ</rt></ruby>のゲーム</h3>
     <div class="games" id="game-grid"></div>
+    <h3 class="cat-h" id="cat-original">オリジナルゲーム<small><ruby>聖書<rt>せいしょ</rt></ruby>のお<ruby>話<rt>はなし</rt></ruby>ではない、コイノニアのオリジナル</small></h3>
+    <div class="games" id="game-grid-original"></div>
     <p class="hint" style="margin-top:16px"><ruby>外<rt>そと</rt></ruby>のサイトのゲームは、<ruby>新<rt>あたら</rt></ruby>しいタブで<ruby>開<rt>ひら</rt></ruby>きます。ゲームの<ruby>記録<rt>きろく</rt></ruby>は<ruby>遊<rt>あそ</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>の<ruby>端末<rt>たんまつ</rt></ruby>に<ruby>保存<rt>ほぞん</rt></ruby>されます。</p>
   </section>
 
@@ -351,7 +363,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
           </div>
         </fieldset>
         <fieldset class="field">
-          <legend>どうだった?(いくつでも)</legend>
+          <legend>どうだった?(4つまで)</legend>
           <div class="tagpick" id="rv-tags"></div>
         </fieldset>
         <label class="field">
@@ -412,7 +424,11 @@ var plain=function(s){return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,"$1")};
 
 /* ===== ゲームの一覧(新しいゲームはここに1行足す) ===== */
 var GAMES=[
- {id:"ichido800",video:1,short:"{一騎当八百|いっきとうはっぴゃく}",name:"{一騎当八百|いっきとうはっぴゃく} 〜ダビデの{勇士伝|ゆうしでん}〜",url:"../ichido800/",ref:"サムエル{記|き}{第二|だいに}23{章|しょう}",img:"ichido800",tags:["action","rank"],meta:["アクション","{中学生|ちゅうがくせい}から"],badge:"{人気|にんき}",
+ {id:"dawn153",short:"{夜明|よあ}けの153",name:"{夜明|よあ}けの153",url:"../dawn153/",ref:"ヨハネの{福音書|ふくいんしょ}21{章|しょう}1〜14{節|せつ}",img:"dawn153",tags:["action"],meta:["{連鎖|れんさ}アクション","{小学生|しょうがくせい}から・{全|ぜん}4{章|しょう}"],badge:"NEW",rec:"タイミングを{読|よ}んで、いっきにたくさんの{魚|さかな}をとりたい{人|ひと}に。",desc:"{夜明|よあ}けの{湖|みずうみ}で、{魚|さかな}の{群|む}れをねらってタップ！ {網|あみ}から{光|ひかり}の{輪|わ}がつながるよ。{何回|なんかい}で153{匹|びき}とれるかな？"},
+ {id:"ruth",rec:"{落|お}ち{穂|ぼ}を{拾|ひろ}うパズルが{好|す}きな{子|こ}に。だれかがわざと{残|のこ}してくれた{一穂|ひとほ}から、{思|おも}いやりについて{考|かんが}えられます。",short:"ルツと{黄金|おうごん}の{穂|ほ}",name:"ルツと{黄金|おうごん}の{穂|ほ}",url:"../ruth/",ref:"ルツ{記|き}2{章|しょう}",img:"ruth",tags:["kids"],meta:["パズル","{全|ぜん}16{面|めん}"],badge:"NEW",
+  desc:"{麦畑|むぎばたけ}で{落|お}ち{穂|ぼ}を{拾|ひろ}うルツ。{一度|いちど}{動|うご}くと{麦束|むぎたば}や{畑|はたけ}の{端|はし}まで{止|と}まれません。ぜんぶの{穂|ほ}を{拾|ひろ}って、かごへ{運|はこ}ぼう。"},
+ {id:"moses",name:"モーセと海の道",url:"../moses/",ref:"出エジプト{記|き}14{章|しょう}",img:"moses",tags:["kids"],meta:["パズル","全12面"],badge:"NEW",desc:"一度動くと、岩か道の{端|はし}まで止まれない！ モーセといっしょに全員をむかえに行き、右上の{旗|はた}をめざそう。いちばん少ない手数でクリアすると王かんがもらえるよ。",rec:"先を読んで道を見つけるのが好きな子に。こまったらヒントを見てみよう。"},
+ {id:"ichido800",rec:"アクションゲームが{好|す}きな{中高生|ちゅうこうせい}や{大人|おとな}に。{技|わざ}を{組|く}み{合|あ}わせて{戦|たたか}う{手|て}ごたえの{中|なか}で、ダビデの{勇士|ゆうし}たちの{物語|ものがたり}に{出会|であ}えます。",video:1,short:"{一騎当八百|いっきとうはっぴゃく}",name:"{一騎当八百|いっきとうはっぴゃく} 〜ダビデの{勇士伝|ゆうしでん}〜",url:"../ichido800/",ref:"サムエル{記|き}{第二|だいに}23{章|しょう}",img:"ichido800",tags:["action","rank"],meta:["アクション","{中学生|ちゅうがくせい}から"],badge:"{人気|にんき}",
   desc:"5{人|にん}の{勇士|ゆうし}で、おしよせる{大軍|たいぐん}に{立|た}ち{向|む}かおう。{回転斬|かいてんぎ}り・{投|な}げ{槍|やり}・{必殺技|ひっさつわざ}。ストーリーやサバイバルなどモードもいろいろ。",
   api:"/api/ikki-scores",boards:[
    {k:"ta",label:"タイムアタック",q:"board=ta",val:"time",unit:"{秒|びょう}",asc:true},
@@ -427,19 +443,19 @@ var GAMES=[
    {k:"60",label:"60{秒|びょう}",q:"board=60",val:"wpm",unit:"{文字|もじ}/{分|ふん}"},
    {k:"30",label:"30{秒|びょう}",q:"board=30",val:"wpm",unit:"{文字|もじ}/{分|ふん}"},
    {k:"90",label:"90{秒|びょう}",q:"board=90",val:"wpm",unit:"{文字|もじ}/{分|ふん}"}]},
- {id:"shepherd",video:1,name:"{羊飼|ひつじか}いの{旅|たび} 〜ダビデとひつじの{冒険|ぼうけん}〜",url:"../shepherd/",ref:"サムエル{記|き}{第一|だいいち}16〜17{章|しょう}・{詩篇|しへん}23{篇|へん}",img:"shepherd",tags:["action","kids","rank"],meta:["{冒険|ぼうけん}","{小学生|しょうがくせい}から"],badge:"NEW",
+ {id:"shepherd",rec:"{絵本|えほん}のような{冒険|ぼうけん}が{好|す}きな{子|こ}に。{羊|ひつじ}のお{世話|せわ}をしながら、{詩篇|しへん}23{篇|へん}の「{主|しゅ}は{私|わたし}の{羊飼|ひつじか}い」の{心|こころ}にふれられます。",video:1,name:"{羊飼|ひつじか}いの{旅|たび} 〜ダビデとひつじの{冒険|ぼうけん}〜",url:"../shepherd/",ref:"サムエル{記|き}{第一|だいいち}16〜17{章|しょう}・{詩篇|しへん}23{篇|へん}",img:"shepherd",tags:["action","kids","rank"],meta:["{冒険|ぼうけん}","{小学生|しょうがくせい}から"],badge:"NEW",
   desc:"{羊飼|ひつじか}いの{少年|しょうねん}ダビデになって、{羊|ひつじ}を{緑|みどり}の{牧場|まきば}へ。ジャンプ、{羊|ひつじ}を{呼|よ}ぶ、お{世話|せわ}、{竪琴|たてごと}、{石投|いしな}げ。{隠|かく}れた{子羊|こひつじ}もさがしてね。",
   api:"/api/shepherd-scores",boards:[{k:"pts",label:"ぼうけんポイント({全|ぜん}7{章|しょう}の{合計|ごうけい})",q:"",val:"score",unit:"pt",sub:function(r){return r.stars?"★"+r.stars:""}}]},
- {id:"goliath",video:1,short:"{五|いつ}つの{石|いし}",name:"ダビデとゴリヤテ 〜{五|いつ}つの{石|いし}〜",url:"../goliath/",ref:"サムエル{記|き}{第一|だいいち}17{章|しょう}",img:"goliath",tags:["action","kids","rank"],meta:["{指|ゆび}1{本|ぽん}で","{小中学生|しょうちゅうがくせい}"],
+ {id:"goliath",rec:"{指|ゆび}1{本|ぽん}で{遊|あそ}べるので、ゲームが{苦手|にがて}な{子|こ}にも。ダビデとゴリヤテのお{話|はなし}を、{石|いし}を{選|えら}ぶところから{自分|じぶん}で{体験|たいけん}できます。",video:1,short:"{五|いつ}つの{石|いし}",name:"ダビデとゴリヤテ 〜{五|いつ}つの{石|いし}〜",url:"../goliath/",ref:"サムエル{記|き}{第一|だいいち}17{章|しょう}",img:"goliath",tags:["action","kids","rank"],meta:["{指|ゆび}1{本|ぽん}で","{小中学生|しょうちゅうがくせい}"],
   desc:"{石投|いしな}げで{獅子|しし}や{熊|くま}から{羊|ひつじ}を{守|まも}り、{川|かわ}で{石|いし}を{選|えら}んで、{巨人|きょじん}ゴリヤテの「ひたい」をねらおう。",
   api:"/api/goliath-scores",boards:[{k:"ch",label:"チャレンジ",q:"board=ch",val:"score",unit:"{点|てん}"}]},
- {id:"bible-quiz",video:1,name:"{聖書|せいしょ}クイズ",url:"../bible-quiz/",ref:"{聖書|せいしょ}ぜんたい",img:"bible-quiz",tags:["learn","kids","rank"],meta:["クイズ","{検定|けんてい}つき"],
+ {id:"bible-quiz",rec:"{聖書|せいしょ}をもっと{知|し}りたい{人|ひと}に。{教会学校|きょうかいがっこう}の{子|こ}から{大人|おとな}まで、66{巻|かん}をめぐりながら{知識|ちしき}を{少|すこ}しずつ{確|たし}かめられます。",video:1,name:"{聖書|せいしょ}クイズ",url:"../bible-quiz/",ref:"{聖書|せいしょ}ぜんたい",img:"bible-quiz",tags:["learn","kids","rank"],meta:["クイズ","{検定|けんてい}つき"],
   desc:"{土星|どせい}うさぎの クックと、{聖書|せいしょ}66{巻|かん}を めぐる クイズの{旅|たび}(739{問|もん})。{聖書|せいしょ}{知識|ちしき}{検定|けんてい}と {合格証|ごうかくしょう}、れんぞくチャレンジ、{今日|きょう}の5{問|もん}、シール{集|あつ}めも。",
   api:"/api/bible-scores",boards:[{k:"total",label:"{累計|るいけい}{正解|せいかい}{数|すう}",q:"",val:"total",unit:"{問|もん}"}]},
- {id:"sheep",video:1,short:"{迷子|まいご}の{羊|ひつじ}",name:"{迷子|まいご}の{羊|ひつじ}をさがせ",url:"../#game",ref:"ルカの{福音書|ふくいんしょ}15{章|しょう}",img:"sheep",tags:["kids","rank"],meta:["さがしもの","すぐ{遊|あそ}べる"],
+ {id:"sheep",rec:"{小|ちい}さい{子|こ}や、{少|すこ}しのすき{間|ま}{時間|じかん}に。{迷子|まいご}の{羊|ひつじ}を{見|み}つけたときのうれしさから、ルカ15{章|しょう}のたとえが{心|こころ}に{残|のこ}ります。",video:1,short:"{迷子|まいご}の{羊|ひつじ}",name:"{迷子|まいご}の{羊|ひつじ}をさがせ",url:"../#game",ref:"ルカの{福音書|ふくいんしょ}15{章|しょう}",img:"sheep",tags:["kids","rank"],meta:["さがしもの","すぐ{遊|あそ}べる"],
   desc:"スカーフの{色|いろ}を{手|て}がかりに、たくさんの{羊|ひつじ}の{中|なか}から{迷子|まいご}の1{匹|ぴき}をさがそう。{夜|よる}のランタンさがしまで{全|ぜん}5ラウンド。100{匹|ぴき}の{群|む}れからさがすモードも。",
   api:"/api/sheep-scores",boards:[{k:"board",label:"5ラウンドの{合計|ごうけい}",q:"",val:"time",unit:"{秒|びょう}",asc:true},{k:"100",label:"100{匹|ぴき}モード",q:"mode=100",val:"time",unit:"{秒|びょう}",asc:true},{k:"flock",label:"{群|む}れモード",q:"mode=flock",val:"time",unit:"{秒|びょう}",asc:true}]},
- {id:"usagi-quiz",video:1,short:"うさぎクイズ",name:"モフ{博士|はかせ}のうさぎクイズ",url:"../usagi-quiz/",ref:"{神|かみ}さまがつくった{生|い}きもの",img:"usagi-quiz",tags:["learn","kids","rank"],meta:["クイズ","{写真|しゃしん}つき"],
+ {id:"usagi-quiz",cat:"original",rec:"うさぎや{生|い}きものが{好|す}きな{人|ひと}、うさぎを{飼|か}っている{人|ひと}に。{本物|ほんもの}の{写真|しゃしん}で、からだや{気持|きも}ちのことがよくわかります。",video:1,short:"うさぎクイズ",name:"モフ{博士|はかせ}のうさぎクイズ",url:"../usagi-quiz/",ref:"{神|かみ}さまがつくった{生|い}きもの",img:"usagi-quiz",tags:["learn","kids","rank"],meta:["クイズ","{写真|しゃしん}つき"],
   desc:"うさぎのからだのしくみや{気持|きも}ち、{品種|ひんしゅ}を、{本物|ほんもの}の{写真|しゃしん}つきクイズで。うさぎ{検定|けんてい}や{品種|ひんしゅ}{図鑑|ずかん}もあります。",
   api:"/api/usagi-scores",boards:[
    {k:"trivia",label:"{豆知識|まめちしき}",q:"board=trivia",val:"score",unit:"{点|てん}"},
@@ -449,20 +465,43 @@ var GAMES=[
    {k:"exam-basic",label:"{検定|けんてい} {初級|しょきゅう}",q:"board=exam-basic",val:"score",unit:"{点|てん}"},
    {k:"exam-mid",label:"{検定|けんてい} {中級|ちゅうきゅう}",q:"board=exam-mid",val:"score",unit:"{点|てん}"},
    {k:"exam-adv",label:"{検定|けんてい} {上級|じょうきゅう}",q:"board=exam-adv",val:"score",unit:"{点|てん}"}]},
- {id:"star-journey",video:1,short:"{星|ほし}をたどって",name:"{星|ほし}をたどって 〜{博士|はかせ}たちの{旅|たび}〜",url:"../star-journey/",ref:"マタイの{福音書|ふくいんしょ}2{章|しょう}",img:"star-journey",tags:["kids","learn","rank"],meta:["{道|みち}さがしパズル","{小学生|しょうがくせい}から"],badge:"NEW",
+ {id:"star-journey",rec:"じっくり{考|かんが}えるパズルが{好|す}きな{子|こ}に。クリスマスの{季節|きせつ}に、{博士|はかせ}たちの{旅|たび}をたどりながら{降誕|こうたん}のお{話|はなし}を{味|あじ}わえます。",video:1,short:"{星|ほし}をたどって",name:"{星|ほし}をたどって 〜{博士|はかせ}たちの{旅|たび}〜",url:"../star-journey/",ref:"マタイの{福音書|ふくいんしょ}2{章|しょう}",img:"star-journey",tags:["kids","learn","rank"],meta:["{道|みち}さがしパズル","{小学生|しょうがくせい}から"],badge:"NEW",
   desc:"{夜空|よぞら}の{星|ほし}をタップしてつなぎ、{東|ひがし}の{博士|はかせ}たちをベツレヘムの{家|いえ}まで{導|みちび}こう。{黄金|おうごん}・{乳香|にゅうこう}・{没薬|もつやく}を{集|あつ}めて、{幼子|おさなご}にささげるクリスマスのお{話|はなし}。{土星|どせい}うさぎのクックが{案内|あんない}します。",
-  api:"/api/star-scores",boards:[{k:"all",label:"{全|ぜん}6ステージの{合計|ごうけい}(ふつう)",q:"board=all",val:"score",unit:"{点|てん}"}]},
- {id:"noah-ark",video:1,short:"ノアの{箱舟|はこぶね}",name:"ノアの{箱舟|はこぶね}パズル",url:"../noah-ark/",ref:"{創世記|そうせいき}6〜9{章|しょう}",img:"noah-ark",tags:["kids","learn"],meta:["パズル","{小学生|しょうがくせい}から"],badge:"NEW",
-  desc:"2ひき1{組|くみ}の{動物|どうぶつ}を、{肉食|にくしょく}と{草食|そうしょく}がとなりにならないように{箱舟|はこぶね}に{並|なら}べよう。{絵本|えほん}で{物語|ものがたり}を{読|よ}み、クリアしたらクックの{聖書|せいしょ}クイズ。{全|ぜん}8ステージと{動物|どうぶつ}{図鑑|ずかん}つき。"},
- {id:"news",name:"こどもクリスチャンニュース",url:"https://claude.ai/artifact/XKqeADZNgetL9HQr3uBxe7",ext:true,ref:"{毎朝|まいあさ}とどく{新聞|しんぶん}",img:"news",tags:["learn","kids"],meta:["{読|よ}みもの","{読|よ}み{上|あ}げつき"],
+  api:"/api/star-scores",boards:[{k:"all",label:"{全|ぜん}7ステージの{合計|ごうけい}(ふつう)",q:"board=all",val:"score",unit:"{点|てん}"}]},
+ {id:"noah-ark",rec:"{並|なら}べるパズルが{好|す}きな{子|こ}に。{動物|どうぶつ}たちの{組|く}み{合|あ}わせを{考|かんが}えながら、ノアの{箱舟|はこぶね}のお{話|はなし}を{楽|たの}しく{覚|おぼ}えられます。",video:1,short:"ノアの{箱舟|はこぶね}",name:"ノアの{箱舟|はこぶね}パズル",url:"../noah-ark/",ref:"{創世記|そうせいき}6〜9{章|しょう}",img:"noah-ark",tags:["kids","learn"],meta:["パズル","{小学生|しょうがくせい}から"],badge:"NEW",
+  desc:"2ひき1{組|くみ}の{動物|どうぶつ}を、{肉食|にくしょく}と{草食|そうしょく}がとなりにならないように{箱舟|はこぶね}に{並|なら}べよう。{絵本|えほん}で{物語|ものがたり}を{読|よ}み、クリアしたらクックの{聖書|せいしょ}クイズ。{全|ぜん}8ステージと{動物|どうぶつ}{図鑑|ずかん}つき。",
+  api:"/api/noah-scores",boards:[{k:"today",label:"きょうのパズル(ヒントなしが{上|うえ}、そのあと{早|はや}い{順|じゅん})",q:"",val:"time",unit:"{秒|びょう}",asc:true,sub:function(r){return r.hint?"💡ヒントあり":""}}]},
+ {id:"five-loaves",rec:"{小学生|しょうがくせい}や、{家族|かぞく}でいっしょに。{少年|しょうねん}のささげものから{五千人|ごせんにん}が{満|み}たされた{驚|おどろ}きを、{自分|じぶん}の{指|ゆび}でとどけながら{感|かん}じられます。",short:"{五|いつ}つのパン",name:"{五|いつ}つのパンと{二匹|にひき}の{魚|さかな}",url:"../five-loaves/",ref:"ヨハネの{福音書|ふくいんしょ}6{章|しょう}",img:"five-loaves",tags:["kids","rank"],meta:["{指|ゆび}1{本|ぽん}で","{小学生|しょうがくせい}から"],badge:"NEW",
+  desc:"{少年|しょうねん}がささげたパンと{魚|さかな}を、おなかをすかせた{人|ひと}たちにとどけよう。{五千人|ごせんにん}がおなかいっぱいになったら、{余|あま}ったパンくずを{集|あつ}めて{十二|じゅうに}のかごへ。クックのクイズと60{秒|びょう}チャレンジつき。",
+  api:"/api/five-loaves-scores",boards:[{k:"60",label:"60{秒|びょう}チャレンジ",q:"board=60",val:"score",unit:"{点|てん}"}]},
+ {id:"jericho",rec:"{小|ちい}さい{子|こ}や、リズムに{合|あ}わせて{体|からだ}を{動|うご}かすのが{好|す}きな{子|こ}に。{神|かみ}さまのことばどおりに{歩|ある}きつづける{大切|たいせつ}さが{伝|つた}わります。",short:"エリコの{城壁|じょうへき}",name:"エリコの{城壁|じょうへき} 〜{七日目|なのかめ}のラッパ〜",url:"../jericho/",ref:"ヨシュア{記|き}6{章|しょう}",img:"jericho",tags:["kids","learn","rank"],meta:["リズムゲーム","{小|ちい}さい{子|こ}から"],badge:"NEW",
+  desc:"{拍|はく}に{合|あ}わせてタップして、{祭司|さいし}たちや{契約|けいやく}の{箱|はこ}といっしょにエリコの{町|まち}のまわりを{行進|こうしん}しよう。「しー」のところはだまって{待|ま}つのがルール。{七日目|なのかめ}は7{周|しゅう}、{角笛|つのぶえ}とときの{声|こえ}で{城壁|じょうへき}がくずれます。{土星|どせい}うさぎのクックが{太鼓|たいこ}で{案内|あんない}します。",
+  api:"/api/jericho-scores",boards:[{k:"all",label:"{七日間|なのかかん}の{合計|ごうけい}(ふつう)",q:"board=all",val:"score",unit:"{点|てん}"}]},
+ {id:"joseph",rec:"{作戦|さくせん}を{立|た}てるのが{好|す}きな{子|こ}に。{先|さき}を{見|み}て{備|そな}えることと、{集|あつ}めたものを{分|わ}かち{合|あ}うことを、ヨセフといっしょに{考|かんが}えられます。",short:"ヨセフの{倉|くら}",name:"ヨセフの{七|なな}つの{倉|くら}",url:"../joseph/",ref:"{創世記|そうせいき}41{章|しょう}",img:"joseph",tags:["kids", "learn"],meta:["{作戦|さくせん}パズル", "{小学生|しょうがくせい}から"],badge:"NEW",
+  desc:"{豊作|ほうさく}の7{年|ねん}、とれた{穀物|こくもつ}をどの{町|まち}の{倉|くら}にしまう? ききんの7{年|ねん}は、{倉|くら}から{道|みち}をなぞって{町|まち}へ{届|とど}けよう。{地図|ちず}は3つ。{土星|どせい}うさぎのクックがヒントをくれます。"},
+ {id:"zacchaeus",rec:"{絵本|えほん}を{読|よ}むのが{好|す}きな{子|こ}に。{指|ゆび}でのぞいたり{登|のぼ}ったりしながら、イエスさまに{名前|なまえ}をよばれたザアカイのよろこびを{感|かん}じられます。",short:"{木|き}の{上|うえ}の{特等席|とくとうせき}",name:"{木|き}の{上|うえ}の{特等席|とくとうせき}",url:"../zacchaeus/",ref:"ルカの{福音書|ふくいんしょ}19{章|しょう}",img:"zacchaeus",tags:["kids"],meta:["{絵本|えほん}ゲーム", "{小学生|しょうがくせい}から・{約|やく}5{分|ふん}"],badge:"NEW",
+  desc:"{背|せ}の{低|ひく}いザアカイは、{人|ひと}ごみのせいでイエスさまが{見|み}えません。すき{間|ま}をのぞき、{先回|さきまわ}りして、いちじく{桑|くわ}の{木|き}にのぼろう。{葉|は}っぱを{広|ひろ}げて{一行|いっこう}をさがすと……。"},
+ {id:"midnight-song",rec:"{音楽|おんがく}や{歌|うた}が{好|す}きな{子|こ}に。つらいときにも{賛美|さんび}したパウロとシラスの{姿|すがた}を、{歌|うた}を{返|かえ}しながら{感|かん}じられます。{音|おと}を{出|だ}せない{場所|ばしょ}でも{遊|あそ}べます。",short:"{真夜中|まよなか}のうた",name:"{真夜中|まよなか}のうた 〜{扉|とびら}がひらいた、そのあとで〜",url:"../midnight-song/",ref:"{使徒|しと}の{働|はたら}き16{章|しょう}",img:"midnight-song",tags:["kids", "learn"],meta:["リズムゲーム", "{小学生|しょうがくせい}から"],badge:"NEW",
+  desc:"{牢|ろう}の{中|なか}で{賛美|さんび}するパウロとシラス。{歌|うた}をきいて、おなじリズムでタップしよう。{真夜中|まよなか}の{地震|じしん}のあと、{看守|かんしゅ}の{家|いえ}の{食卓|しょくたく}まで。{音|おと}がなくても{光|ひかり}のつぶで{遊|あそ}べます。"},
+ {id:"hanabi",rec:"ひらめきパズルや、ちょっと{手|て}ごたえのあるゲームが{好|す}きな{人|ひと}に。{過去|かこ}の{自分|じぶん}と{力|ちから}を{合|あ}わせる{仕組|しく}みで、{解|と}けたときの「なるほど!」が{気持|きも}ちいいゲームです。",cat:"original",short:"{花火|はなび}まで20{秒|びょう}",name:"{花火|はなび}まで、あと20{秒|びょう}。",url:"../hanabi/",ref:"オリジナルゲーム",img:"hanabi",tags:["action"],meta:["{時間|じかん}ループ・パズル", "{小学生|しょうがくせい}{高学年|こうがくねん}から"],badge:"NEW",
+  desc:"{夏祭|なつまつ}りの{花火|はなび}まで、あと20{秒|びょう}。20{秒|びょう}を{巻|ま}き{戻|もど}して、さっきの{自分|じぶん}と{力|ちから}を{合|あ}わせよう。{全|ぜん}6{面|めん}とエンディング。{聖書|せいしょ}の{題材|だいざい}ではない、オリジナルのアクションパズルです。"},
+ {id:"wasuremono",rec:"{推理小説|すいりしょうせつ}や{謎解|なぞと}きが{好|す}きな{中高生|ちゅうこうせい}・{大人|おとな}に。15〜25{分|ぷん}で、「{答|こた}えははじめから{目|め}の{前|まえ}にあった」と{自分|じぶん}で{気|き}づく{楽|たの}しさを{味|あじ}わえます。",cat:"original",short:"{忘|わす}れ{物係|ものがかり}",name:"{午前零時|ごぜんれいじ}の{忘|わす}れ{物係|ものがかり}",url:"../wasuremono/",ref:"オリジナル{推理|すいり}ゲーム",img:"wasuremono",tags:["learn"],meta:["{推理|すいり}", "{中学生|ちゅうがくせい}から・15〜25{分|ぷん}"],badge:"NEW",
+  desc:"{雨|あめ}の{夜|よる}を{走|はし}る{寝台|しんだい}{列車|れっしゃ}。{六|むっ}つの{忘|わす}れ{物|もの}を、{六人|ろくにん}の{乗客|じょうきゃく}に{正|ただ}しく{返|かえ}そう。ただし、{一人|ひとり}だけ{嘘|うそ}をついている。{聖書|せいしょ}の{題材|だいざい}ではない、オリジナルの{推理|すいり}ゲームです。"},
+ {id:"akaito",rec:"『{午前零時|ごぜんれいじ}の{忘|わす}れ{物係|ものがかり}』を{遊|あそ}んだ{人|ひと}や、{自分|じぶん}の{手|て}で{証拠|しょうこ}を{調|しら}べて{推理|すいり}を{組|く}み{立|た}てたい{中高生|ちゅうこうせい}・{大人|おとな}に。",cat:"original",short:"{赤|あか}い{糸|いと}",name:"{夜行|やこう}{列車|れっしゃ}と{赤|あか}い{糸|いと}",url:"../akaito/",ref:"オリジナル{推理|すいり}ゲーム",img:"akaito",tags:["learn"],meta:["{推理|すいり}", "{中学生|ちゅうがくせい}から・20{分|ぷん}ほど"],badge:"NEW",
+  desc:"{寝台|しんだい}{列車|れっしゃ}の4{両|りょう}を{歩|ある}いて{六人|ろくにん}と{話|はな}し、{六|むっ}つの{忘|わす}れ{物|もの}を{拡大|かくだい}・{回転|かいてん}・{裏返|うらがえ}しで{調|しら}べる。{推理|すいり}ボードで{手|て}がかりを{赤|あか}い{糸|いと}で{結|むす}び、{嘘|うそ}をついている{一人|ひとり}を{見|み}つけよう。{結末|けつまつ}は4つ。『{忘|わす}れ{物係|ものがかり}』とは{別|べつ}の{物語|ものがたり}の、オリジナル{推理|すいり}ゲームです。"},
+ {id:"kaze",rec:"{操作|そうさ}はかんたん、でも{極|きわ}めがいのあるゲームが{好|す}きな{人|ひと}に。{押|お}す・{離|はな}すだけで{空|そら}を{飛|と}ぶ{気持|きも}ちよさと、タイムを{縮|ちぢ}めていく{楽|たの}しさがあります。",cat:"original",short:"{風|かぜ}を{縫|ぬ}う",name:"{風|かぜ}を{縫|ぬ}う",url:"../kaze/",ref:"オリジナルゲーム",img:"kaze",tags:["action"],meta:["{滑空|かっくう}アクション", "{小学生|しょうがくせい}{高学年|こうがくねん}から・6コース"],badge:"NEW",
+  desc:"{海|うみ}に{沈|しず}みかけた{未来|みらい}の{都市|とし}を、{紙飛行機|かみひこうき}で{飛|と}びぬけよう。{押|お}すと{急降下|きゅうこうか}、{離|はな}すと{上昇|じょうしょう}。{光|ひかり}の{糸|いと}で{輪|わ}をつなぐと{追|お}い{風|かぜ}が{生|う}まれ、2{周目|しゅうめ}はその{風|かぜ}に{乗|の}れます。{聖書|せいしょ}の{題材|だいざい}ではない、オリジナルのゲームです。"},
+ {id:"hyakunen",rec:"{街|まち}づくりや、{人|ひと}の{一生|いっしょう}をながめるのが{好|す}きな{人|ひと}に。{自分|じぶん}で{建|た}てた{店|みせ}や{橋|はし}が{住民|じゅうみん}の{人生|じんせい}と{町|まち}の{歴史|れきし}になり、{百年後|ひゃくねんご}に{一冊|いっさつ}の{絵本|えほん}になります。",cat:"original",short:"{百年市|ひゃくねんいち}",name:"{背中|せなか}の{上|うえ}の{百年市|ひゃくねんいち}",url:"../hyakunen/",ref:"オリジナル{街|まち}づくりゲーム",img:"hyakunen",tags:["learn"],meta:["{街|まち}づくり", "{中学生|ちゅうがくせい}から・20〜30{分|ぷん}"],badge:"NEW",
+  desc:"{果|は}てしない{海|うみ}を{泳|およ}ぐ、{島|しま}のように{大|おお}きなクジラの{背中|せなか}。{小|ちい}さな{町|まち}の{管理人|かんりにん}になって、5{年|ねん}ずつ20{回|かい}、{百年|ひゃくねん}かけて{町|まち}を{育|そだ}てます。{住民|じゅうみん}はひとりひとり{働|はたら}き、{恋|こい}をし、{家族|かぞく}を{持|も}ち、{仕事|しごと}を{次|つぎ}の{世代|せだい}へ{引|ひ}き{継|つ}ぎます。"},
+ {id:"news",rec:"{毎朝|まいあさ}の{習慣|しゅうかん}づくりに。ふりがなと{読|よ}み{上|あ}げつきなので、{字|じ}を{読|よ}むのが{苦手|にがて}な{子|こ}も、{世界|せかい}や{教会|きょうかい}のできごとにふれられます。",name:"こどもクリスチャンニュース",url:"https://claude.ai/artifact/XKqeADZNgetL9HQr3uBxe7",ext:true,ref:"{毎朝|まいあさ}とどく{新聞|しんぶん}",img:"news",tags:["learn","kids"],meta:["{読|よ}みもの","{読|よ}み{上|あ}げつき"],
   desc:"{世界|せかい}・{日本|にほん}・{教会|きょうかい}・{聖書|せいしょ}のニュースを、ふりがなつきのやさしいことばで。スタンプカードやことばクイズも。"},
- {id:"elah",video:1,name:"ELAH ダビデとゴリヤテ",url:"https://elah-david-and-goliath.doseijin105.chatgpt.site",ext:true,ref:"サムエル{記|き}{第一|だいいち}17{章|しょう}",img:"elah",tags:["action"],meta:["アクション","8つの{試練|しれん}"],
+ {id:"elah",rec:"もっと{手|て}ごたえのあるダビデのゲームを{遊|あそ}びたい{人|ひと}に。8つの{試練|しれん}をこえて、ゴリヤテに{立|た}ち{向|む}かうダビデの{信頼|しんらい}を{体験|たいけん}できます。",video:1,name:"ELAH ダビデとゴリヤテ",url:"https://elah-david-and-goliath.doseijin105.chatgpt.site",ext:true,ref:"サムエル{記|き}{第一|だいいち}17{章|しょう}",img:"elah",tags:["action"],meta:["アクション","8つの{試練|しれん}"],
   desc:"{羊飼|ひつじか}いダビデになって{石|いし}を{投|な}げ、{羊|ひつじ}の{群|む}れを{守|まも}ろう。8つの{試練|しれん}の{先|さき}に、{巨人|きょじん}ゴリヤテが{待|ま}っています。"},
 ];
 var TAGS=["たのしい","むずかしい","やさしい","{絵|え}がすき","{音楽|おんがく}がすき","{聖書|せいしょ}がわかった","また{遊|あそ}びたい","{家族|かぞく}と{遊|あそ}んだ"];
 var byId={};GAMES.forEach(function(g){byId[g.id]=g});
 var online=/^https?:$/.test(location.protocol);
-var summary={};
+var summaryRequest=0;
 
 function starStr(n){n=Math.round(n);var s="";for(var i=1;i<=5;i++)s+=i<=n?"★":'<span class="off">★</span>';return '<span class="stars" aria-label="星'+n+'つ">'+s+"</span>"}
 function fmt(v){return typeof v==="number"&&v%1?v.toFixed(1):String(v)}
@@ -473,7 +512,7 @@ function cardHTML(g){
   var tgt=g.ext?' target="_blank" rel="noopener"':"";
   var badge=g.badge?'<span class="badge'+(g.badge==="NEW"?" new":g.badge==="おすすめ"?" rec":"")+'">'+R(g.badge)+"</span>":"";
   return '<article class="gcard" data-tags="'+g.tags.join(" ")+'" id="g-'+g.id+'">'+
-   '<a class="gthumb" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+' tabindex="-1" aria-hidden="true"><img src="../img/games/'+g.img+'.webp" alt="" width="800" height="500" loading="lazy">'+badge+(g.video?'<span class="vbadge">▶ '+R("{動画|どうが}")+'</span>':"")+'<span class="rate" hidden data-rate="'+g.id+'"></span></a>'+
+   '<a class="gthumb" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+' tabindex="-1" aria-hidden="true"><img src="../img/games/'+g.img+".webp"+'" alt="" width="800" height="500" loading="lazy">'+badge+(g.video?'<span class="vbadge">▶ '+R("{動画|どうが}")+'</span>':"")+'<span class="rate" hidden data-rate="'+g.id+'"></span></a>'+
    '<div class="gbody"><span class="ref">'+R(g.ref)+'</span><h3>'+R(g.name)+'</h3><p>'+R(g.desc)+'</p>'+(g.rec?'<p class="rec"><b>おすすめ</b>'+R(g.rec)+'</p>':'')+
    '<ul class="meta">'+g.meta.map(function(m){return "<li>"+R(m)+"</li>"}).join("")+(g.ext?"<li>"+R("{外|そと}のサイト")+"</li>":"")+'</ul>'+
    '<div class="gact"><a class="btn sun small" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+'>あそぶ →</a>'+
@@ -481,10 +520,12 @@ function cardHTML(g){
    (g.api?'<a class="btn ghost small" href="#ranking" data-track="hub/rank/'+g.id+'" data-rank="'+g.id+'">ランキング</a>':"")+
    '<a class="btn ghost small" href="#reviews" data-track="hub/review/'+g.id+'" data-review="'+g.id+'">'+R("{感想|かんそう}")+'</a></div></div></article>';
 }
-$("#game-grid").innerHTML=GAMES.map(cardHTML).join("");
+$("#game-grid").innerHTML=GAMES.filter(function(g){return g.cat!=="original"}).map(cardHTML).join("");
+$("#game-grid-original").innerHTML=GAMES.filter(function(g){return g.cat==="original"}).map(cardHTML).join("");
+function catHeads(){[["cat-bible","game-grid"],["cat-original","game-grid-original"]].forEach(function(p){var any=[].some.call(document.querySelectorAll("#"+p[1]+" .gcard"),function(c){return !c.hidden});document.getElementById(p[0]).hidden=!any;document.getElementById(p[1]).hidden=!any})}
 document.querySelectorAll(".chips [data-f]").forEach(function(b){b.addEventListener("click",function(){
   var f=b.dataset.f;document.querySelectorAll(".chips [data-f]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-  document.querySelectorAll(".gcard").forEach(function(c){c.hidden=!(f==="all"||c.dataset.tags.split(" ").indexOf(f)>=0)});
+  document.querySelectorAll(".gcard").forEach(function(c){c.hidden=!(f==="all"||c.dataset.tags.split(" ").indexOf(f)>=0)});catHeads();
 })});
 $("#st-games").innerHTML=GAMES.length+"<small>本</small>";
 $("#st-boards").innerHTML=GAMES.filter(function(g){return g.api}).length+"<small>本</small>";
@@ -505,6 +546,7 @@ document.addEventListener("click",function(e){
 });
 
 /* ===== ランキング ===== */
+var rankRequest=0;
 var RG=GAMES.filter(function(g){return g.api}),cur={g:RG[0],b:RG[0].boards[0]},cache={};
 $("#rank-games").innerHTML=RG.map(function(g){return '<button type="button" class="rg" role="tab" aria-selected="false" data-g="'+g.id+'"><img src="../img/games/'+g.img+'.webp" alt="" width="100" height="62" loading="lazy">'+"<span>"+R(g.short||g.name)+"</span></button>"}).join("");
 $("#rank-games").addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(b)pickRank(b.dataset.g,true)});
@@ -520,7 +562,7 @@ function drawRankHead(){
 function drawBoards(){var g=cur.g;$("#rank-boards").innerHTML=g.boards.length>1?g.boards.map(function(b){return '<button type="button" class="chip" role="tab" data-b="'+b.k+'" aria-selected="'+(b===cur.b)+'">'+R(b.label)+"</button>"}).join(""):""}
 function rowVal(b,r){var v=r[b.val];return '<span class="sc">'+esc(fmt(v))+" "+R(b.unit)+(b.sub&&b.sub(r)?"<small>"+R(b.sub(r))+"</small>":"")+"</span>"}
 function loadRank(showAll){
-  var g=cur.g,b=cur.b,key=g.id+":"+b.k,out=$("#rank-out");
+  var g=cur.g,b=cur.b,key=g.id+":"+b.k,out=$("#rank-out"),request=++rankRequest;
   if(!online){out.innerHTML='<p class="empty">'+R("{本番|ほんばん}のサイトで{開|ひら}くと、ランキングが{見|み}られます。")+"</p>";return}
   var draw=function(rows){
     rows=(rows||[]).filter(function(r){return r&&r.name!=null&&r[b.val]!=null});
@@ -534,39 +576,46 @@ function loadRank(showAll){
   };
   if(cache[key]){draw(cache[key]);return}
   out.innerHTML='<p class="empty">'+R("{読|よ}みこみ{中|ちゅう}…")+"</p>";
-  getJSON(g.api+(b.q?"?"+b.q:"")).then(function(rows){cache[key]=rows;if(cur.g===g&&cur.b===b)draw(rows)}).catch(function(){out.innerHTML='<p class="empty">'+R("ランキングを{読|よ}みこめませんでした。しばらくしてから、もう{一度|いちど}{開|ひら}いてください。")+"</p>"});
+  getJSON(g.api+(b.q?"?"+b.q:"")).then(function(rows){if(request!==rankRequest)return;cache[key]=rows;draw(rows)}).catch(function(){if(request!==rankRequest)return;out.innerHTML='<p class="empty">'+R("ランキングを{読|よ}みこめませんでした。しばらくしてから、もう{一度|いちど}{開|ひら}いてください。")+"</p>"});
 }
-drawRankHead();loadRank();
-
 /* ===== 感想 ===== */
-var sel=$("#rv-game"),rvGame=GAMES[0];
+var sel=$("#rv-game"),rvGame=GAMES[0],reviewRequest=0;
 sel.innerHTML=GAMES.map(function(g){return '<option value="'+g.id+'">'+esc(plain(g.name))+"</option>"}).join("");
 $("#rv-tags").innerHTML=TAGS.map(function(t){return '<label><input type="checkbox" value="'+esc(plain(t))+'"><span>'+R(t)+"</span></label>"}).join("");
+$("#rv-tags").addEventListener("change",function(){
+  var full=this.querySelectorAll("input:checked").length>=4;
+  this.querySelectorAll("input").forEach(function(input){input.disabled=full&&!input.checked});
+});
 sel.addEventListener("change",function(){pickReview(sel.value)});
-function pickReview(id){rvGame=byId[id]||GAMES[0];sel.value=rvGame.id;$("#rv-form-game").innerHTML=R(rvGame.name);loadReviews()}
+function pickReview(id){$("#rv-msg").textContent="";rvGame=byId[id]||GAMES[0];sel.value=rvGame.id;$("#rv-form-game").innerHTML=R(rvGame.name);loadReviews()}
 function drawSum(d){
-  var items=d.items||[],dist=[0,0,0,0,0,0];items.forEach(function(r){dist[r.stars]++});var n=items.length||1;
+  var dist=d.distribution||[0,0,0,0,0,0],n=d.count||1;
+  if(!d.distribution)(d.items||[]).forEach(function(item){dist[item.stars]++});
   $("#rv-sum").innerHTML='<div class="rv-avg"><b>'+(d.count?d.avg.toFixed(1):"–")+"</b>"+starStr(d.avg||0)+"<span>"+d.count+R("{件|けん}の{感想|かんそう}")+"</span></div>"+
    '<div class="dist">'+[5,4,3,2,1].map(function(s){return "<div><span>★"+s+'</span><i><span style="width:'+Math.round(dist[s]/n*100)+'%"></span></i><span>'+dist[s]+"</span></div>"}).join("")+"</div>";
 }
 function loadReviews(){
-  var g=rvGame,list=$("#rv-list");
+  var g=rvGame,list=$("#rv-list"),request=++reviewRequest;
+  $("#rv-sum").innerHTML="";
   if(!online){drawSum({avg:0,count:0,items:[]});list.innerHTML="";$("#rv-offline").hidden=false;return}
   list.innerHTML='<p class="empty">'+R("{読|よ}みこみ{中|ちゅう}…")+"</p>";
   getJSON("/api/reviews?game="+encodeURIComponent(g.id)).then(function(d){
-    if(g!==rvGame)return;drawSum(d);
+    if(request!==reviewRequest)return;$("#rv-offline").hidden=true;drawSum(d);
     list.innerHTML=d.items.length?d.items.map(function(r){
       var dt=new Date(r.at),ds=isNaN(dt)?"":(dt.getFullYear()+"/"+(dt.getMonth()+1)+"/"+dt.getDate());
       return '<article class="rv-item"><div class="rv-top"><b>'+esc(r.name)+"</b>"+starStr(r.stars)+'<time datetime="'+esc(r.at)+'">'+ds+"</time></div>"+(r.text?"<p>"+esc(r.text)+"</p>":"")+(r.tags&&r.tags.length?'<ul class="rv-tags">'+r.tags.map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+"</ul>":"")+"</article>";
     }).join(""):'<p class="empty">'+R("まだ{感想|かんそう}がありません。さいしょの{感想|かんそう}を{書|か}いてみよう!")+"</p>";
-  }).catch(function(){drawSum({avg:0,count:0,items:[]});list.innerHTML="";$("#rv-offline").hidden=false});
+  }).catch(function(){if(request!==reviewRequest)return;$("#rv-sum").innerHTML="";list.innerHTML="";$("#rv-offline").hidden=false});
 }
 function loadSummary(){
   if(!online){$("#rv-offline").hidden=false;return}
-  getJSON("/api/reviews").then(function(s){summary=s;var tot=0,sum=0;
-    Object.keys(s).forEach(function(id){var x=s[id];tot+=x.count;sum+=x.avg*x.count;var el=document.querySelector('[data-rate="'+id+'"]');
+  var request=++summaryRequest;
+  getJSON("/api/reviews").then(function(s){
+    if(request!==summaryRequest)return;
+    var tot=0,sum=0;
+    Object.keys(s).forEach(function(id){var x=s[id];tot+=x.count;sum+=typeof x.totalStars==="number"?x.totalStars:x.avg*x.count;var el=document.querySelector('[data-rate="'+id+'"]');
       if(el&&x.count){el.hidden=false;el.innerHTML="<i>★</i>"+x.avg.toFixed(1)+' <small>('+x.count+")</small>"}});
-    $("#st-reviews").innerHTML=tot+"<small>件</small>";$("#st-avg").innerHTML=(tot?(sum/tot).toFixed(1):"–")+"<small>/5</small>";
+    $("#st-reviews").innerHTML=tot+"<small>件</small>";$("#st-avg").innerHTML=(tot?(Math.round(sum*10/tot)/10).toFixed(1):"–")+"<small>/5</small>";
   }).catch(function(){});
 }
 var NK="koinonia-nick",PK="koinonia-review-pid";
@@ -581,18 +630,28 @@ $("#rv-form").addEventListener("submit",function(e){
   if(!online){msg.className="msg ng";msg.innerHTML=R("いまは{送|おく}れません。{本番|ほんばん}のサイトで{開|ひら}いてください。");return}
   var tags=[].slice.call(document.querySelectorAll("#rv-tags input:checked")).map(function(x){return x.value});
   try{localStorage.setItem(NK,name)}catch(e){}
+  var game=rvGame,button=this.querySelector('button[type="submit"]');
+  if(button.disabled)return;
+  button.disabled=true;
   msg.innerHTML=R("{送|おく}っています…");
-  fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:rvGame.id,pid:pid(),name:name,stars:+st.value,text:text,tags:tags})})
+  fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:game.id,pid:pid(),name:name,stars:+st.value,text:text,tags:tags})})
    .then(function(r){return r.json().then(function(d){return{ok:r.ok,status:r.status,d:d}})})
    .then(function(x){
-     if(x.ok){window.kTrack&&kTrack("hub/review-sent/"+rvGame.id);msg.className="msg ok";msg.innerHTML=R("ありがとう!{感想|かんそう}がとどきました。");$("#rv-text").value="";$("#rv-count").textContent="0";loadReviews();loadSummary();return}
+     if(x.ok){window.kTrack&&kTrack("hub/review-sent/"+game.id);loadSummary();if(game!==rvGame)return;msg.className="msg ok";msg.innerHTML=R("ありがとう!{感想|かんそう}がとどきました。");if($("#rv-text").value.trim()===text){$("#rv-text").value="";$("#rv-count").textContent="0"}loadReviews();return}
+     if(game!==rvGame)return;
      msg.className="msg ng";
      msg.innerHTML=R(x.status===429?"{少|すこ}し{待|ま}ってから、もう{一度|いちど}{送|おく}ってね。":x.d&&x.d.error==="words"?"{使|つか}えないことば(リンク・{連絡先|れんらくさき}・らんぼうなことば)が{入|はい}っています。":"{送|おく}れませんでした。{入力|にゅうりょく}を{確|たし}かめてね。");
-   }).catch(function(){msg.className="msg ng";msg.innerHTML=R("{送|おく}れませんでした。しばらくしてから、もう{一度|いちど}{試|ため}してね。")});
+   }).catch(function(){if(game!==rvGame)return;msg.className="msg ng";msg.innerHTML=R("{送|おく}れませんでした。しばらくしてから、もう{一度|いちど}{試|ため}してね。")}).finally(function(){button.disabled=false});
 });
-pickReview(GAMES[0].id);loadSummary();
+
 /* #ranking=typing / #reviews=goliath で、そのゲームを開いた状態にする */
-if(location.hash){var h=location.hash.slice(1).split("=");if(h[1]){if(h[0]==="ranking")pickRank(h[1]);if(h[0]==="reviews")pickReview(h[1]);var sec=document.getElementById(h[0]);if(sec)setTimeout(function(){sec.scrollIntoView()},50)}}
+var h=location.hash.slice(1).split("="), target=byId[h[1]];
+pickRank(h[0]==="ranking"&&target&&target.api?target.id:RG[0].id);
+pickReview(h[0]==="reviews"&&target?target.id:GAMES[0].id);
+loadSummary();
+if(target&&(h[0]==="ranking"||h[0]==="reviews")){
+  var section=document.getElementById(h[0]);setTimeout(function(){section.scrollIntoView()},50);
+}
 })();
 </script>
 </body>

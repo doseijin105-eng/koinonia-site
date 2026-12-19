@@ -5,7 +5,7 @@
 // DELETE /api/reviews?game=xxx&id=yyy  ヘッダー x-admin-key が環境変数 REVIEWS_ADMIN_KEY と同じときだけ消せる
 import { getStore } from "../_lib/store.js";
 
-const GAMES = new Set(["typing", "bible-quiz", "usagi-quiz", "elah", "goliath", "shepherd", "ichido800", "sheep", "news", "star-journey", "noah-ark"]);
+const GAMES = new Set(["moses", "typing", "bible-quiz", "usagi-quiz", "elah", "goliath", "shepherd", "ichido800", "sheep", "news", "star-journey", "noah-ark", "five-loaves", "jericho", "joseph", "zacchaeus", "midnight-song", "hanabi", "wasuremono", "akaito", "dawn153", "ruth", "kaze", "hyakunen"]);
 const TAGS = new Set(["たのしい", "むずかしい", "やさしい", "絵がすき", "音楽がすき", "聖書がわかった", "また遊びたい", "家族と遊んだ"]);
 const KEEP = 200;
 const HDR = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
@@ -17,8 +17,9 @@ const BAD = /(https?:|www\.|\.com|\.jp|\.net|@|[0-9０-９]{6,}|line\s*id|死ね
 
 const summary = rows => {
   const count = rows.length;
-  const avg = count ? Math.round((rows.reduce((t, r) => t + r.stars, 0) / count) * 10) / 10 : 0;
-  return { avg, count };
+  const totalStars = rows.reduce((total, row) => total + row.stars, 0);
+  const avg = count ? Math.round(totalStars * 10 / count) / 10 : 0;
+  return { avg, count, totalStars };
 };
 const pub = r => ({ id: r.id, name: r.name, stars: r.stars, text: r.text, tags: r.tags, at: r.at });
 
@@ -31,12 +32,15 @@ export const onRequest = async ctx => {
     const game = url.searchParams.get("game");
     if (!game) {
       const out = {};
-      for (const g of GAMES) out[g] = summary((await store.get("r:" + g, { type: "json" })) || []);
+      const records = await store.getMany(Array.from(GAMES, g => "r:" + g));
+      for (const g of GAMES) out[g] = summary(records["r:" + g] || []);
       return json(out);
     }
     if (!GAMES.has(game)) return json({ error: "game" }, 400);
     const rows = (await store.get("r:" + game, { type: "json" })) || [];
-    return json({ ...summary(rows), items: rows.slice(0, 30).map(pub) });
+    const distribution = [0, 0, 0, 0, 0, 0];
+    for (const row of rows) distribution[row.stars]++;
+    return json({ ...summary(rows), distribution, items: rows.slice(0, 30).map(pub) });
   }
 
   if (req.method === "POST") {
@@ -63,8 +67,9 @@ export const onRequest = async ctx => {
     const rows = ((await store.get(key, { type: "json" })) || []).filter(r => r.pid !== pid);
     const id = now.toString(36) + Math.random().toString(36).slice(2, 6);
     rows.unshift({ id, pid, name, stars, text, tags, at: new Date(now).toISOString() });
-    await store.setJSON(key, rows.slice(0, KEEP));
-    return json({ ok: true, ...summary(rows) });
+    const kept = rows.slice(0, KEEP);
+    await store.setJSON(key, kept);
+    return json({ ok: true, ...summary(kept) });
   }
 
   if (req.method === "DELETE") {

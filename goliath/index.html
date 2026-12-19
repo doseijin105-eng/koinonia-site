@@ -29,6 +29,8 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 .btn.red{background:#ff8a6b}
 .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
 #title{justify-content:flex-start;padding-top:max(5vh,14px);background:url(assets/title.webp) center 70%/cover no-repeat}
+/* たて長の画面では、ダビデとゴリヤテが切れないように たて長の絵(上の空に題字がのる) */
+@media (orientation:portrait){#title{background-image:url(assets/title_tall.webp);background-position:50% 100%}}
 /* 題字が一枚絵のゴリヤテに重なっても読めるように、うしろに うすい夕空色の板 */
 #title h1{position:relative;z-index:1;padding:.12em .7em .18em;border-radius:22px;background:radial-gradient(ellipse at 50% 55%,rgba(40,28,18,.38) 0,rgba(40,28,18,.22) 55%,rgba(40,28,18,0) 78%)}
 .btn .bi{width:1.35em;height:1.35em;object-fit:contain;vertical-align:-.3em}
@@ -36,7 +38,7 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 #title .row{margin-top:auto;margin-bottom:max(4vh,10px)}
 .tag{background:rgba(255,248,231,.92);border:3px solid #3a2a1e;border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px;margin-top:10px}
 .foot{font-size:11px;color:#fff;text-shadow:0 1px 2px #000;margin-bottom:6px;text-align:center}
-.foot a{color:#fff}
+.foot a{color:#fff;display:inline-block;padding:16px 8px}
 #map .card{max-width:640px}
 .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
 @media(max-width:480px){.stages{grid-template-columns:1fr 1fr;gap:6px}.stg{padding:6px 7px;gap:5px}.stg .ic{font-size:22px}.stg b{font-size:13px}.card{padding:12px 10px}}
@@ -885,6 +887,8 @@ function result(h,stars,txt,btns,card){$('rC').style.display=card?'block':'none'
 
 /* ---------- みんなのランキング(まとあてチャレンジ)。/api に届かないときは かくす ---------- */
 const API='/api/goliath-scores';let rankOK=false;
+function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
+
 const esc=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 try{fetch(API+'?board=ch').then(r=>r.ok&&(r.headers.get('content-type')||'').includes('json')?r.json():Promise.reject()).then(rows=>{if(Array.isArray(rows))rankOK=true}).catch(()=>{})}catch(e){}
 function loadRank(me){fetch(API+'?board=ch').then(r=>r.json()).then(rows=>{const el=$('rkL');if(!el)return;
@@ -894,7 +898,7 @@ function showRank(score){if(!rankOK)return;const el=$('rR');el.style.display='bl
  loadRank(SV.name);const nk=$('nick');if(!nk)return;nk.value=SV.name||'';
  $('bSend').onclick=()=>{const name=nk.value.replace(/[\u0000-\u001f<>&"'`\\]/g,'').trim().slice(0,12);if(!name){$('rkM').textContent='ニックネームを いれてね';return}
   $('bSend').disabled=true;SV.name=name;save();
-  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({board:'ch',name,score,diff:SV.diff})}).then(r=>r.json()).then(j=>{
+  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({board:'ch',name,score,diff:SV.diff,id:kDev()})}).then(r=>r.json()).then(j=>{
    $('rkM').textContent=j.ok?(j.improved?'のせたよ! いま '+j.rank+'い':'まえの きろくの ほうが 上だったよ('+j.rank+'い)'):'のせられませんでした。すこし まってから ためしてね';if(!j.ok)$('bSend').disabled=false;loadRank(name)}).catch(()=>{$('rkM').textContent='のせられませんでした';$('bSend').disabled=false})}}
 
 /* ---------- 絵:Gemini で作った絵(assets/)。読みこめないときはコードの絵で代用 ---------- */

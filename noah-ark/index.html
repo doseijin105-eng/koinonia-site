@@ -36,9 +36,14 @@
   .say{flex:1;position:relative;background:var(--paper);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.6;box-shadow:0 2px 0 var(--line)}
   .say::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--paper);border-left:0}
   .say b{color:#a0662a}
+  .ic{width:1.45em;height:1.45em;object-fit:contain;vertical-align:-.38em;margin-right:.15em}
+  .snd .ic{width:30px;height:30px;margin:0;vertical-align:middle}
+  .st.ch .ico .ic{width:44px;height:44px;margin:0}
+  .st b .ic{width:1.35em;height:1.35em;object-fit:contain;border-radius:0;vertical-align:-.3em;filter:none}
   .snd{position:fixed;top:10px;right:10px;z-index:30;width:44px;height:44px;border-radius:50%;border:none;background:var(--paper);box-shadow:0 3px 0 var(--line);font-size:20px;cursor:pointer}
   .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-right:50px}
   .bar .title{font-weight:bold;font-size:16px;text-align:center;flex:1}
+  body.night .bar .title,body.night .legend,body.night #challenge>p{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
   .bar .btn{padding:8px 12px;font-size:14px}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   /* ふりがな(furigana.js が自動で付ける) */
@@ -49,7 +54,7 @@
 <script src="/analytics.js" defer></script>
 </head>
 <body>
-<button class="snd" id="sndBtn" aria-label="音のオン・オフ">🔊</button>
+<button class="snd" id="sndBtn" aria-label="音のオン・オフ"><img class="ic" src="assets/ic_sound_on.webp" alt=""></button>
 <div class="bgimg" id="bgimg"></div>
 <audio id="bgm" loop preload="auto"></audio>
 <audio id="ending" loop preload="none"></audio>
@@ -66,12 +71,12 @@
   <h1>ノアの箱舟パズル</h1>
   <div class="sub">創世記6〜9章の物語をたどろう</div>
   <div class="cookline"><img id="cookHome" alt="土星うさぎのクック"><div class="say"><b>クック</b><br>やあ!ぼくは土星うさぎのクック。ノアさんのお話を、いっしょに読もうね!クイズはぼくが出すよ。</div></div>
-  <div class="total"><span id="totalStars">★ 0 / 24</span><span id="totalCrown">👑 0 / 8</span><span id="totalZukan">図鑑 0 / 13</span></div>
+  <div class="total"><span id="totalStars">★ 0 / 24</span><span id="totalCrown"><img class="ic" src="assets/ic_crown.webp" alt="">0 / 8</span><span id="totalZukan">図鑑 0 / 13</span></div>
   <div class="menu">
     <button class="btn gold wide" id="goStages">▶ ぼうけんをはじめる</button>
-    <button class="btn wide" id="goCh">🎲 クックのチャレンジ</button>
-    <button class="btn light wide" id="goZukan">📖 どうぶつ図鑑</button>
-    <button class="btn light wide" id="goRules">❓ あそびかた</button>
+    <button class="btn wide" id="goCh"><img class="ic" src="assets/ic_dice.webp" alt="">クックのチャレンジ</button>
+    <button class="btn light wide" id="goZukan"><img class="ic" src="assets/ic_book.webp" alt="">どうぶつ図鑑</button>
+    <button class="btn light wide" id="goRules"><img class="ic" src="assets/ic_dove_sign.webp" alt="">あそびかた</button>
     <button class="btn light wide hidden" id="finAgain">🎉 おいわいを もう一度 見る</button>
   </div>
   <div class="homelinks"><a href="../">← コイノニアのトップへ</a><a href="../games/">ゲームひろば</a></div>
@@ -131,6 +136,16 @@
   <div class="stages" id="chList"></div>
   <p class="chnote">時間はクリアしたあとに分かるよ。あせらず、ゆっくり考えてね。</p>
 </section>
+<style>
+  .chrank{grid-column:1/-1;text-align:center!important;justify-content:center}
+  .rkbox{background:#fff8e6;border-radius:12px;padding:10px;margin-top:10px;font-size:14px}
+  .rkbox input{font:inherit;padding:8px;border:2px solid var(--line);border-radius:10px;width:11em;max-width:100%}
+  .rkl{list-style:none;padding:0;margin:8px 0 0;text-align:left;font-size:14px;counter-reset:rk}
+  .rkl li{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:8px;counter-increment:rk}
+  .rkl li::before{content:counter(rk) ".";min-width:2em}
+  .rkl li span:first-child{flex:1;overflow-wrap:anywhere}
+  .rkl li.me{background:#ffe9b0;font-weight:bold}
+</style>
 
 <!-- ===== 物語(絵本ページ) ===== -->
 <style>
@@ -176,6 +191,19 @@
   .cell.jl{border-top-right-radius:0;border-bottom-right-radius:0}.cell.jr{border-top-left-radius:0;border-bottom-left-radius:0}
   .cell.jt{border-bottom-left-radius:0;border-bottom-right-radius:0}.cell.jb{border-top-left-radius:0;border-top-right-radius:0}
   @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  /* 動物の表情(動きをへらす設定の端末では動かさない) */
+  @keyframes idle{0%,100%{transform:none}50%{transform:translateY(-1.5px) scaleY(1.04)}}
+  @keyframes scared{0%,100%{transform:none}20%{transform:translate(-2px,-3px) rotate(-7deg)}40%{transform:translate(2px,-4px) rotate(7deg)}60%{transform:translate(-2px,-3px) rotate(-6deg)}80%{transform:translate(1px,-1px) rotate(3deg)}}
+  @keyframes growl{0%,100%{transform:none}30%{transform:scale(1.16) rotate(-5deg)}55%{transform:scale(1.1) rotate(5deg)}}
+  @keyframes peek{0%,84%,100%{transform:none}89%{transform:rotate(-9deg) translateY(-2px)}95%{transform:rotate(7deg)}}
+  @media (prefers-reduced-motion:no-preference){
+    .cell.bad.herb img{animation:scared .6s ease 2!important}
+    .cell.bad.pred img{animation:growl .6s ease 2!important}
+    .piece span img{animation:peek 4.5s ease-in-out infinite}
+    .piece:nth-child(3n+2) span img{animation-delay:1.4s}.piece:nth-child(3n) span img{animation-delay:2.9s}
+    .piece span+span img{animation-delay:.15s}
+    .piece.sel span img{animation:hop .7s ease-in-out infinite}
+  }
   .rain{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.55;
     background-image:linear-gradient(transparent 0 70%,rgba(200,230,255,.9) 70% 100%);background-size:3px 26px;
     -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 19px);mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 19px);
@@ -250,7 +278,7 @@
   <div class="controls">
     <button class="btn light" id="rotBtn">↻ 回転(横)</button>
     <button class="btn light" id="undoBtn">↩ 1手もどす</button>
-    <button class="btn light" id="hintBtn">💡 ヒント</button>
+    <button class="btn light" id="hintBtn"><img class="ic" src="assets/ic_bulb.webp" alt="">ヒント</button>
     <button class="btn light" id="resetBtn">やりなおす</button>
   </div>
   <div class="tray" id="tray"></div>
@@ -310,7 +338,7 @@
 
 <script>
 {
-const IMG={"story8": "assets/story8.webp", "story4": "assets/story4.webp", "giraffe": "assets/giraffe.webp", "sheep": "assets/sheep.webp", "wolf": "assets/wolf.webp", "camel": "assets/camel.webp", "goat": "assets/goat.webp", "bg": "assets/bg.webp", "story_rainbow": "assets/story_rainbow.webp", "cook_rain": "assets/cook_rain.webp", "cook_olive": "assets/cook_olive.webp", "story6": "assets/story6.webp", "story5": "assets/story5.webp", "title": "assets/title.webp", "noah_sad": "assets/noah_sad.webp", "lion": "assets/lion.webp", "cook_bible": "assets/cook_bible.webp", "story1": "assets/story1.webp", "horse": "assets/horse.webp", "deer": "assets/deer.webp", "cook_joy": "assets/cook_joy.webp", "noah_hint": "assets/noah_hint.webp", "story3": "assets/story3.webp", "raven": "assets/raven.webp", "story7": "assets/story7.webp", "olive": "assets/olive.webp", "cook_arkmodel": "assets/cook_arkmodel.webp", "cook_sad": "assets/cook_sad.webp", "noah": "assets/noah.webp", "cook_think": "assets/cook_think.webp", "rabbit": "assets/rabbit.webp", "cow": "assets/cow.webp", "noah_joy": "assets/noah_joy.webp", "bear": "assets/bear.webp", "cook_rainbow": "assets/cook_rainbow.webp", "dove": "assets/dove.webp", "story2": "assets/story2.webp", "elephant": "assets/elephant.webp", "cook_wow": "assets/cook_wow.webp"}, BGM="assets/bgm.mp3", SND={"hint": "assets/sfx/hint.mp3", "correct": "assets/sfx/correct.mp3", "bad": "assets/sfx/bad.mp3", "unlock": "assets/sfx/unlock.mp3", "noah": "assets/sfx/noah.mp3", "star": "assets/sfx/star.mp3", "stamp": "assets/sfx/stamp.mp3", "thunder": "assets/sfx/thunder.mp3", "wrong": "assets/sfx/wrong.mp3", "place": "assets/sfx/place.mp3", "final": "assets/sfx/final.mp3", "pick": "assets/sfx/pick.mp3", "clear": "assets/sfx/clear.mp3", "back": "assets/sfx/back.mp3", "page": "assets/sfx/page.mp3"}, RAIN="assets/rain.mp3", ENDING="assets/ending.mp3";
+const IMG={"story8": "assets/story8.webp", "story4": "assets/story4.webp", "giraffe": "assets/giraffe.webp", "sheep": "assets/sheep.webp", "wolf": "assets/wolf.webp", "camel": "assets/camel.webp", "goat": "assets/goat.webp", "bg": "assets/bg.webp", "story_rainbow": "assets/story_rainbow.webp", "cook_rain": "assets/cook_rain.webp", "cook_olive": "assets/cook_olive.webp", "story6": "assets/story6.webp", "story5": "assets/story5.webp", "title": "assets/title.webp", "noah_sad": "assets/noah_sad.webp", "lion": "assets/lion.webp", "cook_bible": "assets/cook_bible.webp", "story1": "assets/story1.webp", "horse": "assets/horse.webp", "deer": "assets/deer.webp", "cook_joy": "assets/cook_joy.webp", "noah_hint": "assets/noah_hint.webp", "story3": "assets/story3.webp", "raven": "assets/raven.webp", "story7": "assets/story7.webp", "olive": "assets/olive.webp", "cook_arkmodel": "assets/cook_arkmodel.webp", "cook_sad": "assets/cook_sad.webp", "noah": "assets/noah.webp", "cook_think": "assets/cook_think.webp", "rabbit": "assets/rabbit.webp", "cow": "assets/cow.webp", "noah_joy": "assets/noah_joy.webp", "bear": "assets/bear.webp", "cook_rainbow": "assets/cook_rainbow.webp", "dove": "assets/dove.webp", "story2": "assets/story2.webp", "elephant": "assets/elephant.webp", "cook_wow": "assets/cook_wow.webp", "bg_morning": "assets/bg_morning.webp", "bg_evening": "assets/bg_evening.webp", "bg_night": "assets/bg_night.webp"}, BGM="assets/bgm.mp3", SND={"hint": "assets/sfx/hint.mp3", "correct": "assets/sfx/correct.mp3", "bad": "assets/sfx/bad.mp3", "unlock": "assets/sfx/unlock.mp3", "noah": "assets/sfx/noah.mp3", "star": "assets/sfx/star.mp3", "stamp": "assets/sfx/stamp.mp3", "thunder": "assets/sfx/thunder.mp3", "wrong": "assets/sfx/wrong.mp3", "place": "assets/sfx/place.mp3", "final": "assets/sfx/final.mp3", "pick": "assets/sfx/pick.mp3", "clear": "assets/sfx/clear.mp3", "back": "assets/sfx/back.mp3", "page": "assets/sfx/page.mp3"}, BGM_CH="assets/bgm_challenge.mp3", RAIN="assets/rain.mp3", ENDING="assets/ending.mp3";
 const $=id=>document.getElementById(id);
 
 /* ---------- データ ---------- */
@@ -403,7 +431,8 @@ function loadSfx(){const c=ac();if(!c||sfxLoaded)return;sfxLoaded=true;
 function sfx(k){loadSfx();if(muted)return;const c=ac();if(!c||!BUF[k])return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.8;s.buffer=BUF[k];s.connect(g);g.connect(c.destination);s.start();}
 const bgm=$("bgm");bgm.volume=.32;if(BGM)bgm.src=BGM;
 function bgmOn(){if(muted||!BGM)return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}
-function sndUI(){$("sndBtn").textContent=muted?"🔇":"🔊";}
+function sndUI(){$("sndBtn").innerHTML=IC(muted?"sound_off":"sound_on");}
+function IC(n){return `<img class="ic" src="assets/ic_${n}.webp" alt="">`;}
 $("sndBtn").onclick=()=>{muted=!muted;try{localStorage.setItem("arkMuted",muted?"1":"0");}catch(e){}sndUI();if(muted){bgm.pause();endA.pause();rainOn(false);}else{ac();loadSfx();if(ov.classList.contains("show")&&$("epiMark"))endingOn(true);else bgmOn();if(!$("game").classList.contains("hidden")&&L&&L.rain&&!pieces.every(p=>p.pos))rainOn(true);}};
 sndUI();
 function wake(){ac();loadSfx();bgmOn();}
@@ -424,14 +453,19 @@ function endingOn(on){if(on){bgm.pause();if(muted||!ENDING)return;if(!endA.src)e
 
 /* ---------- 画面 ---------- */
 const pic=(a,cls)=>`<img src="${IMG[a]}" alt="${ANIMALS[a]?ANIMALS[a].n:""}"${cls?` class="${cls}"`:""}>`;
-function show(id){["home","rules","stages","challenge","story","game","zukan"].forEach(s=>$(s).classList.toggle("hidden",s!==id));
+// クックのチャレンジの間は、背景(やさしい=朝・ふつう=夕方・むずかしい=星空)と曲を かえる
+const CHBG={easy:"bg_morning",normal:"bg_evening",hard:"bg_night"};let curBg="",curBgm=BGM;
+function chScene(id){const inCh=id==="challenge"||(id==="game"&&L&&L.ch);
+  const bk=inCh?(id==="game"&&CHBG[L.ch]||"bg_morning"):"bg";if(bk!==curBg&&IMG[bk]){curBg=bk;$("bgimg").style.backgroundImage=`url(${IMG[bk]})`;document.body.classList.toggle("night",bk==="bg_night");}
+  const want=inCh&&BGM_CH?BGM_CH:BGM;if(want&&want!==curBgm){const was=!bgm.paused;curBgm=want;bgm.src=want;if(was)bgmOn();}}
+function show(id){["home","rules","stages","challenge","story","game","zukan"].forEach(s=>$(s).classList.toggle("hidden",s!==id));chScene(id);
   if(id!=="game")$("rainbow").classList.remove("show");window.scrollTo(0,0);}
 const starsOf=i=>SAVE.stars[i]||0;
 const totalStars=()=>LEVELS.reduce((s,_,i)=>s+starsOf(i),0);
 const crowns=()=>LEVELS.reduce((s,_,i)=>s+(SAVE.crown[i]?1:0),0);
 const chOpen=()=>SAVE.unlocked>=3;
-function totals(){const t=totalStars();$("totalStars").textContent=`★ ${t} / ${LEVELS.length*3}`;$("totalCrown").textContent=`👑 ${crowns()} / ${LEVELS.length}`;$("totalZukan").textContent=`図鑑 ${SAVE.zukan.length} / ${ORDER.length}`;
-  $("goCh").textContent=(chOpen()?"🎲 ":"🔒 ")+"クックのチャレンジ";$("finAgain").classList.toggle("hidden",!SAVE.fin);}
+function totals(){const t=totalStars();$("totalStars").textContent=`★ ${t} / ${LEVELS.length*3}`;$("totalCrown").innerHTML=`${IC("crown")}${crowns()} / ${LEVELS.length}`;$("totalZukan").textContent=`図鑑 ${SAVE.zukan.length} / ${ORDER.length}`;
+  $("goCh").innerHTML=IC(chOpen()?"dice":"lock")+"クックのチャレンジ";$("finAgain").classList.toggle("hidden",!SAVE.fin);}
 function home(){totals();show("home");}
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{sfx("pick");home();});
 $("goRules").onclick=()=>{sfx("page");wake();show("rules");};
@@ -445,8 +479,8 @@ $("finAgain").onclick=()=>{wake();finale();};
 function renderStages(){
   const done=starsOf(LEVELS.length-1)>0;
   $("stageList").innerHTML=LEVELS.map((l,i)=>{const lock=i+1>SAVE.unlocked;const s=starsOf(i);
-    return `<button class="st" data-i="${i}"${lock?" disabled":""}><img src="${IMG[l.img]}" alt=""><div><small>ステージ${i+1}・${l.chap}</small><b>${lock?"🔒 ":""}${SAVE.crown[i]?"👑 ":""}${l.title}</b></div><div class="stars">${"★".repeat(s)}<span style="color:#d9cdb8">${"★".repeat(3-s)}</span></div></button>`;}).join("")
-    +`<button class="st epi" id="epiBtn"${done?"":" disabled"}><img src="${IMG[EPI.img]}" alt=""><div><small>エピローグ</small><b>${done?"":"🔒 "}${EPI.title}</b></div><div></div></button>`;
+    return `<button class="st" data-i="${i}"${lock?" disabled":""}><img src="${IMG[l.img]}" alt=""><div><small>ステージ${i+1}・${l.chap}</small><b>${lock?IC("lock"):""}${SAVE.crown[i]?IC("crown"):""}${l.title}</b></div><div class="stars">${"★".repeat(s)}<span style="color:#d9cdb8">${"★".repeat(3-s)}</span></div></button>`;}).join("")
+    +`<button class="st epi" id="epiBtn"${done?"":" disabled"}><img src="${IMG[EPI.img]}" alt=""><div><small>エピローグ</small><b>${done?"":IC("lock")}${EPI.title}</b></div><div></div></button>`;
   document.querySelectorAll(".st[data-i]").forEach(b=>b.onclick=()=>{sfx("page");openStory(+b.dataset.i);});
   $("epiBtn").onclick=()=>{sfx("page");epilogue();};
 }
@@ -501,7 +535,8 @@ function render(){const {bad}=conflicts();let h="";
   $("tray").innerHTML=t||'<div class="trayempty">みんな箱舟に乗りました</div>';
   $("rotBtn").textContent="↻ 回転("+(horiz?"横":"縦")+")";$("undoBtn").disabled=!hist.length;}
 // 置いたばかりの動物だけアニメーション
-function markNew(i){document.querySelectorAll(".cell.placed").forEach(el=>{const v=board[+el.dataset.r][+el.dataset.c];if(v!==i){const im=el.querySelector("img");if(im)im.style.animation="none";}});}
+// それ以外の動物は、2ひきいっしょに ゆっくり いきをする(組ごとに すこしずつ ずらす)
+function markNew(i){document.querySelectorAll(".cell.placed").forEach(el=>{const v=board[+el.dataset.r][+el.dataset.c];const im=el.querySelector("img");if(!im)return;const d=(v*.53)%2,idle=w=>`idle 3.4s ease-in-out ${w.toFixed(2)}s infinite`;im.style.animation=v===i?"pop .3s ease, "+idle(.3+d):idle(d);});}
 let noClickUntil=0;
 $("grid").onclick=e=>{if(Date.now()<noClickUntil)return;const el=e.target.closest(".cell");if(el)tapCell(+el.dataset.r,+el.dataset.c);};
 $("tray").onclick=e=>{if(Date.now()<noClickUntil)return;const el=e.target.closest(".piece");if(!el)return;sel=+el.dataset.i;hintCells=[];sfx("pick");
@@ -680,9 +715,9 @@ function finale(after){const done=()=>{bgmOn();if(after)after();};
     buttons:[{label:"やったー!",primary:true}],sound:!muted,volume:.6,onClose:done});}catch(e){done();}}
 
 /* ---------- クックのチャレンジ(遊ぶたびにちがうパズル) ---------- */
-const CH={easy:{n:"やさしい",ico:"🌱",rows:3,cols:4,blk:0,p:1,h:3,fix:0},
-  normal:{n:"ふつう",ico:"🌊",rows:4,cols:5,blk:2,p:2,h:4,fix:0},
-  hard:{n:"むずかしい",ico:"⛰️",rows:5,cols:6,blk:4,p:3,h:6,fix:2}};
+const CH={easy:{n:"やさしい",ico:"sprout",rows:3,cols:4,blk:0,p:1,h:3,fix:0},
+  normal:{n:"ふつう",ico:"wave",rows:4,cols:5,blk:2,p:2,h:4,fix:0},
+  hard:{n:"むずかしい",ico:"mountain",rows:5,cols:6,blk:4,p:3,h:6,fix:2}};
 function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const shuf=(arr,rnd)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 /* 先に答えを1つ作ってから問題にするので、かならず解ける */
@@ -716,9 +751,11 @@ const chRec=d=>SAVE.ch[d]||(SAVE.ch[d]={n:0,best:0,crown:0});
 function dailyDiff(){const w=new Date().getDay();return (w===0||w===6)?"hard":"normal";}
 function openCh(){const today=ymd(new Date()),dd=dailyDiff(),doneToday=SAVE.daily.d===today;
   $("cookCh").src=IMG.cook_joy;
-  $("chList").innerHTML=`<button class="st ch daily" id="chDaily"><div class="ico">📅</div><div><small>毎日かわる・${CH[dd].n}</small><b>${doneToday?"✅ ":""}きょうのパズル</b></div><div class="rec">クリア ${SAVE.daily.n||0}日${SAVE.daily.streak>1&&(doneToday||SAVE.daily.d===ymd(new Date(Date.now()-864e5)))?`<br>🔥 ${SAVE.daily.streak}日れんぞく`:""}</div></button>`
-    +Object.keys(CH).map(k=>{const D=CH[k],rc=chRec(k);return `<button class="st ch" data-d="${k}"><div class="ico">${D.ico}</div><div><small>${D.rows}×${D.cols}マス・動物${(D.rows*D.cols-D.blk)/2}組${D.fix?"・🐾指定席":""}</small><b>${D.n}</b></div><div class="rec">クリア ${rc.n}回${rc.crown?`<br>👑 ${rc.crown}回`:""}${rc.best?`<br>ベスト ${fmtTime(rc.best)}`:""}</div></button>`;}).join("");
+  $("chList").innerHTML=`<button class="st ch daily" id="chDaily"><div class="ico">${IC("calendar")}</div><div><small>毎日かわる・${CH[dd].n}</small><b>${doneToday?"✅ ":""}きょうのパズル</b></div><div class="rec">クリア ${SAVE.daily.n||0}日${SAVE.daily.streak>1&&(doneToday||SAVE.daily.d===ymd(new Date(Date.now()-864e5)))?`<br>🔥 ${SAVE.daily.streak}日れんぞく`:""}</div></button>`
+    +Object.keys(CH).map(k=>{const D=CH[k],rc=chRec(k);return `<button class="st ch" data-d="${k}"><div class="ico">${IC(D.ico)}</div><div><small>${D.rows}×${D.cols}マス・動物${(D.rows*D.cols-D.blk)/2}組${D.fix?"・🐾指定席":""}</small><b>${D.n}</b></div><div class="rec">クリア ${rc.n}回${rc.crown?`<br>👑 ${rc.crown}回`:""}${rc.best?`<br>ベスト ${fmtTime(rc.best)}`:""}</div></button>`;}).join("");
+  if(rankOK)$("chList").insertAdjacentHTML("beforeend",`<button class="btn light chrank" id="chRank">🏆 きょうのパズル みんなのランキング</button>`);
   $("chDaily").onclick=()=>{sfx("page");startCh(dd,true);};
+  if($("chRank"))$("chRank").onclick=()=>{sfx("pick");openRank();};
   $("chList").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{sfx("page");startCh(b.dataset.d,false);});
   show("challenge");}
 function startCh(diff,daily){const now=new Date(),seed=daily?(now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate())*7+3:(Math.random()*2**31)>>>0;
@@ -735,7 +772,9 @@ function chResult(secs,perfect){const rc=chRec(L.ch),newBest=!usedHint&&(!rc.bes
     ${perfect?`<p style="font-weight:bold;color:#b27a1c">👑 かんぺきクリア!</p>`:""}
     <p>かかった時間 <b>${fmtTime(secs)}</b>${newBest?` <span style="color:var(--red);font-weight:bold">🏅 じこベスト!</span>`:(rc.best?`<br><span class="starnote">ベスト ${fmtTime(rc.best)}</span>`:"")}${usedHint?`<br><span class="starnote">ヒントを使ったときは、ベストにのりません</span>`:""}</p>
     ${dayMsg}
+    ${dayMsg&&rankOK?rankForm():""}
     <div class="row"><button class="btn light" id="cBack">もどる</button><button class="btn gold" id="cNext">${daily?"ほかのパズルも遊ぶ ▶":"もう1問 ▶"}</button></div>`);
+  if(dayMsg&&rankOK)rankBind(L.daily,secs,usedHint);
   $("cBack").onclick=()=>{close();sfx("pick");openCh();};
   $("cNext").onclick=()=>{close();sfx("page");if(daily)openCh();else startCh(diff,false);};}
 
@@ -760,7 +799,30 @@ function renderZukan(){$("zgrid").innerHTML=ORDER.map(a=>{const has=SAVE.zukan.i
       <div class="box"><b>🔎 まめちしき</b><br>${x.f}</div></div>
       <div class="row"><button class="btn" id="zc">とじる</button></div>`);$("zc").onclick=close;});}
 
-$("heroImg").src=IMG.title;$("bgimg").style.backgroundImage=`url(${IMG.bg})`;$("noahFace").src=IMG.noah;$("cookHome").src=IMG.cook_arkmodel;$("cookZukan").src=IMG.cook_bible;totals();
+/* ---------- みんなのランキング(きょうのパズルだけ)。/api に届かないときは かくす ----------
+   ヒントを使わずに解いた人が上、その中で早い順。のせられるのは その日はじめてクリアしたときだけ */
+const NAPI="/api/noah-scores";let rankOK=false;
+function kDev(){var p="";try{p=localStorage.getItem("koinonia-review-pid")||""}catch(e){}if(p.length<8){p=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem("koinonia-review-pid",p)}catch(e){}}return p}
+const escH=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const getNick=()=>{try{return localStorage.getItem("koinonia-nick")||""}catch(e){return ""}};
+try{if(/^https?:$/.test(location.protocol))fetch(NAPI,{cache:"no-store"}).then(r=>r.ok&&(r.headers.get("content-type")||"").includes("json")?r.json():Promise.reject()).then(j=>{if(Array.isArray(j)){rankOK=true;if(!$("challenge").classList.contains("hidden"))openCh();}}).catch(()=>{});}catch(e){}
+function rankList(day,el,me){fetch(NAPI+"?day="+day,{cache:"no-store"}).then(r=>r.json()).then(rows=>{if(!el.isConnected)return;
+  el.innerHTML=rows.length?`<ol class="rkl">${rows.slice(0,20).map(r=>`<li${me&&r.name===me?' class="me"':""}><span>${escH(r.name)}</span><span>${fmtTime(r.time|0)}${r.hint?" 💡":""}</span></li>`).join("")}</ol>`:`<p class="starnote">まだ だれも のせていないよ。さいしょの1人になろう!</p>`;})
+  .catch(()=>{if(el.isConnected)el.innerHTML=`<p class="starnote">ランキングを読みこめませんでした</p>`;});}
+function rankForm(){return `<div class="rkbox"><b>🏆 きょうのパズル みんなのランキング</b><br><span class="starnote">ニックネームだけが のります。本名は 入れないでね</span><br>
+  <input id="rkName" maxlength="12" placeholder="ニックネーム" autocomplete="off"> <button class="btn gold" id="rkSend">のせる</button><div id="rkMsg" class="starnote"></div><div id="rkList"></div></div>`;}
+function rankBind(day,secs,hint){const inp=$("rkName");inp.value=getNick();
+  $("rkSend").onclick=()=>{const name=inp.value.replace(/[\u0000-\u001f<>&"'`\\]/g,"").trim().slice(0,12);if(!name){$("rkMsg").textContent="ニックネームを いれてね";inp.focus();return;}
+    $("rkSend").disabled=true;try{localStorage.setItem("koinonia-nick",name)}catch(e){}
+    fetch(NAPI,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({day,name,time:secs,hint:hint?1:0,id:kDev()})}).then(r=>r.json()).then(j=>{
+      $("rkMsg").textContent=j.ok?(j.improved?`のせたよ! いま ${j.rank}い`:`まえの きろくの ほうが 上だったよ(${j.rank}い)`):"のせられませんでした。すこし まってから ためしてね";
+      if(!j.ok)$("rkSend").disabled=false;rankList(day,$("rkList"),name);})
+    .catch(()=>{$("rkMsg").textContent="のせられませんでした";$("rkSend").disabled=false;});};}
+function openRank(){const day=ymd(new Date());
+  open(`<h2 style="margin-top:0">🏆 きょうのパズル<br>みんなのランキング</h2><p class="starnote">ヒントを使わずに解いた人が上、その中で早い順です。💡はヒントを使った記録</p><div id="rkList"><p class="starnote">読みこみ中…</p></div><div class="row"><button class="btn gold" id="rkClose">とじる</button></div>`);
+  $("rkClose").onclick=()=>{close();sfx("pick");};rankList(day,$("rkList"),getNick());}
+
+$("heroImg").src=IMG.title;chScene("home");$("noahFace").src=IMG.noah;$("cookHome").src=IMG.cook_arkmodel;$("cookZukan").src=IMG.cook_bible;totals();
 }
 </script>
 <script src="/finale.js"></script>

@@ -21,7 +21,17 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `bible-quiz/` | 聖書クイズ | `bible-quiz/README.md` |
 | `typing/` | みことばタイピングクエスト! | `typing/README.md` |
 | `star-journey/` | 星をたどって 〜博士たちの旅〜 | `star-journey/README.md` |
+| `jericho/` | エリコの城壁 〜七日目のラッパ〜 | `jericho/README.md` |
 | `noah-ark/` | ノアの箱舟パズル | `noah-ark/README.md` |
+| `five-loaves/` | 五つのパンと二匹の魚 〜みんなに とどけよう〜 | `five-loaves/README.md` |
+| `joseph/` | ヨセフの七つの倉 | `joseph/README.md` |
+| `zacchaeus/` | 木の上の特等席 | `zacchaeus/README.md` |
+| `midnight-song/` | 真夜中のうた 〜扉がひらいた、そのあとで〜 | `midnight-song/README.md` |
+| `hanabi/` | 花火まで、あと20秒。 | `hanabi/README.md` |
+| `wasuremono/` | 午前零時の忘れ物係 | `wasuremono/README.md` |
+| `akaito/` | 夜行列車と赤い糸 | `akaito/README.md` |
+| `kaze/` | 風を縫う | `kaze/README.md` |
+| `hyakunen/` | 背中の上の百年市 | `hyakunen/README.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
 | `functions/api/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.js`)。保存先は Cloudflare D1 | このファイルの 6 |
 | `finale.js` | ぜんぶクリアの おいわい演出(花火・ファンファーレ)。`typing/`・`bible-quiz/` で使う | `docs/games/finale.md` |
@@ -31,11 +41,12 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 
 新しいゲームは、`ゲーム名(半角英小文字とハイフン)/` のフォルダを作り、中に `index.html` と `README.md`(仕様メモ。`docs/games/_template.md` を写して書く)を置きます。
 トップページの「あそぶ・まなぶ」にカードを足し、`games/index.html` の `GAMES` に1件足すのも忘れずに(サムネイルは `img/games/<ゲーム>.webp`、800×500)。`functions/api/reviews.js` の `GAMES` にも同じ id を足すと感想が書けるようになります。
+聖書の題材ではないゲームは、`games/index.html` の `GAMES` のそのゲームに `cat:"original"` を書きます。ゲームひろばの「オリジナルゲーム」の欄(聖書のゲームの下)に出ます。
 新しいページ・ゲームには `<script src="/analytics.js" defer></script>` を入れ、ゲームの開始・終了で `window.kTrack&&kTrack('game/<ゲーム>/start')` / `…/end` を呼びます(`docs/訪問者分析.md`)。
 
 ## 2. 変更の流れ(だれが・どこに)
 
-- **本番(`main`)に入れるのは Claude だけ**です。人が直接 `main` を変えるときも、Claude に一声かけてください。
+- **本番(`main`)に入れるのは、新井さんの「よし」があったプルリクエストだけ**です。マージするのは新井さん本人でも、新井さんに頼まれた Claude・ChatGPT(Codex)などのAIでもかまいません。
 - **ChatGPT(Codex)や他のAI**は、`main` に直接コミットせず、必ず**新しいブランチ**を作って**プルリクエスト**を出してください。
   - ブランチ名の例:`chatgpt/typing-new-stage`、`gemini/ichido800-assets`
   - プルリクエストの説明に「何を・なぜ変えたか」「確認したこと」を日本語で書く
@@ -67,7 +78,8 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 - 各ゲームのランキングは `functions/api/<ゲーム>-scores.js` にあり、Cloudflare D1(変数名 `DB`)に保存します。保存のしかたは `functions/_lib/store.js` にまとめてあります。
 - 新しいゲームに付けるときは、既存のファイル(例:`typing-scores.js`)を写して作ります。必ず守ること:
   - 名前はニックネームだけ(12文字まで、記号を取り除く)。本名を入れないよう画面で呼びかける
-  - ありえないスコアは断る、同じ所からの連続送信(3秒以内)は断る、1人1行で自己ベストだけ残す
+  - ありえないスコアは断る、同じ所からの連続送信(3秒以内)は断る、1端末1行で自己ベストだけ残す
+  - 1端末1行は `functions/_lib/rank.js` の `pidOf`・`upsert` を使う。画面は端末の目印 `id`(localStorage の `koinonia-review-pid`。ゲームひろばの感想と共通)を送る。同じニックネームでも端末がちがえば別の行にする(2026-12-13 新井さんの判断)
   - `GET` は上位100件まで、`cache-control: no-store`
 - 画面側は、`/api/...` に届かないとき(claude.ai 上など)はランキングを隠し、端末の記録だけで遊べるようにします。
 - ランキングを付けたら、`games/index.html` の `GAMES` のそのゲームに `api` と `boards`(表示する値と単位)を書くと、ゲームひろばに出ます。
