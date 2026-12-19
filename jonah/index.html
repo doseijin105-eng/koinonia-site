@@ -296,7 +296,7 @@ let c3={};
 function intro3(){
   scene='ch3';c3={scroll:0,people:[],reached:0,seen:0,next:.8,shout:0,king:null,end:-1,day:-1,walk:0};
   panel({label:'{第|だい}3{章|しょう}　ヨナ{書|しょ} 3{章|しょう}',title:'ニネベの {町|まち}',
-    desc:'こんどはヨナは、{立|た}ってニネベへ{行|い}きました。<br>ニネベは、{歩|ある}いて{回|まわ}るのに{三日|みっか}かかる{大|おお}きな{町|まち}です。<br><br>{窓|まど}や{戸口|とぐち}から{顔|かお}を{出|だ}した{人|ひと}をタップして、{神|かみ}さまのことばを{届|とど}けよう。<br>「あと四十{日|にち}すると、ニネベは{滅|ほろ}びる。」',
+    desc:'こんどはヨナは、{立|た}ってニネベへ{行|い}きました。<br>ニネベは、{歩|ある}いて{回|まわ}るのに{三日|みっか}かかる{大|おお}きな{町|まち}です。<br><br>{窓|まど}や{戸口|とぐち}から{顔|かお}を{出|だ}した{人|ひと}をタップして、{神|かみ}さまのことばを{届|とど}けよう。<br>「あと{四十|よんじゅう}{日|にち}すると、ニネベは{滅|ほろ}びる。」',
     btns:[['{町|まち}へ ▶',start3]],foot:COPY});
 }
 function start3(){track('start');scene='ch3';T=0;mode='play';showHud();sync3();tip('{顔|かお}を{出|だ}した{人|ひと}をタップ!',3)}
@@ -320,6 +320,7 @@ function sx3(p){return {x:p.x-c3.scroll,y:p.y*VH-(p.kind==='king'?60:30)}}
 function reach(p){
   p.state='turn';p.t=0;c3.shout=.9;
   if(p.kind==='king'){tone(0,.8,.06,0,'triangle');tone(7,.8,.05,.1,'triangle');c3.end=0;$('pause').hidden=true;pop('{王|おう}も{粗布|あらぬの}をまとい、{灰|はい}の{上|うえ}に{座|すわ}りました',3);return}
+  if(!p.counted){p.counted=1;c3.seen++}
   c3.reached++;tone([0,4,7,9,12][c3.reached%5]+5,.35,.05,0,'triangle');sync3();
   for(let i=0;i<7;i++){const s=sx3(p);drops.push({x:s.x,y:s.y,vx:(rnd()-.5)*140,vy:-60-rnd()*90,t:0,l:.7,c:'#ffe9a0'})}
 }
