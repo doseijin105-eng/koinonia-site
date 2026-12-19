@@ -303,7 +303,7 @@ function pick(a){return a[Math.random()*a.length|0]}
 
 /* ---------- 絵の素材(assets/*.webp)。読めないときは コードで描いた絵にもどる ---------- */
 const IMG={};
-['bg_field','bread','fish','crumb','basket_bread','basket_fish','basket_crumb','basket_empty','bird1','bird2'].forEach(n=>{const i=new Image();i.onload=()=>{i.ok=true;if(n==='bg_field')bgC=null};i.src='assets/'+n+'.webp';IMG[n]=i});
+['bg_field','bread','fish','crumb','basket_bread','basket_fish','basket_crumb','basket_empty','bird1','bird2','ppl_man','ppl_woman','ppl_kid','ppl_elder'].forEach(n=>{const i=new Image();i.onload=()=>{i.ok=true;if(n==='bg_field')bgC=null};i.src='assets/'+n+'.webp';IMG[n]=i});
 const ok=n=>IMG[n]&&IMG[n].ok;
 function img(n,x,y,w,a,ax,ay){const i=IMG[n],h=w*i.naturalHeight/i.naturalWidth;cx.save();cx.translate(x,y);if(a)cx.rotate(a);cx.drawImage(i,-w*(ax==null?.5:ax),-h*(ay==null?.5:ay),w,h);cx.restore()}
 
@@ -352,6 +352,10 @@ const CLOTHS=['#f3ead2','#d8c7a8','#b9d3e8','#f0c9a0','#e9e1f5','#cfe6c4'];
 /* 人:男の人(ひげ・頭の布)、女の人(ベール)、子ども、お年寄り(白いひげ) */
 function drawPerson(x,y,s,p,mood,t){
  const k=p.kind,ks=k==='kid'?.84:1;
+ // 群衆の絵(assets/ppl_<kind>.webp)があれば使う。横に3コマ:ふつう・しょんぼり・よろこび
+ if(ok('ppl_'+k)){const i=IMG['ppl_'+k],fw=i.naturalWidth/3,fh=i.naturalHeight,fr=mood==='happy'?2:mood==='sad'?1:0,h=50*s*ks,w=h*fw/fh,
+  by=y+17*s*ks+(mood==='happy'&&!RM?-Math.abs(Math.sin(t*8+p.ph))*4*s:0);
+  cx.save();cx.translate(x,by);if(p.ph%2>1)cx.scale(-1,1);cx.drawImage(i,fr*fw,0,fw,fh,-w/2,-h,w,h);cx.restore();return}
  cx.save();cx.translate(x,y+(mood==='happy'&&!RM?-Math.abs(Math.sin(t*8+p.ph))*4*s:0));cx.scale(s*ks,s*ks);
  cx.strokeStyle='#4a2f1a';cx.lineWidth=2.2;
  if(k==='woman'){cx.fillStyle=p.cloth;cx.beginPath();cx.moveTo(-12,-14);cx.quadraticCurveTo(-13,-29,0,-29);cx.quadraticCurveTo(13,-29,12,-14);cx.lineTo(15,4);cx.lineTo(-15,4);cx.closePath();cx.fill();cx.stroke()}
