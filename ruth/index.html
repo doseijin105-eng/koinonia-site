@@ -1,12 +1,13 @@
 <!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ルツと黄金の穂 ｜ ベツレヘムの麦畑</title>
 <script src="/analytics.js" defer></script>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#fff2c9;background:#152f32;font: bold 15px "Yu Gothic",sans-serif;text-align:center;min-height:100svh;display:grid;place-items:center;background-image:radial-gradient(ellipse at top,#426452,transparent 75%)}main{width:min(100%,530px,calc(100svh - 260px));min-width:min(100%,310px);padding:8px 12px 14px}canvas{display:block;width:100%;image-rendering:pixelated;touch-action:none}button{font:inherit;cursor:pointer;color:inherit;background:#315255;border:1px solid #61817b;box-shadow:0 3px #102527;border-radius:10px;min-height:44px;min-width:44px;padding:6px 12px;touch-action:manipulation}rt{font-size:.55em;letter-spacing:0}button:hover{filter:brightness(1.16)}button:active{transform:translateY(2px)}button:disabled{opacity:.45;cursor:auto}header,nav,#stats{display:flex;align-items:center;justify-content:space-between;gap:5px}header{font-size:13px;margin-bottom:7px}header button{min-height:44px;padding:4px 10px}header b{color:#ffda85;letter-spacing:2px}#stats{font-size:14px;margin:8px 3px}strong{color:#ffda78}#note{font-size:14px;min-height:40px;display:grid;place-items:center;margin:4px 0;line-height:1.45}nav button{flex:1;padding:5px 0;font-size:14px}#field{cursor:pointer}#view{overflow:hidden;border-radius:16px 16px 5px 5px;box-shadow:0 6px 15px #071e2266}dialog{color:#533423;background:#fff1c8;border:4px solid #d89a4e;outline:2px solid #523a29;border-radius:20px;width:min(92%,430px);padding:20px;box-shadow:0 15px 45px #09182088}dialog::backdrop{background:#071d2399}dialog button{color:white;background:#28635a;border:0;margin:5px}p{line-height:1.8;font-size:15px;text-align:left}h1,h2{font-family:serif;margin:8px 0}small{letter-spacing:2px;color:#945425}#cover{border-radius:10px;margin:14px 0}button.gold{background:#ffcf64;color:#55331e;box-shadow:0 4px #a86532;padding:10px 24px}#grid{display:grid;grid-template-columns:repeat(4,1fr);margin:12px auto}#grid button{padding:5px 0;margin:3px}#grid span{display:block;font-size:11px;color:#ffda78}#grid .gold span{color:#69472a}
+*{box-sizing:border-box}body{margin:0;color:#fff2c9;background:#152f32;font: bold 15px "Yu Gothic",sans-serif;text-align:center;min-height:100svh;display:grid;place-items:center;background-image:radial-gradient(ellipse at top,#426452,transparent 75%)}main{width:min(100%,530px,calc(100svh - 260px));min-width:min(100%,310px);padding:8px 12px 14px}canvas{display:block;width:100%;image-rendering:pixelated;touch-action:none}button{font:inherit;cursor:pointer;color:inherit;background:#315255;border:1px solid #61817b;box-shadow:0 3px #102527;border-radius:10px;min-height:44px;min-width:44px;padding:6px 12px;touch-action:manipulation}rt{font-size:.55em;letter-spacing:0}button:hover{filter:brightness(1.16)}button:active{transform:translateY(2px)}button:disabled{opacity:.45;cursor:auto}header,nav,#stats{display:flex;align-items:center;justify-content:space-between;gap:5px}header{font-size:13px;margin-bottom:7px}header button{min-height:44px;padding:4px 10px}header b{color:#ffda85;letter-spacing:2px}#stats{font-size:14px;margin:8px 3px}strong{color:#ffda78}#note{font-size:14px;min-height:40px;display:flex;align-items:center;justify-content:center;margin:4px 0;line-height:1.45}#note>span{display:block}nav button{flex:1;padding:5px 0;font-size:14px}#field{cursor:pointer}#view{overflow:hidden;border-radius:16px 16px 5px 5px;box-shadow:0 6px 15px #071e2266}dialog{color:#533423;background:#fff1c8;border:4px solid #d89a4e;outline:2px solid #523a29;border-radius:20px;width:min(92%,430px);padding:20px;box-shadow:0 15px 45px #09182088}dialog::backdrop{background:#071d2399}dialog button{color:white;background:#28635a;border:0;margin:5px}p{line-height:1.8;font-size:15px;text-align:left}h1,h2{font-family:serif;margin:8px 0}small{letter-spacing:2px;color:#945425}#cover{border-radius:10px;margin:14px 0}button.gold{background:#ffcf64;color:#55331e;box-shadow:0 4px #a86532;padding:10px 24px}#grid{display:grid;grid-template-columns:repeat(4,1fr);margin:12px auto}#grid button{padding:5px 0;margin:3px}#grid span{display:block;font-size:11px;color:#ffda78}#grid .gold span{color:#69472a}
+nav button img,header button img{width:20px;height:20px;vertical-align:-5px;margin-right:3px}
 @media(max-height:690px){#sky{display:none}main{width:min(100%,calc(100svh - 195px))}}
 @media(orientation:landscape) and (max-height:540px){main{width:96%;max-width:750px;display:grid;grid-template-columns:min(51%,93svh) 1fr;gap:10px;align-items:center}#view{grid-area:1/1/6/2}nav{flex-wrap:wrap}nav button{min-width:42%}}
 rt{font-size:.55em}#note{line-height:1.8}dialog p{line-height:2.05}@media(max-width:399px){header b{font-size:12px}header button,nav button{font-size:12px;padding-inline:3px}#stats{font-size:12px}#note{font-size:12px}}</style>
-<main><header><button id=map><ruby>畑<rt>はたけ</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby></button><b>ルツと<ruby>黄金<rt>おうごん</rt></ruby>の<ruby>穂<rt>ほ</rt></ruby></b><button id=sound><ruby>音<rt>おと</rt></ruby> ♪</button></header>
-<div id=stats></div><div id=view><canvas id=sky width=240 height=54></canvas><canvas id=field width=480 height=480 aria-label="麦畑。矢印キーかスワイプで移動"></canvas></div><div id=note aria-live=polite></div><nav><button id=undo>↶ <ruby>一手<rt>いって</rt></ruby><ruby>戻<rt>もど</rt></ruby>る</button><button id=reset>やり<ruby>直<rt>なお</rt></ruby>す</button><button id=hint>ヒント</button><button id=help><ruby>遊び方<rt>あそびかた</rt></ruby></button></nav></main>
+<main><header><button id=map><img src=img/ic_map.webp alt=""><ruby>畑<rt>はたけ</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby></button><b>ルツと<ruby>黄金<rt>おうごん</rt></ruby>の<ruby>穂<rt>ほ</rt></ruby></b><button id=sound><img src=img/ic_sound.webp alt=""><ruby>音<rt>おと</rt></ruby> ♪</button></header>
+<div id=stats></div><div id=view><canvas id=sky width=240 height=54></canvas><canvas id=field width=480 height=480 aria-label="麦畑。矢印キーかスワイプで移動"></canvas></div><div id=note aria-live=polite></div><nav><button id=undo><img src=img/ic_undo.webp alt=""><ruby>一手<rt>いって</rt></ruby><ruby>戻<rt>もど</rt></ruby>る</button><button id=reset><img src=img/ic_reset.webp alt="">やり<ruby>直<rt>なお</rt></ruby>す</button><button id=hint><img src=img/ic_hint.webp alt="">ヒント</button><button id=help><img src=img/ic_help.webp alt=""><ruby>遊び方<rt>あそびかた</rt></ruby></button></nav></main>
 <dialog id=pop></dialog>
 <script>
 'use strict'
@@ -48,6 +49,11 @@ let c=ctx
 function box(x,y,w,h,f){c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)}
 function oval(x,y,w,h,f){for(let j=-h;j<=h;j++){let a=Math.round(w*Math.sqrt(1-j*j/h/h));box(x-a,y+j,2*a+1,1,f)}}
 const ink='#553327',light='#fff6cb',leaves='#375746'
+const IMG={};['r_stand','r_pick','r_hold','r_cheer','r_walk1','r_walk2','basket_full','sparkle'].forEach(n=>{const im=new Image();im.src='img/'+n+'.webp';IMG[n]=im})
+const ok=n=>IMG[n].complete&&IMG[n].naturalWidth>0
+function spr(n,x,y,h,flip){const im=IMG[n],w=im.naturalWidth*h/im.naturalHeight;c.save();c.translate(Math.round(x),Math.round(y));if(flip)c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h);c.restore()}
+let pickT=-9999,lastMask=0
+const pic=(f,alt='')=>'<img src="img/'+f+'.webp" alt="'+alt+'" style="display:block;width:100%;height:auto;border-radius:10px;margin:10px 0">'
 function sprite(lines,x,y,z,pal,rev=false){
  lines.forEach((row,j)=>[...row].forEach((v,i)=>{if(pal[v])box(x+(rev?row.length-1-i:i)*z,y+j*z,z,z,pal[v])}))
 }
@@ -105,7 +111,7 @@ function draw(t){
  box(l+2,u+2,w-4,3,'#ffe9a0')
  for(let j=0;j<5;j++)box(l+6+(i*47+j*23)%(w-16),u+9+(j*39+i*17)%(h-18),5,3,'#dc9d54')
  if(g.s[i]=='+'){oval(x,y,23,20,'#859a4d');for(let j=0;j<5;j++)oval(x+Math.cos(j*1.257)*12,y+Math.sin(j*1.257)*12,9,9,'#d74361');oval(x,y,7,7,light)}
- if(i==g.b){if(mask==g.all)oval(x,y,28,28,'#caffae');basket(x,y,s,mask==g.all)}
+ if(i==g.b){if(mask==g.all)oval(x,y,28,28,'#caffae');if(mask==g.all&&ok('basket_full'))spr('basket_full',x,y+z*.36,z*.72);else basket(x,y,s,mask==g.all)}
  if(g.s[i]=='#'){oval(x,y+5*s,7*s,2*s,'#aa6f34');bundle(x,y,s)}
  if(g.s[i]=='*'&&!(mask>>g.w.indexOf(i)&1)){
  oval(x,y,s*7,s*7,'#ffe99e');wheat(x,y+2*Math.sin(t/315+i),s)
@@ -122,8 +128,13 @@ function draw(t){
  for(let j=0;j<8;j++)box(-j,j,2*j+1,2,guide===d?'#00857a':'#814626');c.restore()
  }
  oval(x,y+z*.34,s*7,s*2,'#94532b88')
- ruth(x,y+(a?Math.sin(v*a.path.length*Math.PI)*4:Math.sin(t/450)*1.4),s,left,a&&Math.floor(v*a.path.length*3)%2)
- for(let b of sparks){let v=(t-b.t)/620;if(v<0||v>1)continue;box(b.x+b.dx*v,b.y-65*v+55*v*v,6,6,b.color)}
+ if(mask!==lastMask){if(mask&~lastMask)pickT=t;lastMask=mask}
+ let bob=a?Math.sin(v*a.path.length*Math.PI)*4:Math.sin(t/450)*1.4
+ if(ok('r_stand')){let n='r_stand',done=!a&&p==g.b&&m==g.all
+  if(done)n='r_cheer';else if(t-pickT<420)n='r_pick';else if(a)n=Math.floor(v*a.path.length*3)%2?'r_walk1':'r_walk2';else if(m==g.all)n='r_hold'
+  spr(n,x,y+z*.42+(n=='r_pick'?0:bob)-(done?Math.abs(Math.sin(t/160))*6:0),z*.95,left)}
+ else ruth(x,y+bob,s,left,a&&Math.floor(v*a.path.length*3)%2)
+ for(let b of sparks){let v=(t-b.t)/620;if(v<0||v>1)continue;if(ok('sparkle')&&b.color!==light){c.globalAlpha=1-v*.6;spr('sparkle',b.x+b.dx*v,b.y-65*v+55*v*v+9,18*(1-v*.4));c.globalAlpha=1}else box(b.x+b.dx*v,b.y-65*v+55*v*v,6,6,b.color)}
  sparks=sparks.filter(b=>t-b.t<630)
 }
 
@@ -157,17 +168,18 @@ const cover='<canvas id=cover width=240 height=84></canvas>',btn=(label,id='go')
 function closePop(){pop.close();mode='play'}
 function title(){
  let next=best.findIndex(x=>!x);if(next<0)next=best.length
- modal('title','<small>ルツ<ruby>記<rt>き</rt></ruby>　◆　<ruby>全<rt>ぜん</rt></ruby>16<ruby>面<rt>めん</rt></ruby></small><h1>ルツと<ruby>黄金<rt>おうごん</rt></ruby>の<ruby>穂<rt>ほ</rt></ruby></h1>'+cover+'<p style="text-align:center">ひとすべりで、どこまで<ruby>拾<rt>ひろ</rt></ruby>える？<br><ruby>麦<rt>むぎ</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めて、ナオミのもとへ。</p>'+btn(next&&next<16?'<ruby>第<rt>だい</rt></ruby>'+(next+1)+'<ruby>面<rt>めん</rt></ruby>から<ruby>続<rt>つづ</rt></ruby>ける':'<ruby>旅<rt>たび</rt></ruby>をはじめる')+'<button id=select><ruby>畑<rt>はたけ</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby></button>')
+ modal('title','<small>ルツ<ruby>記<rt>き</rt></ruby>　◆　<ruby>全<rt>ぜん</rt></ruby>16<ruby>面<rt>めん</rt></ruby></small><h1>ルツと<ruby>黄金<rt>おうごん</rt></ruby>の<ruby>穂<rt>ほ</rt></ruby></h1>'+pic('cover','麦畑で穂をかかえるルツ')+'<p style="text-align:center">ひとすべりで、どこまで<ruby>拾<rt>ひろ</rt></ruby>える？<br><ruby>麦<rt>むぎ</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めて、ナオミのもとへ。</p>'+btn(next&&next<16?'<ruby>第<rt>だい</rt></ruby>'+(next+1)+'<ruby>面<rt>めん</rt></ruby>から<ruby>続<rt>つづ</rt></ruby>ける':'<ruby>旅<rt>たび</rt></ruby>をはじめる')+'<button id=select><ruby>畑<rt>はたけ</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby></button>')
  $('go').onclick=()=>{audio();start(next%16,true)};$('select').onclick=map
 }
+const FACE=['naomi_worry','','boaz','naomi','naomi']
 function story(k){
  let [name,ref,body]=chapters[k]
- modal('story','<small>'+ref+'　・　<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>要約<rt>ようやく</rt></ruby></small><h2>'+name+'</h2>'+cover+'<p>'+body+'</p>'+btn(k==4?'<ruby>旅<rt>たび</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>を<ruby>見<rt>み</rt></ruby>る':k==0?'<ruby>遊び方<rt>あそびかた</rt></ruby>へ':'<ruby>畑<rt>はたけ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る'))
+ modal('story','<small>'+ref+'　・　<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>要約<rt>ようやく</rt></ruby></small><h2>'+name+'</h2>'+pic('ch'+(k+1),name)+'<p>'+(FACE[k]?'<img src="img/'+FACE[k]+'.webp" alt="" style="float:left;width:64px;height:auto;margin:0 10px 4px 0">':'')+body+'</p>'+btn(k==4?'<ruby>旅<rt>たび</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>を<ruby>見<rt>み</rt></ruby>る':k==0?'<ruby>遊び方<rt>あそびかた</rt></ruby>へ':'<ruby>畑<rt>はたけ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る'))
  $('go').onclick=()=>k==4?record():k==0?help():closePop()
 }
 function score(i){return best[i]?best[i]==solve(parse(stages[i])).length?'★★★':best[i]<=solve(parse(stages[i])).length+2?'★★☆':'★☆☆':'―'}
 function record(){
- modal('record','<small><ruby>旅<rt>たび</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby></small><h2><ruby>黄金<rt>おうごん</rt></ruby>の<ruby>麦畑<rt>むぎばたけ</rt></ruby></h2>'+cover+'<p><ruby>収<rt>しゅう</rt></ruby><ruby>穫<rt>かく</rt></ruby>した<ruby>畑<rt>はたけ</rt></ruby>　'+best.filter(Boolean).length+' / 16<br><ruby>最短<rt>さいたん</rt></ruby>で<ruby>解<rt>と</rt></ruby>いた<ruby>畑<rt>はたけ</rt></ruby>　'+stages.filter((_,i)=>score(i)=='★★★').length+' / 16</p><p>ルツが<ruby>拾<rt>ひろ</rt></ruby>った<ruby>麦<rt>むぎ</rt></ruby>のうち、<ruby>誰<rt>だれ</rt></ruby>かがそっと<ruby>残<rt>のこ</rt></ruby>してくれた<ruby>穂<rt>ほ</rt></ruby>は、どれだったでしょう。あなたなら、<ruby>誰<rt>だれ</rt></ruby>のために<ruby>一穂<rt>ひとほ</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>しますか。</p>'+btn('<ruby>畑<rt>はたけ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ')+'<button id=home><ruby>表紙<rt>ひょうし</rt></ruby>へ</button>')
+ modal('record','<small><ruby>旅<rt>たび</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby></small><h2><ruby>黄金<rt>おうごん</rt></ruby>の<ruby>麦畑<rt>むぎばたけ</rt></ruby></h2>'+pic('cover')+'<p><ruby>収<rt>しゅう</rt></ruby><ruby>穫<rt>かく</rt></ruby>した<ruby>畑<rt>はたけ</rt></ruby>　'+best.filter(Boolean).length+' / 16<br><ruby>最短<rt>さいたん</rt></ruby>で<ruby>解<rt>と</rt></ruby>いた<ruby>畑<rt>はたけ</rt></ruby>　'+stages.filter((_,i)=>score(i)=='★★★').length+' / 16</p><p>ルツが<ruby>拾<rt>ひろ</rt></ruby>った<ruby>麦<rt>むぎ</rt></ruby>のうち、<ruby>誰<rt>だれ</rt></ruby>かがそっと<ruby>残<rt>のこ</rt></ruby>してくれた<ruby>穂<rt>ほ</rt></ruby>は、どれだったでしょう。あなたなら、<ruby>誰<rt>だれ</rt></ruby>のために<ruby>一穂<rt>ひとほ</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>しますか。</p>'+btn('<ruby>畑<rt>はたけ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ')+'<button id=home><ruby>表紙<rt>ひょうし</rt></ruby>へ</button>')
  $('go').onclick=map;$('home').onclick=title
 }
 function map(){
@@ -183,13 +195,13 @@ function help(){
  c=$('icons').getContext('2d');ruth(35,28,3,false,false);wheat(112,28,3);bundle(187,28,3);basket(264,28,3,true);c=ctx;$('go').onclick=closePop
 }
 function start(i,show=false){
- closePop();level=i;g=parse(stages[i]);p=g.a;m=0;hist=[];anim=null;guide=-1;left=false;par=solve(g).length;sparks=[];update();draw(performance.now());landscape(sky,0)
+ closePop();level=i;g=parse(stages[i]);p=g.a;m=0;hist=[];anim=null;guide=-1;left=false;par=solve(g).length;sparks=[];pickT=-9999;lastMask=0;update();draw(performance.now());landscape(sky,0)
  if(show&&i%4==0)story(i/4)
 }
 function update(msg){
  $('stats').innerHTML='<strong><ruby>畑<rt>はたけ</rt></ruby> '+(level+1)+' / 16</strong><span><ruby>麦<rt>むぎ</rt></ruby> '+g.w.filter((_,i)=>m>>i&1).length+' / '+g.w.length+'</span><span>'+hist.length+' <ruby>手<rt>て</rt></ruby>　★ <ruby>最短<rt>さいたん</rt></ruby> '+par+' <ruby>手<rt>て</rt></ruby></span>'
  $('undo').disabled=!hist.length
- $('note').innerHTML=msg||(m==g.all?'<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>拾<rt>ひろ</rt></ruby>えた！ <ruby>緑<rt>みどり</rt></ruby>に<ruby>光<rt>ひか</rt></ruby>るかごへ<ruby>行<rt>い</rt></ruby>こう':level==6?'ピンクの<ruby>花<rt>はな</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>では、<ruby>途<rt>と</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>で<ruby>止<rt>と</rt></ruby>まれるよ':level==0&&p==g.a&&!m?'<ruby>右<rt>みぎ</rt></ruby>へスワイプしてみよう。<ruby>光<rt>ひか</rt></ruby>る<ruby>麦<rt>むぎ</rt></ruby>を<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>拾<rt>ひろ</rt></ruby>って、かごへ！':level==0?'<ruby>矢印<rt>やじるし</rt></ruby>の<ruby>方向<rt>ほうこう</rt></ruby>に<ruby>進<rt>すす</rt></ruby>んで、<ruby>残<rt>のこ</rt></ruby>りの<ruby>麦<rt>むぎ</rt></ruby>を<ruby>拾<rt>ひろ</rt></ruby>おう！':level==1?'<ruby>赤<rt>あか</rt></ruby>い<ruby>帯<rt>おび</rt></ruby>の<ruby>麦束<rt>むぎたば</rt></ruby>の<ruby>手前<rt>てまえ</rt></ruby>で<ruby>止<rt>と</rt></ruby>まるよ':'<ruby>光<rt>ひか</rt></ruby>る<ruby>麦<rt>むぎ</rt></ruby>を<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>拾<rt>ひろ</rt></ruby>って、かごへ！')
+ $('note').innerHTML='<span>'+(msg||(m==g.all?'<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>拾<rt>ひろ</rt></ruby>えた！ <ruby>緑<rt>みどり</rt></ruby>に<ruby>光<rt>ひか</rt></ruby>るかごへ<ruby>行<rt>い</rt></ruby>こう':level==6?'ピンクの<ruby>花<rt>はな</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>では、<ruby>途<rt>と</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>で<ruby>止<rt>と</rt></ruby>まれるよ':level==0&&p==g.a&&!m?'<ruby>右<rt>みぎ</rt></ruby>へスワイプしてみよう。<ruby>光<rt>ひか</rt></ruby>る<ruby>麦<rt>むぎ</rt></ruby>を<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>拾<rt>ひろ</rt></ruby>って、かごへ！':level==0?'<ruby>矢印<rt>やじるし</rt></ruby>の<ruby>方向<rt>ほうこう</rt></ruby>に<ruby>進<rt>すす</rt></ruby>んで、<ruby>残<rt>のこ</rt></ruby>りの<ruby>麦<rt>むぎ</rt></ruby>を<ruby>拾<rt>ひろ</rt></ruby>おう！':level==1?'<ruby>赤<rt>あか</rt></ruby>い<ruby>帯<rt>おび</rt></ruby>の<ruby>麦束<rt>むぎたば</rt></ruby>の<ruby>手前<rt>てまえ</rt></ruby>で<ruby>止<rt>と</rt></ruby>まるよ':'<ruby>光<rt>ひか</rt></ruby>る<ruby>麦<rt>むぎ</rt></ruby>を<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>拾<rt>ひろ</rt></ruby>って、かごへ！'))+'</span>'
 }
 function step(d){
  if(anim||pop.open)return
@@ -209,13 +221,13 @@ function finish(){
  window.kTrack&&kTrack('game/ruth/end')
  let n=hist.length;best[level]=Math.min(best[level]||999,n);try{localStorage.ruth16=JSON.stringify(best)}catch{}
  ;[12,16,19,24,28].forEach((x,i)=>tone(x,i*.11,1))
- modal('win','<small><ruby>畑<rt>はたけ</rt></ruby> '+(level+1)+'　<ruby>収<rt>しゅう</rt></ruby><ruby>穫<rt>かく</rt></ruby><ruby>完<rt>かん</rt></ruby><ruby>了<rt>りょう</rt></ruby></small><h1 style="color:#c97a1b">'+(n==par?'★★★':n<=par+2?'★★☆':'★☆☆')+'</h1><h2>'+(n==par?'<ruby>最短<rt>さいたん</rt></ruby>で<ruby>届<rt>とど</rt></ruby>けたよ！':'かごいっぱいの<ruby>麦<rt>むぎ</rt></ruby>！')+'</h2><ruby>今回<rt>こんかい</rt></ruby> '+n+' <ruby>手<rt>て</rt></ruby>　<ruby>最短<rt>さいたん</rt></ruby> '+par+' <ruby>手<rt>て</rt></ruby>　<ruby>自<rt>じ</rt></ruby><ruby>己<rt>こ</rt></ruby>ベスト '+best[level]+' <ruby>手<rt>て</rt></ruby><br><br>'+btn(level==15?'<ruby>物語<rt>ものがたり</rt></ruby>のおわりへ':'<ruby>次<rt>つぎ</rt></ruby>の<ruby>畑<rt>はたけ</rt></ruby>へ')+'<button id=retry>もう<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby></button>')
+ modal('win','<small><ruby>畑<rt>はたけ</rt></ruby> '+(level+1)+'　<ruby>収<rt>しゅう</rt></ruby><ruby>穫<rt>かく</rt></ruby><ruby>完<rt>かん</rt></ruby><ruby>了<rt>りょう</rt></ruby></small><h1 style="color:#c97a1b">'+(n==par?'★★★':n<=par+2?'★★☆':'★☆☆')+'</h1><h2>'+(n==par?'<ruby>最短<rt>さいたん</rt></ruby>で<ruby>届<rt>とど</rt></ruby>けたよ！':'かごいっぱいの<ruby>麦<rt>むぎ</rt></ruby>！')+'</h2><div style="display:flex;justify-content:center;gap:10px;margin:6px 0"><img src="img/r_cheer.webp" alt="" style="height:84px"><img src="img/basket_full.webp" alt="" style="height:72px;align-self:flex-end"></div><ruby>今回<rt>こんかい</rt></ruby> '+n+' <ruby>手<rt>て</rt></ruby>　<ruby>最短<rt>さいたん</rt></ruby> '+par+' <ruby>手<rt>て</rt></ruby>　<ruby>自<rt>じ</rt></ruby><ruby>己<rt>こ</rt></ruby>ベスト '+best[level]+' <ruby>手<rt>て</rt></ruby><br><br>'+btn(level==15?'<ruby>物語<rt>ものがたり</rt></ruby>のおわりへ':'<ruby>次<rt>つぎ</rt></ruby>の<ruby>畑<rt>はたけ</rt></ruby>へ')+'<button id=retry>もう<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby></button>')
  $('go').onclick=()=>level==15?story(4):start(level+1,true);$('retry').onclick=()=>start(level)
 }
 $('hint').onclick=()=>{if(anim)return;let r=solve(g,p,m);if(!r)return update('<ruby>一手<rt>いって</rt></ruby><ruby>戻<rt>もど</rt></ruby>ってみよう');guide=+r[0];update('<ruby>次<rt>つぎ</rt></ruby>は '+['↑ <ruby>上<rt>うえ</rt></ruby>','→ <ruby>右<rt>みぎ</rt></ruby>','↓ <ruby>下<rt>した</rt></ruby>','← <ruby>左<rt>ひだり</rt></ruby>'][guide]+' へ。ここから<ruby>最短<rt>さいたん</rt></ruby> '+r.length+' <ruby>手<rt>て</rt></ruby>')}
 $('undo').onclick=()=>{if(!anim&&hist.length){[p,m]=hist.pop();guide=-1;update();tone(9)}}
 $('reset').onclick=()=>start(level);$('map').onclick=map;$('help').onclick=help
-$('sound').onclick=()=>{audio();on=!on;$('sound').innerHTML=on?'<ruby>音<rt>おと</rt></ruby> ♪':'<ruby>音<rt>おと</rt></ruby> <ruby>切<rt>き</rt></ruby>';tone(16)}
+$('sound').onclick=()=>{audio();on=!on;$('sound').innerHTML='<img src=img/ic_sound.webp alt="">'+(on?'<ruby>音<rt>おと</rt></ruby> ♪':'<ruby>音<rt>おと</rt></ruby> <ruby>切<rt>き</rt></ruby>');tone(16)}
 pop.oncancel=e=>{e.preventDefault();if(p==g.b&&m==g.all||mode=='win'||mode=='title')return;closePop()}
 let touch
 field.onpointerdown=e=>{field.setPointerCapture(e.pointerId);touch=[e.clientX,e.clientY]}
