@@ -26,6 +26,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `five-loaves/` | 五つのパンと二匹の魚 〜みんなに とどけよう〜 | `five-loaves/README.md` |
 | `joseph/` | ヨセフの七つの倉 | `joseph/README.md` |
 | `zacchaeus/` | 木の上の特等席 | `zacchaeus/README.md` |
+| `jonah/` | ヨナと大きな魚 | `jonah/README.md` |
 | `midnight-song/` | 真夜中のうた 〜扉がひらいた、そのあとで〜 | `midnight-song/README.md` |
 | `hanabi/` | 花火まで、あと20秒。 | `hanabi/README.md` |
 | `wasuremono/` | 午前零時の忘れ物係 | `wasuremono/README.md` |
