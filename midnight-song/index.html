@@ -22,9 +22,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
 #cap.on{opacity:1;transform:none}
 #cap.next::after{content:"";position:absolute;right:12px;bottom:7px;border:6px solid transparent;border-top:8px solid #f3c98a;border-bottom:0;animation:bob 1s infinite}
 @keyframes bob{50%{transform:translateY(3px)}}
-#chap{position:absolute;left:0;right:0;top:31%;text-align:center;opacity:0;transition:opacity .8s;pointer-events:none;z-index:3;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;text-shadow:0 2px 14px rgba(0,0,10,.95),0 0 4px rgba(0,0,10,.8)}
+#chap{position:absolute;left:0;right:0;top:max(19%,136px);text-align:center;opacity:0;transition:opacity .8s;pointer-events:none;z-index:3;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;text-shadow:0 2px 14px rgba(0,0,10,.95),0 0 4px rgba(0,0,10,.8)}
 #chap.on{opacity:1}
-#chapL{font-size:13px;letter-spacing:.3em;color:#e9d3a4;line-height:2}
+#chapI{display:block;width:min(64vw,330px);aspect-ratio:16/11;object-fit:cover;margin:0 auto 10px;border-radius:14px;border:1px solid rgba(255,230,180,.45);box-shadow:0 10px 30px rgba(0,0,10,.75),0 0 40px rgba(255,200,120,.18)}#chapI[hidden]{display:none}#chapL{font-size:13px;letter-spacing:.3em;color:#e9d3a4;line-height:2}
 #chapT{font-size:25px;letter-spacing:.12em;line-height:2.1}
 #big{position:absolute;left:16px;right:16px;top:36%;text-align:center;font-size:23px;line-height:2.2;font-weight:700;letter-spacing:.08em;opacity:0;transition:opacity .7s;pointer-events:none;z-index:3;text-shadow:0 2px 16px rgba(0,0,10,1),0 0 6px rgba(0,0,10,.9);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
 #big.on{opacity:1}
@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
     <button class="ic" id="bMute" aria-label="おとを けす・だす"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button class="ic" id="bPause" aria-label="いちじ ていし"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
   </div>
-  <div id="chap"><div id="chapL"></div><div id="chapT"></div></div>
+  <div id="chap"><img id="chapI" alt=""><div id="chapL"></div><div id="chapT"></div></div>
   <div id="cap"><div id="capIn"></div></div>
   <div id="big"></div>
 
@@ -806,7 +806,8 @@ const Tw = {
 /* ---- 字幕・章タイトル ---- */
 function say(html, o = {}) { $('#capIn').innerHTML = R(html); $('#cap').classList.add('on'); $('#cap').classList.toggle('next', !!o.next); S.capUntil = o.hold ? Infinity : Clock.now() + (o.dur || 4.5); }
 function unsay() { $('#cap').classList.remove('on'); S.capUntil = 0; }
-function chapter(label, title, t) { Seq.vis(t, () => { $('#chapL').innerHTML = R(label); $('#chapT').innerHTML = R(title); $('#chap').classList.add('on'); S.chapUntil = Clock.now() + 3.4; }); }
+for (let i = 1; i <= 6; i++) { const im = new Image(); im.src = 'assets/ch/ch' + i + '.webp'; }
+function chapter(label, title, t) { Seq.vis(t, () => { const n = /最終/.test(label) ? 6 : +((label.match(/\}(\d)\{/) || [])[1] || 0); const ci = $('#chapI'); ci.hidden = !n; if (n) ci.src = 'assets/ch/ch' + n + '.webp'; $('#chapL').innerHTML = R(label); $('#chapT').innerHTML = R(title); $('#chap').classList.add('on'); S.chapUntil = Clock.now() + 3.4; }); }
 function bigSay(html, on) { $('#big').innerHTML = R(html || ''); $('#big').classList.toggle('on', !!on); }
 
 /* ---- 光のエフェクト(世界座標)---- */
