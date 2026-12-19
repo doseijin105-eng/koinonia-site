@@ -208,9 +208,14 @@ const SRC=["https://raw.githubusercontent.com/doseijin105-eng/koinonia-site/tomo
 let days=[],gospel=[],qas=[];
 const paras=a=>(Array.isArray(a)?a:[a]).filter(Boolean).map(p=>`<p>${fr(p)}</p>`).join("");
 function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2200)}
+async function get(b,name){
+  const remote=b.startsWith("http"),ac=new AbortController(),t=remote?setTimeout(()=>ac.abort(),4000):0;
+  try{const r=await fetch(b+name+(remote?"?t="+Date.now():""),{cache:"no-store",signal:ac.signal});return r.ok?await r.json():[]}catch(e){return []}finally{clearTimeout(t)}
+}
 async function load(name,key){
+  const lists=await Promise.all(SRC.map(b=>get(b,name)));
   const all=new Map();
-  for(const b of SRC){try{const r=await fetch(b+name+(b.startsWith("http")?"?t="+Date.now():""),{cache:"no-store"});if(!r.ok)continue;const j=await r.json();if(Array.isArray(j))for(const x of j){const k=x&&x[key];if(k&&!all.has(k))all.set(k,x)}}catch(e){}}
+  for(const j of lists)if(Array.isArray(j))for(const x of j){const k=x&&x[key];if(k&&!all.has(k))all.set(k,x)}
   return [...all.values()];
 }
 function streak(){
@@ -289,7 +294,7 @@ function openQa(id){
    ${box("ic_step","今日やってみること",q.apply,"do")}${box("ic_pray","ひとことの祈り",q.prayer)}${box("ic_talk","保護者の方へ",q.parent)}`,"img/sp_qa.webp");
 }
 document.addEventListener("click",e=>{const g=e.target.closest("[data-g]");if(g&&!g.disabled)openGospel(+g.dataset.g);const q=e.target.closest("[data-q]");if(q)openQa(q.dataset.q)});
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("gospel-"))openGospel(+h.slice(7));else if(h.startsWith("qa-"))openQa(h.slice(3));else if(h.startsWith("day-")){renderDay();$("#today").scrollIntoView()}}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("gospel-"))openGospel(+h.slice(7));else if(h.startsWith("qa-"))openQa(h.slice(3));else if(h.startsWith("day-")||h==="today"){renderDay();$("#today").scrollIntoView()}}
 addEventListener("hashchange",route);
 renderSteps();streak();
 (async()=>{
