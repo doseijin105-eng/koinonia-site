@@ -54,7 +54,7 @@ h1 em{font-style:normal;color:var(--gold);font-size:1.28em;margin:0 .04em}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .card{position:relative;text-align:left;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);min-height:96px}
 .card.lock{opacity:.45}
-.card .no{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+.card .cimg{display:block;width:calc(100% + 28px);margin:-12px -14px 8px;aspect-ratio:16/9;object-fit:cover;border-radius:16px 16px 0 0}.card.lock .cimg{filter:grayscale(.85) brightness(.55)}#bubble .bf{width:34px;height:34px;object-fit:contain;vertical-align:middle;margin:-8px 6px -8px -6px}.card .no{font-size:11px;letter-spacing:.2em;color:var(--gold)}
 .card .nm{font-family:var(--fm);font-size:19px;font-weight:700;margin:2px 0}
 .card .sb{font-size:12px;opacity:.85}
 .card .st{font-size:12px;margin-top:6px;color:#bfe6ff}
@@ -2720,7 +2720,7 @@ const Game = (() => {
   // ---- 小さな表示 -----------------------------------------------------------
   function toast(msg, sec) { const t = $('toast'); t.textContent = msg; showEl('toast', true); toastT = time + (sec || 2.4); }
   function setTip(msg, sec) { const t = $('tip'); if (!msg) { showEl('tip', false); return; } if (t.textContent !== msg) { t.textContent = msg; showEl('tip', false); void t.offsetWidth; } showEl('tip', true); tipUntil = sec ? time + sec : 0; }
-  function bubble(msg, sec) { $('bubble').textContent = msg; showEl('bubble', true); bubbleT = time + (sec || 2.6); }
+  function bubble(msg, sec) { const fc = /[！!]/.test(msg) ? 'joy' : /[？?]/.test(msg) ? 'surprise' : 'smile'; $('bubble').innerHTML = '<img class="bf" src="assets/face/face_' + fc + '.webp" alt="">'; $('bubble').appendChild(document.createTextNode(msg)); showEl('bubble', true); bubbleT = time + (sec || 2.6); }
   function updHud() {
     const n = ghosts.length, el = $('selves'); let h = '';
     for (let i = 0; i < 4; i++) {
@@ -2993,7 +2993,7 @@ const Game = (() => {
     let h = '';
     STAGES.forEach((s, i) => {
       const c = Save.d.clear[s.id], open = i === 0 || !!Save.d.clear[STAGES[i - 1].id];
-      h += '<div class="card' + (open ? '' : ' lock') + '"><div class="no">第' + '一二三四五六七八九'[i] + '面</div><div class="nm">' + s.name + '</div><div class="sb">' + s.sub + '</div>'
+      h += '<div class="card' + (open ? '' : ' lock') + '"><img class="cimg" src="assets/stage/st' + (i + 1) + '.webp" alt="" loading="lazy"><div class="no">第' + '一二三四五六七八九'[i] + '面</div><div class="nm">' + s.name + '</div><div class="sb">' + s.sub + '</div>'
         + '<div class="st">' + (c ? '過去の自分 ' + c.n + '人 ・ のこり ' + ((LOOP_TICKS - c.t) / TPS).toFixed(1) + '秒' : open ? 'まだ打ち上がっていない' : '前の面をクリアすると開く') + '</div>'
         + (c && c.n <= s.par ? '<div class="maru">名人</div>' : '')
         + '<div class="acts">' + (open ? '<button class="btn main" data-play="' + i + '">あそぶ</button>' : '') + (Save.d.sol[s.id] ? '<button class="btn" data-rep="' + i + '">リプレイ</button>' : '') + '</div></div>';
@@ -3084,7 +3084,7 @@ const Game = (() => {
     if (tipUntil && time > tipUntil) { tipUntil = 0; showEl('tip', false); }
     if (bubbleT) {
       if (time > bubbleT) { bubbleT = 0; showEl('bubble', false); }
-      else { const a = world.acts[world.acts.length - 1], p = Render.toScreen(a.x, a.y - 1.45); $('bubble').style.left = p.x + 'px'; $('bubble').style.top = p.y + 'px'; }
+      else { const a = world.acts[world.acts.length - 1], p = Render.toScreen(a.x, a.y - 1.45); { const bw = $('bubble').offsetWidth / 2 + 6; $('bubble').style.left = Math.max(bw, Math.min(innerWidth - bw, p.x)) + 'px'; } $('bubble').style.top = p.y + 'px'; }
     }
     if (state === 'ending') { FW.update(dt); Ending.frame(dt, time); return; }
     if (rew) { rew.t += dt; if (rew.t >= rew.dur) finishRewind(); }
