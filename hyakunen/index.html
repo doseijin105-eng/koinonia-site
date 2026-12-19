@@ -2820,7 +2820,9 @@ function toast(text, cls, onTap, small) {
 }
 // ── 小さな絵(建設メニューの見本) ──
 const ICONS = {};
+const ICON_IMG = { house: 'house', farm: 'farm', bakery: 'bakery', cafe: 'cafe', market: 'market', workshop: 'workshop', school: 'school', library: 'library', park: 'park', plaza: 'plaza', lookout: 'lookout', port: 'harbor', theater: 'theater', memorial: 'memorial', bridge: 'bridge' };
 function iconFor(type) {
+  if (ICON_IMG[type]) return 'assets/b_' + ICON_IMG[type] + '.webp';
   if (ICONS[type]) return ICONS[type];
   const cv = document.createElement('canvas'); cv.width = cv.height = 104; const c = cv.getContext('2d');
   c.fillStyle = type === 'bridge' ? '#7fbfd0' : '#b9d894'; rr(c, 6, 50, 92, 46, 16); c.fill();
