@@ -29,6 +29,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `midnight-song/` | 真夜中のうた 〜扉がひらいた、そのあとで〜 | `midnight-song/README.md` |
 | `hanabi/` | 花火まで、あと20秒。 | `hanabi/README.md` |
 | `wasuremono/` | 午前零時の忘れ物係 | `wasuremono/README.md` |
+| `akaito/` | 夜行列車と赤い糸 | `akaito/README.md` |
 | `kaze/` | 風を縫う | `kaze/README.md` |
 | `hyakunen/` | 背中の上の百年市 | `hyakunen/README.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
