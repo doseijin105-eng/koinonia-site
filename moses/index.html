@@ -1,11 +1,11 @@
 <!doctype html><html lang="ja"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>モーセと海の道</title>
 <style>
-*{box-sizing:border-box}body{margin:0;text-align:center;color:#fff8da;background:linear-gradient(#102545,#074c68 54%,#082742);min-height:100svh;font: bold 15px system-ui,sans-serif}main{width:min(100%,590px,calc((100svh - 225px)*.96 + 20px));min-width:min(100%,300px);margin:auto;padding:8px 10px 10px}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:6px}button{cursor:pointer;font:inherit;color:inherit;border:1px solid #77dcd966;border-radius:14px;background:#114c66;box-shadow:0 3px #061f36;padding:9px 11px;min-height:44px;min-width:44px;touch-action:manipulation}button:hover,button:focus-visible{background:#166e83}button:active{transform:translateY(2px)}button:disabled{opacity:.45}h1{font-size:clamp(19px,5vw,28px);letter-spacing:.04em;margin:6px 0;text-shadow:0 3px #05243b}small{color:#abeae2;font-size:12px}section{margin:9px 0 0;padding:0 6px;font-size:14px}canvas{display:block;width:100%;touch-action:none;border-radius:22px;margin:6px 0;box-shadow:0 5px 15px #00183066}nav button{flex:1;padding:9px 1px;font-size:14px}.gold,.gold:hover{background:linear-gradient(#ffe89a,#ffb844);color:#543012;border-color:#ffedab;box-shadow:0 3px #af6428}#msg{margin:6px 0;color:#fff3b0;min-height:22px;font-size:14px}dialog{width:min(90%,385px);padding:24px;border:2px solid #68d8ce;border-radius:24px;color:#fff9dd;background:linear-gradient(#125579,#092841);box-shadow:0 16px 64px #0007}dialog::backdrop{background:#02172ac9}dialog p{line-height:1.85;font-size:15px;text-align:left}dialog button{margin:5px}h2{margin:4px auto 12px}#grid{display:grid;grid-template-columns:repeat(4,1fr)}#grid button{padding:8px 0}rt{font-size:.55em;letter-spacing:0}b{color:#ffdc67}footer{margin-top:8px;font-size:12px;color:#ace4e0}
+*{box-sizing:border-box}body{margin:0;text-align:center;color:#fff8da;background:linear-gradient(#102545,#074c68 54%,#082742);min-height:100svh;font: bold 15px system-ui,sans-serif}main{width:min(100%,590px,calc((100svh - 225px)*.96 + 20px));min-width:min(100%,300px);margin:auto;padding:8px 10px 10px}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:6px}button{cursor:pointer;font:inherit;color:inherit;border:1px solid #77dcd966;border-radius:14px;background:#114c66;box-shadow:0 3px #061f36;padding:9px 11px;min-height:44px;min-width:44px;touch-action:manipulation}button:hover,button:focus-visible{background:#166e83}button:active{transform:translateY(2px)}button:disabled{opacity:.45}h1{font-size:clamp(19px,5vw,28px);letter-spacing:.04em;margin:6px 0;text-shadow:0 3px #05243b}small{color:#abeae2;font-size:12px}section{margin:9px 0 0;padding:0 6px;font-size:14px}canvas{display:block;width:100%;touch-action:none;border-radius:22px;margin:6px 0;box-shadow:0 5px 15px #00183066}nav button{flex:1;padding:9px 1px;font-size:14px}.gold,.gold:hover{background:linear-gradient(#ffe89a,#ffb844);color:#543012;border-color:#ffedab;box-shadow:0 3px #af6428}#msg{margin:6px 0;color:#fff3b0;min-height:22px;font-size:14px}dialog{width:min(90%,385px);padding:24px;border:2px solid #68d8ce;border-radius:24px;color:#fff9dd;background:linear-gradient(#125579,#092841);box-shadow:0 16px 64px #0007}dialog::backdrop{background:#02172ac9}dialog p{line-height:1.85;font-size:15px;text-align:left}dialog button{margin:5px}h2{margin:4px auto 12px}#grid{display:grid;grid-template-columns:repeat(4,1fr)}#grid button{padding:8px 0}rt{font-size:.55em;letter-spacing:0}b{color:#ffdc67}footer{margin-top:8px;font-size:12px;color:#ace4e0}.ic{width:22px;height:22px;vertical-align:-6px;margin-right:3px}
 </style>
-<main><header><button id="menu">全12面</button><h1>モーセと海の道</h1><button id="sound">音 OFF</button></header>
+<main><header><button id="menu"><img class="ic" src="img/ic_menu.webp" alt="">全12面</button><h1>モーセと海の道</h1><button id="sound"><img class="ic" src="img/ic_sound.webp" alt=""><span>音 OFF</span></button></header>
 <section><span id="level"></span><span id="count"></span><span id="steps"></span></section>
 <canvas width="1080" height="1120" aria-label="海の道。矢印キーかスワイプで移動。画面の矢印を押しても進めます"></canvas>
-<div id="msg" role="status"></div><nav><button id="back">↶ <ruby>戻<rt>もど</rt></ruby>す</button><button id="reset">最初から</button><button id="help">遊び方</button><button class="gold" id="hint">ヒント</button></nav>
+<div id="msg" role="status"></div><nav><button id="back"><img class="ic" src="img/ic_undo.webp" alt=""><ruby>戻<rt>もど</rt></ruby>す</button><button id="reset"><img class="ic" src="img/ic_reset.webp" alt="">最初から</button><button id="help"><img class="ic" src="img/ic_help.webp" alt="">遊び方</button><button class="gold" id="hint"><img class="ic" src="img/ic_hint.webp" alt="">ヒント</button></nav>
 <footer>出エジプト記 14章  •  <span id="record"></span><br><a style="color:inherit;display:inline-block;padding:12px" href="/games/#g-moses">ゲームひろばへ</a></footer></main>
 <dialog id="box"></dialog>
 <script>
@@ -16,16 +16,21 @@ function solve(p,m){let todo=[[p,m,'']],seen=new Set;for(let [x,b,t] of todo){if
 
 const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),c=cv.getContext('2d'),box=$('box'),goal=6
 c.scale(2,2)
+const IMG={},IMGN=['m_idle','m_walk1','m_walk2','m_staff','m_cheer','m_think','rock0','rock1','rock2','flag_red','flag_green','sparkle','cor_tl','cor_tr','cor_bl','cor_br'];for(let i=0;i<5;i++)IMGN.push('f_sad'+i,'f_joy'+i)
+for(const n of IMGN){const im=new Image();im.decoding='async';im.src='img/'+n+'.webp';IMG[n]=im}
+const ok=n=>IMG[n]&&IMG[n].complete&&IMG[n].naturalWidth>0
+function spr(n,x,y,h,flip){const im=IMG[n],w=im.naturalWidth*h/im.naturalHeight;c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h);c.restore()}
+let face={n:'',until:0},joys=[]
 let rocks,friends,full,p,m,hist,stage,par,hint=-1,anim,stars=[],best=[],audio,on=false,won=false
 try{best=JSON.parse(localStorage.seaway1||'[]')}catch{}
 const names=['はじめの一歩','遠まわり','なかまの声','岩のあいだ','波のトンネル','風の通り道','小さな足あと','夕日の<ruby>迷<rt>めい</rt></ruby>路','海のまんなか','希望の光','あと少し','みんなで向こう岸へ']
 function tone(n,len=.32){if(!on)return;let o=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime;o.type='triangle';o.frequency.value=440*2**(n/12);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.115,t+.015);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(audio.destination);o.start();o.stop(t+len)}
 function chime(a){a.forEach((n,i)=>setTimeout(()=>tone(n,.65),i*115))}
-$('sound').onclick=()=>{try{audio??=new AudioContext;audio.resume();on=!on;$('sound').textContent=on?'音 ON':'音 OFF';chime([0,4,7])}catch{$('sound').textContent='音なし'}}
+$('sound').onclick=()=>{try{audio??=new AudioContext;audio.resume();on=!on;$('sound').lastChild.textContent=on?'音 ON':'音 OFF';chime([0,4,7])}catch{$('sound').lastChild.textContent='音なし'}}
 function left(){return friends.filter((_,i)=>!(m>>i&1)).length}
 function info(s){$('level').textContent=(stage+1)+' / 12 面';$('count').textContent='仲間 '+(friends.length-left())+' / '+friends.length;$('steps').textContent=hist.length+' 手';$('msg').innerHTML=s||(!left()?'全員そろった！ 右上の旗へ進もう':p===goal?'まだ仲間がいるよ。<ruby>迎<rt>むか</rt></ruby>えに行こう':'岩か<ruby>端<rt>はし</rt></ruby>まで進むよ。仲間を集めて旗へ！');$('back').disabled=!hist.length;$('record').textContent='最短 '+par+'手　ベスト '+(best[stage]?best[stage]+'手':'—')}
-function start(i){box.close();stage=i;[rocks,friends]=levels[i];full=(1<<friends.length)-1;p=42;m=0;hist=[];anim=null;won=false;stars=[];hint=-1;par=solve(p,m).length;info(i===0?'左下のモーセを上にスワイプ！ 矢印でも進めるよ':names[i]+'　｜　仲間を集めて旗へ')}
-function move(d){if(anim||won||box.open)return;let a=line(p,d);if(!a.length){info('ここは進めないよ。別の方向へ！');tone(-14);return}hint=-1;hist.push([p,m]);anim={a:[p,...a],t:performance.now(),k:0};tone(-5)}
+function start(i){box.close();stage=i;[rocks,friends]=levels[i];full=(1<<friends.length)-1;p=42;m=0;hist=[];anim=null;won=false;stars=[];hint=-1;par=solve(p,m).length;face={n:'m_staff',until:performance.now()+1500};joys=[];info(i===0?'左下のモーセを上にスワイプ！ 矢印でも進めるよ':names[i]+'　｜　仲間を集めて旗へ')}
+function move(d){if(anim||won||box.open)return;let a=line(p,d);if(!a.length){info('ここは進めないよ。別の方向へ！');tone(-14);face={n:'m_think',until:performance.now()+1200};return}hint=-1;hist.push([p,m]);anim={a:[p,...a],t:performance.now(),k:0,d};tone(-5)}
 function undo(){if(!hist.length)return;anim=null;won=false;[p,m]=hist.pop();hint=-1;info();tone(-7)}
 $('back').onclick=undo;$('reset').onclick=()=>start(stage)
 $('hint').onclick=()=>{if(anim||won)return;let a=solve(p,m);if(!a){undo();info('行き止まりなので、1手<ruby>戻<rt>もど</rt></ruby>したよ');return}hint=+a[0];info('次は '+['↑ 上','→ 右','↓ 下','← 左'][hint]+' へ！　あと最短 '+a.length+' 手')}
@@ -34,7 +39,7 @@ box.oncancel=e=>{if(won)e.preventDefault()}
 function menu(){if(anim)return;popup('海の道を選ぼう','<div id="grid"></div><p>★ クリア　♛ 最短クリア<br>好きな面から遊べるよ。</p>',[['<ruby>戻<rt>もど</rt></ruby>る',()=>{if(won)finish()}]]);levels.forEach(([r,f],i)=>{let b=document.createElement('button');b.innerHTML=(i+1)+'<br><b>'+(best[i]?best[i]==[2,3,4,5,6,7,8,9,10,12,14,16][i]?'♛':'★':'·')+'</b>';b.onclick=()=>start(i);$('grid').append(b)})}
 $('menu').onclick=menu
 $('help').onclick=()=>{if(!anim)popup('海に道ができた！','<p>神さまが海を分け、イスラエルの人々は<ruby>乾<rt>かわ</rt></ruby>いた地を歩いて<ruby>渡<rt>わた</rt></ruby>りました。</p><p>① 赤い服のモーセを、スワイプ・矢印キー・画面の矢印で動かそう。<br>② <b>岩か道の<ruby>端<rt>はし</rt></ruby>まで</b>まっすぐ進むよ。<ruby>途<rt>と</rt></ruby>中にいる仲間は一<ruby>緒<rt>しょ</rt></ruby>に行けるよ。<br>③ 全員そろって右上の旗で止まろう。少ない手数で王<ruby>冠<rt>かん</rt></ruby>をねらってね。</p><small>出エジプト記14章の要約。岩や<ruby>移<rt>い</rt></ruby>動ルールはゲームの<ruby>創<rt>そう</rt></ruby>作です。</small><br>',[['わかった']])}
-function finish(){won=true;let n=hist.length;best[stage]=Math.min(n,best[stage]||Infinity);try{localStorage.seaway1=JSON.stringify(best)}catch{}info();chime([0,4,7,12,16]);let all=best.filter(Boolean).length===12;popup(n===par?'♛ 最短でクリア！':'みんな<ruby>渡<rt>わた</rt></ruby>れた！','<b>'+names[stage]+'　'+n+' 手</b><p>'+(all?'全12面を<ruby>渡<rt>わた</rt></ruby>りきったよ！ 神さまが海の中に道を開き、人々を<ruby>救<rt>すく</rt></ruby>ってくださいました。':('仲間 '+friends.length+' 人と向こう岸に着いたよ。'+(n===par?' おみごと！':' 最短は '+par+' 手。もう一度<ruby>挑<rt>ちょう</rt></ruby>戦してみよう。')))+'</p><small>クリア '+best.filter(Boolean).length+' / 12 面</small><br>',[['もう一度',()=>start(stage)],stage<11?['次の面へ',()=>start(stage+1)]:['面を選ぶ',menu]])}
+function finish(){won=true;let n=hist.length;best[stage]=Math.min(n,best[stage]||Infinity);try{localStorage.seaway1=JSON.stringify(best)}catch{}info();chime([0,4,7,12,16]);let all=best.filter(Boolean).length===12;popup(n===par?'♛ 最短でクリア！':'みんな<ruby>渡<rt>わた</rt></ruby>れた！','<img src="img/clear.webp" alt="" width="1120" height="630" style="width:100%;height:auto;border-radius:16px;margin:0 0 8px"><b>'+names[stage]+'　'+n+' 手</b><p>'+(all?'全12面を<ruby>渡<rt>わた</rt></ruby>りきったよ！ 神さまが海の中に道を開き、人々を<ruby>救<rt>すく</rt></ruby>ってくださいました。':('仲間 '+friends.length+' 人と向こう岸に着いたよ。'+(n===par?' おみごと！':' 最短は '+par+' 手。もう一度<ruby>挑<rt>ちょう</rt></ruby>戦してみよう。')))+'</p><small>クリア '+best.filter(Boolean).length+' / 12 面</small><br>',[['もう一度',()=>start(stage)],stage<11?['次の面へ',()=>start(stage+1)]:['面を選ぶ',menu]])}
 const xy=q=>[90+q%7*60,138+Math.floor(q/7)*60]
 let down
 function point(e){let r=cv.getBoundingClientRect();return [(e.clientX-r.left)*540/r.width,(e.clientY-r.top)*560/r.height]}
@@ -46,7 +51,11 @@ function oval(x,y,w,h,f){c.fillStyle=f;c.beginPath();c.ellipse(x,y,w,h,0,0,7);c.
 function poly(f,...v){c.fillStyle=f;c.beginPath();for(let i=0;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);c.closePath();c.fill()}
 function rect(x,y,w,h,r,f){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
 function grad(y,b,...colors){let g=c.createLinearGradient(0,y,0,b);colors.forEach((z,i)=>g.addColorStop(i/(colors.length-1),z));return g}
-function person(x,y,leader,i,t){
+function person(x,y,leader,i,t,mood){
+if(leader?ok('m_idle'):ok('f_sad'+i)){let n,h=leader?78:58,flip=false
+if(leader){n='m_idle';if(won)n='m_cheer';else if(anim){n=(Math.floor(performance.now()/140)%2)?'m_walk1':'m_walk2';flip=anim.d===3}else if(face.until>performance.now())n=face.n}
+else n=(mood==='joy'?'f_joy':'f_sad')+i
+oval(x,y+17,leader?20:16,6,'#89442c52');spr(n,x,y+20+Math.sin(t*3+i)*1.6*(leader&&!anim?1:0)-(leader&&won?Math.abs(Math.sin(t*6))*6:0),h,flip);return}
 c.save();c.translate(x,y);oval(0,17,19,6,'#89442c52');c.translate(0,Math.sin(t*3+i)*1.6);if(!leader)c.scale(.83,.83)
 let cloth=leader?'#da422c':['#078d91','#9052bf','#367ad2','#bb4673','#4b8d35'][i],ink='#503238',hair=leader?'#fff4d9':'#65392a'
 for(let a of [-1,1]){oval(a*7,16,5,4,ink);oval(a*14,leader?3:-4,5,5,'#b96536')}
@@ -73,14 +82,16 @@ for(let k=0;k<3;k++){let x=22+6*Math.sin(t+k),y=164+k*140+10*Math.cos(t+k);poly(
 c.restore()}
 rect(52,100,436,436,17,'#fff5ca');rect(57,105,426,426,13,'#d59a5a')
 for(let q=0;q<49;q++){let [x,y]=xy(q);rect(x-29.5,y-29.5,59,59,6,q%2?'#ffe0a1':'#ffdb94');oval(x-16,y+14,3,2,'#eeb875');oval(x-9,y+17,2,1,'#eeb875')
-if(rocks.includes(q)){oval(x,y+16,26,9,'#ae714d');c.save();c.translate(x,y);poly('#494460',-27,10,-20,-15,-6,-25,15,-21,26,2,21,17,-7,22,-23,17);poly('#85738a',-25,8,-19,-14,0,-17,9,3,-7,14);poly('#baa0a1',-19,-14,-6,-25,14,-20,1,-13);poly('#615776',1,-13,14,-20,24,1,9,4);c.restore()}}
-let [x,y]=xy(goal);oval(x,y+10,24,12,left()?'#edac55':'#4cb777');rect(x-9,y-29,4,42,2,'#805135');poly(left()?'#e0732c':'#009765',x-6,y-29,x+23,y-21,x-6,y-10);oval(x-7,y-30,4,4,'#fff4bd')
-friends.forEach((q,i)=>{if(!(m>>i&1)){let [u,v]=xy(q);oval(u,v,26,26,'#fffacf');person(u,v+4,false,i,t)}})
+if(rocks.includes(q)&&ok('rock0')){oval(x,y+16,26,9,'#ae714d');let r=['rock0','rock1','rock2'][q%3];spr(r,x,y+22,[44,38,32][q%3])}
+else if(rocks.includes(q)){oval(x,y+16,26,9,'#ae714d');c.save();c.translate(x,y);poly('#494460',-27,10,-20,-15,-6,-25,15,-21,26,2,21,17,-7,22,-23,17);poly('#85738a',-25,8,-19,-14,0,-17,9,3,-7,14);poly('#baa0a1',-19,-14,-6,-25,14,-20,1,-13);poly('#615776',1,-13,14,-20,24,1,9,4);c.restore()}}
+let [x,y]=xy(goal);oval(x,y+10,24,12,left()?'#edac55':'#4cb777');if(ok('flag_red'))spr(left()?'flag_red':'flag_green',x+2,y+16,50+(left()?0:4*Math.sin(t*5)));else{rect(x-9,y-29,4,42,2,'#805135');poly(left()?'#e0732c':'#009765',x-6,y-29,x+23,y-21,x-6,y-10);oval(x-7,y-30,4,4,'#fff4bd')}
+if(ok('cor_tl')){const s=34;c.drawImage(IMG.cor_tl,44,92,s,s);c.drawImage(IMG.cor_tr,496-s,92,s,s);c.drawImage(IMG.cor_bl,44,544-s,s,s);c.drawImage(IMG.cor_br,496-s,544-s,s,s)}
+friends.forEach((q,i)=>{if(!(m>>i&1)){let [u,v]=xy(q);oval(u,v,26,26,'#fffacf');person(u,v+4,false,i,t,'sad')}})
 }
 function frame(time){
 let t=time/1000,[x,y]=xy(p)
 if(anim){let {a,t:begin}=anim,f=Math.min((time-begin)/82,a.length-1);f=Math.max(0,f)
-while(anim.k<Math.floor(f)){p=a[++anim.k];let i=friends.indexOf(p);if(i>=0&&!(m>>i&1)){m|=1<<i;chime([4,9]);stars.push([...xy(p),time]);info()}}
+while(anim.k<Math.floor(f)){p=a[++anim.k];let i=friends.indexOf(p);if(i>=0&&!(m>>i&1)){m|=1<<i;chime([4,9]);stars.push([...xy(p),time]);joys.push([...xy(p),i,time]);info()}}
 let [u,v]=xy(p),[r,s]=xy(a[anim.k+1]??p);x=u+(r-u)*(f%1);y=v+(s-v)*(f%1)-5*Math.sin(f*Math.PI)
 if(f===a.length-1){anim=null;info();if(p===goal&&m===full)finish()}}
 scene(t)
@@ -88,7 +99,9 @@ if(!anim&&!won)for(let d=0;d<4;d++){let a=line(p,d);if(!a.length)continue
 for(let q of a){if(rocks.includes(q)||friends.includes(q)||q===goal)continue;let [u,v]=xy(q);oval(u,v,4,4,d===hint?'#ee5a24':'#ad753765')}
 c.save();c.translate(x,y);c.rotate(d*Math.PI/2);c.translate(0,-32-2*Math.sin(t*4));oval(0,0,13,13,d===hint?'#dc421a':'#125e76');poly('#fff',0,-9,8,1,3,1,3,7,-3,7,-3,1,-8,1);c.restore()}
 person(x,y+3,true,0,t)
-stars=stars.filter(([u,v,b])=>time-b<600);for(let [u,v,b] of stars)for(let j=0;j<9;j++){let f=(time-b)/600;oval(u+48*f*Math.sin(j*7),v+48*f*Math.cos(j*7),5*(1-f),5*(1-f),'#fff')}
+joys=joys.filter(j=>time-j[3]<900);for(const [u,v,i,b] of joys){const f=(time-b)/900;c.globalAlpha=1-f*f;person(u,v-26*f,false,i,t,'joy');c.globalAlpha=1}
+stars=stars.filter(([u,v,b])=>time-b<600);if(ok('sparkle'))for(let [u,v,b] of stars){let f=(time-b)/600;for(let j=0;j<5;j++){c.globalAlpha=1-f;spr('sparkle',u+40*f*Math.sin(j*1.3),v+12-40*f*Math.cos(j*1.3),14*(1-f*.5));c.globalAlpha=1}}
+else for(let [u,v,b] of stars)for(let j=0;j<9;j++){let f=(time-b)/600;oval(u+48*f*Math.sin(j*7),v+48*f*Math.cos(j*7),5*(1-f),5*(1-f),'#fff')}
 requestAnimationFrame(frame)}
 start(Math.max(0,levels.findIndex((_,i)=>!best[i])));requestAnimationFrame(frame)
 </script><script src="/analytics.js" defer></script></html>
