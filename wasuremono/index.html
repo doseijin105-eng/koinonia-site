@@ -33,7 +33,7 @@ button:focus-visible,select:focus-visible,.mroom:focus-visible{outline:2px solid
 #scene>svg.train-rain{position:absolute;inset:0;animation:none;opacity:.7}
 #panel{flex:none;min-height:104px;padding:12px 18px 22px;position:relative;background:linear-gradient(#120d09,#0d0906);border-bottom:1px solid #2a1e14;user-select:none}
 #panel.live{cursor:pointer}
-#who{font-size:14px;color:var(--amber);margin-bottom:2px;letter-spacing:.1em}
+#who{font-size:14px;color:var(--amber);margin-bottom:2px;letter-spacing:.1em}#face{position:absolute;left:10px;bottom:12px;width:74px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));animation:faceIn .25s}#face[hidden]{display:none}#panel.hasface{padding-left:94px}@keyframes faceIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #text{font-size:17px;line-height:1.8;white-space:pre-wrap;min-height:3.6em}
 #text.narr{color:#d9cdb4}#text.talk{color:#fff4dc}
 #text.center{text-align:center;padding-top:6px}
@@ -148,7 +148,7 @@ body.stopped .wheel,body.stopped .ties,body.stopped .pass,body.stopped #scene>sv
 <div id="app">
   <header id="top"><button id="bMenu" aria-label="メニュー">☰</button><div id="where"></div><div id="clock"></div><button id="bSnd" aria-label="音の入り切り">♪</button></header>
   <div id="scene"></div>
-  <div id="panel"><div id="who" hidden></div><div id="text"></div><div id="next" hidden>▼ つぎへ</div><button id="bSkip" hidden>結末を早送り ▶▶</button></div>
+  <div id="panel"><img id="face" alt="" hidden><div id="who" hidden></div><div id="text"></div><div id="next" hidden>▼ つぎへ</div><button id="bSkip" hidden>結末を早送り ▶▶</button></div>
   <div id="acts"></div>
   <nav id="nav" hidden><button data-n="map">車内図</button><button data-n="note">推理帳</button><button data-n="hint">ヒント</button><button data-n="ret">返却</button></nav>
 </div>
@@ -512,11 +512,12 @@ function nextLine(){ if(typing){ clearInterval(typing); typing=null; $('#text').
   if(!Q.length){ $('#next').hidden=true; $('#panel').classList.remove('live'); const d=qDone; qDone=null; if(d) d(); return; }
   const l=Q.shift(); if(l[0]==='@'){ cmd(l[1],nextLine); return; } showLine(l[0],l[1]); }
 function logLine(who,txt){ if(!S||!txt) return; if(!S.log) S.log=[]; const L=S.log, last=L[L.length-1]; if(last&&last[0]===who&&last[1]===txt) return; L.push([who,txt]); if(L.length>150) L.splice(0,L.length-150); }
-function showLine(who,txt){ logLine(who,txt); skipBtn(); const w=$('#who'); curWho=who; if(who==='n'){ w.hidden=true; $('#text').className='narr'; } else { w.hidden=false; w.textContent=D.people[who]?D.people[who].name:who; $('#text').className='talk'; }
+function setFace(who,txt){ const f=$('#face'), ok=who&&D.people[who]&&/^[KFWHYA]$/.test(who); f.hidden=!ok; $('#panel').classList.toggle('hasface',!!ok); if(ok){ const src='assets/face/'+who+(/[！？!?…]/.test(txt||'')?'_b':'')+'.webp'; if(f.getAttribute('src')!==src) f.src=src; } }
+function showLine(who,txt){ logLine(who,txt); skipBtn(); setFace(who,txt); const w=$('#who'); curWho=who; if(who==='n'){ w.hidden=true; $('#text').className='narr'; } else { w.hidden=false; w.textContent=D.people[who]?D.people[who].name:who; $('#text').className='talk'; }
   full=txt; let i=0; const t=$('#text'); t.textContent=''; $('#next').hidden=true;
   typing=setInterval(()=>{ i+=2; t.textContent=full.slice(0,i); if(i>=full.length){ clearInterval(typing); typing=null; $('#next').hidden=false; } },34); }
 function still(text,who){ // 会話でない一言を出して、そのまま操作を待つ
-  if(text&&text.length>12) logLine(who||'n',text); skipBtn(); if(typing){ clearInterval(typing); typing=null; } Q=[]; qDone=null; $('#panel').classList.remove('live'); const w=$('#who'); if(who){ w.hidden=false; w.textContent=D.people[who].name; $('#text').className='talk'; } else { w.hidden=true; $('#text').className='narr'; } $('#text').textContent=text; $('#next').hidden=true; }
+  if(text&&text.length>12) logLine(who||'n',text); skipBtn(); if(typing){ clearInterval(typing); typing=null; } Q=[]; qDone=null; $('#panel').classList.remove('live'); setFace(who,text); const w=$('#who'); if(who){ w.hidden=false; w.textContent=D.people[who].name; $('#text').className='talk'; } else { w.hidden=true; $('#text').className='narr'; } $('#text').textContent=text; $('#next').hidden=true; }
 $('#panel').addEventListener('click',()=>{ if($('#panel').classList.contains('live')){ nextLine(); } });
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&$('#panel').classList.contains('live')&&$('#modal').hidden&&document.activeElement.tagName!=='BUTTON'&&document.activeElement.tagName!=='SELECT'){ e.preventDefault(); nextLine(); } });
 function titleCard(t,cb){ const c=$('#card'); c.innerHTML='<div>'+t+'</div>'; c.hidden=false; c.classList.add('on'); setTimeout(()=>{ c.classList.remove('on'); setTimeout(()=>{ c.hidden=true; cb(); },700); },2100); }
