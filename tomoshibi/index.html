@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/analytics.js" defer></script>
+<title>ともしび 中高生のための毎日の聖書 | コイノニア</title>
+<meta name="description" content="教会に集う中高生のための、毎日5分で読める聖書のページ。その日の聖書箇所と短い解説、つながるニュース、今日やってみること、ひとことの祈りが毎朝届きます。">
+<link rel="canonical" href="https://koinonia-nagoya.pages.dev/tomoshibi/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="コイノニア"><meta property="og:title" content="ともしび 中高生のための毎日の聖書"><meta property="og:description" content="毎朝5分。聖書を読んで、今日の生活に一歩だけ生かしてみよう。"><meta property="og:url" content="https://koinonia-nagoya.pages.dev/tomoshibi/"><meta property="og:locale" content="ja_JP"><meta property="og:image" content="https://koinonia-nagoya.pages.dev/img/games/tomoshibi.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/ic_lamp.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="preload" as="image" href="img/hero.webp">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170d11);--ink:light-dark(#22161a,#f5ecee);--soft:light-dark(#5f4f55,#cdbac0);
+--wine:#5b1f2e;--wine2:light-dark(#7a2a3e,#4b1c2a);--gold:#f2b134;--gold-ink:light-dark(#8a5a00,#f6c461);
+--card:light-dark(#fbf6f7,#22141a);--line:light-dark(#ead9de,#3a2730);--mist:light-dark(#f6eef0,#22151b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;line-height:1.35;margin:0}
+a{color:inherit}
+rt{font-size:.55em;opacity:.8}
+img{max-width:100%;display:block}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{min-height:48px;border:0;border-radius:999px;padding:10px 24px;font-weight:700;background:var(--gold);color:#2a1a05;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.ghost{min-height:44px;border:1.5px solid currentColor;border-radius:999px;padding:6px 18px;background:none;color:inherit;font-weight:700}
+/* hero */
+.hero{position:relative;color:#fff;background:#3a1520 url(img/hero.webp) 70% 50%/cover no-repeat;min-height:min(78vh,620px);display:flex;flex-direction:column}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(58,18,30,.92) 0%,rgba(58,18,30,.7) 42%,rgba(58,18,30,0) 75%)}
+.hero>*{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px 0;flex-wrap:wrap}
+.logo{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:28px;letter-spacing:.06em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:44px;height:44px}
+.logo small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:13px;letter-spacing:0;opacity:.85}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font-size:14px;text-decoration:none;padding:8px 12px;border-radius:999px}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.hin{flex:1;display:flex;align-items:center;padding-block:28px 56px}
+.hin>div{max-width:560px}
+.date{display:inline-block;font-weight:700;color:#2a1a05;background:var(--gold);border-radius:999px;padding:2px 14px;font-size:15px}
+.ref{margin:12px 0 2px;font-size:16px;opacity:.92}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.15;margin:2px 0 14px;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.lead{font-size:18px;margin:0 0 22px;opacity:.95}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.streak{font-size:15px}
+.streak b{color:var(--gold);font-size:22px}
+/* sections */
+.band{padding-block:52px}
+.band.m{background:var(--mist)}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.sh img{width:60px;height:60px;flex:none}
+.sh h2{font-size:clamp(24px,3.6vw,32px)}
+.sh p{margin:0;font-size:14px;font-weight:700;color:var(--gold-ink)}
+.body p{margin:0 0 1.1em;max-width:36em}
+.verse{background:var(--wine2);color:#fff;border-radius:20px;padding:24px 26px;margin:4px 0 26px;position:relative}
+.verse p{font-family:"Zen Old Mincho",serif;font-size:21px;line-height:1.75;margin:0}
+.verse cite{display:block;font-style:normal;font-size:14px;opacity:.88;margin-top:10px;text-align:right}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.box img{width:52px;height:52px}
+.box h3{font-size:19px;margin-bottom:4px}
+.box p{margin:0}
+.box.do{border:2px solid var(--gold);background:light-dark(#fff8e8,#2a1f10)}
+.news{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:8px}
+.news .sh{margin-bottom:8px}.news .sh img{width:48px;height:48px}
+.news h3{font-size:21px;margin-bottom:10px}
+.bridge{font-weight:700;border-left:4px solid var(--gold);padding-left:12px}
+.src{font-size:13px;color:var(--soft);margin:10px 0 0}
+.src a{color:var(--gold-ink)}
+.stamp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.stamp b{font-size:15px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+.days span{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--soft);gap:2px}
+.days i{width:100%;max-width:46px;aspect-ratio:1;border-radius:50%;border:1.5px dashed var(--soft);display:grid;place-items:center;font-style:normal;font-size:13px}
+.days i img{width:100%;height:100%}
+.days i.on{border:0}
+.done{width:100%;min-height:56px;font-size:18px;justify-content:center}
+.done[disabled]{background:var(--mist);color:var(--soft);cursor:default}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:20px;color:var(--soft);text-align:center}
+/* gospel */
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px;margin-top:8px}
+.step{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:0 0 14px;color:inherit;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s}
+.step:hover:not([disabled]){transform:translateY(-3px)}
+.step img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:0}
+.step b{font-family:"Zen Old Mincho",serif;font-size:14px;color:var(--gold-ink);padding:10px 14px 0}
+.step span{font-size:16px;font-weight:700;line-height:1.5;padding:2px 14px}
+.step small{font-size:13px;color:var(--soft);padding:2px 14px}
+.step[disabled]{cursor:default}.step[disabled] img{filter:grayscale(.7);opacity:.55}
+/* qa */
+.qwrap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:start}
+.qwrap>img{border-radius:20px;width:100%}
+.qa{display:grid;gap:12px}
+.q{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;color:inherit}
+.q b{display:block;font-family:"Zen Old Mincho",serif;font-size:19px;line-height:1.5;margin-bottom:4px}
+.q small{color:var(--soft)}
+.parents{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.parents>img{border-radius:20px}
+.pq{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:12px}
+.pq b{display:block;font-size:14px;color:var(--gold-ink)}
+/* friends */
+.friends{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.friends a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.friends b{display:block;font-size:17px}
+.friends small{color:var(--soft);font-size:14px}
+footer{background:var(--wine);color:#fff;padding-block:32px;font-size:14px}
+footer p{margin:0 0 .6em;max-width:46em;opacity:.92}
+footer a{color:var(--gold)}
+/* sheet */
+.sheet{position:fixed;inset:0;background:rgba(20,8,12,.62);z-index:9;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:16px}
+.sheet[hidden]{display:none}
+.reader{background:var(--bg);color:var(--ink);width:100%;max-width:720px;border-radius:24px;padding:0 0 30px;margin-block:20px;position:relative;overflow:hidden}
+.reader .rimg{width:100%;aspect-ratio:16/7;object-fit:cover}
+.reader .rin{padding:20px clamp(18px,4vw,40px) 0}
+.reader h2{font-size:clamp(24px,4vw,32px);margin:4px 0 16px}
+.x{position:absolute;top:12px;right:12px;background:var(--bg);z-index:1}
+.k{font-size:14px;font-weight:700;color:var(--gold-ink);margin:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:10}
+@media(max-width:860px){.grid,.qwrap,.parents{grid-template-columns:1fr}.qwrap>img,.parents>img{max-width:200px}.hero::before{background:linear-gradient(180deg,rgba(58,18,30,.55),rgba(58,18,30,.88))}.hero{background-position:80% 50%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<header class="hero">
+  <div class="w top">
+    <a class="logo" href="./"><img src="img/ic_lamp.webp" alt="" width="44" height="44">ともしび <small>中高生のための毎日の聖書</small></a>
+    <nav class="nav"><a href="#today">今日の聖書</a><a href="#gospel">はじめての福音</a><a href="#qa">それってどうなの？</a><a href="#parents">保護者の方へ</a><a href="/">コイノニア</a></nav>
+  </div>
+  <div class="w hin"><div>
+    <span class="date" id="hDate">今日の聖書</span>
+    <p class="ref" id="hRef">聖書を読み込んでいます…</p>
+    <h1 id="hTitle">あなたのみことばは、わたしの足のともしび</h1>
+    <p class="lead" id="hLead">毎朝5分。聖書を読んで、今日の生活に一歩だけ生かしてみよう。</p>
+    <div class="row"><a class="btn" href="#today">今日の聖書を読む</a><span class="streak" id="streak"></span></div>
+  </div></div>
+</header>
+
+<main>
+  <section class="band" id="today"><div class="w" id="day"><div class="empty">今日の聖書を読み込んでいます…</div></div></section>
+
+  <section class="band m" id="gospel">
+    <div class="w">
+      <div class="sh"><img src="img/ic_lamp.webp" alt=""><div><p>いつでも読める・全7回</p><h2>はじめての福音</h2></div></div>
+      <p style="max-width:40em;margin:0 0 14px">神さまがどんな方で、イエスさまが何をしてくださったのか。7回で順番に読めます。教会に来たことがない友だちにも送れます。</p>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section class="band" id="qa">
+    <div class="w">
+      <div class="sh"><img src="img/ic_talk.webp" alt=""><div><p>毎週ひとつ</p><h2>それってどうなの？</h2></div></div>
+      <div class="qwrap"><img src="img/sp_qa.webp" alt="" width="360" height="360" loading="lazy">
+        <div><p style="max-width:40em;margin:0 0 14px">進路、友だち、SNS、部活、科学と信仰。中高生のもやもやに、聖書から一緒に考えます。</p><div class="qa" id="qaList"><div class="empty">まだ質問はありません。</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band m" id="parents">
+    <div class="w parents">
+      <img src="img/sp_home.webp" alt="" width="360" height="360" loading="lazy">
+      <div>
+        <div class="sh"><img src="img/ic_pray.webp" alt=""><div><p>保護者の方へ</p><h2>食卓でひとこと</h2></div></div>
+        <p style="max-width:38em;margin:0">毎日の「保護者の方へ」は、その日の聖書箇所からご家庭で話せる問いを一行で添えています。小学生向けの「こどもクリスチャンニュース」、大学生・社会人向けの「よりみち」と合わせて、きょうだいや親子で同じ話題を話せます。</p>
+        <div class="pq"><b>今日の問い</b><span id="parentQ">読み込んでいます…</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="w">
+      <h2 style="font-size:26px;margin-bottom:16px">なかまのサイト</h2>
+      <div class="friends">
+        <a href="/"><b>コイノニア</b><small>名古屋で青年が集う働き。聖書のゲームもたくさん</small></a>
+        <a href="https://claude.ai/artifact/XKqeADZNgetL9HQr3uBxe7" target="_blank" rel="noopener"><b>こどもクリスチャンニュース</b><small>小学生向け。毎朝のニュースと聖書のことば</small></a>
+        <a href="https://yorimichi-4kc.pages.dev/" target="_blank" rel="noopener"><b>よりみち</b><small>大学生・社会人向けの信仰と暮らしのウェブマガジン</small></a>
+        <a href="/typing/"><b>みことばタイピングクエスト</b><small>聖書の言葉をローマ字で打つタイピングゲーム</small></a>
+        <a href="/bible-quiz/"><b>聖書クイズ</b><small>聖書知識検定にちょうせんしてみよう</small></a>
+        <a href="/games/"><b>ゲームひろば</b><small>コイノニアのゲームをぜんぶ見る</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="w">
+  <p>聖書の書名・人名は新改訳2017の表記に合わせ、本文は中高生に読みやすいように言い換えています。ぜひ自分の聖書を開いて、元の箇所も読んでください。</p>
+  <p>ニュースは実際の記事をもとに書き直し、出典を記事の最後にのせています。スタンプの記録は、この端末の中だけに保存されます。</p>
+  <p><a href="/">コイノニアのトップへ</a></p>
+</div></footer>
+
+<div class="sheet" id="sheet" hidden><article class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rT"></article></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fr=s=>esc(s).replace(/([一-鿿々ヶ]+)《([^》]+)》/g,"<ruby>$1<rt>$2</rt></ruby>");
+const plain=s=>String(s??"").replace(/《[^》]+》/g,"");
+const safeUrl=u=>/^https:\/\//.test(String(u||""))?esc(u):"#";
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const WD="日月火水木金土";
+const jp=s=>{const [y,m,d]=String(s).split("-").map(Number);if(!d)return s;const t=new Date(y,m-1,d);return `${m}月${d}日（${WD[t.getDay()]}）`};
+const today=iso(new Date());
+const getJ=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const setJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const readDays=new Set(getJ("tomoshibi-read",[]));
+const SRC=["https://raw.githubusercontent.com/doseijin105-eng/koinonia-site/tomoshibi-data/tomoshibi/data/","data/"];
+let days=[],gospel=[],qas=[];
+const paras=a=>(Array.isArray(a)?a:[a]).filter(Boolean).map(p=>`<p>${fr(p)}</p>`).join("");
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2200)}
+async function get(b,name){
+  const remote=b.startsWith("http"),ac=new AbortController(),t=remote?setTimeout(()=>ac.abort(),4000):0;
+  try{const r=await fetch(b+name+(remote?"?t="+Date.now():""),{cache:"no-store",signal:ac.signal});return r.ok?await r.json():[]}catch(e){return []}finally{clearTimeout(t)}
+}
+async function load(name,key){
+  const lists=await Promise.all(SRC.map(b=>get(b,name)));
+  const all=new Map();
+  for(const j of lists)if(Array.isArray(j))for(const x of j){const k=x&&x[key];if(k&&!all.has(k))all.set(k,x)}
+  return [...all.values()];
+}
+function streak(){
+  let n=0;const d=new Date();if(!readDays.has(iso(d)))d.setDate(d.getDate()-1);
+  while(readDays.has(iso(d))){n++;d.setDate(d.getDate()-1)}
+  $("#streak").innerHTML=n?`<b>${n}</b> 日連続で読んでいます`:"";
+}
+function week(){
+  const out=[];const d=new Date();d.setDate(d.getDate()-6);
+  for(let i=0;i<7;i++){const k=iso(d),on=readDays.has(k);out.push(`<span><i class="${on?"on":""}">${on?'<img src="img/ic_star.webp" alt="読んだ">':d.getDate()}</i>${i===6?"今日":WD[d.getDay()]}</span>`);d.setDate(d.getDate()+1)}
+  return `<div class="stamp"><b>この7日間のスタンプ</b><div class="days">${out.join("")}</div></div>`;
+}
+function pick(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith("day-")){const f=days.find(x=>x.date===h.slice(4));if(f)return f}
+  return days.find(x=>x.date<=today)||days[days.length-1]||null;
+}
+function box(ic,title,text,cls){return text?`<div class="box ${cls||""}"><img src="img/${ic}.webp" alt=""><div><h3>${title}</h3><p>${fr(text)}</p></div></div>`:""}
+function renderDay(){
+  const d=pick();streak();
+  if(!d){$("#day").innerHTML=`<div class="empty">まだ聖書の箇所が届いていません。明日の朝をお楽しみに。</div>`;$("#hRef").textContent="";$("#parentQ").textContent="明日の朝から届きます。";return}
+  $("#hDate").textContent=d.date===today?`今日 ${jp(d.date)}`:jp(d.date);
+  $("#hRef").innerHTML=fr(d.passage?.ref||"");
+  $("#hTitle").innerHTML=fr(d.passage?.title||"");
+  $("#hLead").innerHTML=fr(d.summary||"");
+  $("#parentQ").innerHTML=fr(d.parent||"");
+  const i=days.indexOf(d),newer=days[i-1],older=days[i+1],done=readDays.has(d.date),n=d.news;
+  $("#day").innerHTML=`<div class="grid">
+    <div>
+      <div class="sh"><img src="img/ic_bible.webp" alt=""><div><p>${esc(d.plan||"今日の聖書")}</p><h2>${fr(d.passage?.ref||"")}</h2></div></div>
+      <p style="color:var(--soft);margin:-4px 0 16px">まず自分の聖書でこの箇所を開いて読もう</p>
+      ${d.verse?.text?`<div class="verse"><p>${fr(d.verse.text)}</p><cite>${fr(d.verse.ref||"")}</cite></div>`:""}
+      <div class="sh"><img src="img/ic_bulb.webp" alt="" style="width:48px;height:48px"><h2 style="font-size:22px">3分解説</h2></div>
+      <div class="body">${paras(d.explain)}</div>
+      ${n&&n.title?`<div class="news"><div class="sh"><img src="img/ic_news.webp" alt=""><p>つながるニュース</p></div><h3>${fr(n.title)}</h3><div class="body">${paras(n.body)}</div>${n.bridge?`<p class="bridge">${fr(n.bridge)}</p>`:""}<p class="src">出典：${(n.sources||[]).map(s=>`<a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("、")}</p></div>`:""}
+    </div>
+    <div>
+      ${box("ic_step","今日やってみること",d.apply,"do")}
+      ${box("ic_talk","考えてみよう",d.question)}
+      ${box("ic_pray","ひとことの祈り",d.prayer)}
+      ${week()}
+      <button class="btn done" id="done" ${done?"disabled":""}>${done?"今日の分を読みました":"読みました"}</button>
+      <div class="dnav">${older?`<a class="ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#day-${esc(older.date)}">‹ 前の日</a>`:"<span></span>"}${newer?`<a class="ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#day-${esc(newer.date)}">次の日 ›</a>`:""}</div>
+    </div></div>`;
+  const b=$("#done");if(b&&!done)b.onclick=()=>{readDays.add(d.date);setJ("tomoshibi-read",[...readDays].sort().slice(-400));renderDay();toast("スタンプがつきました");window.kTrack&&kTrack("tomoshibi/read")};
+}
+const G=["あなたは知られている","神さまはあなたを愛している","どこかでずれてしまった","イエスさまはどんな方か","十字架：身代わりの愛","復活：終わりではなかった","信じるってどういうこと？"];
+function renderSteps(){
+  $("#steps").innerHTML=G.map((t,i)=>{const g=gospel.find(x=>x.no===i+1);return `<button class="step" data-g="${i+1}" ${g?"":"disabled"}><img src="img/sp_g${i+1}.webp" alt="" width="360" height="360" loading="lazy"><b>第${i+1}回</b><span>${esc(g?plain(g.title):t)}</span><small>${g?"読む ›":"準備中"}</small></button>`}).join("");
+}
+function renderQa(){
+  if(!qas.length)return;
+  $("#qaList").innerHTML=qas.slice(0,8).map(q=>`<button class="q" data-q="${esc(q.id||q.date)}"><b>${fr(q.q)}</b><small>${esc(jp(q.date))}</small></button>`).join("");
+}
+let lastFocus=null;
+function openSheet(html,img){if($("#sheet").hidden)lastFocus=document.activeElement;$("#reader").innerHTML=`<button class="ghost x" id="x">閉じる</button>${img?`<img class="rimg" src="${img}" alt="">`:""}<div class="rin">${html}</div>`;$("#sheet").hidden=false;document.body.style.overflow="hidden";$("#x").onclick=closeSheet;$("#x").focus();$("#sheet").scrollTop=0}
+function closeSheet(){$("#sheet").hidden=true;document.body.style.overflow="";if(/^#(gospel|qa)-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);if(lastFocus&&lastFocus.isConnected)lastFocus.focus()}
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sheet").hidden)closeSheet()});
+function openGospel(no){
+  const g=gospel.find(x=>x.no===no);if(!g)return;
+  const url=`https://koinonia-nagoya.pages.dev/tomoshibi/#gospel-${no}`;
+  const text=`ともしび「はじめての福音」第${no}回 ${plain(g.title)}`;
+  openSheet(`<p class="k">はじめての福音 第${no}回</p><h2 id="rT">${fr(g.title)}</h2><div class="body">${paras(g.body)}</div>
+   ${g.verse?.text?`<div class="verse"><p>${fr(g.verse.text)}</p><cite>${fr(g.verse.ref||"")}</cite></div>`:""}
+   ${box("ic_step","今日やってみること",g.apply,"do")}
+   <div class="row" style="margin-top:14px"><a class="btn" href="https://line.me/R/share?text=${encodeURIComponent(text+"\n"+url)}" target="_blank" rel="noopener">LINEで友だちに送る</a><button class="ghost" id="cp">リンクをコピー</button>
+   ${gospel.find(x=>x.no===no+1)?`<button class="ghost" id="nx">次の回へ ›</button>`:""}</div>`,`img/sp_g${no}.webp`);
+  const cp=$("#cp");if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(text+"\n"+url);toast("コピーしました")}catch(e){toast("コピーできませんでした")}};
+  const nx=$("#nx");if(nx)nx.onclick=()=>openGospel(no+1);
+}
+function openQa(id){
+  const q=qas.find(x=>(x.id||x.date)===id);if(!q)return;
+  openSheet(`<p class="k">それってどうなの？ ・ ${esc(jp(q.date))}</p><h2 id="rT">${fr(q.q)}</h2><div class="body">${paras(q.a)}</div>
+   ${q.verse?.text?`<div class="verse"><p>${fr(q.verse.text)}</p><cite>${fr(q.verse.ref||"")}</cite></div>`:""}
+   ${box("ic_step","今日やってみること",q.apply,"do")}${box("ic_pray","ひとことの祈り",q.prayer)}${box("ic_talk","保護者の方へ",q.parent)}`,"img/sp_qa.webp");
+}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-g]");if(g&&!g.disabled)openGospel(+g.dataset.g);const q=e.target.closest("[data-q]");if(q)openQa(q.dataset.q)});
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("gospel-"))openGospel(+h.slice(7));else if(h.startsWith("qa-"))openQa(h.slice(3));else if(h.startsWith("day-")||h==="today"){renderDay();$("#today").scrollIntoView()}}
+addEventListener("hashchange",route);
+renderSteps();streak();
+(async()=>{
+  [days,gospel,qas]=await Promise.all([load("days.json","date"),load("gospel.json","no"),load("qa.json","date")]);
+  days.sort((a,b)=>a.date<b.date?1:-1);gospel.sort((a,b)=>a.no-b.no);qas.sort((a,b)=>a.date<b.date?1:-1);
+  renderDay();renderSteps();renderQa();route();
+})();
+}
+</script>
+</body></html>
