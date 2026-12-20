@@ -42,6 +42,7 @@ h1 b{color:#ffd877;font-size:1.25em}
 .stars{color:#ffd65a;letter-spacing:.1em;font-size:1.2em}
 .stars i{color:#ffffff40;font-style:normal}
 @media(max-height:620px){section#panel{padding-top:58px}h1{font-size:28px;margin:2px 0}#desc{line-height:1.6;font-size:13px;margin:4px 0 10px}#btns button.main{padding:9px 28px}}
+#pimg{width:min(300px,62vw,34vh);aspect-ratio:8/9;object-fit:cover;border-radius:14px;border:2px solid #ffffff55;box-shadow:0 6px 20px #0006;margin:0 auto 8px;flex:none}#pimg[hidden]{display:none}
 </style>
 <script src="/analytics.js" defer></script>
 </head>
@@ -52,7 +53,7 @@ h1 b{color:#ffd877;font-size:1.25em}
 <div id="hud" hidden><div id="hl"></div><div id="hr"></div></div>
 <div id="nav"><button id="sound" type="button">おと ON</button><button id="pause" type="button" hidden>やすむ Ⅱ</button></div>
 <div id="tip" hidden></div><div id="pop" hidden></div>
-<section id="panel"><small id="label"></small><h1 id="title"></h1><p id="desc"></p><div id="btns"></div><div id="best"></div></section>
+<section id="panel"><img id="pimg" alt="" hidden><small id="label"></small><h1 id="title"></h1><p id="desc"></p><div id="btns"></div><div id="best"></div></section>
 </main>
 <script>
 'use strict';
@@ -94,6 +95,7 @@ function starStr(n,of=3){let s='';for(let i=0;i<of;i++)s+=i<n?'★':'<i>★</i>'
 function panel(o){
   mode='panel';hideHud();
   const p=$('panel');p.hidden=false;p.className=o.cls||'';
+  const pi=$('pimg');if(o.img){pi.src='img/'+o.img+'.webp';pi.hidden=false}else{pi.hidden=true;pi.removeAttribute('src')}
   $('label').innerHTML=R(o.label||'');$('title').innerHTML=R(o.title||'');$('desc').innerHTML=R(o.desc||'');
   const bx=$('btns');bx.innerHTML='';
   (o.btns||[]).forEach((b,i)=>{const e=document.createElement('button');e.type='button';e.innerHTML=R(b[0]);e.className=b[2]||(i===0?'main':'');e.onclick=()=>{audio();tone(7,.18,.04);b[1]()};bx.appendChild(e)});
@@ -107,7 +109,7 @@ function home(){
   const any=save.st.some(v=>v>0);
   const btns=[['はじめから ▶',()=>intro1()]];
   if(any)btns.push(['{章|しょう}をえらぶ',chapters]);
-  panel({cls:'home',label:'ヨナ{書|しょ} 1〜4{章|しょう}',title:'ヨナと<br><b>{大|おお}きな{魚|さかな}</b>',
+  panel({cls:'home',img:'s1',label:'ヨナ{書|しょ} 1〜4{章|しょう}',title:'ヨナと<br><b>{大|おお}きな{魚|さかな}</b>',
     desc:'{神|かみ}さまに「ニネベの{町|まち}へ{行|い}きなさい」と{言|い}われたヨナ。<br>でもヨナは、{反対|はんたい}の{方|ほう}へ{向|む}かう{船|ふね}に{乗|の}ってしまいました……',
     btns,foot:any?'これまでの{星|ほし} '+starStr(totalStars(),9)+(save.done?'　・　さいごまでクリア!':''):'タップ・クリックだけで{遊|あそ}べます(やく8{分|ぷん})'});
 }
@@ -132,7 +134,7 @@ const C1N=12;
 let c1={crates:[],fly:[],drops:[],thrown:0,spawned:0,bumps:0,next:0,storm:1,phase:'toss',jt:0,flash:0};
 function intro1(){
   scene='ch1';c1={crates:[],fly:[],drops:[],thrown:0,spawned:0,bumps:0,next:0,storm:1,phase:'wait',jt:0,flash:0};
-  panel({label:'{第|だい}1{章|しょう}　ヨナ{書|しょ} 1{章|しょう}',title:'あらしの {海|うみ}',
+  panel({img:'s2',label:'{第|だい}1{章|しょう}　ヨナ{書|しょ} 1{章|しょう}',title:'あらしの {海|うみ}',
     desc:'ヨナはタルシシュ{行|ゆ}きの{船|ふね}に{乗|の}りました。<br>すると{主|しゅ}が{海|うみ}に{大風|おおかぜ}を{送|おく}られ、{船|ふね}はこわれそうになりました。<br><br>{船|ふね}を{軽|かる}くするために、{積|つ}み{荷|に}をタップして{海|うみ}へ{投|な}げよう!<br>{積|つ}み{荷|に}が{船|ふね}のはしにぶつかると、{船|ふね}がゆれるよ。',
     btns:[['{船|ふね}にのる ▶',start1]]});
 }
@@ -183,12 +185,12 @@ function update1(dt){
   updDrops(dt);c1.flash=max(0,c1.flash-dt);
 }
 function beat1(){
-  panel({label:'ヨナ{書|しょ} 1{章|しょう}',title:'それでも あらしは やまない',
+  panel({img:'s3',label:'ヨナ{書|しょ} 1{章|しょう}',title:'それでも あらしは やまない',
     desc:'{積|つ}み{荷|に}をぜんぶ{投|な}げすてても、{海|うみ}はますます{荒|あ}れていきます。<br>そのころヨナは、{船底|ふなぞこ}でぐっすり{眠|ねむ}っていました。<br>{船長|せんちょう}に{起|お}こされたヨナは、{自分|じぶん}が{神|かみ}さまから{逃|に}げてきたことを{話|はな}しました。',
     btns:[['つづき ▶',beat1b]]});
 }
 function beat1b(){
-  panel({label:'ヨナ{書|しょ} 1{章|しょう}',title:'わたしを {海|うみ}へ',
+  panel({img:'s4',label:'ヨナ{書|しょ} 1{章|しょう}',title:'わたしを {海|うみ}へ',
     desc:'ヨナは{言|い}いました。<br>「わたしを{海|うみ}に{投|な}げ{込|こ}んでください。そうすれば{海|うみ}は{静|しず}まります。<br>このあらしは、わたしのせいなのです。」<br><small>{水夫|すいふ}たちは{陸|りく}へもどろうと{必死|ひっし}にこぎましたが、もどれませんでした。</small>',
     btns:[['つづき ▶',()=>{c1.phase='calm';c1.jt=0;mode='play';showHud();$('pause').hidden=true;tip('……',1)}]]});
 }
@@ -207,7 +209,7 @@ let c2={hold:false};
 const PRAY=['{苦|くる}しみの{中|なか}から、ヨナは{主|しゅ}に{祈|いの}りました','{深|ふか}い{海|うみ}の{底|そこ}に{沈|しず}んでも……','{海草|かいそう}が{頭|あたま}にからみついても……','{主|しゅ}は、わたしのいのちを{引|ひ}き{上|あ}げてくださった','わたしは{感謝|かんしゃ}の{声|こえ}をあげて、ささげものをします','{救|すく}いは{主|しゅ}のもの'];
 function intro2(){
   scene='ch2';c2={hold:false,dist:0,y:.25,vy:0,obs:[],lights:[],got:0,bumps:0,inv:0,seg:-1,intro:3,outro:-1,jx:0,jy:0,fx:1.2};gen2();
-  panel({label:'{第|だい}2{章|しょう}　ヨナ{書|しょ} 2{章|しょう}',title:'{大|おお}きな{魚|さかな}の おなかで',
+  panel({img:'s5',label:'{第|だい}2{章|しょう}　ヨナ{書|しょ} 2{章|しょう}',title:'{大|おお}きな{魚|さかな}の おなかで',
     desc:'{主|しゅ}は{大|おお}きな{魚|さかな}を{備|そな}えて、ヨナを{呑|の}み{込|こ}ませました。<br>ヨナは{三日三晩|みっかみばん}、{魚|さかな}のおなかの{中|なか}にいました。<br><br>{画面|がめん}をおしている{間|あいだ}は{上|うえ}へ、はなすと{下|した}へ。<br>{岩|いわ}をよけて、いのりの{光|ひかり}を{集|あつ}めよう。',
     btns:[['{海|うみ}の{中|なか}へ ▶',start2]]});
 }
@@ -295,7 +297,7 @@ const DAY=20;
 let c3={};
 function intro3(){
   scene='ch3';c3={scroll:0,people:[],reached:0,seen:0,next:.8,shout:0,king:null,end:-1,day:-1,walk:0};
-  panel({label:'{第|だい}3{章|しょう}　ヨナ{書|しょ} 3{章|しょう}',title:'ニネベの {町|まち}',
+  panel({img:'s6',label:'{第|だい}3{章|しょう}　ヨナ{書|しょ} 3{章|しょう}',title:'ニネベの {町|まち}',
     desc:'こんどはヨナは、{立|た}ってニネベへ{行|い}きました。<br>ニネベは、{歩|ある}いて{回|まわ}るのに{三日|みっか}かかる{大|おお}きな{町|まち}です。<br><br>{窓|まど}や{戸口|とぐち}から{顔|かお}を{出|だ}した{人|ひと}をタップして、{神|かみ}さまのことばを{届|とど}けよう。<br>「あと{四十|よんじゅう}{日|にち}すると、ニネベは{滅|ほろ}びる。」',
     btns:[['{町|まち}へ ▶',start3]],foot:COPY});
 }
@@ -344,13 +346,13 @@ function update3(dt){
 function end3(){
   const ratio=c3.seen?c3.reached/c3.seen:1,st=ratio>=.85?3:ratio>=.6?2:1;
   save.st[2]=max(save.st[2],st);save.done=1;store();track('end');fanfare();
-  panel({label:'{第|だい}3{章|しょう} クリア　'+starStr(st),title:'ニネベの{人々|ひとびと}が {立|た}ち{返|かえ}った',
+  panel({img:'s7',label:'{第|だい}3{章|しょう} クリア　'+starStr(st),title:'ニネベの{人々|ひとびと}が {立|た}ち{返|かえ}った',
     desc:'ニネベの{人々|ひとびと}は{神|かみ}さまを{信|しん}じ、{断食|だんじき}をして{粗布|あらぬの}をまといました。{王|おう}も、{人|ひと}も、{家畜|かちく}も。<br>{神|かみ}さまは、{人々|ひとびと}が{悪|わる}い{道|みち}から{立|た}ち{返|かえ}ったのをご{覧|らん}になり、わざわいを{下|くだ}すのをやめられました。',
     btns:[['つづき ▶',ending]],foot:'{届|とど}いた{人|ひと} '+c3.reached+' / '+c3.seen+'　(8{割|わり}5{分|ぶ}{以上|いじょう}で ★3)'});
 }
 function ending(){
   scene='end';
-  panel({label:'ヨナ{書|しょ} 4{章|しょう}・おしまい',title:'{神|かみ}さまの「もう{一度|いちど}」',
+  panel({img:'s8',label:'ヨナ{書|しょ} 4{章|しょう}・おしまい',title:'{神|かみ}さまの「もう{一度|いちど}」',
     desc:'ところがヨナは、ニネベが{救|すく}われたことを{怒|おこ}りました。<br>{神|かみ}さまは、{日|ひ}かげをつくる{植物|しょくぶつ}を{生|は}えさせ、また{枯|か}らして、ヨナに{教|おし}えられました。<br>{神|かみ}さまは、{十二万|じゅうにまん}{人|にん}{以上|いじょう}の{人々|ひとびと}とたくさんの{家畜|かちく}がいるニネベを、{大切|たいせつ}に{思|おも}っておられるのです。<br><br>{逃|に}げたヨナにも、ニネベの{人|ひと}たちにも、<br>{神|かみ}さまは「もう{一度|いちど}」をくださいました。',
     btns:[['もういちど {遊|あそ}ぶ',home],['ゲームひろばへ',()=>{location.href='../games/'}]],
     foot:'あつめた{星|ほし} '+starStr(totalStars(),9)+'<br>お{話|はなし}はヨナ{書|しょ}1〜4{章|しょう}の{要約|ようやく}です<br>'+COPY});
