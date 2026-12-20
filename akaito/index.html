@@ -55,7 +55,7 @@ button:hover{border-color:var(--brass)}button:focus-visible,select:focus-visible
   #tools button+button{border-left:1px solid var(--line)}#tools b{display:inline;margin-right:6px;font-size:14px}#tools .badge{right:2px;top:-4px}
   #cars{bottom:auto;top:44px;left:10px;transform:none}
 }
-#title{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,rgba(11,9,7,.35),rgba(11,9,7,.92));text-align:center;padding:20px}
+#title{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,rgba(11,9,7,.35),rgba(11,9,7,.92)),url(img/title.webp) center/cover no-repeat #0b0907;text-align:center;padding:20px}
 #title h1{font-size:clamp(28px,7vw,54px);margin:0;letter-spacing:.12em;font-weight:500;text-shadow:0 0 28px rgba(242,184,102,.45)}
 #title p{margin:0;color:var(--dim);font-size:14px;line-height:1.9}
 #title .row{display:flex;flex-direction:column;gap:10px;width:min(300px,80vw);margin-top:10px}
@@ -112,6 +112,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
 #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .28s;z-index:15}#fade.on{opacity:1}
 
 .cine #top,.cine #cars,.cine .go,.cine #tools{display:none}.portrait.cine #dlg{bottom:0}
+#carcard{position:absolute;inset:0;z-index:16;display:flex;align-items:flex-end;justify-content:center;background:#0b0907 center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .45s}#carcard.on{opacity:1;pointer-events:auto}#carcard span{margin-bottom:12%;padding:8px 22px;background:rgba(11,9,7,.72);border:1px solid var(--brass);border-radius:6px;letter-spacing:.2em;font-size:clamp(16px,3.6vw,24px);color:#f2e6cc}
 </style>
 </head>
 <body>
@@ -124,7 +125,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
   <nav id="tools">
     <button id="tItems"><b>匣</b>忘れ物</button><button id="tBoard"><b>糸</b>推理ボード<span class="badge" hidden></span></button><button id="tHint"><b>灯</b>ヒント</button><button id="tSet"><b>設</b>設定</button>
   </nav>
-  <div id="fade"></div>
+  <div id="fade"></div><div id="carcard" aria-hidden="true"><span></span></div>
   <div id="title">
     <p>寝台特急〈つきかげ〉 最終運行</p>
     <h1>夜行列車と<br>赤い糸</h1>
@@ -1097,7 +1098,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
   const Snd = {
     ctx: null, master: null, noise: null, next: 0,
     init() {
-      if (this.ctx || NOAUDIO) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      this.bgm(); if (this.ctx || NOAUDIO) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       try {
         const c = this.ctx = new AC(); this.master = c.createGain(); this.master.gain.value = UI.opts.sound ? 0.9 : 0; this.master.connect(c.destination);
         const len = c.sampleRate * 2, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; this.noise = buf;
@@ -1121,9 +1122,13 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
     low() { if (this.ctx) this.note(180, this.ctx.currentTime, 0.16, 0.07, 'sine'); },
     chime() { if (!this.ctx) return; const t = this.ctx.currentTime; this.note(880, t, 0.5, 0.06, 'sine'); this.note(1318.5, t + 0.09, 0.7, 0.05, 'sine'); },
     lullaby(n) { if (!this.ctx) return; const M = [440, 493.88, 587.33, 493.88, 440, 369.99, 329.63, 293.66, 369.99, 440, 493.88, 440, 369.99, 329.63, 293.66, 293.66], t0 = this.ctx.currentTime + 0.3; for (let i = 0; i < n; i++) { this.note(M[i % 16], t0 + i * 0.62, i % 8 === 7 ? 1.5 : 0.75, 0.085, 'triangle'); this.note(M[i % 16] / 2, t0 + i * 0.62, 0.9, 0.03, 'sine'); } },
-    setOn(on) { UI.opts.sound = on; if (this.master) this.master.gain.setTargetAtTime(on ? 0.9 : 0, this.ctx.currentTime, 0.05); if (on && this.ctx && this.ctx.state !== 'running') this.ctx.resume(); }
+    bgm() {     // Gemini で作った車内のBGM(bgm_night.mp3)。音:なし のときは止める
+      if (NOAUDIO) return; let b = this.bgmEl; if (!b) { b = this.bgmEl = new Audio('bgm_night.mp3'); b.loop = true; b.volume = 0.32; }
+      if (UI.opts.sound && !document.hidden) { const p = b.play(); if (p && p.catch) p.catch(() => {}); } else b.pause();
+    },
+    setOn(on) { UI.opts.sound = on; this.bgm(); if (this.master) this.master.gain.setTargetAtTime(on ? 0.9 : 0, this.ctx.currentTime, 0.05); if (on && this.ctx && this.ctx.state !== 'running') this.ctx.resume(); }
   };
-  document.addEventListener('visibilitychange', () => { if (Snd.ctx) { if (document.hidden) Snd.ctx.suspend(); else Snd.ctx.resume(); } });
+  document.addEventListener('visibilitychange', () => { if (Snd.ctx) { if (document.hidden) Snd.ctx.suspend(); else Snd.ctx.resume(); }  if (Snd.bgmEl) Snd.bgm(); });
 
   /* ---- 画面の寸法とカメラ ---- */
   function resize() {
@@ -1173,7 +1178,13 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
     Array.from(box.children).forEach((b, i) => b.classList.toggle('on', D.carOrder[i] === S.car));
     const bg = $('#tBoard .badge'); bg.hidden = !UI.newCards; bg.textContent = UI.newCards;
   }
-  function goCar(id, fromLeft) { Snd.blip(); $('#fade').classList.add('on'); setTimeout(() => { S.car = id; S.camX = fromLeft ? 0 : 1e6; clampCam(); buildMarks(); idle(); $('#fade').classList.remove('on'); }, 280); }
+  const seenCar = {};
+  function carCard(id) {
+    if (seenCar[id] || !/^c[1-4]$/.test(id)) return; seenCar[id] = 1;
+    const cc = $('#carcard'); cc.style.backgroundImage = 'url(img/car_' + id + '.webp)'; cc.querySelector('span').textContent = D.cars && D.cars[id] ? D.cars[id].name : '';
+    cc.classList.add('on'); const off = () => { cc.classList.remove('on'); cc.removeEventListener('click', off); }; cc.addEventListener('click', off); setTimeout(off, 1700);
+  }
+  function goCar(id, fromLeft) { Snd.blip(); $('#fade').classList.add('on'); setTimeout(() => { S.car = id; S.camX = fromLeft ? 0 : 1e6; clampCam(); buildMarks(); idle(); carCard(id); $('#fade').classList.remove('on'); }, 280); }
 
   /* ---- 台詞送り ---- */
   const dlg = { q: [], i: 0, cb: null, typing: 0, full: '' };
