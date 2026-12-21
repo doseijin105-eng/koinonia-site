@@ -3337,6 +3337,13 @@ function boot() {
   bindInput(); bindUI(); window.addEventListener('resize', () => { G.W = 0; });
   showTitle(); requestAnimationFrame(frame);
 }
+/* BGM(Gemini、2026-12-20)。「音」をオンにしたときだけ流す */
+if (typeof Audio !== 'undefined') {
+  const BGM = new Audio('bgm.mp3'); BGM.loop = true; BGM.volume = 0.3;
+  const bgmSync = () => { if (Snd.on && !document.hidden) { const q = BGM.play(); if (q && q.catch) q.catch(() => {}); } else BGM.pause(); };
+  const _t = Snd.toggle.bind(Snd); Snd.toggle = function () { const r = _t(); bgmSync(); return r; };
+  document.addEventListener('visibilitychange', bgmSync);
+}
 if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot(); }
 
 </script>
