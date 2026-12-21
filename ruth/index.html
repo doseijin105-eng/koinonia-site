@@ -148,7 +148,7 @@ function tone(n,delay=0,len=.5,vol=.06){
 }
 function audio(){try{ac??=new AudioContext();if(ac.state=='suspended')ac.resume()}catch{}}
 setInterval(()=>{
- if(!on||!ac||document.hidden||pop.open)return
+ if(!on||!ac||document.hidden||pop.open||!BGM.paused)return
  let i=beat++%32,r=[0,-5,-2,-7][Math.floor(i/8)]
  if(!(i%4))tone(r-12,0,1.6,.03)
  let n=[12,19,24,28,26,24,19,16,17,21,24,28,29,28,24,21,19,22,26,29,31,29,26,22,14,18,21,26,24,21,18,14][i]
@@ -243,4 +243,11 @@ start(0);title()
 let last=0
 function loop(t){if(!pop.open&&(anim||t-last>50)){draw(t);landscape(sky,t);last=t}requestAnimationFrame(loop)}
 requestAnimationFrame(loop)
+
+/* BGM(Gemini、2026-12-20)。流れている間は、合成のメロディは止める */
+const BGM=new Audio('bgm.mp3');BGM.loop=true;BGM.volume=.3;
+function bgmSync(){if(on&&ac&&!document.hidden){const q=BGM.play();q&&q.catch&&q.catch(()=>{})}else BGM.pause()}
+document.addEventListener('visibilitychange',bgmSync)
+{const _a=audio;audio=function(){_a();bgmSync()}}
+$('sound').addEventListener('click',bgmSync)
 </script></html>
