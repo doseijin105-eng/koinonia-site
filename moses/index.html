@@ -104,4 +104,10 @@ stars=stars.filter(([u,v,b])=>time-b<600);if(ok('sparkle'))for(let [u,v,b] of st
 else for(let [u,v,b] of stars)for(let j=0;j<9;j++){let f=(time-b)/600;oval(u+48*f*Math.sin(j*7),v+48*f*Math.cos(j*7),5*(1-f),5*(1-f),'#fff')}
 requestAnimationFrame(frame)}
 start(Math.max(0,levels.findIndex((_,i)=>!best[i])));requestAnimationFrame(frame)
+
+/* BGM(Gemini、2026-12-20)。音ボタンに連動 */
+const BGM=new Audio('bgm.mp3');BGM.loop=true;BGM.volume=.3;
+function bgmSync(){if(on&&!document.hidden){const q=BGM.play();q&&q.catch&&q.catch(()=>{})}else BGM.pause()}
+document.addEventListener('visibilitychange',bgmSync)
+$('sound').addEventListener('click',bgmSync)
 </script><script src="/analytics.js" defer></script></html>
