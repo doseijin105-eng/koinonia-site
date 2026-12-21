@@ -84,5 +84,12 @@ if(cast){let a=Math.min(1,cast.t/.31),x=W*.26*(1-a)+cast.x*a,y=S*(1-a)+cast.y*a-
 for(let q of rings){let a=q.size*U*Math.min(1,q.t/.36);g.globalAlpha=1-q.t/.65;oval(q.x,q.y,a,a,'#b9ffd92a');loop(q.x,q.y,a,q.size>.1?'#ffdf75':'#b5ffec',2.8);g.globalAlpha=1}
 for(let p of dust){g.globalAlpha=1-p.t/.75;let a=U*.007;line([p.x-a,p.y,p.x+a,p.y],'#ffeb90',2);line([p.x,p.y-a,p.x,p.y+a],'#fff7b2',2);g.globalAlpha=1}for(const q of splashes){const n=q.gold?'sparkle':'splash';if(!ok(n))continue;const k=q.t/.5,h=U*(q.gold?.06:.05)*(.6+k*.6),w=h*IMG[n].naturalWidth/IMG[n].naturalHeight;g.globalAlpha=1-k;g.drawImage(IMG[n],q.x-w/2,q.y-h*.8,w,h);g.globalAlpha=1}}
 home();let last=0;function run(t){update(Math.min(.045,(t-last)/1000));last=t;frame();requestAnimationFrame(run)}requestAnimationFrame(run)
+
+/* BGM(Gemini、2026-12-20)。おとボタンに連動 */
+const BGM=new Audio('bgm.mp3');BGM.loop=true;BGM.volume=.3;
+function bgmSync(){if(!muted&&ac&&!document.hidden){const q=BGM.play();q&&q.catch&&q.catch(()=>{})}else BGM.pause()}
+document.addEventListener('visibilitychange',bgmSync)
+{const _a=audio;audio=function(){_a();bgmSync()}}
+$('sound').addEventListener('click',bgmSync)
 </script><script src="/analytics.js" defer></script></html>
 
