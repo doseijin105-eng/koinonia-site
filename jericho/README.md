@@ -40,6 +40,7 @@
 言いかえ(「より」と書いている):6章1節、2節、3〜5節、12〜14節、14節、15節、22〜25節(ラハブと家族が たすけだされた)
 
 ## 素材
+- 2026-12-22:面の説明の絵文字を `icon_day1〜7` の絵に、日えらびの画面の背景を `story_march.webp` にした(どちらも前からある Gemini の絵)
 - クックの絵:星をたどっての `/star-journey/assets/cook_*.webp`(8ポーズ)を使う。太鼓をたたくクックだけ `assets/cook_drum.webp`(Geminiで作成、切りぬき)
 - 一枚絵(Gemini、あたたかい水彩の絵本風):`title_wide`(1600×900)・`title_tall`(900×1600、たて画面のタイトル)、`story_city`(門がしまったエリコの町)・`story_march`(だまって まわる行列)・`story_dawn`(七日目の夜明け、角笛とときの声)・`story_fall`(城壁がくずれ、赤いひもの家の家族は無事。エンディングの背景)
 - 曲(Gemini「音楽を作成」、2026-12-16):タイトル・地図・おはなしの画面は `assets/bgm_title.mp3`(The Nomad's Careful Step。Dの短調の ゆっくりした行進)、さいごの おはなしは `assets/bgm_end.mp3`(Celebration at the Gates。Dの長調の よろこびの行進)。くりかえし流し、切りかえはフェード。遊んでいる間と結果の画面では止まり、「せってい」で音を消すと曲も止まる。チャット「エリコの城壁BGM作成」。元のファイルは新井さんのPCの「ダウンロード/jericho_sozai」
