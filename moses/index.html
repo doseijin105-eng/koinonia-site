@@ -9,6 +9,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div id="msg" role="status"></div><nav><button id="back"><img class="ic" src="img/ic_undo.webp" alt=""><ruby>戻<rt>もど</rt></ruby>す</button><button id="reset"><img class="ic" src="img/ic_reset.webp" alt="">最初から</button><button id="help"><img class="ic" src="img/ic_help.webp" alt="">遊び方</button><button class="gold" id="hint"><img class="ic" src="img/ic_hint.webp" alt="">ヒント</button></nav>
 <footer>出エジプト記 14章  •  <span id="record"></span><br><a style="color:inherit;display:inline-block;padding:12px" href="/games/#g-moses">ゲームひろばへ</a></footer></main>
 <dialog id="box"></dialog>
+<script src="/sfx.js"></script>
 <script>
 const levels=[[[37,39,46,22,9],[14]],[[15,25,30,7,9,46],[3,17]],[[15,38,31,25,7,26,30],[28,46]],[[14,12,38,22,36,18,47,25],[29,34,31]],[[25,15,11,34,18,28,1,44,21],[3,24,41]],[[48,28,18,22,41,36,29,37,21,0],[16,44,19,1]],[[12,37,7,29,25,41,8,39,38,0,4],[21,9,33,16]],[[39,20,21,33,8,11,47,22,45,14,1],[19,9,37,30,28]],[[19,3,24,39,2,44,40,8,37,45,47],[4,14,48,33,28]],[[22,46,48,33,39,24,2,12,21,38,26],[1,10,34,0,18]],[[19,14,34,46,32,40,27,3,2,21,47],[11,30,10,26,9]],[[18,4,21,0,17,12,29,37,48,25,24],[39,1,45,28,2]]]
 const dirs=[-7,1,7,-1]
@@ -25,14 +26,17 @@ let face={n:'',until:0},joys=[]
 let rocks,friends,full,p,m,hist,stage,par,hint=-1,anim,stars=[],best=[],audio,on=false,won=false
 try{best=JSON.parse(localStorage.seaway1||'[]')}catch{}
 const names=['はじめの一歩','遠まわり','なかまの声','岩のあいだ','波のトンネル','風の通り道','小さな足あと','夕日の<ruby>迷<rt>めい</rt></ruby>路','海のまんなか','希望の光','あと少し','みんなで向こう岸へ']
+/* 効果音(ChatGPT 作、sfx/)。読めないときは false を返し、下の合成音で鳴らす */
+function SE(n,v){return on&&!!window.KSfx&&KSfx.play('sfx/'+n+'.mp3',v)}
+window.KSfx&&KSfx.preload(['step','block','join','undo','clear'].map(n=>'sfx/'+n+'.mp3'));
 function tone(n,len=.32){if(!on)return;let o=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime;o.type='triangle';o.frequency.value=440*2**(n/12);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.115,t+.015);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(audio.destination);o.start();o.stop(t+len)}
 function chime(a){a.forEach((n,i)=>setTimeout(()=>tone(n,.65),i*115))}
 $('sound').onclick=()=>{try{audio??=new AudioContext;audio.resume();on=!on;$('sound').lastChild.textContent=on?'音 ON':'音 OFF';chime([0,4,7])}catch{$('sound').lastChild.textContent='音なし'}}
 function left(){return friends.filter((_,i)=>!(m>>i&1)).length}
 function info(s){$('level').textContent=(stage+1)+' / 12 面';$('count').textContent='仲間 '+(friends.length-left())+' / '+friends.length;$('steps').textContent=hist.length+' 手';$('msg').innerHTML=s||(!left()?'全員そろった！ 右上の旗へ進もう':p===goal?'まだ仲間がいるよ。<ruby>迎<rt>むか</rt></ruby>えに行こう':'岩か<ruby>端<rt>はし</rt></ruby>まで進むよ。仲間を集めて旗へ！');$('back').disabled=!hist.length;$('record').textContent='最短 '+par+'手　ベスト '+(best[stage]?best[stage]+'手':'—')}
 function start(i){box.close();stage=i;[rocks,friends]=levels[i];full=(1<<friends.length)-1;p=42;m=0;hist=[];anim=null;won=false;stars=[];hint=-1;par=solve(p,m).length;face={n:'m_staff',until:performance.now()+1500};joys=[];info(i===0?'左下のモーセを上にスワイプ！ 矢印でも進めるよ':names[i]+'　｜　仲間を集めて旗へ')}
-function move(d){if(anim||won||box.open)return;let a=line(p,d);if(!a.length){info('ここは進めないよ。別の方向へ！');tone(-14);face={n:'m_think',until:performance.now()+1200};return}hint=-1;hist.push([p,m]);anim={a:[p,...a],t:performance.now(),k:0,d};tone(-5)}
-function undo(){if(!hist.length)return;anim=null;won=false;[p,m]=hist.pop();hint=-1;info();tone(-7)}
+function move(d){if(anim||won||box.open)return;let a=line(p,d);if(!a.length){info('ここは進めないよ。別の方向へ！');SE('block',.45)||tone(-14);face={n:'m_think',until:performance.now()+1200};return}hint=-1;hist.push([p,m]);anim={a:[p,...a],t:performance.now(),k:0,d};SE('step',.4)||tone(-5)}
+function undo(){if(!hist.length)return;anim=null;won=false;[p,m]=hist.pop();hint=-1;info();SE('undo',.25)||tone(-7)}
 $('back').onclick=undo;$('reset').onclick=()=>start(stage)
 $('hint').onclick=()=>{if(anim||won)return;let a=solve(p,m);if(!a){undo();info('行き止まりなので、1手<ruby>戻<rt>もど</rt></ruby>したよ');return}hint=+a[0];info('次は '+['↑ 上','→ 右','↓ 下','← 左'][hint]+' へ！　あと最短 '+a.length+' 手')}
 function popup(title,html,actions){box.innerHTML='<h2>'+title+'</h2>'+html;for(let [label,fn] of actions){let b=document.createElement('button');b.innerHTML=label;b.onclick=()=>{box.close();fn?.()};box.append(b)}box.lastChild.className='gold';box.showModal()}
@@ -40,7 +44,7 @@ box.oncancel=e=>{if(won)e.preventDefault()}
 function menu(){if(anim)return;popup('海の道を選ぼう','<div id="grid"></div><p>★ クリア　♛ 最短クリア<br>好きな面から遊べるよ。</p>',[['<ruby>戻<rt>もど</rt></ruby>る',()=>{if(won)finish()}]]);levels.forEach(([r,f],i)=>{let b=document.createElement('button');b.innerHTML=(i+1)+'<br><b>'+(best[i]?best[i]==[2,3,4,5,6,7,8,9,10,12,14,16][i]?'♛':'★':'·')+'</b>';b.onclick=()=>start(i);$('grid').append(b)})}
 $('menu').onclick=menu
 $('help').onclick=()=>{if(!anim)popup('海に道ができた！','<p>神さまが海を分け、イスラエルの人々は<ruby>乾<rt>かわ</rt></ruby>いた地を歩いて<ruby>渡<rt>わた</rt></ruby>りました。</p><p>① 赤い服のモーセを、スワイプ・矢印キー・画面の矢印で動かそう。<br>② <b>岩か道の<ruby>端<rt>はし</rt></ruby>まで</b>まっすぐ進むよ。<ruby>途<rt>と</rt></ruby>中にいる仲間は一<ruby>緒<rt>しょ</rt></ruby>に行けるよ。<br>③ 全員そろって右上の旗で止まろう。少ない手数で王<ruby>冠<rt>かん</rt></ruby>をねらってね。</p><small>出エジプト記14章の要約。岩や<ruby>移<rt>い</rt></ruby>動ルールはゲームの<ruby>創<rt>そう</rt></ruby>作です。</small><br>',[['わかった']])}
-function finish(){won=true;let n=hist.length;best[stage]=Math.min(n,best[stage]||Infinity);try{localStorage.seaway1=JSON.stringify(best)}catch{}info();chime([0,4,7,12,16]);let all=best.filter(Boolean).length===12;popup(n===par?'♛ 最短でクリア！':'みんな<ruby>渡<rt>わた</rt></ruby>れた！','<img src="img/clear.webp" alt="" width="1120" height="630" style="width:100%;height:auto;border-radius:16px;margin:0 0 8px"><b>'+names[stage]+'　'+n+' 手</b><p>'+(all?'全12面を<ruby>渡<rt>わた</rt></ruby>りきったよ！ 神さまが海の中に道を開き、人々を<ruby>救<rt>すく</rt></ruby>ってくださいました。':('仲間 '+friends.length+' 人と向こう岸に着いたよ。'+(n===par?' おみごと！':' 最短は '+par+' 手。もう一度<ruby>挑<rt>ちょう</rt></ruby>戦してみよう。')))+'</p><small>クリア '+best.filter(Boolean).length+' / 12 面</small><br>',[['もう一度',()=>start(stage)],stage<11?['次の面へ',()=>start(stage+1)]:['面を選ぶ',menu]])}
+function finish(){won=true;let n=hist.length;best[stage]=Math.min(n,best[stage]||Infinity);try{localStorage.seaway1=JSON.stringify(best)}catch{}info();SE('clear',.36)||chime([0,4,7,12,16]);let all=best.filter(Boolean).length===12;popup(n===par?'♛ 最短でクリア！':'みんな<ruby>渡<rt>わた</rt></ruby>れた！','<img src="img/clear.webp" alt="" width="1120" height="630" style="width:100%;height:auto;border-radius:16px;margin:0 0 8px"><b>'+names[stage]+'　'+n+' 手</b><p>'+(all?'全12面を<ruby>渡<rt>わた</rt></ruby>りきったよ！ 神さまが海の中に道を開き、人々を<ruby>救<rt>すく</rt></ruby>ってくださいました。':('仲間 '+friends.length+' 人と向こう岸に着いたよ。'+(n===par?' おみごと！':' 最短は '+par+' 手。もう一度<ruby>挑<rt>ちょう</rt></ruby>戦してみよう。')))+'</p><small>クリア '+best.filter(Boolean).length+' / 12 面</small><br>',[['もう一度',()=>start(stage)],stage<11?['次の面へ',()=>start(stage+1)]:['面を選ぶ',menu]])}
 const xy=q=>[90+q%7*60,138+Math.floor(q/7)*60]
 let down
 function point(e){let r=cv.getBoundingClientRect();return [(e.clientX-r.left)*540/r.width,(e.clientY-r.top)*560/r.height]}
@@ -92,7 +96,7 @@ friends.forEach((q,i)=>{if(!(m>>i&1)){let [u,v]=xy(q);oval(u,v,26,26,'#fffacf');
 function frame(time){
 let t=time/1000,[x,y]=xy(p)
 if(anim){let {a,t:begin}=anim,f=Math.min((time-begin)/82,a.length-1);f=Math.max(0,f)
-while(anim.k<Math.floor(f)){p=a[++anim.k];let i=friends.indexOf(p);if(i>=0&&!(m>>i&1)){m|=1<<i;chime([4,9]);stars.push([...xy(p),time]);joys.push([...xy(p),i,time]);info()}}
+while(anim.k<Math.floor(f)){p=a[++anim.k];let i=friends.indexOf(p);if(i>=0&&!(m>>i&1)){m|=1<<i;SE('join',.3)||chime([4,9]);stars.push([...xy(p),time]);joys.push([...xy(p),i,time]);info()}}
 let [u,v]=xy(p),[r,s]=xy(a[anim.k+1]??p);x=u+(r-u)*(f%1);y=v+(s-v)*(f%1)-5*Math.sin(f*Math.PI)
 if(f===a.length-1){anim=null;info();if(p===goal&&m===full)finish()}}
 scene(t)

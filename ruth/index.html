@@ -9,6 +9,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <main><header><button id=map><img src=img/ic_map.webp alt=""><ruby>畑<rt>はたけ</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby></button><b>ルツと<ruby>黄金<rt>おうごん</rt></ruby>の<ruby>穂<rt>ほ</rt></ruby></b><button id=sound><img src=img/ic_sound.webp alt=""><ruby>音<rt>おと</rt></ruby> ♪</button></header>
 <div id=stats></div><div id=view><canvas id=sky width=240 height=54></canvas><canvas id=field width=480 height=480 aria-label="麦畑。矢印キーかスワイプで移動"></canvas></div><div id=note aria-live=polite></div><nav><button id=undo><img src=img/ic_undo.webp alt=""><ruby>一手<rt>いって</rt></ruby><ruby>戻<rt>もど</rt></ruby>る</button><button id=reset><img src=img/ic_reset.webp alt="">やり<ruby>直<rt>なお</rt></ruby>す</button><button id=hint><img src=img/ic_hint.webp alt="">ヒント</button><button id=help><img src=img/ic_help.webp alt=""><ruby>遊び方<rt>あそびかた</rt></ruby></button></nav></main>
 <dialog id=pop></dialog>
+<script src="/sfx.js"></script>
 <script>
 'use strict'
 const $=id=>document.getElementById(id),pop=$('pop'),field=$('field'),ctx=field.getContext('2d'),sky=$('sky')
@@ -140,6 +141,9 @@ function draw(t){
 
 let level=0,g,p,m,hist,anim,guide,left,sparks=[],best=[],par,ac,on=true,mode='title',beat=0
 try{best=JSON.parse(localStorage.ruth16||'[]')}catch{}
+/* 効果音(ChatGPT 作、sfx/)。読めないときは false を返し、下の合成音で鳴らす */
+function SE(n,v){return on&&!!ac&&!!window.KSfx&&KSfx.play('sfx/'+n+'.mp3',v)}
+window.KSfx&&KSfx.preload(['step','pick1','pick2','pick3','pick4','block','undo','clear'].map(n=>'sfx/'+n+'.mp3'));
 function tone(n,delay=0,len=.5,vol=.06){
  if(!ac||!on)return
  let o=ac.createOscillator(),v=ac.createGain(),u=ac.currentTime+delay
@@ -205,13 +209,13 @@ function update(msg){
 }
 function step(d){
  if(anim||pop.open)return
- audio();let r=move(g,p,m,d);if(!r.path.length){tone(-5);update('そちらは<ruby>進<rt>すす</rt></ruby>めないよ。別の<ruby>方向<rt>ほうこう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでね');return}
+ audio();let r=move(g,p,m,d);if(!r.path.length){SE('block',.45)||tone(-5);update('そちらは<ruby>進<rt>すす</rt></ruby>めないよ。別の<ruby>方向<rt>ほうこう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでね');return}
  if(d%2)left=d==3
  guide=-1;let time=100+75*r.path.length,start=performance.now()
  if(!hist.length)window.kTrack&&kTrack('game/ruth/start')
- anim={...r,start,time};tone(5,0,.2)
+ anim={...r,start,time};SE('step',.35)||tone(5,0,.2);let picked=0
  r.path.forEach((q,i)=>{let j=g.w.indexOf(q);if(j>=0&&!(m>>j&1)){
- let [x,y]=xy(q),delay=time*(i+1)/r.path.length;tone(19+i*2,delay/1000,.7,.11)
+ let [x,y]=xy(q),delay=time*(i+1)/r.path.length;const k=Math.min(4,++picked);setTimeout(()=>SE('pick'+k,.45)||tone(19+i*2,0,.7,.11),delay)
  for(let h=0;h<12;h++)sparks.push({x,y:y-Math.random()*32,t:start+delay,dx:Math.random()*100-50,color:h%2?light:'#f49310'})
  }})
 }
@@ -220,12 +224,12 @@ function finish(){
  if(p!=g.b||m!=g.all)return
  window.kTrack&&kTrack('game/ruth/end')
  let n=hist.length;best[level]=Math.min(best[level]||999,n);try{localStorage.ruth16=JSON.stringify(best)}catch{}
- ;[12,16,19,24,28].forEach((x,i)=>tone(x,i*.11,1))
+ SE('clear',.36)||[12,16,19,24,28].forEach((x,i)=>tone(x,i*.11,1))
  modal('win','<small><ruby>畑<rt>はたけ</rt></ruby> '+(level+1)+'　<ruby>収<rt>しゅう</rt></ruby><ruby>穫<rt>かく</rt></ruby><ruby>完<rt>かん</rt></ruby><ruby>了<rt>りょう</rt></ruby></small><h1 style="color:#c97a1b">'+(n==par?'★★★':n<=par+2?'★★☆':'★☆☆')+'</h1><h2>'+(n==par?'<ruby>最短<rt>さいたん</rt></ruby>で<ruby>届<rt>とど</rt></ruby>けたよ！':'かごいっぱいの<ruby>麦<rt>むぎ</rt></ruby>！')+'</h2><div style="display:flex;justify-content:center;gap:10px;margin:6px 0"><img src="img/r_cheer.webp" alt="" style="height:84px"><img src="img/basket_full.webp" alt="" style="height:72px;align-self:flex-end"></div><ruby>今回<rt>こんかい</rt></ruby> '+n+' <ruby>手<rt>て</rt></ruby>　<ruby>最短<rt>さいたん</rt></ruby> '+par+' <ruby>手<rt>て</rt></ruby>　<ruby>自<rt>じ</rt></ruby><ruby>己<rt>こ</rt></ruby>ベスト '+best[level]+' <ruby>手<rt>て</rt></ruby><br><br>'+btn(level==15?'<ruby>物語<rt>ものがたり</rt></ruby>のおわりへ':'<ruby>次<rt>つぎ</rt></ruby>の<ruby>畑<rt>はたけ</rt></ruby>へ')+'<button id=retry>もう<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby></button>')
  $('go').onclick=()=>level==15?story(4):start(level+1,true);$('retry').onclick=()=>start(level)
 }
 $('hint').onclick=()=>{if(anim)return;let r=solve(g,p,m);if(!r)return update('<ruby>一手<rt>いって</rt></ruby><ruby>戻<rt>もど</rt></ruby>ってみよう');guide=+r[0];update('<ruby>次<rt>つぎ</rt></ruby>は '+['↑ <ruby>上<rt>うえ</rt></ruby>','→ <ruby>右<rt>みぎ</rt></ruby>','↓ <ruby>下<rt>した</rt></ruby>','← <ruby>左<rt>ひだり</rt></ruby>'][guide]+' へ。ここから<ruby>最短<rt>さいたん</rt></ruby> '+r.length+' <ruby>手<rt>て</rt></ruby>')}
-$('undo').onclick=()=>{if(!anim&&hist.length){[p,m]=hist.pop();guide=-1;update();tone(9)}}
+$('undo').onclick=()=>{if(!anim&&hist.length){[p,m]=hist.pop();guide=-1;update();SE('undo',.25)||tone(9)}}
 $('reset').onclick=()=>start(level);$('map').onclick=map;$('help').onclick=help
 $('sound').onclick=()=>{audio();on=!on;$('sound').innerHTML='<img src=img/ic_sound.webp alt="">'+(on?'<ruby>音<rt>おと</rt></ruby> ♪':'<ruby>音<rt>おと</rt></ruby> <ruby>切<rt>き</rt></ruby>');tone(16)}
 pop.oncancel=e=>{e.preventDefault();if(p==g.b&&m==g.all||mode=='win'||mode=='title')return;closePop()}
