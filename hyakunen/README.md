@@ -14,6 +14,7 @@
 - 感想:ゲームひろばの「みんなの感想」(id `hyakunen`)
 
 ## 素材
+- 2026-12-22 追加(Gemini 作):`assets/title_tall.webp`・`title_wide.webp`=タイトルの背景(クジラの背中の町。記録がある人には、これまでどおり自分の町のすがたを出す)、`assets/frame_wood.webp`=手前に出る紙の流木とロープの枠(border-image)
 - 絵と効果音はプログラムで生成。BGM `bgm.mp3`(2026-12-20、Gemini「Whaleback Harbor Waltz」、歌なし・約3分・ループ、96kbps)は「音」をオンにしたときだけ流れる。耳での確認はまだ。原画はパソコンの「ダウンロード › 05_ゲーム制作 › ゲーム素材_百年市」。サムネイル `img/games/hyakunen.webp` は Gemini で描いた絵(2026-12-17。クジラの背中の町)
 
 ## 確認の状況
