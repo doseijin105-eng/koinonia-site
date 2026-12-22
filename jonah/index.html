@@ -155,7 +155,8 @@ function start1(){
 function spawnCrate(u){c1.spawned++;c1.crates.push({u:u??(rnd()-.5)*.9,v:(rnd()-.5)*.2,s:44+rnd()*16,kind:floor(rnd()*3),drop:1,wob:rnd()*TAU})}
 function ship(){
   const s=c1.storm;
-  return {cx:VW/2,dw:min(VW*.4,380),y:VH*.6+sin(clk*1.7)*9*s,ang:(sin(clk*1.15)*.15+sin(clk*.47+1)*.07)*s}
+  const dw=min(VW*.4,380);// 絵の船は、船体の下のほうが水につかる高さに
+  return {cx:VW/2,dw,y:(art('ship')?VH*.66-dw*.14:VH*.6)+sin(clk*1.7)*9*s,ang:(sin(clk*1.15)*.15+sin(clk*.47+1)*.07)*s}
 }
 function toWorld(sh,lx,ly){return {x:sh.cx+lx*cos(sh.ang)-ly*sin(sh.ang),y:sh.y+lx*sin(sh.ang)+ly*cos(sh.ang)}}
 function cratePos(sh,c){return toWorld(sh,c.u*sh.dw,-c.s*.5-c.drop*VH*.45)}
@@ -255,7 +256,7 @@ function update2(dt){
     c2.jy=lerp(.12,.42,min(1,k*1.4));
     c2.fx=lerp(1.25,.27,ease(clamp((k-.25)/.55,0,1)));
     c2.y=lerp(.55,.44,clamp((k-.3)/.5,0,1));
-    if(k>.78&&!c2.gulp){c2.gulp=1;if(!SE('gulp',.4)){tone(-12,.4,.08,0,'triangle');noise(.3,.08,300)}pop('ごくん!',1)}
+    if((art('fish_open')?c2.fx*VW-50<VW*.5:k>.78)&&!c2.gulp){c2.gulp=1;if(!SE('gulp',.4)){tone(-12,.4,.08,0,'triangle');noise(.3,.08,300)}pop('ごくん!',1)}
     if(c2.intro<=0){c2.intro=0;c2.vy=0;tip('おしている{間|あいだ}は{上|うえ}へ、はなすと{下|した}へ',3)}
     return;
   }
@@ -316,9 +317,9 @@ const KINDS=['man','woman','child','merchant','elder'];
 function spawn3(){
   const day=c3.day,animal=day>=1&&rnd()<.28;
   const spot=animal?'street':rnd()<.55?'window':rnd()<.6?'door':'street';
-  const yy=spot==='window'?.34+rnd()*.14:spot==='door'?.72:.8;
-  let x,tries=0;
-  do{x=c3.scroll+VW*(.36+rnd()*.58);tries++}while(tries<12&&c3.people.some(p=>p.state!=='gone'&&abs(p.x-x)<95&&abs(p.y-yy)<.2));
+  const yy=spot==='window'?.385+rnd()*.12:spot==='door'?.72:.8;
+  let x,tries=0; // まど・戸口は 家(はば180)の かべの中に おさめる
+  do{x=c3.scroll+VW*(.36+rnd()*.58);if(spot!=='street'){const b=floor(x/180)*180;x=clamp(x,b+42,b+134)}tries++}while(tries<12&&c3.people.some(p=>p.state!=='gone'&&abs(p.x-x)<95&&abs(p.y-yy)<.2));
   c3.people.push({x,y:yy,spot,kind:animal?(rnd()<.5?'cow':'sheep'):KINDS[floor(rnd()*KINDS.length)],state:'in',t:0,life:[5,4.3,3.6][day],hue:floor(rnd()*5)});
 }
 function tap3(x,y){
@@ -340,7 +341,7 @@ function update3(dt){
   if(day!==c3.day){c3.day=day;sync3();if(day)tip(['','{二日目|ふつかめ}。{家畜|かちく}たちも{出|で}てくるよ','{三日目|みっかめ}。{王|おう}さまの{宮殿|きゅうでん}をめざそう'][day],3)}
   if(!c3.king){c3.scroll+=62*dt;c3.walk+=dt}
   if(T<DAY*3-3&&T>c3.next){spawn3();c3.next=T+[1.25,1.0,.85][day]}
-  if(T>=DAY*3-3&&!c3.king){c3.king={x:c3.scroll+VW*.66,y:.8,kind:'king',state:'up',t:0};tip('{王|おう}さまにも{届|とど}けよう!',4)}
+  if(T>=DAY*3-3&&!c3.king){c3.king={x:c3.scroll+VW*.66,y:.8,kind:'king',state:'up',t:0};clearPalace();tip('{王|おう}さまにも{届|とど}けよう!',4)}
   for(const p of c3.people){
     p.t+=dt;
     if(p.state==='in'&&p.t>p.life){p.state='out';p.t=0;tone(-5,.2,.025)}
@@ -351,6 +352,15 @@ function update3(dt){
   if(c3.king)c3.king.t+=dt;
   c3.shout=max(0,c3.shout-dt);
   if(c3.end>=0){c3.end+=dt;if(c3.end>3.2&&!c3.ended){c3.ended=1;end3()}}
+}
+// 宮殿の絵の大きさ(よこ長でも たて長でも 戸口が見えるように)
+function palaceH(){const p=art('palace');return p?min(VH*.74,VW*1.15*p.naturalHeight/p.naturalWidth):0}
+function palaceW(){const p=art('palace');return p?palaceH()*p.naturalWidth/p.naturalHeight:0}
+// 宮殿が出たら、かさなる まど・戸口の人は しまう(まだ とどいていない人は 数えない)
+function clearPalace(){
+  const w=palaceW()/2;if(!w)return;
+  for(const p of c3.people)if((p.spot==='window'||p.spot==='door')&&abs(p.x-c3.king.x)<w+40){if(p.state==='in'&&p.counted)c3.seen--;p.state='gone'}
+  sync3();
 }
 function end3(){
   const ratio=c3.seen?c3.reached/c3.seen:1,st=ratio>=.85?3:ratio>=.6?2:1;
@@ -409,8 +419,8 @@ function text(s,x,y,size,c,align='center'){g.font='900 '+size+'px system-ui,"Hir
 /* ===== 絵の素材(jonah/assets/*.webp) =====
    ART_LIST にある名前だけを読みこむ(まだない絵を読みにいって 404 を出さないため)。
    読めない絵・リストにない絵は、下のコードで描いた絵にもどる。絵の一覧と作り方は jonah/ART.md */
-const ART_LIST=[];
-const ART_META={shipDeck:.62,shipW:2.5,fishW:200};// 船の絵の甲板の高さ(上から0〜1)・船の幅(甲板の半分の幅の何倍)・魚の長さ
+const ART_LIST=['cow','cow_sack','crate_barrel','crate_box','crate_jar','fish','fish_open','house_1','house_2','house_3','house_4','jonah_happy','jonah_kneel','jonah_shout','jonah_sleep','jonah_stand','jonah_up','king_cross','king_kneel','palace','ppl_child_cross','ppl_child_kneel','ppl_elder_cross','ppl_elder_kneel','ppl_man_cross','ppl_man_kneel','ppl_merchant_cross','ppl_merchant_kneel','ppl_woman_cross','ppl_woman_kneel','sailor1_pull','sailor1_stand','sailor2_pull','sailor2_stand','sea_day','sea_night','sheep','sheep_sack','ship','sky_calm','sky_storm','title_bg','town_far'];
+const ART_META={shipDeck:.79,shipW:2.3,fishW:200};// 船の絵の甲板の高さ(上から0〜1)・船の幅(甲板の半分の幅の何倍)・魚の長さ
 const ART={};
 ART_LIST.forEach(n=>{const i=new Image();i.onload=()=>{i.ok=1};i.src='assets/'+n+'.webp';ART[n]=i});
 function art(n){const i=ART[n];return i&&i.ok?i:null}
@@ -541,8 +551,8 @@ function drawShip(){
   }
   // 水夫たち(マストのそば)
   const pulling=c1.phase==='toss';
-  person(-34,deck,.8,{robe:'#a4553a',skin:'#d9a17a',pose:pulling?'pull':'stand',mood:c1.storm>.4?'scared':'happy',beard:1,hair:'#2e2018',bob:sin(clk*6)*1.5,art:'sailor1_'+(pulling?'pull':'stand')});
-  person(40,deck,.78,{robe:'#5d7f4a',skin:'#c98f69',pose:pulling?'pull':'stand',mood:c1.storm>.4?'scared':'happy',scarf:'#cf9f4a',bob:sin(clk*6+2)*1.5,art:'sailor2_'+(pulling?'pull':'stand')});
+  person(shipIm?-46:-34,deck,shipIm?1.2:.8,{robe:'#a4553a',skin:'#d9a17a',pose:pulling?'pull':'stand',mood:c1.storm>.4?'scared':'happy',beard:1,hair:'#2e2018',bob:sin(clk*6)*1.5,art:'sailor1_'+(pulling?'pull':'stand')});
+  person(shipIm?52:40,deck,shipIm?1.17:.78,{robe:'#5d7f4a',skin:'#c98f69',pose:pulling?'pull':'stand',mood:c1.storm>.4?'scared':'happy',scarf:'#cf9f4a',bob:sin(clk*6+2)*1.5,art:'sailor2_'+(pulling?'pull':'stand')});
   if(!shipIm){
   // 船体
   g.beginPath();g.moveTo(-dw*1.1,-14);g.lineTo(dw*1.12,-16);g.quadraticCurveTo(dw*1.02,VH*.1,dw*.62,VH*.13);g.lineTo(-dw*.62,VH*.13);g.quadraticCurveTo(-dw*1.02,VH*.1,-dw*1.1,-14);fillC('#7a4a2c');
@@ -563,7 +573,7 @@ function drawShip(){
   if(c1.phase==='calm'&&c1.jt<1.1){
     const k=c1.jt/1.0,ex=sh.cx+dw*.95,ey=sh.y-20,tx=sh.cx+dw*1.15,ty=VH*.68;
     const x=lerp(ex,tx,k),y=lerp(ey,ty,k)-sin(k*PI)*60;
-    if(k<1)jonah(x,y,.9,'up','calm');
+    if(k<1)jonah(x,y,art('jonah_up')?1.4:.9,'up','calm');
   }
 }
 function crate(p,s,kind,ang){
@@ -603,7 +613,7 @@ function drawCh2(){
   if(n<.9&&!sd){g.globalAlpha=(1-n)*.18;for(let i=0;i<8;i++){const x=((i*173-cam*.2)%(VW+300)+VW+300)%(VW+300)-150;poly([x,0,x+60,0,x-80,VH,x-200,VH],'#e8fbff')}g.globalAlpha=1}
   for(let i=0;i<60;i++){const x=((i*97.3-cam*.35)%(VW+40)+VW+40)%(VW+40)-20,y=(i*61.7%1)*VH*.9+VH*.05+sin(clk+i)*6;ell(x,y,1.6,1.6,n>.4?'rgba(150,255,230,'+(.35+.35*sin(clk*2+i))+')':'#ffffff33')}
   // 遠くの岩
-  g.fillStyle=mix('#1b5672','#0a1d33',n);g.beginPath();g.moveTo(0,VH);for(let x=0;x<=VW+40;x+=40){const wx=x+cam*.4;g.lineTo(x,VH*(.8-.1*sin(wx/260)-.06*sin(wx/97)))}g.lineTo(VW,VH);g.fill();
+  g.globalAlpha=sd?.45:1;  g.fillStyle=mix('#1b5672','#0a1d33',n);g.beginPath();g.moveTo(0,VH);for(let x=0;x<=VW+40;x+=40){const wx=x+cam*.4;g.lineTo(x,VH*(.8-.1*sin(wx/260)-.06*sin(wx/97)))}g.lineTo(VW,VH);g.fill();g.globalAlpha=1;
   // 水面
   g.fillStyle=mix('#8fd3e6','#1b3560',n);g.beginPath();g.moveTo(0,0);for(let x=0;x<=VW+20;x+=20)g.lineTo(x,VH*SURF+sin(x/60+clk*2)*4);g.lineTo(VW,0);g.fill();
   // 海の底
@@ -616,11 +626,10 @@ function drawCh2(){
   for(const b of c2.obs){
     const x=b.x-cam;if(x<-b.w||x>VW+b.w)continue;
     const col=mix('#5a6f7a','#2a3346',n),dk=mix('#3e505b','#1a2030',n);
-    if(b.lo<=1){g.beginPath();g.moveTo(x-b.w/2,VH*FLOOR+8);for(let i=0;i<=16;i++){const k=i/16*2-1;g.lineTo(x+k*b.w/2,lerp(b.lo,FLOOR,abs(k)**1.6)*VH+sin(i*2.3)*4)}g.lineTo(x+b.w/2,VH*FLOOR+8);fillC(col);
-      lineP([x-b.w*.15,VH*FLOOR,x-b.w*.05,(b.lo+.08)*VH],dk,4);
+    if(b.lo<=1){g.beginPath();g.moveTo(x-b.w/2,VH*FLOOR+8);for(let i=0;i<=16;i++){const k=i/16*2-1;g.lineTo(x+k*b.w/2,lerp(b.lo,FLOOR,abs(k)**1.6)*VH+sin(i*2.3)*4)}g.lineTo(x+b.w/2,VH*FLOOR+8);rock(b,x,b.lo*VH,VH*FLOOR+8,col,dk,n);
       for(let k=0;k<3;k++){const sx=x-b.w*.35+k*b.w*.3;g.beginPath();g.moveTo(sx,VH*FLOOR);for(let j=1;j<7;j++)g.lineTo(sx+sin(clk*2+j+k)*6,VH*FLOOR-j*14);g.strokeStyle=mix('#3c9a62','#1f5a45',n);g.lineWidth=4;g.stroke()}}
-    if(b.hi>=0){g.beginPath();g.moveTo(x-b.w/2,VH*SURF-8);for(let i=0;i<=16;i++){const k=i/16*2-1;g.lineTo(x+k*b.w/2,lerp(b.hi,SURF,abs(k)**1.6)*VH+sin(i*2.1)*4)}g.lineTo(x+b.w/2,VH*SURF-8);fillC(col);
-      for(let k=0;k<2;k++){const sx=x-b.w*.2+k*b.w*.35;g.beginPath();g.moveTo(sx,(b.hi+.04)*VH);for(let j=1;j<6;j++)g.lineTo(sx+sin(clk*2+j+k)*6,(b.hi+.04)*VH+j*12);g.strokeStyle=mix('#3c9a62','#1f5a45',n);g.lineWidth=4;g.stroke()}}
+    if(b.hi>=0){g.beginPath();g.moveTo(x-b.w/2,VH*SURF-8);for(let i=0;i<=16;i++){const k=i/16*2-1;g.lineTo(x+k*b.w/2,lerp(b.hi,SURF,abs(k)**1.6)*VH+sin(i*2.1)*4)}g.lineTo(x+b.w/2,VH*SURF-8);rock(b,x,b.hi*VH,VH*SURF-8,col,dk,n);
+      for(let k=0;k<2;k++){const sx=x-b.w*.2+k*b.w*.35;g.beginPath();const sy=lerp(b.hi,SURF,abs((sx-x)/b.w*2)**1.6)*VH-8;g.moveTo(sx,sy);for(let j=1;j<6;j++)g.lineTo(sx+sin(clk*2+j+k)*6,sy+j*9);g.strokeStyle=mix('#3c9a62','#1f5a45',n);g.lineWidth=4;g.stroke()}}
   }
   // いのりの光
   for(const l of c2.lights){if(l.got)continue;const x=l.x-cam;if(x<-30||x>VW+30)continue;const y=l.y*VH+sin(clk*2+l.ph)*6,gl=g.createRadialGradient(x,y,1,x,y,20);gl.addColorStop(0,'#fffbe0');gl.addColorStop(.4,'#ffe27acc');gl.addColorStop(1,'#ffe27a00');g.fillStyle=gl;g.fillRect(x-20,y-20,40,40);ell(x,y,5,5,'#fff')}
@@ -628,12 +637,13 @@ function drawCh2(){
   const fx=c2.fx!==undefined&&c2.intro>0?c2.fx*VW:FX(),fy=c2.y*VH;
   if(c2.intro>0){
     const k=1-c2.intro/3;
-    if(k<.8)jonah(VW*.5,c2.jy*VH+30,.8,'up','scared',{bob:sin(clk*3)*3});
-    bigFish(fx,fy,.95,{mouth:k>.45&&k<.85?1:0,flip:true});
+    const eat=art('fish_open')?fx-50<VW*.5:k>=.8; // 口が とどいたら ヨナは魚の中へ
+    if(!eat)jonah(VW*.5,c2.jy*VH+30,art('jonah_up')?1.3:.8,'up','scared',{bob:sin(clk*3)*3});
+    bigFish(fx,fy,.95,{mouth:k>.35&&(art('fish_open')?!eat:k<.85)?1:0,flip:true});
   }else if(c2.outro>=0){
     const t=c2.outro,sx=L2+VW*.55-cam;
     bigFish(FX()+min(t,1.2)*VW*.1,fy,.95,{mouth:t>1.1&&t<1.7?1:0,inside:t<1.3});
-    if(t>1.3){const k=min(1,(t-1.3)/1),x=lerp(FX()+VW*.12+80,sx+70,k),y=lerp(fy,VH*.5,k)-sin(k*PI)*90;jonah(x,y,.85,k<1?'up':'stand',k<1?'scared':'happy')}
+    if(t>1.3){const k=min(1,(t-1.3)/1),x=lerp(FX()+VW*.12+80,sx+70,k),y=lerp(fy,VH*.5,k)-sin(k*PI)*90;jonah(x,y,art('jonah_up')?1.3:.85,k<1?'up':'stand',k<1?'scared':'happy')}
   }else{
     const blink=c2.inv>0&&floor(clk*12)%2;
     if(!blink)bigFish(fx,fy,.95,{inside:true,rot:clamp(c2.vy*.5,-.25,.25)});
@@ -641,6 +651,21 @@ function drawCh2(){
     if(floor(clk*8)%3===0&&rnd()<.5)drops.push({x:fx+80,y:fy-10,vx:-40,vy:-50,t:0,l:1,c:'#e6fbff88',b:1});
   }
   drawDrops();
+}
+
+/* 岩のぬり(いま作った道すじの中を、水彩のにじみと かげで ぬる)。tip=先のy、base=ねもとのy */
+function rock(b,x,tip,base,col,dk,n){
+  const w=b.w,h=base-tip,lt=mix('#8fa9ad','#46567a',n),rd=i=>{const v=sin(b.x*.013+i*12.9898)*43758.5453;return v-floor(v)};
+  const gr=g.createLinearGradient(x-w*.42,0,x+w*.42,0);gr.addColorStop(0,lt);gr.addColorStop(.45,col);gr.addColorStop(1,dk);
+  g.save();g.fillStyle=gr;g.fill();g.strokeStyle=dk;g.lineWidth=5;g.lineJoin='round';g.stroke();g.clip();
+  for(let i=0;i<16;i++){ // にじみ
+    const px=x+(rd(i)-.5)*w,py=tip+h*rd(i+40),rx=w*(.08+.16*rd(i+80));
+    g.globalAlpha=.1+.1*rd(i+20);g.beginPath();g.ellipse(px,py,rx,rx*(.8+rd(i+60)),rd(i+9)*3,0,TAU);g.fillStyle=i%2?lt:dk;g.fill()}
+  for(let i=0;i<4;i++){ // かどの かげと われ目
+    const x0=x+(rd(i+5)-.4)*w*.16,x1=x+(i-1.3)*w*.24;
+    g.globalAlpha=.22;poly([x0,tip+h*.04*i,x1,base,x1+w*.13,base],dk);
+    g.globalAlpha=.35;lineP([x0,tip+h*.04*i,(x0+x1)/2+(rd(i+3)-.5)*14,tip+h*.5,x1,base],i%2?dk:lt,2)}
+  g.restore();
 }
 
 /* ===== 第3章の絵 ===== */
@@ -651,14 +676,17 @@ function drawCh3(){
   ell(lerp(VW*.1,VW*.9,dayT),VH*(.3-ev*.18),30,30,'#fff1c2');
   // 遠くの町なみ
   const tf=art('town_far');
-  if(tf){const h=VH*.34,w=h*tf.naturalWidth/tf.naturalHeight,off=(cam*.3)%w;for(let x=-off;x<VW;x+=w-1)g.drawImage(tf,x,VH*.66-h,w,h)}
+  if(tf){const h=VH*.2,w=h*tf.naturalWidth/tf.naturalHeight,off=(cam*.3)%w;for(let x=-off;x<VW;x+=w-1)g.drawImage(tf,x,VH*.38-h,w,h);g.fillStyle='#d8bd92';g.fillRect(0,VH*.38-2,VW,VH*.44)}
   else{g.fillStyle='#d9b88caa';
   for(let i=-1;i<VW/70+2;i++){const wx=i*70-(cam*.3%70),h=VH*(.18+.1*abs(sin((i+floor(cam*.3/70))*1.7)));g.fillRect(wx,VH*.62-h,60,h);}}
   // 手前の家(上の窓・戸口の位置はひとごとに絵を足す)
   const bw=180,first=floor(cam/bw)-1;
   for(let i=first;i<first+VW/bw+3;i++){
     const x=i*bw-cam,h=VH*(.5+.06*sin(i*2.1)),col=WALL[((i%4)+4)%4],hs=art('house_'+(((i%4)+4)%4+1));
-    if(hs){const hh=(bw+2)*hs.naturalHeight/hs.naturalWidth;g.drawImage(hs,x-4,VH*.8-hh+4,bw+2,hh);continue}
+    if(c3.king&&hs&&palaceW()&&abs(x+bw/2-(c3.king.x-cam))<palaceW()/2-10)continue; // 宮殿のうしろは空ける
+    if(hs){ // 絵の家:下の300が かべ、その上は植木ばち。屋根と日よけは形をたもち、下のかべだけを のばす
+      const nw=hs.naturalWidth,nh=hs.naturalHeight,k=(bw+2)/nw,cut=nh-300+130,top=VH*(.21-.03*sin(i*2.1)),y1=top+130*k;
+      g.drawImage(hs,0,0,nw,cut,x-4,y1-cut*k,bw+2,cut*k+1);g.drawImage(hs,0,cut,nw,nh-cut-2,x-4,y1,bw+2,VH*.8+4-y1);continue}
     g.fillStyle=col;g.fillRect(x,VH*.8-h,bw-6,h);
     g.fillStyle='#00000018';g.fillRect(x+bw-20,VH*.8-h,14,h);
     rr(x-4,VH*.8-h-10,bw+2,12,3,'#b88a5a');
@@ -666,7 +694,7 @@ function drawCh3(){
     if(i%3===0){g.fillStyle='#c0503e';g.beginPath();g.moveTo(x+20,VH*.56);g.lineTo(x+bw-26,VH*.56);g.lineTo(x+bw-16,VH*.62);g.lineTo(x+10,VH*.62);g.fill()}
   }
   // 宮殿
-  if(c3.king&&art('palace'))spr(art('palace'),c3.king.x-cam,VH*.8+4,VH*.74,.5,1);
+  if(c3.king&&art('palace')){g.globalAlpha=min(1,c3.king.t/.5+.2);spr(art('palace'),c3.king.x-cam,VH*.8+4,palaceH(),.5,1);g.globalAlpha=1}
   else if(c3.king){const kx=c3.king.x-cam;rr(kx-150,VH*.18,300,VH*.62,6,'#e9d6b0');for(let k=0;k<5;k++)rr(kx-130+k*58,VH*.3,22,VH*.5,4,'#d7bf92');poly([kx-170,VH*.2,kx,VH*.06,kx+170,VH*.2],'#c9a467');rr(kx-60,VH*.62,120,VH*.18,8,'#b0473c');}
   // 道
   g.fillStyle='#caa577';g.fillRect(0,VH*.8,VW,VH*.2);g.fillStyle='#b8946a';for(let i=0;i<VW/60+2;i++)g.fillRect(i*60-(cam%60),VH*.86,30,4);
@@ -676,8 +704,8 @@ function drawCh3(){
   if(c3.king)drawTown(c3.king);
   // ヨナ
   const jx=VW*.17,step=c3.king?0:sin(c3.walk*8);
-  jonah(jx,VH*.84+abs(step)*-3,1.05,c3.shout>0?'shout':'stand',c3.shout>0?'shout':'calm');
-  if(c3.shout>0){g.save();g.globalAlpha=min(1,c3.shout*3);rr(jx+10,VH*.84-120,118,40,16,'#fff');poly([jx+24,VH*.84-82,jx+18,VH*.84-68,jx+40,VH*.84-82],'#fff');text('あと40にち!',jx+69,VH*.84-100,17,'#b23a2a');g.restore()}
+  jonah(jx,VH*.84+abs(step)*-3,art('jonah_stand')?1.6:1.05,c3.shout>0?'shout':'stand',c3.shout>0?'shout':'calm');
+  if(c3.shout>0){g.save();g.globalAlpha=min(1,c3.shout*3);if(art('jonah_shout'))g.translate(4,-34);rr(jx+10,VH*.84-120,118,40,16,'#fff');poly([jx+24,VH*.84-82,jx+18,VH*.84-68,jx+40,VH*.84-82],'#fff');text('あと40にち!',jx+69,VH*.84-100,17,'#b23a2a');g.restore()}
   drawDrops();
 }
 function drawTown(p){
@@ -686,9 +714,10 @@ function drawTown(p){
   const pop=p.state==='in'||p.state==='up'?min(1,p.t/.25):p.state==='out'?max(0,1-p.t/.6):1;
   const turned=p.state==='turn';
   if(p.kind==='king'){
-    rr(x-46,y-110,92,110,10,'#d2a23a');rr(x-38,y-100,76,96,8,'#8d2f2f');
+    const pal=art('palace'),ks=pal?clamp(1.5*palaceH()/350,1.3,2.1):1.5;
+    if(!pal){rr(x-46,y-110,92,110,10,'#d2a23a');rr(x-38,y-100,76,96,8,'#8d2f2f')}
     if(turned){g.globalAlpha=.8;ell(x,y-4,60,10,'#9a9590');g.globalAlpha=1}
-    person(x,y-(turned?4:12),1.5,turned?{pose:'kneel',sack:1,beard:1,hair:'#d9d3c8',crown:1,art:'king_kneel'}:{robe:'#7b3fa0',pose:'cross',mood:'angry',beard:1,hair:'#d9d3c8',crown:1,belt:'#f2c443',art:'king_cross'});
+    person(x,y-(pal?0:turned?4:12),ks,turned?{pose:'kneel',sack:1,beard:1,hair:'#d9d3c8',crown:1,art:'king_kneel'}:{robe:'#7b3fa0',pose:'cross',mood:'angry',beard:1,hair:'#d9d3c8',crown:1,belt:'#f2c443',art:'king_cross'});
     if(!turned){const a=.5+.5*sin(clk*5);g.strokeStyle='rgba(255,230,120,'+a+')';g.lineWidth=4;g.beginPath();g.arc(x,y-60,78,0,TAU);g.stroke()}
     return;
   }
@@ -704,9 +733,11 @@ function drawTown(p){
   if(p.kind==='elder'){o.beard=1;o.hair='#e8e2d6'}
   if(p.kind==='merchant'){o.beard=1;o.belt='#f2c443'}
   const bob=sin(clk*3+p.x)*1.5;
-  if(p.kind==='cow'||p.kind==='sheep')animal(x,y+rise,p.kind==='cow'?1.25:1.2,p.kind,turned,bob);
-  else if(turned)person(x,y+rise,sc*1.05,{...o,pose:'kneel',sack:1,art:'ppl_'+p.kind+'_kneel',flip:p.hue%2});
-  else person(x,y+rise,sc*1.05,{...o,pose:p.state==='out'?'stand':'cross',mood:'angry',bob,art:'ppl_'+p.kind+'_cross',flip:p.hue%2});
+  // 絵のときは大きめに。まどの人は むねから上が見えるように下へずらす
+  const big=art('ppl_'+p.kind+'_cross')?(p.spot==='window'?1.75:p.spot==='door'?1.3:1.5):1,dn=big>1&&p.spot==='window'?(turned?30:48)*sc:0;
+  if(p.kind==='cow'||p.kind==='sheep')animal(x,y+rise,art(p.kind)?1.7:p.kind==='cow'?1.25:1.2,p.kind,turned,bob);
+  else if(turned)person(x,y+rise+dn,sc*1.05*big,{...o,pose:'kneel',sack:1,art:'ppl_'+p.kind+'_kneel',flip:p.hue%2});
+  else person(x,y+rise+dn,sc*1.05*big,{...o,pose:p.state==='out'?'stand':'cross',mood:'angry',bob,art:'ppl_'+p.kind+'_cross',flip:p.hue%2});
   g.restore();
   if(turned&&p.t<1.2){g.globalAlpha=1-p.t/1.2;text('✦',x+22,y-70-p.t*20,18,'#ffe58a');g.globalAlpha=1}
   if((p.state==='in')&&p.life-p.t<1.4&&floor(clk*6)%2){text('!',x+26,y-78,20,'#ffd34d')}
