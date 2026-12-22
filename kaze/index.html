@@ -31,6 +31,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 
 <style>
 #title{justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(8,10,40,.28),rgba(8,10,40,0) 45%,rgba(8,10,40,.3))}
+#title::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(10,10,60,.18),rgba(10,10,60,.3) 45%,rgba(10,10,60,0) 72%),url(assets/title_tall.webp) 50% 100%/cover no-repeat;animation:titleArt 9s ease-in-out forwards}
+@media(min-aspect-ratio:1/1){#title::before{background-image:linear-gradient(rgba(10,10,60,.18),rgba(10,10,60,.3) 45%,rgba(10,10,60,0) 72%),url(assets/title_wide.webp)}}
+@media(max-aspect-ratio:1/1){#title{padding-bottom:26vh}}
+@keyframes titleArt{0%,72%{opacity:1}100%{opacity:0}}
 #title h1{font-family:var(--mincho);font-weight:600;font-size:clamp(52px,13vmin,112px);letter-spacing:.2em;margin:0 0 0 .2em;text-shadow:0 4px 40px rgba(10,10,60,.55);line-height:1.1}
 #title p{font-family:var(--mincho);font-size:clamp(13px,2.6vmin,18px);letter-spacing:.22em;margin:14px 0 30px;opacity:.94;text-shadow:0 2px 14px rgba(10,10,60,.7)}
 #title .thread{width:min(300px,56vw);height:14px;margin:0 auto 6px;display:block}
