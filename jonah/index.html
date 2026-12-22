@@ -79,6 +79,11 @@ function tone(n,len=.3,vol=.05,delay=0,type='sine'){if(!ac||muted)return;const t
 function noise(len=.4,vol=.08,freq=600){if(!ac||muted)return;const n=ac.sampleRate*len|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();f.type='lowpass';f.frequency.value=freq;v.gain.value=vol;s.buffer=b;s.connect(f).connect(v).connect(ac.destination);s.start()}
 function fanfare(){[0,4,7,12,7,12,16].forEach((n,i)=>tone(n,.5,.05,i*.12,'triangle'))}
 $('sound').onclick=()=>{audio();muted=!muted;$('sound').textContent=muted?'おと OFF':'おと ON';tone(12,.2)};
+/* BGM(Gemini 作)。「おと」がONのとき、さいしょの操作のあとから流れる */
+const BGM=new Audio('bgm.mp3');BGM.loop=true;BGM.volume=.28;
+function bgmSync(){if(!muted&&ac&&!document.hidden){const q=BGM.play();q&&q.catch&&q.catch(()=>{})}else BGM.pause()}
+{const _a=audio;audio=function(){_a();bgmSync()}}
+$('sound').addEventListener('click',bgmSync);document.addEventListener('visibilitychange',bgmSync);
 
 /* ===== 画面 ===== */
 function resize(){W=cv.clientWidth;H=cv.clientHeight;DPR=min(2,devicePixelRatio||1);cv.width=W*DPR|0;cv.height=H*DPR|0;K=min(W/500,H/600);VW=W/K;VH=H/K}
