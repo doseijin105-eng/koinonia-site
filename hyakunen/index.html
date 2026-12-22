@@ -140,7 +140,7 @@ textarea{height:110px;font-size:12px;font-family:monospace;resize:none}
 
 /* 手前に出る紙(確認・報告) */
 #modal{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(18,34,50,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
-.mbox{background:var(--paper);border-radius:20px;border:1.5px solid var(--line);max-width:520px;width:100%;max-height:100%;overflow-y:auto;padding:18px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.4);user-select:text;-webkit-user-select:text}
+.mbox{background:var(--paper);background-clip:padding-box;border:12px solid transparent;border-image:url(assets/frame_wood.webp) 78 / 36px / 6px stretch;max-width:520px;width:100%;max-height:100%;overflow-y:auto;padding:24px 18px 20px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.35));user-select:text;-webkit-user-select:text}
 .mbox h2{font-family:var(--disp);font-weight:500;font-size:21px;margin:0 0 8px;text-wrap:balance}
 .mbox h3{font-family:var(--disp);font-weight:500;font-size:14.5px;margin:14px 0 6px;color:var(--ink2)}
 .mbox p{margin:8px 0}
@@ -149,6 +149,8 @@ textarea{height:110px;font-size:12px;font-family:monospace;resize:none}
 
 /* 題字 */
 #title{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;padding:7vh 18px 18px;z-index:20;overflow-y:auto}
+#title.art{background:linear-gradient(rgba(46,62,104,.62),rgba(46,62,104,.3) 28%,rgba(46,62,104,0) 42%),url(assets/title_tall.webp) 50% 60%/cover no-repeat #a9c6d2}
+@media(min-aspect-ratio:1/1){#title.art{background-image:linear-gradient(rgba(46,62,104,.6),rgba(46,62,104,.25) 34%,rgba(46,62,104,0) 48%),url(assets/title_wide.webp)}}
 #title h1{font-family:var(--disp);font-weight:500;color:#fff;font-size:clamp(30px,8.6vw,58px);letter-spacing:.06em;margin:0;text-shadow:0 2px 0 rgba(30,40,80,.35),0 8px 30px rgba(30,40,80,.45);text-align:center;line-height:1.3}
 #title .sub{color:#fff;font-family:var(--disp);font-size:clamp(13px,3.6vw,17px);margin:8px 0 0;text-shadow:0 1px 8px rgba(30,40,80,.6);text-align:center}
 #title .menu{margin-top:auto;width:100%;max-width:400px;display:flex;flex-direction:column;gap:9px;padding-top:18px}
@@ -3141,6 +3143,7 @@ function showTitle() {
   for (const id of ['hud', 'bar', 'toolbar', 'coach', 'book']) $(id).hidden = true; $('title').hidden = false; $('toasts').innerHTML = '';
   const meta = Store.meta(), slots = [1, 2, 3].filter(n => meta[n]).sort((a, b) => meta[b].ts - meta[a].ts);
   G.titleSky = null; if (slots.length) { const s = Store.load(slots[0]); if (s) G.titleSky = skylineOf(s); }
+  $('title').classList.toggle('art', !G.titleSky);   // 記録がある人には、これまでどおり自分の町のすがたを見せる
   let h = '';
   if (slots.length) h += '<button class="btn pri" data-load="' + slots[0] + '">つづきから(' + esc(meta[slots[0]].town) + ' ' + meta[slots[0]].year + '年目)</button>';
   h += '<button class="btn' + (slots.length ? '' : ' pri') + '" data-new="1">はじめから</button>';
@@ -3336,6 +3339,13 @@ function boot() {
   try { const n = document.createElement('canvas'); n.width = n.height = 160; const c = n.getContext('2d'), im = c.createImageData(160, 160); for (let i = 0; i < im.data.length; i += 4) { const g = 205 + Math.random() * 50; im.data[i] = g; im.data[i + 1] = g - 4; im.data[i + 2] = g - 14; im.data[i + 3] = 255; } c.putImageData(im, 0, 0); $('grain').style.backgroundImage = 'url(' + n.toDataURL() + ')'; } catch (e) { }
   bindInput(); bindUI(); window.addEventListener('resize', () => { G.W = 0; });
   showTitle(); requestAnimationFrame(frame);
+}
+/* BGM(Gemini、2026-12-20)。「音」をオンにしたときだけ流す */
+if (typeof Audio !== 'undefined') {
+  const BGM = new Audio('bgm.mp3'); BGM.loop = true; BGM.volume = 0.3;
+  const bgmSync = () => { if (Snd.on && !document.hidden) { const q = BGM.play(); if (q && q.catch) q.catch(() => {}); } else BGM.pause(); };
+  const _t = Snd.toggle.bind(Snd); Snd.toggle = function () { const r = _t(); bgmSync(); return r; };
+  document.addEventListener('visibilitychange', bgmSync);
 }
 if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot(); }
 
