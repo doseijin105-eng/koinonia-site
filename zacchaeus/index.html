@@ -246,6 +246,13 @@ function audioInit(){
   var wg=c.createGain();wg.gain.value=0.13;w.connect(hp);hp.connect(lp2);lp2.connect(wg);wg.connect(AU.windG);w.start();
   var l2=c.createOscillator();l2.frequency.value=0.13;var l2g=c.createGain();l2g.gain.value=0.07;l2.connect(l2g);l2g.connect(wg.gain);l2.start();
   AU.nextBab=c.currentTime+0.4;AU.musT=c.currentTime+0.5;
+  // BGM(録音した曲)。鳴りだしたら合成の曲は休む。読めないときは合成のまま
+  try{
+    var m=new Audio('bgm.mp3');m.loop=true;AU.bgmG=c.createGain();AU.bgmG.gain.value=0;c.createMediaElementSource(m).connect(AU.bgmG);AU.bgmG.connect(AU.musicG);AU.bgm=m;
+    m.addEventListener('playing',function(){AU.bgmOn=true;bgmLevel(0.8);});
+    m.addEventListener('error',function(){AU.bgmOn=false;});
+    var q=m.play();if(q&&q.catch)q.catch(function(){});
+  }catch(e){}
   applyLevels(0.9);
 }
 function applyLevels(tc){var t=AU.ctx.currentTime,L=AU.level;AU.crowdG.gain.setTargetAtTime(L.crowd*0.5,t,tc/3);AU.windG.gain.setTargetAtTime(L.wind*0.6,t,tc/3);AU.musicG.gain.setTargetAtTime(L.music*0.5,t,tc/3);}
@@ -286,7 +293,7 @@ var CHD={D:[38,57,62,66],G:[43,55,59,62],B:[47,54,59,62],A:[45,57,61,64],E:[40,5
 var PROG=['D','D','G','D','B','G','A','A','D','D','G','D','E','A','D','D'];
 var BEAT=0.6;
 function musicTick(){
-  var c=AU.ctx;if(AU.musicMode<0){AU.musT=c.currentTime+0.3;return;}
+  var c=AU.ctx;if(AU.musicMode<0||AU.bgmOn){AU.musT=c.currentTime+0.3;return;}
   while(AU.musT<c.currentTime+0.35){
     var b=AU.bar%16,t=AU.musT,ch=CHD[PROG[b]],d=AU.musicG,md=AU.musicMode;
     tone(d,'triangle',mf(ch[0]+12),t,BEAT*2.6,0.16,{lp:900});
@@ -297,8 +304,10 @@ function musicTick(){
     AU.bar++;AU.musT+=BEAT*3;
   }
 }
-function musicHush(){AU.musicMode=-1;}
-function musicPlay(mode,bar){if(AU.musicMode<0&&AU.ctx)AU.musT=AU.ctx.currentTime+0.15;AU.musicMode=mode;if(bar!=null)AU.bar=bar;}
+var BGMV=[0.8,1,1.2]; // 場面ごとの曲の大きさ(musicPlay の 0・1・2)
+function bgmLevel(tc){if(AU.bgmG)AU.bgmG.gain.setTargetAtTime(AU.bgmOn&&AU.musicMode>=0?BGMV[AU.musicMode]||0.7:0,AU.ctx.currentTime,tc);}
+function musicHush(){AU.musicMode=-1;bgmLevel(0.12);}
+function musicPlay(mode,bar){if(AU.musicMode<0&&AU.ctx)AU.musT=AU.ctx.currentTime+0.15;AU.musicMode=mode;if(bar!=null)AU.bar=bar;bgmLevel(0.8);}
 function audioTick(){
   var c=AU.ctx;if(!c||c.state!=='running')return;
   musicTick();
