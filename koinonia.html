@@ -52,11 +52,29 @@
 
   <section class="home-sec tint-b">
     <div class="wrap">
-      <div class="gather" id="gatherings">
+      <!-- 次の集まり。data-until を過ぎると、下の「準備中」の案内に自動で変わる(site.js)。次が決まったら、中の文・リンク・data-until を書きかえる(トップの2か所〔最初の画面のリンクとこの案内〕と koinonia.html) -->
+      <div class="gather gather-on" id="gatherings" data-until="2026-12-31T15:00:00+09:00">
+        <div class="gather-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.5 3.500v4"/></svg></div>
+        <div>
+          <h2>次の集まり:コイノニア年末合宿</h2>
+          <p>交わりを中心とした、ゆるやかなお泊まり会です。部分参加もできます。</p>
+          <dl class="g-info">
+            <dt>日時</dt><dd><b>12月30日(水)14:00 〜 31日(木)15:00ごろ</b></dd>
+            <dt>会場</dt><dd>朝日聖書教会(地下鉄東山線「藤が丘」駅から徒歩約7分、駐車場7台)</dd>
+            <dt>参加費</dt><dd>学生 1,000円、社会人 2,000円</dd>
+            <dt>食事</dt><dd>30日夕食 700円、31日朝食 300円、31日昼食 500円(参加費とは別)</dd>
+            <dt>寝具</dt><dd>寝袋 300円、布団 1,000円(3組まで)。持参もできます</dd>
+            <dt>銭湯</dt><dd>30日の夜に行きます。銭湯代は別です</dd>
+          </dl>
+          <p class="g-flow">30日は14時から集合・交わり、15時から賛美集会、18時から夕食、20時から集会、22時から銭湯。31日は9時から朝食、10時から集会やアクティビティ、昼食のあともアクティビティです。予定は変わることがあります。</p>
+          <p class="g-act"><a class="btn sun" href="https://docs.google.com/forms/d/e/1FAIpQLSc6nvpsRYWX-EQobttZTPitADbrsJKRstbLyET19p0Y3RVC5Q/viewform" target="_blank" rel="noopener">申し込みフォームを開く</a><a class="textlink" href="index.html#contact">お問い合わせ</a></p>
+        </div>
+      </div>
+      <div class="gather" data-later hidden>
         <div class="gather-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.5 3.500v4"/></svg></div>
         <div>
           <h2>次の集まり</h2>
-          <p>日程が決まりしだい、ここに載せます。参加してみたい方は、メールでお問い合わせください。</p>
+          <p>次の日程が決まりしだい、ここに載せます。参加してみたい方は、メールでお問い合わせください。</p>
           <p class="mail"><span class="sel">t.arai.koinonia@gmail.com</span></p>
         </div>
         <a class="btn sun" href="mailto:t.arai.koinonia@gmail.com?subject=%E3%82%B3%E3%82%A4%E3%83%8E%E3%83%8B%E3%82%A2%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">メールで問い合わせる</a>

@@ -2,6 +2,13 @@
 (function(){
   var d=document;
 
+  /* 次の集まり: 終わったら「準備中」の案内に変える */
+  [].forEach.call(d.querySelectorAll('.next-pill[data-until]'),function(a){if(Date.now()>Date.parse(a.getAttribute('data-until')))a.hidden=true});
+  [].forEach.call(d.querySelectorAll('.gather[data-until]'),function(g){
+    var l=g.parentNode.querySelector('[data-later]');
+    if(l&&Date.now()>Date.parse(g.getAttribute('data-until'))){l.id=g.id;g.removeAttribute('id');g.hidden=true;l.hidden=false}
+  });
+
   /* 口座番号のコピー(支えるページ) */
   [].forEach.call(d.querySelectorAll('button.copy'),function(b){
     b.addEventListener('click',function(){

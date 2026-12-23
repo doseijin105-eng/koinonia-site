@@ -655,3 +655,20 @@ footer.site-foot{padding-block:40px 36px}
   :root:not([data-theme="light"]) .home-photo .art,:root:not([data-theme="light"]) .entry-art img:not(.round):not(.frame){opacity:.92}
   :root:not([data-theme="light"]) .btn.line{color:#F2F6FA;border-color:#9FB9D2;background:rgba(255,255,255,.06)}
 }
+
+/* 次の集まり(日時が決まっているとき) */
+.gather[hidden]{display:none}
+.gather-on{grid-template-columns:auto minmax(0,1fr);align-items:start;border-style:solid}
+.g-info{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px 14px;margin:16px 0 0;line-height:1.7}
+.g-info dt{font-family:var(--f-head);font-weight:700;color:var(--sun-ink)}
+.g-info dd{margin:0}
+.g-flow{font-size:.95rem;color:var(--muted)}
+.gather .g-act{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;max-width:none}
+@media (max-width:760px){.gather-on{grid-template-columns:1fr}}
+.home-photo .shot{height:auto}
+.next-pill{display:inline-flex;align-items:center;gap:.6em;margin-top:18px;min-height:44px;padding:.35em 1.1em;border-radius:999px;background:var(--paper);border:1.5px solid var(--cta);color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.4}
+.next-pill b{font-family:var(--f-head)}
+.next-pill:hover{background:var(--sun-soft)}
+.next-pill[hidden]{display:none}
+.sp-photo{display:none}
+@media (max-width:899px){.sp-photo{display:block;margin:0}.sp-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:22px}.sp-photo figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}}
