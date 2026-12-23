@@ -13,7 +13,8 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | 場所 | 中身 | 仕様メモ |
 |---|---|---|
 | `index.html` ほか各言語フォルダ(`en/` `ko/` など) | サイト本体(9言語) | ― |
-| `sheep-game.js` | 迷子の羊をさがせ(トップページ内のミニゲーム、9言語共通) | `docs/games/sheep.md` |
+| `index.html`(入口)・`koinonia.html`・`about.html`・`support.html`・`play.html`・`pets.html`・`world.html` | 日本語のサイト本体。トップは短い入口で、中身は読み手ごとのページに分けてある。見た目は `site.css`、動きは `site.js` を共通で読む。古い目次リンク(`/#give` など)はトップの `<head>` のスクリプトが新しいページへ送る | `docs/トップページ再構築_設計メモ.md`。作り直す前の版はブランチ `archive/top-2026-12-23`(消さない) |
+| `sheep-game.js` | 迷子の羊をさがせ(日本語は `play.html`、外国語は各言語のトップの中のミニゲーム) | `docs/games/sheep.md` |
 | `ichido800/` | 一騎当八百 〜ダビデの勇士伝〜 | `ichido800/README.md` |
 | `shepherd/` | 羊飼いの旅 〜ダビデとひつじの冒険〜 | `shepherd/README.md` |
 | `goliath/` | ダビデとゴリヤテ 〜五つの石〜 | `goliath/README.md` |
@@ -41,7 +42,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `.github/` | プルリクエストのひな形(確認項目) | ― |
 
 新しいゲームは、`ゲーム名(半角英小文字とハイフン)/` のフォルダを作り、中に `index.html` と `README.md`(仕様メモ。`docs/games/_template.md` を写して書く)を置きます。
-トップページの「あそぶ・まなぶ」にカードを足し、`games/index.html` の `GAMES` に1件足すのも忘れずに(サムネイルは `img/games/<ゲーム>.webp`、800×500)。`functions/api/reviews.js` の `GAMES` にも同じ id を足すと感想が書けるようになります。
+`play.html` の「あそぶ・まなぶ」にカードを足し(トップページの `index.html` ではありません)、`games/index.html` の `GAMES` に1件足すのも忘れずに(サムネイルは `img/games/<ゲーム>.webp`、800×500)。`functions/api/reviews.js` の `GAMES` にも同じ id を足すと感想が書けるようになります。
 聖書の題材ではないゲームは、`games/index.html` の `GAMES` のそのゲームに `cat:"original"` を書きます。ゲームひろばの「オリジナルゲーム」の欄(聖書のゲームの下)に出ます。
 新しいページ・ゲームには `<script src="/analytics.js" defer></script>` を入れ、ゲームの開始・終了で `window.kTrack&&kTrack('game/<ゲーム>/start')` / `…/end` を呼びます(`docs/訪問者分析.md`)。
 
