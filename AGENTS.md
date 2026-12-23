@@ -13,6 +13,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | 場所 | 中身 | 仕様メモ |
 |---|---|---|
 | `index.html` ほか各言語フォルダ(`en/` `ko/` など) | サイト本体(9言語) | ― |
+| `index.html`(入口)・`koinonia.html`・`about.html`・`support.html`・`play.html`・`pets.html`・`world.html` | 日本語のサイト本体。トップは短い入口で、中身は読み手ごとのページに分けてある。見た目は `site.css`、動きは `site.js` を共通で読む。古い目次リンク(`/#give` など)はトップの `<head>` のスクリプトが新しいページへ送る | `docs/トップページ再構築_設計メモ.md` |
 | `sheep-game.js` | 迷子の羊をさがせ(トップページ内のミニゲーム、9言語共通) | `docs/games/sheep.md` |
 | `ichido800/` | 一騎当八百 〜ダビデの勇士伝〜 | `ichido800/README.md` |
 | `shepherd/` | 羊飼いの旅 〜ダビデとひつじの冒険〜 | `shepherd/README.md` |
