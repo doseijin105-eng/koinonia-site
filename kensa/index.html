@@ -1,11 +1,11 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>点検用</title>
 <style>body{margin:0;font:12px sans-serif;background:#ddd}#f{display:flex;gap:6px;align-items:flex-start}iframe{border:1px solid #333;background:#fff;flex:none}pre{white-space:pre-wrap;margin:4px;user-select:text}#bar{display:flex;gap:4px}#c{flex:1}</style>
-<div id="f"></div><div id="bar"><input id="c" aria-label="命令"><button id="go">実行</button></div><pre id="o" role="log" aria-label="結果"></pre>
+<div id="f" aria-hidden="true"></div><div id="bar"><input id="c" aria-label="命令"><button id="go">実行</button></div><pre id="o" role="log" aria-label="結果"></pre>
 <script>
 var q=new URLSearchParams(location.search),W=+q.get('w')||390,H=+q.get('h')||844,F=[];
 var L=(q.get('v')||'jonah').split(','),box=document.getElementById('f'),O=document.getElementById('o');
 if(q.get('clear')!=='0'){try{localStorage.clear()}catch(e){}}
-function add(g){var i=document.createElement('iframe');i.width=W;i.height=H;i.allow='autoplay';i.src=g==='sheep'?'/#game':g==='top'?'/':'/'+g+'/';i.dataset.g=g;box.appendChild(i);F.push(i);return i}
+function add(g){var i=document.createElement('iframe');i.width=W;i.height=H;i.allow='autoplay';i.src=g==='sheep'?'/#game':g==='top'?'/':'/'+g+'/';i.dataset.g=g;i.setAttribute('aria-hidden','true');i.tabIndex=-1;box.appendChild(i);F.push(i);return i}
 function P(i){return F[i].contentWindow.__probe}
 function say(s){O.textContent=typeof s==='string'?s:JSON.stringify(s,null,0)}
 function run(){var s=document.getElementById('c').value;var r;try{r=(0,eval)(s)}catch(e){r='ERR '+e.message}if(r&&r.then)r.then(say,function(e){say('ERR '+e.message)});else if(r!==undefined)say(r)}
