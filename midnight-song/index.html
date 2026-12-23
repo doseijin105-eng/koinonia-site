@@ -1409,16 +1409,27 @@ function mkTable() {
   if (FIGOK) for (const k in tb.figs) tb.figs[k].y -= k == 'boy' ? 44 : k == 'girl' ? 32 : 24; // 絵の食卓は 皿や水さしが高いので、人を少し上げる
   return tb;
 }
+// カメラが止まっている間は、動かない絵を1枚の写しにして使う(大きな絵を毎回のばすとスマホで重いため)。x,y,w,h=場面の中の範囲
+const STILL = {};
+function still(c, name, x, y, w, h, draw) {
+  const m = c.getTransform(), L = Math.max(0, Math.floor(m.a * x + m.e)), Tp = Math.max(0, Math.floor(m.d * y + m.f)), Rt = Math.min(c.canvas.width, Math.ceil(m.a * (x + w) + m.e)), Bt = Math.min(c.canvas.height, Math.ceil(m.d * (y + h) + m.f));
+  const key = [m.a, m.e, m.f, L, Tp, Rt, Bt].map(v => v.toFixed(2)).join(), o = STILL[name] || (STILL[name] = { key: '', hit: '', cv: null });
+  if (m.b || m.c || Rt <= L || Bt <= Tp || o.hit !== key) { o.hit = key; draw(c); return; } // 動いている間はそのまま描く
+  if (o.key !== key) { o.cv = o.cv || document.createElement('canvas'); o.cv.width = Rt - L; o.cv.height = Bt - Tp; const q = o.cv.getContext('2d'); q.setTransform(m.a, 0, 0, m.d, m.e - L, m.f - Tp); draw(q); o.key = key; }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(o.cv, L, Tp); c.restore();
+}
 function drawTable(c, T, vn) {
   const P = TB, cam = P.cam, F = P.figs, bp = Math.exp(-Math.max(0, vn - P.beat) * 6);
   c.save(); c.translate(S.W / 2, S.H * cam.fy); c.scale(cam.z, cam.z); c.translate(-cam.x, -cam.y);
+  still(c, 'room', -500, -700, RW + 1000, RH + 1400, c => {
   c.fillStyle = '#231109'; c.fillRect(-500, -700, RW + 1000, 701); c.fillStyle = '#8a5327'; c.fillRect(-500, 0, 501, 800); c.fillRect(RW - 1, 0, 501, 800); c.fillStyle = '#22110a'; c.fillRect(-500, 799, 501, 1000); c.fillRect(RW - 1, 799, 501, 1000); c.fillRect(-500, RH - 1, RW + 1000, 700);
-  c.drawImage(BG.room, 0, 0, RW, RH); drawWindowSky(c, P.dawn, T);
+  c.drawImage(BG.room, 0, 0, RW, RH); });
+  drawWindowSky(c, P.dawn, T);
   if (P.dawn > .05) { c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(150, 300, 420, 700); g.addColorStop(0, `rgba(255,222,160,${.3 * P.dawn})`); g.addColorStop(1, 'rgba(255,222,160,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(104, 240); c.lineTo(196, 240); c.lineTo(560, 720); c.lineTo(250, 760); c.fill(); c.globalCompositeOperation = 'source-over'; }
   c.strokeStyle = '#2b160d'; c.lineWidth = 2; c.beginPath(); c.moveTo(325, 140); c.lineTo(325, 238); c.stroke(); c.fillStyle = '#6a3d20'; ell(c, 325, 246, 20, 8); c.fill(); c.fillStyle = '#4a2a17'; ell(c, 325, 243, 15, 4.5); c.fill(); drawFlame(c, 325, 242, 7.5, T, 4);
   c.globalCompositeOperation = 'lighter'; glow(c, 325, 300, 330, '255,190,110', .2 + .05 * bp + .1 * P.joy); c.globalCompositeOperation = 'source-over';
   for (const k of ['boy', 'gran', 'wife', 'girl', 'jailer', 'silas', 'paul']) { const f = F[k]; f.mouth = mouthOf(f, vn); f.clapOpen = 1 - Math.exp(-Math.max(0, vn - P.clapT) * 9) * (vn >= P.clapT ? 1 : 0); f.sway = P.joy * 1.3; f.swayHz = .8; f.bob = -bp * 2.2 * P.joy; f.id = k; drawFig(c, f, T); }
-  if (FIGOK) { const im = FIMG.table, th = 610 * im.naturalHeight / im.naturalWidth; c.fillStyle = '#25120a'; c.fillRect(62, 730, 526, 118); const g = c.createLinearGradient(0, 846, 0, 912); g.addColorStop(0, '#25120a'); g.addColorStop(1, 'rgba(37,18,10,0)'); c.fillStyle = g; c.fillRect(62, 846, 526, 66); c.drawImage(tinted('table', '#ffb468', .1), 20, 606, 610, th); c.globalCompositeOperation = 'lighter'; glow(c, 325, 660, 46 + Math.sin(T * 11) * 3, '255,190,100', .4); c.globalCompositeOperation = 'source-over'; }
+  if (FIGOK) { const im = FIMG.table, th = 610 * im.naturalHeight / im.naturalWidth; still(c, 'table', 18, 604, 614, th + 6, c => { c.fillStyle = '#25120a'; c.fillRect(62, 730, 526, 118); const g = c.createLinearGradient(0, 846, 0, 912); g.addColorStop(0, '#25120a'); g.addColorStop(1, 'rgba(37,18,10,0)'); c.fillStyle = g; c.fillRect(62, 846, 526, 66); c.drawImage(tinted('table', '#ffb468', .1), 20, 606, 610, th); }); c.globalCompositeOperation = 'lighter'; glow(c, 325, 660, 46 + Math.sin(T * 11) * 3, '255,190,100', .4); c.globalCompositeOperation = 'source-over'; }
   else { c.drawImage(BG.table, 20, 600, 610, 230); drawFlame(c, 350, 683, 4.4, T, 2); }
   c.strokeStyle = 'rgba(255,240,220,.16)'; c.lineWidth = 2; c.lineCap = 'round'; for (let i = 0; i < 3; i++) { const x = 408 + i * 9; c.beginPath(); c.moveTo(x, 676); c.quadraticCurveTo(x + Math.sin(T * 1.6 + i) * 7, 662, x + Math.sin(T * 1.2 + i * 2) * 5, 646); c.stroke(); }
   drawFX(c, vn); c.restore();
