@@ -10,9 +10,14 @@ function P(i){return F[i].contentWindow.__probe}
 function say(s){O.textContent='';(typeof s==='string'?s:JSON.stringify(s,null,0)).split('\n').forEach(function(l){var p=document.createElement('p');p.style.margin=0;p.textContent=l;O.appendChild(p)})}
 function run(){var s=document.getElementById('c').value;var r;try{r=(0,eval)(s)}catch(e){r='ERR '+e.message}if(r&&r.then)r.then(say,function(e){say('ERR '+e.message)});else if(r!==undefined)say(r)}
 document.getElementById('go').onclick=run;document.getElementById('c').addEventListener('keydown',function(e){if(e.key==='Enter')run()});
-var cl=async function(i,list,ms){var o=[];for(var t of list){o.push(P(i).click(t));await wait(ms||700)}return o.join(' ')+' ⇒ '+P(i).list()};var all=function(t){return F.map(function(f,i){return f.dataset.g+' '+(t?P(i).click(t):P(i).list())}).join('\n')};var aud=function(){return F.map(function(f,i){return '■'+f.dataset.g+'\n '+P(i).audit().join('\n ')}).join('\n')};
+var cl=async function(i,list,ms){var o=[];for(var t of list){o.push(P(i).click(t));await wait(ms||700)}return o.join(' ')};var all=function(t){return F.map(function(f,i){return f.dataset.g+' '+(t?P(i).click(t):P(i).list())}).join('\n')};var aud=function(){return F.map(function(f,i){return '■'+f.dataset.g+'\n '+P(i).audit().join('\n ')}).join('\n')};
 var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
 function rep(full){return F.map(function(f,i){var p=P(i);if(!p)return f.dataset.g+': なし';var r=p.rep();var iss={};p.order.forEach(function(h){p.screens[h].forEach(function(x){(iss[x]=iss[x]||[]).push(h.slice(0,28))})});return '■'+f.dataset.g+' clicks='+r.clicks+' screens='+r.n+(r.mk?' mk='+r.mk:'')+'\n err='+JSON.stringify(r.err)+'\n api='+r.api.join(' ; ')+'\n nav='+r.nav.join(' ; ')+'\n '+Object.keys(iss).map(function(k){return k+' ×'+iss[k].length+(full?' @'+iss[k][0]:'')}).join('\n ')}).join('\n')}
-if(q.get('m')){/* 自動操作 */ (async function(){var sec=+q.get('m');L.forEach(add);await wait(3500);say('開始');F.forEach(function(f,i){try{P(i).monkey(sec*1000,+q.get('r')||160)}catch(e){}});await wait(sec*1000+800);say('おわり\n'+rep(true))})()}
-else L.forEach(add);
+(async function(){
+ await wait(+q.get('dl')||2500);L.forEach(add);
+ if(q.get('m')){var sec=+q.get('m');await wait(3000);F.forEach(function(f,i){try{P(i).monkey(sec*1000,+q.get('r')||120)}catch(e){}});await wait(sec*1000+500);var t=rep(true);if(!q.get('keep'))F.forEach(function(f){f.style.display='none'});say('おわり\n'+t);return}
+ if(q.get('s')){await wait(+q.get('w0')||2500);var S=q.get('s').split(';'),d=+q.get('d')||900,log=[];
+  await Promise.all(F.map(async function(f,i){var st=(S[i]===undefined?S[0]:S[i]).split('|');for(var k=0;k<st.length;k++){var c=st[k],r='';if(!c)continue;try{if(/^\d+$/.test(c)){await wait(+c);continue}if(c[0]==='@'){var a=c.slice(1).split(',');P(i).tap(a[0]*W,a[1]*H);r=c}else if(c[0]==='!'){r=f.contentWindow.eval(c.slice(1))}else r=P(i).click(c)}catch(e){r='ERR '+e.message}log.push(f.dataset.g+':'+r);await wait(d)}}));
+  O.dataset.t='1';say(log.join(' / ')+(q.get('a')?'\n'+aud():''))}
+})();
 </script></html>
