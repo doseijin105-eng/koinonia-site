@@ -26,7 +26,7 @@
   P.els().forEach(function(e){var r=e.getBoundingClientRect(),n=txt(e);
    if(e.tagName!=='LABEL'&&(r.width<40||r.height<40)&&!(e.tagName==='INPUT'))o.push('小['+n+']'+Math.round(r.width)+'x'+Math.round(r.height));
    if(r.left<-2||r.right>w+2)o.push('画面外['+n+']'+Math.round(r.left)+'〜'+Math.round(r.right));
-   if(!e.disabled){var t=top_(e);if(t)o.push('かくれ['+n+']<'+(t.id||t.className||t.tagName).toString().slice(0,24)+'>')}
+   if(!e.disabled){var t=top_(e);if(t&&!modal(t,e))o.push('かくれ['+n+']<'+(t.id||t.className||t.tagName).toString().slice(0,24)+'>')}
    if((e.tagName==='BUTTON')&&(e.scrollWidth>e.clientWidth+3||e.scrollHeight>e.clientHeight+6)&&getComputedStyle(e).overflow==='hidden')o.push('文字切れ['+n+']');
   });
   var sm={},tw=document.createTreeWalker(document.body,4),n;while(n=tw.nextNode()){if(!n.data.trim())continue;var p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)||!vis2(p))continue;var fs=parseFloat(getComputedStyle(p).fontSize),rt=p.closest('rt');if(fs<(rt?5.5:10.5)){var k=(rt?'rt ':'')+fs.toFixed(1);sm[k]=sm[k]||n.data.trim().slice(0,16)}
@@ -34,6 +34,7 @@
   for(var k in sm)o.push('小文字'+k+'px['+sm[k]+']');
   [].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src'))o.push('画像切れ '+i.src.slice(-50))});
   return o.filter(function(x,i){return o.indexOf(x)===i}).slice(0,25)};
+ function modal(t,e){for(var p=t;p&&p!==document.body&&!p.contains(e);p=p.parentElement){var r=p.getBoundingClientRect(),c=getComputedStyle(p).position;if(/fixed|absolute/.test(c)&&r.width*r.height>innerWidth*innerHeight*.45||p.tagName==='DIALOG')return true}return false}
  function vis2(e){var r=e.getBoundingClientRect();if(!r.width||!r.height||r.bottom<=0||r.top>=innerHeight)return false;for(var p=e;p;p=p.parentElement){var c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.05)return false}return true}
  function clip(e){for(var p=e;p&&p!==document.body;p=p.parentElement){if(/hidden|auto|scroll|clip/.test(getComputedStyle(p).overflowX))return true}return false}
  function fire(el,type,x,y,C){var o={bubbles:true,cancelable:true,composed:true,clientX:x,clientY:y,view:window,pointerId:1,pointerType:'touch',isPrimary:true,button:0,buttons:/up|click/.test(type)?0:1};el.dispatchEvent(new (C||PointerEvent)(type,o))}
