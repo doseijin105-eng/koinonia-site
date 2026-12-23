@@ -1,0 +1,84 @@
+/* 水彩のアイコンと枠(2026-12-24)。site.css / intl.css のあとに読む。絵は飾りだけで、情報は文字で伝える。
+   絵:img/deco/ic_*(アイコン)・fr_*(枠と区切り)。Geminiで作成 */
+:root{--corner:clamp(84px,11vw,136px)}
+
+/* 見出しの下:小枝 */
+.home-sec h2::after,.head h2::after{width:112px;height:39px;border-radius:0;margin-top:6px;background:url(img/deco/fr_sprig.webp) left center/contain no-repeat}
+.home-sec h2+p{margin-top:12px}
+.gather h2::after,.gather h3::after{display:none}
+
+/* 「こんな集まり」の4つの絵 */
+.do-icons{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:30em}
+.do-icons li{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--f-head,inherit);font-weight:700;font-size:.92rem;text-align:center}
+.do-icons span{position:relative;display:block;width:100%;max-width:92px;aspect-ratio:1;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 12px 22px -16px rgba(31,53,80,.5)}
+.do-icons img{position:absolute;left:19%;top:19%;width:62%;height:62%;object-fit:contain}
+
+/* 数字の欄 */
+.home-facts li::before{content:"";display:block;height:58px;margin-bottom:6px;background:left bottom/contain no-repeat}
+.home-facts li:nth-child(1)::before{background-image:url(img/deco/ic_nabe.webp)}
+.home-facts li:nth-child(2)::before{background-image:url(img/deco/ic_mugs.webp)}
+.home-facts li:nth-child(3)::before{background-image:url(img/deco/ic_church.webp)}
+.home-facts li:nth-child(4)::before{background-image:url(img/deco/ic_bible.webp)}
+
+/* 枝葉の角飾り(左上と右下) */
+.gather-on,.verse,.support-card{position:relative}
+.gather-on::before,.gather-on::after,.home-about .verse::before,.home-about .verse::after{content:"";position:absolute;width:var(--corner);aspect-ratio:1;background:url(img/deco/fr_corner_orange.webp) center/contain no-repeat;pointer-events:none}
+.gather-on::before{left:-14px;top:-16px}
+.gather-on::after{right:-14px;bottom:-16px;transform:rotate(180deg)}
+.gather-on{padding:44px 48px 46px;border:1.5px solid color-mix(in srgb,var(--cta) 38%,var(--line));box-shadow:0 0 0 7px var(--paper),0 0 0 8px var(--line),0 26px 44px -30px rgba(31,53,80,.5)}
+.home-about .verse{padding:34px 36px 32px}
+.home-about .verse::before,.home-about .verse::after{width:92px;background-image:url(img/deco/fr_corner_blue.webp)}
+.home-about .verse::before{left:-10px;top:-12px}
+.home-about .verse::after{right:-10px;bottom:-12px;transform:rotate(180deg)}
+
+/* 次の集まり */
+.gather-ic{width:104px;height:104px;border-radius:50%;background:url(img/deco/ic_calendar.webp) center/60% no-repeat var(--sun-soft)}
+.gather-on .gather-ic{background-image:url(img/deco/ic_night.webp)}
+.gather-ic svg{display:none}
+.g-info{grid-template-columns:max-content minmax(0,1fr)}
+.g-info dt{padding-left:36px;background:left 0 top 1px/26px 26px no-repeat}
+.g-info dt:nth-of-type(1){background-image:url(img/deco/ic_calendar.webp)}
+.g-info dt:nth-of-type(2){background-image:url(img/deco/ic_church.webp)}
+.g-info dt:nth-of-type(3){background-image:url(img/deco/ic_purse.webp)}
+.g-info dt:nth-of-type(4){background-image:url(img/deco/ic_nabe.webp)}
+.g-info dt:nth-of-type(5){background-image:url(img/deco/ic_night.webp)}
+.next-pill::before{content:"";width:26px;height:26px;flex:none;background:url(img/deco/ic_calendar.webp) center/contain no-repeat}
+
+/* 参加した人の声:リースの絵を添える */
+.big-voice{max-width:none;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:40px 270px 40px 84px;min-height:236px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--card-shadow)}
+.big-voice::before{left:28px;top:26px}
+.big-voice::after{content:"";position:absolute;right:34px;top:50%;width:196px;height:196px;transform:translateY(-50%);background:url(img/deco/ic_mugs.webp) center/92px auto no-repeat,url(img/deco/fr_wreath.webp) center/contain no-repeat}
+.big-voice p{text-wrap:balance;word-break:auto-phrase;max-width:none}
+.voice-more{padding-left:0;text-align:center;max-width:none!important}
+
+/* 支えのカード */
+.support-card::before{content:"";position:absolute;right:20px;top:-66px;width:82px;height:86px;background:url(img/deco/ic_gift.webp) center/contain no-repeat;pointer-events:none}
+
+/* お問い合わせ */
+.contact>div{position:relative;border:1px solid var(--line);padding-right:98px}
+.contact>div::after{content:"";position:absolute;right:16px;top:16px;width:70px;height:70px;background:url(img/deco/ic_church.webp) right top/contain no-repeat}
+.contact>div:nth-child(2)::after{background-image:url(img/deco/ic_letter.webp)}
+
+/* ほかのページ:見出しの横の絵と「初めての方へ」のカード */
+.sec-art.sec-icon{max-width:132px;max-height:140px;object-fit:contain;object-position:left}
+.welcome-grid article::before{content:"";display:block;height:64px;margin-bottom:10px;background:url(img/deco/ic_nabe.webp) left center/contain no-repeat}
+.welcome-grid article:nth-child(2)::before{background-image:url(img/deco/ic_letter.webp)}
+.welcome-grid article:nth-child(3)::before{background-image:url(img/deco/ic_bench.webp)}
+
+/* 区切り */
+.deco-divider{display:block;width:min(74%,440px);height:auto;margin:8px auto}
+
+@media (max-width:760px){
+  .head .sec-art{height:100px;object-fit:contain;object-position:right center}
+  .sec-art.sec-icon{max-width:84px;max-height:88px;object-position:right}
+  .home-sec h2::after,.head h2::after{width:96px;height:34px}
+  .home-facts li::before{height:48px}
+  .gather-on{padding:58px 22px 62px}
+  .gather-ic{width:88px;height:88px}
+  .home-about .verse{padding:36px 26px 34px}
+  .big-voice{padding:62px 24px 196px;min-height:0}
+  .big-voice::before{left:20px;top:14px}
+  .big-voice::after{right:50%;top:auto;bottom:18px;width:164px;height:164px;transform:translateX(50%);background-size:78px auto,contain}
+  .support-card::before{width:68px;height:72px;top:-54px}
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.gather-on,.home-about .verse)::before,:root:not([data-theme="light"]) :is(.gather-on,.home-about .verse)::after,:root:not([data-theme="light"]) .deco-divider{filter:brightness(1.18)}}
