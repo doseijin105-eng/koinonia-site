@@ -275,7 +275,7 @@ function say(txt,f,pop){$('bubble').innerHTML=R(txt);$('bubble').classList.add('
 
 /* ---------- おと(その場で作る音。拍は AudioContext の時計で きざむ) ---------- */
 let AC=null,MG=null;
-function au(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=SV.snd?1:0;MG.connect(AC.destination)}catch(e){AC=null}}if(AC&&AC.state==='suspended'&&mode!=='pauseScr')AC.resume().catch(()=>{});try{bgmTick()}catch(e){}}
+function au(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=SV.snd?1:0;MG.connect(AC.destination)}catch(e){AC=null}}if(AC&&AC.state==='suspended'&&mode!=='pauseScr')AC.resume().catch(()=>{});try{bgmTick()}catch(e){}try{sfxLoad()}catch(e){}}
 const setVol=()=>{if(MG)MG.gain.value=SV.snd?1:0};
 function osc(f,at,d,vol,type,f2){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.01);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g);g.connect(MG);o.start(at);o.stop(at+d+.05)}
 let NOISE=null;
@@ -304,6 +304,17 @@ const SND={
  star:i=>osc(523*Math.pow(1.26,i),NOW(),.5,.12,'triangle'),
  fan:()=>{const at=NOW();[392,494,587,784,587,784].forEach((f,i)=>osc(f,at+i*.13,.4,.11,'triangle'))}
 };
+/* 効果音ファイル(ChatGPT が合成した音)。読めたものから 上の SND と入れかえる。読めないときは その場で作る音のまま。
+   mp3 の頭には すきまが入ることがあるので、音の出だしを さがして そこから鳴らす(リズムを ずらさないため) */
+const SFILE={step:[['step'],.17],drum:[['drum'],.95],drumHalf:[['drum_half'],.75],horn:[['horn1','horn2'],.55],shout:[['shout'],.32],rumble:[['rumble'],.95],ng:[['miss'],.4],fan:[['clear'],.3]};
+let sfxReq=false;
+function sfxLoad(){if(sfxReq||!AC)return;sfxReq=true;
+ for(const k in SFILE){const [fs,vol]=SFILE[k],old=SND[k],bufs=[];let i=0;
+  fs.forEach(f=>fetch('assets/sfx/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,ng)=>{const p=AC.decodeAudioData(a,ok,ng);if(p&&p.catch)p.catch(ng)})).then(b=>{
+   const d=b.getChannelData(0);let m=0,j=0;for(const v of d)if(Math.abs(v)>m)m=Math.abs(v);while(j<d.length&&Math.abs(d[j])<m*.03)j++;
+   bufs.push({b,o:Math.max(0,Math.min(.08,j/b.sampleRate-.001))});
+   SND[k]=(at,x)=>{try{const u=bufs[i++%bufs.length],s=AC.createBufferSource(),g=AC.createGain();s.buffer=u.b;g.gain.value=vol*(k==='step'?.85+Math.random()*.3:1);if(k==='step'||k==='shout')s.playbackRate.value=.93+Math.random()*.14;s.connect(g);g.connect(MG);s.start(at==null?AC.currentTime:at,u.o)}catch(e){old(at,x)}};
+  }).catch(()=>{}))}}
 const sfx={ui:()=>{au();SND.ui()}};
 // メロディ:D の短調(古い感じ)。小節ごとに和音の根音
 const ROOT=[146.8,130.8,116.5,130.8];          // D C B♭ C
