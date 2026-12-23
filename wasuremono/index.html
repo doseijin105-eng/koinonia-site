@@ -394,7 +394,7 @@ window.ART = {scene,map,item,behind,ticket,ticketBack,titleArt,bust,defs,MAP,SER
 (function(){
 'use strict';
 let ctx=null, master=null, bus={}, on=true, running=true, started=false, wheelTimer=null, musicTimer=null, nextWheel=0, chordIx=0;
-const A={};
+const A={}, BGMV=0.42;
 function noiseBuf(sec,brown){ const n=ctx.sampleRate*sec, b=ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0); let last=0;
   for(let i=0;i<n;i++){ const w=Math.random()*2-1; if(brown){ last=(last+0.02*w)/1.02; d[i]=last*3.5; } else d[i]=w; } return b; }
 function gain(v,to){ const g=ctx.createGain(); g.gain.value=v; g.connect(to||master); return g; }
@@ -413,6 +413,12 @@ A.start=function(){ if(started){ if(ctx&&ctx.state==='suspended') ctx.resume(); 
   const b=ctx.createBufferSource(); b.buffer=bn; b.loop=true; const bl=ctx.createBiquadFilter(); bl.type='lowpass'; bl.frequency.value=150; b.connect(bl); bl.connect(bus.rumble); b.start();
   A._wn=wn;
   fade(bus.rain,0.13,2); fade(bus.rumble,0.5,3); fade(bus.wheel,0.55,3); fade(bus.music,0.5,6);
+  // BGM(録音した曲)。鳴りだしたら合成の和音は休む。読めないときは合成のまま
+  bus.bgm=gain(0.0);
+  try{ const m=new Audio('bgm.mp3'); m.loop=true; ctx.createMediaElementSource(m).connect(bus.bgm); A._bgm=m;
+    m.addEventListener('playing',()=>{ if(!A._bgmOn){ A._bgmOn=true; fade(bus.bgm,BGMV,5); fade(bus.music,0,3); } });
+    m.addEventListener('error',()=>{ A._bgmOn=false; fade(bus.music,0.5,2); });
+    const q=m.play(); q&&q.catch(()=>{}); }catch(e){}
   nextWheel=ctx.currentTime+0.5; wheelTimer=setInterval(schedWheels,120); musicTimer=setInterval(schedMusic,400); A._nextChord=ctx.currentTime+2;
 };
 function fade(g,v,t){ if(!ctx) return; g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setValueAtTime(g.gain.value,ctx.currentTime); g.gain.linearRampToValueAtTime(v,ctx.currentTime+t); }
@@ -433,7 +439,7 @@ function tine(t,f,v,dest){ const o=ctx.createOscillator(); o.type='sine'; o.freq
   const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+0.004); g.gain.exponentialRampToValueAtTime(0.0008,t+1.6);
   const g2=ctx.createGain(); g2.gain.setValueAtTime(v*0.35,t); g2.gain.exponentialRampToValueAtTime(0.0008,t+0.25);
   o.connect(g); o2.connect(g2); g.connect(dest||bus.music); g2.connect(dest||bus.music); o.start(t); o2.start(t); o.stop(t+1.7); o2.stop(t+0.3); }
-function schedMusic(){ if(!ctx) return; while(A._nextChord<ctx.currentTime+1){ const t=A._nextChord; const c=CH[chordIx%4]; pad(t,c,11);
+function schedMusic(){ if(!ctx) return; if(A._bgmOn){ A._nextChord=ctx.currentTime+1; return; } while(A._nextChord<ctx.currentTime+1){ const t=A._nextChord; const c=CH[chordIx%4]; pad(t,c,11);
     for(let k=0;k<3;k++){ if(Math.random()<0.6) tine(t+1.5+k*3+Math.random()*1.5, c[2+Math.floor(Math.random()*3)]*2, 0.035); }
     chordIx++; A._nextChord+=9; } }
 // オルゴールの旋律(このゲームの主題。結末でも鳴る)
@@ -441,7 +447,9 @@ const N={A4:440,C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880,B4:493.88,G4:392,
 const THEME=[['E5',.5],['A5',.5],['G5',.5],['E5',.5],['D5',.5],['C5',.5],['D5',1],['E5',.5],['G5',.5],['E5',.5],['D5',.5],['C5',.5],['B4',.5],['A4',1.5],
              ['C5',.5],['E5',.5],['D5',.5],['C5',.5],['A4',.5],['G4',.5],['A4',1],['C5',.5],['D5',.5],['E5',.5],['G5',.5],['E5',.5],['D5',.5],['A4',2]];
 A.musicBox=function(full){ if(!ctx) return 0; const t0=ctx.currentTime+0.05; let t=t0; const beat=0.36; const list=full?THEME:THEME.slice(0,14);
-  list.forEach(n=>{ tine(t,N[n[0]],0.16,bus.sfx); if(full&&Math.random()<0.4) tine(t,N[n[0]]/2,0.05,bus.sfx); t+=n[1]*beat; }); return (t-t0)*1000; };
+  list.forEach(n=>{ tine(t,N[n[0]],0.16,bus.sfx); if(full&&Math.random()<0.4) tine(t,N[n[0]]/2,0.05,bus.sfx); t+=n[1]*beat; });
+  if(A._bgmOn){ fade(bus.bgm,BGMV*.12,0.4); clearTimeout(A._duck); A._duck=setTimeout(()=>fade(bus.bgm,BGMV,2.5),(t-t0)*1000+900); } // オルゴールの間は曲を小さく
+  return (t-t0)*1000; };
 A.sfx=function(k){ if(!ctx) return; const t=ctx.currentTime;
   const blip=(f,d,v,type)=>{ const o=ctx.createOscillator(); o.type=type||'sine'; o.frequency.value=f; const g=ctx.createGain(); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(0.001,t+d); o.connect(g); g.connect(bus.sfx); o.start(t); o.stop(t+d+0.02); };
   const nz=(f,q,d,v,delay)=>{ const s=ctx.createBufferSource(); s.buffer=A._wn; const bf=ctx.createBiquadFilter(); bf.type='bandpass'; bf.frequency.value=f; bf.Q.value=q; const g=ctx.createGain(); const tt=t+(delay||0); g.gain.setValueAtTime(v,tt); g.gain.exponentialRampToValueAtTime(0.001,tt+d); s.connect(bf); bf.connect(g); g.connect(bus.sfx); s.start(tt,Math.random()*2,d+0.02); };
