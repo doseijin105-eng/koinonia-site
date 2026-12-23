@@ -344,8 +344,28 @@ var JESUS={robe:'#fbf4e4',mantle:'#b5563a',skin:'#d2a070',hair:'long',hairC:'#4a
 var ZAC={robe:'#2f8580',trim:'#f4c95d',sash:'#7a4a86',skin:'#e0b48a',hair:'curly',hairC:'#2e2019',hd:0.36,bw:0.5};
 function ext(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b)o[k]=b[k];return o;}
 
+/* ---------- 町の人の絵(assets/。Geminiで作成)。1枚でも読めないときは、下の線画の人になる ---------- */
+var VIMG={},VOK=false;
+(function(){var ks=['jback','branch'],i,left;for(i=0;i<8;i++){ks.push('b'+i,'t'+i);if(i<6)ks.push('v'+i);}left=ks.length;
+  ks.forEach(function(k){var im=new Image();im.onload=function(){if(--left===0){VOK=true;if(cur&&cur.build&&!(cur===SC.ground&&cur.phase!=='peek')){try{cur.build();}catch(e){}}}};im.src='assets/'+k+'.webp';VIMG[k]=im;});})();
+function robeNo(o){var i=ROBES.indexOf(o.robe);return i<0?0:i;}
+/* 正面の町の人: ベールは女の人、ひげは男の人。x,y=足もと */
+function vilDraw(g,x,y,h,o){var n=robeNo(o),k=o.veil?[1,5][n%2]:(o.beard?[0,2][n%2]:[0,4,3,2][n%4]),im=VIMG['v'+k],hh=h*(k===3?0.86:1.06),w=hh*im.naturalWidth/im.naturalHeight,b=o.swing?Math.abs(o.swing)*h*0.03:0;g.drawImage(im,x-w/2,y-hh-b,w,hh);}
+/* うしろすがた: [肩の高さ, すその広がりが始まる高さ](絵の横はばを1とする) */
+var BACKM=[[0.60,1.53],[0.59,1.53],[0.60,1.52],[0.59,1.53],[0.56,1.49],[0.78,1.74],[0.61,1.5],[0.60,1.52]];
+/* w=からだの はば / fl=すその広がり / H=絵の高さ。帯より下は、地面まで とどくように のばす */
+function mkBackPic(k,w,fl,H,haze){
+  var im=VIMG['b'+k],iw=im.naturalWidth,ih=im.naturalHeight,z=w/iw,yb=BACKM[k][1]*w,hem=ih*0.90,W=w+fl*2+4,cx=W/2;
+  return mk(W,H,function(g){var y,st=3;g.imageSmoothingQuality='high';
+    g.drawImage(im,0,0,iw,yb/z,cx-w/2,0,w,yb+0.6);
+    for(y=yb;y<H;y+=st){var u=(y-yb)/Math.max(1,H-yb),sy=lerp(yb/z,hem,u),sh=(hem-yb/z)*st/(H-yb)+1,ww=w*lerp(1,1.1,clamp((y-yb)/50,0,1))+fl*2*u*u;g.drawImage(im,0,sy,iw,sh,cx-ww/2,y,ww,st+0.6);}
+    if(haze){g.globalCompositeOperation='source-atop';g.globalAlpha=haze;g.fillStyle='#ead9b6';g.fillRect(0,0,W,H);}
+  });
+}
+
 /* 正面から見た人(足もとが x,y / 身長 h) */
 function fig(g,x,y,h,o){
+  if(VOK&&o&&o.robe&&o.robe!==JESUS.robe&&o.robe!==ZAC.robe){vilDraw(g,x,y,h,o);return;}
   o=o||{};var lw=Math.max(0.8,h*0.026),hd=h*(o.hd||0.27),bw=h*(o.bw||0.42),top=y-h,hy=top+hd*0.5,sy=top+hd*0.9;
   var skin=o.skin||'#d9a878',robe=o.robe||'#b08968',up=o.lookUp||0,fo=-up*hd*0.15;
   g.save();if(o.rot){g.translate(x,y);g.rotate(o.rot);g.translate(-x,-y);}g.lineJoin='round';g.lineCap='round';
@@ -399,6 +419,10 @@ function fig(g,x,y,h,o){
 }
 /* ななめ上から見た人(木の上からの ながめ) */
 function figTop(g,x,y,s,o){
+  if(VOK){var je=o.robe===JESUS.robe,n=robeNo(o),k=je?0:(o.veil?[3,7][n%2]:[2,4,5,6][n%4]),im=VIMG['t'+k],h=(je?46:k===6?36:42)*s,w=h*im.naturalWidth/im.naturalHeight,yy=y+18*s-h-(o.bob||0),u2=o.lookUp||0;
+    g.fillStyle='rgba(74,52,38,.17)';g.beginPath();g.ellipse(x+4*s,y+16*s,15*s,5.5*s,0,0,6.3);g.fill();
+    g.drawImage(im,x-w/2,yy,w,h);if(je&&u2>0.02){im=VIMG.t1;w=h*im.naturalWidth/im.naturalHeight;g.save();g.globalAlpha*=u2;g.drawImage(im,x-w/2,yy,w,h);g.restore();}
+    return;}
   var lw=Math.max(0.7,1.5*s);g.lineJoin='round';
   g.fillStyle='rgba(74,52,38,.17)';g.beginPath();g.ellipse(x+5*s,y+14*s,15*s,6.5*s,0,0,6.3);g.fill();
   function body(){g.beginPath();g.moveTo(x-11*s,y-8*s);g.quadraticCurveTo(x-16*s,y+6*s,x-12*s,y+15*s);g.quadraticCurveTo(x,y+19*s,x+12*s,y+15*s);g.quadraticCurveTo(x+16*s,y+6*s,x+11*s,y-8*s);g.closePath();}
@@ -514,6 +538,7 @@ var CROWDS=[
 ];
 function winGeom(w){return {n:w.s+w.c,m:w.s+w.c*FM,f:w.s+w.c*FF};}
 function winState(w,c,wd){var q=winGeom(w),hn=NGW/2+wd*12,hm=MGW/2+wd*8,nx=q.n-c,mx=q.m-c*FM,tx=q.f-c*FF,lo=Math.max(nx-hn,mx-hm),hi=Math.min(nx+hn,mx+hm);return {w:Math.max(0,hi-lo),ok:(hi-lo>=16&&tx-6>=lo&&tx+6<=hi),tx:tx,lo:lo,hi:hi};}
+function freeOne(c){var i=curBag?curBag.indexOf(c):-1;if(i>=0)curBag.splice(i,1);c.width=c.height=0;}
 function buildRow(near,gaps,x0,x1,seed,yh){
   var r=rng(seed),wb=near?126:84,ov=near?16:10,out=[],gs=gaps.slice().sort(function(a,b){return a.x-b.x;}),edges=[x0],i,k;
   gs.forEach(function(q){edges.push(q.x-q.w/2,q.x+q.w/2);});edges.push(x1);
@@ -528,6 +553,7 @@ function buildRow(near,gaps,x0,x1,seed,yh){
       if(!near){var hz='#ead9b6';robe=mix(robe,hz,0.26);robe2=mix(robe2,hz,0.26);cloth=mix(cloth,hz,0.2);skin=mix(skin,hz,0.18);hair=mix(hair,hz,0.22);}
       var p={x:a+w/2+k*(w-ov),w:w,top:top,gl:(k===0&&j>0)?gs[j-1].key:null,gr:(k===n-1&&j<gs.length)?gs[j].key:null,ph:r()*6.28};
       p.s=mkPerson({w:w,head:hd,sy:sy,H:VH-top+8,flareY:(yh+(near?58:74))-top,fl:near?46:20,robe:robe,robe2:robe2,cloth:cloth,skin:skin,hair:hair,type:type,lw:near?2.4:1.8,seed:Math.floor(r()*1e9)});
+      if(VOK){var bk=[0,1,2,3,4,6,7,5][Math.floor(r()*(near?7:8))],lk=out.length?out[out.length-1].k:-1;if(bk===lk)bk=(bk+2)%4;p.k=bk;p.top=shY-BACKM[bk][0]*w;freeOne(p.s);p.s=mkBackPic(bk,w,near?40:16,VH-p.top+8,near?0:0.22);}
       out.push(p);
     }
   }
@@ -681,7 +707,7 @@ draw:function(g){
   /* 道を歩く一行 */
   var mem=[[-34,3,5],[-23,-2,2],[-12,2,8],[11,-1,3],[0,0,-1]],fy=yh+48;
   for(i=0;i<mem.length;i++){var m=mem[i],sx=this.procX+m[0]*L.dir-cb*FF,bob=Math.abs(Math.sin(t*5+i*1.3))*1.3;
-    if(m[2]<0)fig(g,sx,fy+m[1]-bob,31,ext(JESUS,{swing:Math.sin(t*5)}));
+    if(m[2]<0)jesDraw(g,sx,fy+m[1]-bob,31,{});
     else fig(g,sx,fy+m[1]-bob,28,{robe:ROBES[m[2]],skin:SKINS[i%5],hairC:HAIRS[i%4],beard:i%2===0,swing:Math.sin(t*5+i)});}
   for(k in this.mark){if(this.mark[k]>0){var q=winGeom(L[k]).f-cb*FF,sc=backOut(this.mark[k]);if(k==='M')batsu(g,q,yh+30,12*sc,'#b23a2e');else maru(g,q,yh+34,15*sc,'#3f8a4a');}}
   if(this.nearAmt>0.02&&this.zoom<0.9){g.save();g.globalCompositeOperation='lighter';glow(g,lerp(this.nearX,this.zx,this.zoom),yh+26,70,'rgba(255,238,175,1)',this.nearAmt*0.3*(1-this.zoom));g.restore();}
@@ -992,7 +1018,7 @@ draw:function(g){
     g.save();g.globalCompositeOperation='lighter';glow(g,jj[0],jj[1],90,'rgba(255,240,180,1)',0.35*a);g.restore();}
   for(i=0;i<lv.length;i++){l=lv[i];var ls=LEAFV[l.v];g.drawImage(ls,l.x+Math.sin(t*1.3+l.ph)*3*w-ls.w/2,l.y+Math.cos(t*1.1+l.ph)*2.2*w-ls.h/2,ls.w,ls.h);}
   dapples(g,t,6,VH*0.16,VH*0.86,0.11*(0.4+0.6*w));
-  g.drawImage(this.br,0,VH-170,VW,110);
+  if(VOK){var bi=VIMG.branch,bw=VW+28;g.drawImage(bi,-14,VH-172,bw,bw*bi.naturalHeight/bi.naturalWidth);}else g.drawImage(this.br,0,VH-170,VW,110);
   if(this.vhU!=null){var vq=this.path(this.vhU);fingerHint(g,vq[0],vq[1]-8,0.85);}
   if(!this.touched){var a2=clamp(t-0.5,0,1),cx=180,cy=VH*0.46,d2=14+((t*0.8)%1)*30;fingerHint(g,cx,cy,a2);arrowHint(g,cx-22-d2,cy,-1,a2*0.9);arrowHint(g,cx+22+d2,cy,1,a2*0.9);}
 }
@@ -1032,10 +1058,10 @@ build:function(){
   var fl=[],ring=this.pic?UP_RING:[[-46,-12],[46,-12],[-40,22],[40,22],[0,34],[-64,-50],[64,-50],[-20,40],[20,40],[-72,2],[72,2],[-44,-88],[44,-88],[0,-112],[-78,-26],[78,-26]];
   ring.forEach(function(p,i){fl.push({x:zx+p[0],y:zy-26+p[1],sc:0.95+r()*0.3,s:(i%3===0?8:4)+Math.floor(r()*4),rot:r()*6.28,ph:r()*6.28});});
   this.fl=fl;
-  function mkBack(w,hd,shY,robe,robe2,cloth,hair,type,seed){var sy=10+hd*0.94,top=shY-sy;return {top:top,s:mkPerson({w:w,head:hd,sy:sy,H:VH-top+8,flareY:VH,fl:20,robe:robe,robe2:robe2,cloth:cloth,skin:SKINS[1],hair:hair,type:type,lw:2.4,seed:seed})};}
+  function mkBack(w,hd,shY,robe,robe2,cloth,hair,type,seed){var sy=10+hd*0.94,top=shY-sy;if(VOK){var kk=type===1?1:(seed===5?2:7);top=shY-BACKM[kk][0]*w;return {top:top,s:mkBackPic(kk,w,8,VH-top+8,0)};}return {top:top,s:mkPerson({w:w,head:hd,sy:sy,H:VH-top+8,flareY:VH,fl:20,robe:robe,robe2:robe2,cloth:cloth,skin:SKINS[1],hair:hair,type:type,lw:2.4,seed:seed})};}
   this.pL=mkBack(120,52,VH*0.86,'#8a9a5b','#c98a3c','#d9c08c',HAIRS[0],sd>0?1:2,5);this.pR=mkBack(126,54,VH*0.88,'#5f7f86','#b5563a','#efe2c4',HAIRS[1],sd>0?2:1,9);
   var jw=150,jh=60;this.jx=X(118);this.jtop=Math.round(VH*0.70);
-  this.jb=mk(jw+60,VH-this.jtop+10,function(g){var W=jw+60,H=VH-self.jtop+10,cx=W/2,hw=jw/2,sy=10+jh*0.98,hy=10+jh*0.5;
+  this.jb=mk(jw+60,VH-this.jtop+10,function(g){if(VOK){var ji=VIMG.jback,jz=Math.max((jw+60)/ji.naturalWidth,(VH-self.jtop+34)/ji.naturalHeight);g.imageSmoothingQuality='high';g.drawImage(ji,(jw+60-ji.naturalWidth*jz)/2,2,ji.naturalWidth*jz,ji.naturalHeight*jz);return;}var W=jw+60,H=VH-self.jtop+10,cx=W/2,hw=jw/2,sy=10+jh*0.98,hy=10+jh*0.5;
     function body(){g.beginPath();g.moveTo(cx-14,sy-5);g.quadraticCurveTo(cx-hw*0.8,sy-4,cx-hw,sy+hw*0.26);g.lineTo(cx-hw-10,H+2);g.lineTo(cx+hw+10,H+2);g.lineTo(cx+hw,sy+hw*0.26);g.quadraticCurveTo(cx+hw*0.8,sy-4,cx+14,sy-5);g.closePath();}
     body();g.fillStyle=JESUS.robe;g.fill();g.save();g.clip();
     g.fillStyle=JESUS.mantle;g.beginPath();g.moveTo(cx-hw-12,sy-10);g.lineTo(cx-4,sy-10);g.quadraticCurveTo(cx+hw*0.5,sy+hw*0.9,cx+hw+12,H);g.lineTo(cx-hw-12,H);g.closePath();g.fill();inkS(g,1.8,0.6);
