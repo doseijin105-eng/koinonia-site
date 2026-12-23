@@ -475,6 +475,20 @@ section.block{padding-block:72px 56px}
 .en-more>summary::-webkit-details-marker{display:none}
 .en-more>summary::after{content:"\25BE"}
 .en-more[open]>summary::after{content:"\25B4"}
+/* 暗い画面(ダークモード)でも文字が読めるように。背景だけ暗くなり、文字が紺色のままだった所(2026-12-23) */
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]) .hero .wrap,:root:not([data-theme="light"]) .hero h1,:root:not([data-theme="light"]) .hero .hero-verse{color:#F2F6FA}
+:root:not([data-theme="light"]) .hero .lead{color:#D9E3ED}
+:root:not([data-theme="light"]) .hero::before{opacity:.35}
+:root:not([data-theme="light"]) .hero-verse cite,:root:not([data-theme="light"]) .verse cite{color:#B4C4D4}
+:root:not([data-theme="light"]) .btn.line,:root:not([data-theme="light"]) .hero .btn.line{color:#F2F6FA;border-color:#9FB9D2;background:rgba(255,255,255,.06)}
+:root:not([data-theme="light"]) .btn.line:hover,:root:not([data-theme="light"]) .hero .btn.line:hover{background:rgba(255,255,255,.16)}
+:root:not([data-theme="light"]) .greek-note,:root:not([data-theme="light"]) .hero-langs p{color:#C3D0DD}
+:root:not([data-theme="light"]) .hero-langs a{color:#F2F6FA;border-color:#9FB9D2;background:rgba(255,255,255,.06)}
+:root:not([data-theme="light"]) .hero-langs a:hover{background:rgba(255,255,255,.16)}
+:root:not([data-theme="light"]) .pc-rec b{color:#12261D}
+:root:not([data-theme="light"]) .en summary{color:#9CCBFA}
+}
 </style>
 
 <header class="top">
