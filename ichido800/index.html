@@ -903,9 +903,9 @@ function showRank(kind,hi,scope,pending){
   scope=scope||'all';const token=Symbol();showRank.tk=token;
   const main=r=>(kind==='ta'||kind==='trial')?Number(r.time).toFixed(1)+'s':(kind==='surv'||kind==='water')?r.score:'WAVE '+r.wave;
   const sub=r=>kind==='ta'?r.score+'('+taRank(r.time)+')':kind==='trial'?'ランク'+trialRank(r.time):kind==='water'?Math.floor(r.time)+'s':kind==='surv'?Math.floor(r.sec)+'s':r.score;
-  const face=r=>scope==='all'?`<img src="${face(r.char||'yosh')}" alt="" style="height:32px;vertical-align:middle;margin-right:4px">`:'';
+  const pface=r=>scope==='all'?`<img src="${face(r.char||'yosh')}" alt="" style="height:32px;vertical-align:middle;margin-right:4px">`:'';
   const isMe=r=>scope==='all'?r.name===save.name:r.id===hi;
-  const row=(r,i)=>`<tr style="${isMe(r)?'background:#ffe9b0;font-weight:bold':''}"><td style="padding:4px 6px">${i+1}</td><td style="padding:4px 6px;text-align:left">${face(r)}${esc(r.name)}</td><td style="padding:4px 6px">${main(r)}</td><td style="padding:4px 6px;font-size:12px">${sub(r)}</td></tr>`;
+  const row=(r,i)=>`<tr style="${isMe(r)?'background:#ffe9b0;font-weight:bold':''}"><td style="padding:4px 6px">${i+1}</td><td style="padding:4px 6px;text-align:left">${pface(r)}${esc(r.name)}</td><td style="padding:4px 6px">${main(r)}</td><td style="padding:4px 6px;font-size:12px">${sub(r)}</td></tr>`;
   const table=list=>list.length?`<table style="width:100%;border-collapse:collapse;font-size:15px;margin:8px 0"><tr style="color:#7a6650;font-size:12px"><th>#</th><th>${ruby('{名前|なまえ}')}</th><th>${(kind==='ta'||kind==='trial')?'タイム':(kind==='surv'||kind==='water')?'スコア':'WAVE'}</th><th>${kind==='ta'?'スコア':kind==='trial'?'ランク':(kind==='surv'||kind==='water')?'じかん':'スコア'}</th></tr>${list.map(row).join('')}</table>`:`<p>${ruby('まだ{記録|きろく}がないよ。ちょうせんしよう!')}</p>`;
   const tab=(k,l)=>`<button class="${kind===k?'':'sub2'}" data-t="${k}" style="padding:7px 12px;font-size:14px;min-height:44px">${ruby(l)}</button>`;
   const sc=(k,l)=>`<button class="${scope===k?'':'sub2'}" data-s="${k}" style="padding:5px 12px;font-size:13px;min-height:44px">${ruby(l)}</button>`;
