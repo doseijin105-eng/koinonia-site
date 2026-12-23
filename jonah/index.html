@@ -585,10 +585,17 @@ function crate(p,s,kind,ang){
   else{g.beginPath();g.moveTo(-s*.18,-s*.5);g.quadraticCurveTo(-s*.55,-s*.1,-s*.3,s*.5);g.lineTo(s*.3,s*.5);g.quadraticCurveTo(s*.55,-s*.1,s*.18,-s*.5);fillC('#c9864f');rr(-s*.22,-s*.56,s*.44,s*.12,3,'#a86a3a');lineP([-s*.38,0,s*.38,0],'#e9b07a',2)}
   g.restore();
 }
+// 画面いっぱいの空と海は、画面の大きさに合わせた写しを1回だけ作って使う(毎回ちぢめるとスマホで重いため)
+const COVER=new Map();
+function coverFast(i,h){
+  const pw=Math.ceil(VW*K*DPR),ph=Math.ceil(h*K*DPR),k=i.src;let c=COVER.get(k);
+  if(!c||c.width!==pw||c.height!==ph){c=c||document.createElement('canvas');c.width=pw;c.height=ph;const q=c.getContext('2d'),z=max(pw/i.naturalWidth,ph/i.naturalHeight),w=i.naturalWidth*z,hh=i.naturalHeight*z;q.imageSmoothingQuality='high';q.drawImage(i,(pw-w)/2,(ph-hh)/2,w,hh);COVER.set(k,c)}
+  g.drawImage(c,0,0,pw/(K*DPR),ph/(K*DPR));
+}
 function drawCh1(){
   const s=c1.storm;
   const skC=art('sky_calm'),skS=art('sky_storm');
-  if(skC&&skS){cover(skC,0,0,VW,VH*.8);if(s>0){g.globalAlpha=min(1,s);cover(skS,0,0,VW,VH*.8);g.globalAlpha=1}}
+  if(skC&&skS){if(s<1)coverFast(skC,VH*.8);if(s>0){g.globalAlpha=min(1,s);coverFast(skS,VH*.8);g.globalAlpha=1}}
   else{
   g.fillStyle=vgrad(0,VH*.7,[mix('#1d2733','#7fc4e6',1-s),mix('#3a4a5a','#cfeaf3',1-s),mix('#56697a','#fff1cf',1-s)]);g.fillRect(0,0,VW,VH);
   if(s<.6){g.globalAlpha=1-s/.6;ell(VW*.78,VH*.16,46,46,'#fff4c8');g.globalAlpha=1}
@@ -607,7 +614,7 @@ function night2(){const p=c2.dist/SEG,f=p-floor(p),seg=floor(p);let n=seg%2?1:0;
 function drawCh2(){
   const n=c2.intro>0?0:night2(),cam=c2.dist;
   const sd=art('sea_day'),sn=art('sea_night');
-  if(sd&&sn){cover(sd,0,0,VW,VH);if(n>0){g.globalAlpha=n;cover(sn,0,0,VW,VH);g.globalAlpha=1}}
+  if(sd&&sn){if(n<1)coverFast(sd,VH);if(n>0){g.globalAlpha=n;coverFast(sn,VH);g.globalAlpha=1}}
   else g.fillStyle=vgrad(0,VH,[mix('#3f9fbf','#0d2547',n),mix('#1d6c8f','#081a35',n),mix('#0f3d5c','#040d1e',n)]),g.fillRect(0,0,VW,VH);
   // 光のすじ・星のようなつぶ
   if(n<.9&&!sd){g.globalAlpha=(1-n)*.18;for(let i=0;i<8;i++){const x=((i*173-cam*.2)%(VW+300)+VW+300)%(VW+300)-150;poly([x,0,x+60,0,x-80,VH,x-200,VH],'#e8fbff')}g.globalAlpha=1}

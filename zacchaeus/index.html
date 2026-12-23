@@ -1003,7 +1003,7 @@ function paintCall(g,C,t,step,wind,kb){
   var zx=C.zx,zy=C.zy,i,l;
   g.save();var z=1+0.14*ease(kb);g.translate(zx,zy-40);g.scale(z,z);g.translate(-zx,-(zy-40));
   g.drawImage(C.bg,0,0,VW,VH);
-  if(step>=1){g.save();g.globalCompositeOperation='lighter';glow(g,zx,zy-48,84,'rgba(255,240,170,1)',0.5);g.restore();}
+  if(step>=1){glow(g,zx,zy-48,92,'rgba(255,226,140,1)',0.62);}
   zacDraw(g,zx,zy+16,80,{pose:step>=2?'up':'hold',flip:TREES[G.layout].road<0});
   for(i=0;i<C.fl.length;i++){l=C.fl[i];dS(g,LEAF[l.s],l.x+Math.sin(t*1.2+l.ph)*2.2*wind,l.y+Math.cos(t+l.ph)*1.5*wind,l.rot+Math.sin(t*0.9+l.ph)*0.08*wind,l.sc);}
   if(step===1){g.strokeStyle='#fffaf0';g.lineWidth=5;g.lineCap='round';for(i=-1;i<=1;i++){var a=-Math.PI/2+i*0.5;g.beginPath();g.moveTo(zx+Math.cos(a)*50,zy-50+Math.sin(a)*50);g.lineTo(zx+Math.cos(a)*63,zy-50+Math.sin(a)*63);g.strokeStyle='#fffaf0';g.lineWidth=5;g.stroke();g.strokeStyle=INK;g.lineWidth=2;g.stroke();}}
