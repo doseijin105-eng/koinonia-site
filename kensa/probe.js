@@ -53,6 +53,7 @@
     if(cv&&(Math.random()<(L.length?.4:.95))){var r=cv.getBoundingClientRect(),x=r.left+Math.random()*r.width,y=r.top+Math.random()*r.height;x=Math.min(innerWidth-2,Math.max(1,x));y=Math.min(innerHeight-2,Math.max(1,y));if(Math.random()<.6)P.tap(x,y);else P.swipe(x,y,Math.random()*innerWidth,Math.random()*innerHeight,Math.random()*200);P.clicks++}
     else if(L.length){L.sort(function(a,b){return (seen[txt(a)]||0)-(seen[txt(b)]||0)+(Math.random()-.5)});var e=L[0],n=txt(e);seen[n]=(seen[n]||0)+1;var q=e.getBoundingClientRect();P.tap(q.left+q.width/2,Math.min(innerHeight-2,Math.max(1,q.top+q.height/2)));P.clicks++}
     if(Math.random()<.25)P.tap(innerWidth*Math.random(),innerHeight*Math.random());
+    if(L.length<2||Math.random()<.05){var B=[].filter.call(document.querySelectorAll('button,[role=button]'),function(b){return b.offsetParent&&!b.disabled});if(B.length)B[Math.floor(Math.random()*B.length)].scrollIntoView({block:'center'})}
     if(Math.random()<.04)scrollBy(0,(Math.random()-.4)*600);
    }catch(x){P.mk=(P.mk||'')+x.message.slice(0,80)+';'}},rate||160)};
  P.rep=function(){return {err:P.err,api:P.api.filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,8),nav:P.nav.filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,12),clicks:P.clicks,n:P.order.length,mk:P.mk&&P.mk.slice(0,200)}};
