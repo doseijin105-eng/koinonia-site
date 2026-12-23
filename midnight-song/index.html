@@ -399,9 +399,59 @@ function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w
 function ell(c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, Math.max(.1, rx), Math.max(.1, ry), rot || 0, 0, TAU); }
 function glow(c, x, y, r, rgb, a) { if (a <= 0.003) return; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(.45, `rgba(${rgb},${a * .35})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
 
-/* ---------- 人物 ---------- */
+/* ---------- 人物の絵(Gemini の水彩。assets/fig/)。読めないときは下の drawFig の図形で描く ---------- */
+// 名前: [絵の高さ(からだの単位), 床より下に出る分, 足もとの横位置(0〜1), むき(1 右・-1 左・0 正面)]
+const FIG = {
+  paul_sit: [147, 30, .51, 0], paul_sing: [147, 30, .51, 0], paul_talk: [165, 2, .45, 1], paul_joy: [169, 2, .5, 0],
+  silas_sit: [147, 30, .5, 0], silas_sing: [147, 30, .5, 0], silas_talk: [160, 2, .55, 1], silas_joy: [167, 2, .51, 0],
+  a0: [125, 6, .5, 0], a1: [127, 6, .5, 0], b0: [125, 6, .5, 0], b1: [127, 6, .5, 0], c0: [130, 6, .5, 0], c1: [131, 6, .5, 0], d0: [125, 6, .5, 0], d1: [125, 6, .5, 0], e0: [126, 6, .5, 0], e1: [128, 6, .5, 0],
+  jailer_torch: [203, 2, .4, 1], jailer_kneel: [122, 4, .6, 1], jailer_wash: [119, 4, .5, -1], jailer_stand: [165, 2, .5, 0],
+  wife_stand: [160, 2, .5, 0], girl_stand: [150, 2, .5, 0], boy_stand: [148, 2, .5, 0], gran_stand: [155, 2, .5, 0],
+  wife_sit: [119, 4, .5, -1], girl_sit: [113, 4, .5, -1], boy_sit: [112, 4, .5, -1], gran_sit: [116, 4, .5, -1]
+};
+const FIMG = {}; let FIGOK = false, TEXOK = false; const TEX = {};
+(() => {
+  const ld = (o, k, u) => new Promise((ok, ng) => { const i = new Image(); i.onload = () => { o[k] = i; ok(); }; i.onerror = ng; i.src = u; });
+  Promise.all([...Object.keys(FIG), 'table'].map(k => ld(FIMG, k, 'assets/fig/' + k + '.webp'))).then(() => { FIGOK = true; }).catch(() => { });
+  Promise.all(['wall', 'floor'].map(k => ld(TEX, k, 'assets/' + k + '.webp'))).then(() => { TEXOK = true; BG.prison = paintPrison(); if (BG.court) BG.court = paintCourt(); }).catch(() => { });
+})();
+// 場面のあかりの色をかけた絵(よく使うものは とっておく)
+const TINT = new Map();
+function tinted(k, amb, aa) {
+  const im = FIMG[k], q = Math.round(clamp(aa * 1.9, 0, 1) * 10), id = k + amb + q; let t = TINT.get(id); if (t) return t;
+  const col = amb == '#ffb468' ? '#ffcf94' : amb == '#3a2633' ? '#9a7c94' : '#5a68b8';
+  t = mk(im.naturalWidth, im.naturalHeight); const g = t.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'multiply'; g.fillStyle = mixc('#ffffff', col, q / 10); g.fillRect(0, 0, t.width, t.height); g.globalCompositeOperation = 'destination-in'; g.drawImage(im, 0, 0);
+  if (TINT.size > 160) TINT.clear(); TINT.set(id, t); return t;
+}
+function figArt(f) {
+  const k = f.id, sit = f.pose == 'sit', up = f.armL == 'raise' && f.armR == 'raise' || f.armL == 'up' || f.armR == 'up';
+  if (k == 'paul' || k == 'silas') return k + (sit ? ((f.mouth || 0) > .12 || up ? '_sing' : '_sit') : up ? '_joy' : '_talk');
+  if (k == 'jailer') return f.pose == 'kneel' ? (f.cloth2 ? 'jailer_wash' : 'jailer_kneel') : (f.torch || (f.smile || 0) < 0) ? 'jailer_torch' : 'jailer_stand';
+  if (k.length == 1) return k + '0';
+  return k + (sit ? '_sit' : '_stand');
+}
+const SOLE = { paul: [.331, .693, .884, .106, .116], silas: [.333, .713, .896, .116, .102] };
+function drawFigArt(c, f, T, feet) {
+  const k = figArt(f), D = FIG[k], s = f.s || 1, sd = f.seed || 0, amb = f.amb || '#16205a', aa = f.ambA || 0;
+  const br = Math.sin(T * 1.15 + sd * 1.7), sw = (f.sway || 0) * Math.sin(T * TAU * (f.swayHz || .35) + sd), sing = f.mouth || 0;
+  const h = D[0], im = FIMG[k], w = h * im.naturalWidth / im.naturalHeight, base = D[1] == 30 && f.legs != 'stocks' ? 16 : D[1];
+  const flip = D[3] && Math.abs(f.look || 0) > .15 && Math.sign(f.look) != D[3] ? -1 : 1, clap = f.armL == 'clap' ? 1 - (f.clapOpen == null ? 0 : f.clapOpen) : 0;
+  c.save(); c.translate(f.x, f.y + (f.bob || 0)); c.scale(s, s); c.rotate(sw * .035 + (f.lean || 0) + (sing > .1 && !feet && f.legs != 'stocks' ? Math.sin(T * 5) * .008 : 0));
+  if (f.a != null && f.a < 1) c.globalAlpha = f.a;
+  if (!feet && f.glow > .01) { c.globalCompositeOperation = 'lighter'; glow(c, 0, -h * .45, 105, f.glowCol || '255,205,130', .3 * f.glow); c.globalCompositeOperation = 'source-over'; }
+  c.translate(0, base); c.scale(flip, 1);
+  if (feet) { const q = SOLE[f.id]; c.beginPath(); for (const u of [q[0], q[1]]) { c.moveTo((u - D[2] + q[3]) * w, (q[2] - 1) * h); c.ellipse((u - D[2]) * w, (q[2] - 1) * h, q[3] * w, q[4] * h, 0, 0, TAU); } c.clip(); }
+  else if (f.legs != 'stocks') c.scale(1, 1 + br * .005 - clap * .03 + sing * .015);
+  c.drawImage(tinted(k, amb, aa), -D[2] * w, -h, w, h);
+  if (f.id.length == 1 && f.att > .02) { const k1 = f.id + '1', D1 = FIG[k1], i1 = FIMG[k1], w1 = D1[0] * i1.naturalWidth / i1.naturalHeight; c.globalAlpha *= Math.min(1, f.att); c.drawImage(tinted(k1, amb, aa), -D1[2] * w1, -D1[0], w1, D1[0]); }
+  if (k == 'jailer_torch') { c.globalAlpha = f.a == null ? 1 : f.a; c.globalCompositeOperation = 'lighter'; glow(c, (.88 - D[2]) * w, -h * .91, 70 + Math.sin(T * 11) * 5, '255,180,90', .42); c.globalCompositeOperation = 'source-over'; }
+  c.restore(); f._hL = [-34, -46]; f._hR = [34, -46];
+}
+
+/* ---------- 人物(図形) ---------- */
 function drawFig(c, f, T) {
   if (f.vis === 0) return;
+  if (FIGOK && f.id) return drawFigArt(c, f, T);
   const s = f.s || 1, sd = f.seed || 0, amb = f.amb || '#16205a', aa = f.ambA || 0;
   const C = k => mixc(k, amb, aa);
   const skin = C(f.skin), skinD = C(mixc(f.skin, '#8a4630', .3)), robe = C(f.robe), robeD = C(mixc(f.robe, '#1a1024', .32)), robeL = C(mixc(f.robe, '#fff2d8', .16));
@@ -538,7 +588,10 @@ function drawChain(c, x1, y1, x2, y2, sag, col, jit) {
 }
 
 /* ---------- 石の壁・床 ---------- */
+// 水彩の石の絵を場面の色にして敷く
+function texFill(c, k, x0, y0, x1, y1, col, tileH) { const im = TEX[k]; c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); const w = x1 - x0, h = tileH || y1 - y0; for (let y = y0, i = 0; y < y1; y += h, i++) { c.save(); c.translate(x0, y); if (i % 2) { c.translate(0, h); c.scale(1, -1); } c.drawImage(im, 0, 0, w, h + 1); c.restore(); } c.globalCompositeOperation = 'multiply'; c.fillStyle = col; c.fillRect(x0, y0, w, y1 - y0); c.restore(); }
 function stoneWall(c, x0, y0, x1, y1, r, hue, sat, L0, mortar, hi) {
+  if (TEXOK) return texFill(c, 'wall', x0, y0, x1, y1, hue > 240 ? '#8a7690' : '#5b6cb4', (x1 - x0) * .6);
   c.fillStyle = mortar; c.fillRect(x0, y0, x1 - x0, y1 - y0);
   let y = y0 - 8;
   while (y < y1) {
@@ -556,6 +609,7 @@ function stoneWall(c, x0, y0, x1, y1, r, hue, sat, L0, mortar, hi) {
   }
 }
 function flagFloor(c, x0, y0, x1, y1, r, hue, sat, L0) {
+  if (TEXOK) return texFill(c, 'floor', x0, y0, x1, y1, hue > 240 ? '#776a90' : '#4c5ca2');
   let y = y0, h = 24;
   while (y < y1) {
     let x = x0 - r() * 80;
@@ -889,8 +943,8 @@ function drawPrison(c, T, vn) {
     const f = F[k]; if (f.vis === 0) continue; figDyn(f, vn, T);
     const ch = P.chains.find(q => q.f == k);
     if (ch) { const wx = f.x + ch.dx * f.s, wy = f.y + ch.dy * f.s, b = eio(ch.broken), ex = lerp(wx, ch.r[0] + (ch.r[1] > 900 ? 26 : 10), b), ey = lerp(wy, ch.r[1] > 900 ? ch.r[1] + 4 : PFLOOR + 14, b); drawChain(c, ch.r[0], ch.r[1], ex, ey, 16 * (1 - b) + 3, ironC, P.quake > .05 ? T * 30 : 0); }
-    drawFig(c, f, T);
-    if (k == 'silas') drawStocks(c, P.stocks, AMB_P, [316, 344, 418, 446]);
+    f.id = k; drawFig(c, f, T);
+    if (k == 'silas') { drawStocks(c, P.stocks, AMB_P, FIGOK ? [310, 350, 412, 452] : [316, 344, 418, 446]); if (FIGOK) { drawFigArt(c, F.paul, T, 1); drawFigArt(c, f, T, 1); } }
   }
   drawFX(c, vn);
   // 落ちてくる砂ぼこり
@@ -1315,11 +1369,11 @@ function drawCourt(c, T, vn) {
   c.strokeStyle = '#2a1f33'; c.lineWidth = 4; c.beginPath(); c.moveTo(385, 524); c.lineTo(385, 500); c.stroke(); drawTorch(c, 385, 506, T, 1.25);
   c.globalCompositeOperation = 'lighter'; glow(c, 385, 520, 230, '255,170,90', .16 + .03 * Math.sin(T * 9)); c.globalCompositeOperation = 'source-over';
   const F = P.figs, ks = Object.keys(F).sort((a, b) => F[a].y - F[b].y);
-  for (const k of ks) { const f = F[k]; if (f.water) continue; f.mouth = mouthOf(f, vn); drawFig(c, f, T); }
+  for (const k of ks) { const f = F[k]; if (f.water) continue; f.mouth = mouthOf(f, vn); f.id = k; drawFig(c, f, T); }
   drawPoolBack(c, T);
   if (P.mode == 'wash') { c.fillStyle = '#7a4a2c'; ell(c, 268, 748, 17, 6); c.fill(); c.fillStyle = '#3a6a8e'; ell(c, 268, 746, 13, 4); c.fill(); }
   c.save(); c.beginPath(); c.rect(-200, -500, CW + 400, 500 + POOL.wy + 3); c.clip();
-  for (const k of ks) { const f = F[k]; if (!f.water) continue; f.mouth = mouthOf(f, vn); drawFig(c, f, T); }
+  for (const k of ks) { const f = F[k]; if (!f.water) continue; f.mouth = mouthOf(f, vn); f.id = k; drawFig(c, f, T); }
   c.restore();
   for (const r of P.rings) r.u = (vn - r.t0) / 2.2; P.rings = P.rings.filter(r => r.u < 1);
   drawPoolFront(c, T, P.rings);
@@ -1348,10 +1402,12 @@ let TB = null;
 const fitT = () => Math.min(S.W / 612, 1);
 function mkTable() {
   const amb = '#ffb468', f = (k, o) => ({ ...LOOKS[k], amb, ambA: .1, pose: 'stand', smile: .5, ...o });
-  return {
+  const tb = {
     cam: { x: 325, y: 610, z: fitT(), fy: .47 }, dawn: 0, joy: 0, clapT: -9, last: 0, beat: -9,
     figs: { boy: f('boy', { x: 80, y: 705, s: .8, look: .4 }), wife: f('wife', { x: 160, y: 735, s: 1.08, look: .4 }), jailer: f('jailer', { x: 245, y: 735, s: 1.15, look: .35 }), paul: f('paul', { x: 330, y: 735, s: 1.12, look: 0 }), silas: f('silas', { x: 415, y: 735, s: 1.12, look: -.25 }), girl: f('girl', { x: 495, y: 715, s: .9, look: -.4 }), gran: f('gran', { x: 570, y: 735, s: 1, look: -.45 }) }
   };
+  if (FIGOK) for (const k in tb.figs) tb.figs[k].y -= k == 'boy' ? 44 : k == 'girl' ? 32 : 24; // 絵の食卓は 皿や水さしが高いので、人を少し上げる
+  return tb;
 }
 function drawTable(c, T, vn) {
   const P = TB, cam = P.cam, F = P.figs, bp = Math.exp(-Math.max(0, vn - P.beat) * 6);
@@ -1361,9 +1417,9 @@ function drawTable(c, T, vn) {
   if (P.dawn > .05) { c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(150, 300, 420, 700); g.addColorStop(0, `rgba(255,222,160,${.3 * P.dawn})`); g.addColorStop(1, 'rgba(255,222,160,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(104, 240); c.lineTo(196, 240); c.lineTo(560, 720); c.lineTo(250, 760); c.fill(); c.globalCompositeOperation = 'source-over'; }
   c.strokeStyle = '#2b160d'; c.lineWidth = 2; c.beginPath(); c.moveTo(325, 140); c.lineTo(325, 238); c.stroke(); c.fillStyle = '#6a3d20'; ell(c, 325, 246, 20, 8); c.fill(); c.fillStyle = '#4a2a17'; ell(c, 325, 243, 15, 4.5); c.fill(); drawFlame(c, 325, 242, 7.5, T, 4);
   c.globalCompositeOperation = 'lighter'; glow(c, 325, 300, 330, '255,190,110', .2 + .05 * bp + .1 * P.joy); c.globalCompositeOperation = 'source-over';
-  for (const k of ['boy', 'gran', 'wife', 'girl', 'jailer', 'silas', 'paul']) { const f = F[k]; f.mouth = mouthOf(f, vn); f.clapOpen = 1 - Math.exp(-Math.max(0, vn - P.clapT) * 9) * (vn >= P.clapT ? 1 : 0); f.sway = P.joy * 1.3; f.swayHz = .8; f.bob = -bp * 2.2 * P.joy; drawFig(c, f, T); }
-  c.drawImage(BG.table, 20, 600, 610, 230);
-  drawFlame(c, 350, 683, 4.4, T, 2);
+  for (const k of ['boy', 'gran', 'wife', 'girl', 'jailer', 'silas', 'paul']) { const f = F[k]; f.mouth = mouthOf(f, vn); f.clapOpen = 1 - Math.exp(-Math.max(0, vn - P.clapT) * 9) * (vn >= P.clapT ? 1 : 0); f.sway = P.joy * 1.3; f.swayHz = .8; f.bob = -bp * 2.2 * P.joy; f.id = k; drawFig(c, f, T); }
+  if (FIGOK) { const im = FIMG.table, th = 610 * im.naturalHeight / im.naturalWidth; c.fillStyle = '#25120a'; c.fillRect(62, 730, 526, 118); const g = c.createLinearGradient(0, 846, 0, 912); g.addColorStop(0, '#25120a'); g.addColorStop(1, 'rgba(37,18,10,0)'); c.fillStyle = g; c.fillRect(62, 846, 526, 66); c.drawImage(tinted('table', '#ffb468', .1), 20, 606, 610, th); c.globalCompositeOperation = 'lighter'; glow(c, 325, 660, 46 + Math.sin(T * 11) * 3, '255,190,100', .4); c.globalCompositeOperation = 'source-over'; }
+  else { c.drawImage(BG.table, 20, 600, 610, 230); drawFlame(c, 350, 683, 4.4, T, 2); }
   c.strokeStyle = 'rgba(255,240,220,.16)'; c.lineWidth = 2; c.lineCap = 'round'; for (let i = 0; i < 3; i++) { const x = 408 + i * 9; c.beginPath(); c.moveTo(x, 676); c.quadraticCurveTo(x + Math.sin(T * 1.6 + i) * 7, 662, x + Math.sin(T * 1.2 + i * 2) * 5, 646); c.stroke(); }
   drawFX(c, vn); c.restore();
 }
