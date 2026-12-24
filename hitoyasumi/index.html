@@ -2016,7 +2016,7 @@ M.odd=function(st){
   const fresh=()=>{ const C=4, N=C*Math.min(5,L5(lv,[2,3,4,4,5])+(r>1&&lv>1?1:0)), pool=PAIR[L5(lv,[0,0,1,1,2])].concat(lv>=3?PAIR[L5(lv,[0,0,0,2,1])]:[]).filter(p=>!used.includes(p)); const p=pick(pool); used.push(p); const q=G.rnd()<.5?p:[p[1],p[0]]; ans=ri(0,N-1);
     cnt((r+1)+'／'+rounds+'問目'); $('#od',el).innerHTML=`<div class="odd">${Array.from({length:N},(_,i)=>`<button data-i="${i}">${i===ans?q[1]:q[0]}</button>`).join('')}</div>`; };
   G.say('同じ字の中に、よく似たべつの字が、ひとつまぎれています。','cook','think'); fresh();
-  el.onclick=e=>{ const b=e.target.closest('.odd button'); if(!b||r>=rounds) return; if(+b.dataset.i!==ans) return bad(b,'それは、ほかと同じ字のようです。'); good(); b.classList.add('hit'); r++; const t=b.textContent; G.hl(null);
+  el.onclick=e=>{ const b=e.target.closest('.odd button'); if(!b||r>=rounds||$('.odd .hit',el)) return; if(+b.dataset.i!==ans) return bad(b,'それは、ほかと同じ字のようです。'); good(); b.classList.add('hit'); r++; const t=b.textContent; G.hl(null);
     if(r>=rounds){ cnt('できました'); G.wrap('細かいところまで、よく見えていますね。','joy',false); } else { G.say('「'+t+'」でした。'+pick(YES),'cook','joy'); G.setNext('つぎの問題',()=>{ AUDIO.play('page'); G.setNext(null); fresh(); }); } };
   R.hl=()=>G.hl($(`.odd button[data-i="${ans}"]`,el)); R.auto=m=>{ if(m==='trap'&&!el._t){ el._t=1; return $(`.odd button[data-i="${ans?0:1}"]`,el).click(); } $(`.odd button[data-i="${ans}"]`,el).click(); };
 };
@@ -2318,7 +2318,7 @@ G.PLAYALL=PLAY;
 /* 画面: タイトル、はじめの設定、喫茶店(ホーム)、話の一覧、スタンプ帳、手帳、アルバム、クック、設定 */
 (function(){
 const {$,$$,esc}=G; let S;
-const VERSION='試作 v3.0 (2026-12-25)';
+const VERSION='試作 v3.0.1 (2026-12-25)';
 const DAYS=['','喫茶店の朝','AIとお出かけ','あわてない練習','動画を楽しむ','SNSと思いやり','みんなで小旅行'];
 const cleared=()=>G.EPS.filter(e=>S.ep[e.id]&&S.ep[e.id].done).length;
 const nextEp=()=>G.EPS.find(e=>!(S.ep[e.id]&&S.ep[e.id].done));
@@ -2555,6 +2555,5 @@ G.boot();
 /* 話の途中で絵がおくれて出ないよう、表示のあとに読んでおく */
 addEventListener("load",()=>setTimeout(()=>Object.values(GEM_IMG).concat(Object.values(COOK_IMG)).forEach(u=>{ (new Image()).src=u; }),600));
 </script>
-<script src="/feedback.js" data-game="hitoyasumi" data-when="end" defer></script>
 </body>
 </html>
