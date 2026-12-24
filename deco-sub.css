@@ -1,0 +1,55 @@
+/* 記録・案内のページの水彩の飾り(2026-12-24)。report / serve / testimony / giving / seminar / partner で、ページの <style> のあとに読む。
+   絵は飾りだけ。証と「献金について」は、読むじゃまにならないよう控えめにする */
+
+/* ページの顔の絵(右上) */
+body.sub .wrap:first-of-type::before{content:"";float:right;width:148px;height:148px;margin:10px 0 14px 24px;border-radius:50%;background:var(--sub-ic) center/60% 60% no-repeat var(--paper);box-shadow:0 0 0 1px var(--line),0 0 0 8px var(--sky),0 0 0 9px var(--line)}
+body.sub :is(.facts,.toc,.theme,section){clear:both}
+body:is(.sub-giving,.sub-partner) .wrap:first-of-type::before{margin-top:28px}
+.sub-report{--sub-ic:url(img/deco/ic_nabe.webp)}
+.sub-serve{--sub-ic:url(img/deco/ic_bench.webp)}
+.sub-testimony{--sub-ic:url(img/deco/ic_candle.webp)}
+.sub-giving{--sub-ic:url(img/deco/ic_purse.webp)}
+.sub-seminar{--sub-ic:url(img/deco/ic_bible.webp)}
+.sub-partner{--sub-ic:url(img/deco/ic_mugs.webp)}
+
+/* 見出し:左の青い線のかわりに、下に小枝 */
+body:is(.sub-report,.sub-serve,.sub-testimony) h2{padding-left:0;border-left:0}
+body:is(.sub-report,.sub-serve,.sub-testimony,.sub-seminar,.sub-partner) h2::after{content:"";display:block;width:104px;height:37px;margin-top:4px;background:url(img/deco/fr_sprig.webp) left center/contain no-repeat}
+
+body.sub h1{text-wrap:balance;word-break:auto-phrase}
+
+/* 数字の欄 */
+body:is(.sub-report,.sub-serve,.sub-partner) .facts li::before{content:"";display:block;height:52px;margin-bottom:6px;background:url(img/deco/ic_nabe.webp) left bottom/contain no-repeat}
+body:is(.sub-report,.sub-partner) .facts li:nth-child(2)::before,.sub-serve .facts li:nth-child(3)::before{background-image:url(img/deco/ic_mugs.webp)}
+body:is(.sub-report,.sub-partner) .facts li:nth-child(3)::before{background-image:url(img/deco/ic_guitar.webp)}
+body:is(.sub-report,.sub-partner) .facts li:nth-child(4)::before,.sub-serve .facts li:nth-child(4)::before{background-image:url(img/deco/ic_gift.webp)}
+.sub-serve .facts li:nth-child(1)::before{background-image:url(img/deco/ic_calendar.webp)}
+
+/* 奉仕の一覧「いまの働き」 */
+.sub-serve .works li::before{content:"";display:block;height:54px;margin-bottom:8px;background:url(img/deco/ic_night.webp) left bottom/contain no-repeat}
+.sub-serve .works li:nth-child(2)::before{background-image:url(img/deco/ic_nabe.webp)}
+.sub-serve .works li:nth-child(3)::before{background-image:url(img/deco/ic_calendar.webp)}
+.sub-serve .works li:nth-child(4)::before{background-image:url(img/deco/ic_mugs.webp)}
+.sub-serve .works li:nth-child(5)::before{background-image:url(img/deco/ic_church.webp)}
+.sub-serve .works li:nth-child(6)::before{background-image:url(img/deco/ic_bible.webp)}
+.sub-serve .works li:nth-child(7)::before{background-image:url(img/deco/ic_letter.webp)}
+.sub-serve .works li:nth-child(8)::before{background-image:url(img/deco/ic_gift.webp)}
+
+/* 聖句の枠(証のページは聖句が多いので付けない) */
+body:is(.sub-report,.sub-serve) .verse{position:relative;margin:34px 0;padding:34px 40px 32px}
+body:is(.sub-report,.sub-serve) .verse::before,body:is(.sub-report,.sub-serve) .verse::after{content:"";position:absolute;width:92px;aspect-ratio:1;background:url(img/deco/fr_corner_blue.webp) center/contain no-repeat;pointer-events:none}
+body:is(.sub-report,.sub-serve) .verse::before{left:-10px;top:-12px}
+body:is(.sub-report,.sub-serve) .verse::after{right:-10px;bottom:-12px;transform:rotate(180deg)}
+
+/* 終わりの区切りと、いちばん下の風景 */
+.sub-divider{display:block;clear:both;width:min(74%,400px);height:auto;margin:52px auto 8px}
+body.sub::after{content:"";display:block;height:clamp(110px,20vw,230px);background:url(img/deco/band_sunrise.webp) center 70%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}
+
+@media (max-width:640px){
+  body.sub .wrap:first-of-type::before{width:88px;height:88px;margin:6px 6px 10px 14px;box-shadow:0 0 0 1px var(--line),0 0 0 5px var(--sky),0 0 0 6px var(--line)}
+  body.sub h1{clear:right}
+  body:is(.sub-giving,.sub-partner) .wrap:first-of-type::before{margin-top:18px}
+  body:is(.sub-report,.sub-serve) .verse{padding:36px 26px 34px}
+}
+@media (prefers-color-scheme:dark){body.sub .verse::before,body.sub .verse::after,.sub-divider{filter:brightness(1.18)}body.sub::after{opacity:.8}}
+@media print{body.sub .wrap:first-of-type::before,body.sub::after,.sub-divider{display:none}}
