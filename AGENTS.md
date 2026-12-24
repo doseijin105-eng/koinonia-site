@@ -15,6 +15,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | 各言語フォルダ(`en/` `ko/` など8つ) | 外国語のサイト。日本語と同じ分け方で、`index` `koinonia` `about` `support` `play` `pets` の6ページずつ。見た目は `intl.css`、動きは `site.js` | ― |
 | `index.html`(入口)・`koinonia.html`・`about.html`・`support.html`・`play.html`・`pets.html`・`world.html` | 日本語のサイト本体。トップは短い入口で、中身は読み手ごとのページに分けてある。見た目は `site.css`、動きは `site.js` を共通で読む。古い目次リンク(`/#give` など)はトップの `<head>` のスクリプトが新しいページへ送る | `docs/トップページ再構築_設計メモ.md`。作り直す前の版はブランチ `archive/top-2026-12-23`(消さない) |
 | `deco.css` | 日本語と外国語のページ共通の水彩の飾り(アイコン・枠・区切り)。`site.css` / `intl.css` のあとに読む。絵は `img/deco/` の `ic_*`(アイコン)と `fr_*`(枠)。飾りだけなので、大事な情報は必ず文字でも書く | ― |
+| `deco-sub.css` | 記録・案内のページ(`report` `serve` `testimony` `giving` `seminar` `partner`)の水彩の飾り。`<body class="sub sub-ページ名">` で効く | ― |
 | `sheep-game.js` | 迷子の羊をさがせ(日本語は `play.html`、外国語は各言語の `play.html`) | `docs/games/sheep.md` |
 | `ichido800/` | 一騎当八百 〜ダビデの勇士伝〜 | `ichido800/README.md` |
 | `shepherd/` | 羊飼いの旅 〜ダビデとひつじの冒険〜 | `shepherd/README.md` |
