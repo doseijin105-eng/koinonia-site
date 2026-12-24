@@ -36,6 +36,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `akaito/` | 夜行列車と赤い糸 | `akaito/README.md` |
 | `kaze/` | 風を縫う | `kaze/README.md` |
 | `hyakunen/` | 背中の上の百年市 | `hyakunen/README.md` |
+| `hitoyasumi/` | 土星うさぎのクックと喫茶ひとやすみ(シニア向け・試作版) | `hitoyasumi/README.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
 | `functions/api/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.js`)。保存先は Cloudflare D1 | このファイルの 6 |
 | `emoji-ic.js` | ゲームの画面の絵文字を、そろいの絵 `img/ic/*.webp`(128×128)に置きかえる共通スクリプト。`<head>` で `defer` で読みこむだけ。絵を足すときは `img/ic/` に置き、中の対応表 `M` に1つ足す。置きかえたくない所は class `no-ic` | ― |
