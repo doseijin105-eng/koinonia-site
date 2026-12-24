@@ -398,3 +398,16 @@ body.hasbg .logo .l2{background:rgba(15,23,64,.72)}
 /* 時刻で変わる空(昼は下が明るい)の上でも、著作権表示ともどるリンクが読めるように帯を敷く */
 #home .credit{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:6px 14px;border-radius:14px;background:rgba(15,23,64,.78);color:#e6eaff}
 #home .credit:has(a){padding:0 6px}
+
+/* ---- 聖書に出てくる人物(3つのヒント) ---- */
+.m-people{background:linear-gradient(160deg,#f0924a,#b8512e)}
+#question .whoq{display:block;margin-bottom:8px;text-align:center}
+#question.who{font-size:clamp(1.05rem,4.6vw,1.25rem)}
+.whoh{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:2px dashed #e6cf95;font-weight:700;line-height:1.7}
+.whoh i{flex:none;font-style:normal;font-size:.72rem;font-weight:800;color:#fff;background:var(--night2);border-radius:99px;padding:1px 9px}
+.plbook{margin-top:18px} .plbook h4{margin:12px 0 6px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px}
+#pLevelSeg button{flex:1 1 40%}
+.pl1{min-height:48px;padding:6px 4px;border:2px dashed #d8c48a;border-radius:12px;background:#f3ecd6;color:#8a7a48;font-weight:800;font-size:.86rem;line-height:1.35}
+.pl1.got{border:2px solid var(--gold-dd);background:linear-gradient(180deg,#ffe08a,#f2b93b);color:#3b2504}
+.phints{margin:10px 0;padding-left:1.3em;text-align:left;font-weight:700}

@@ -43,6 +43,7 @@
     <div class="win missions" id="missions"></div>
     <div class="modes">
       <button class="mode m-journey wide" id="goJourney"><span class="art" data-art="icon_journey" data-emoji="🗺️"></span><span class="mt" data-r="{聖書|せいしょ}の{旅|たび}"></span><span class="ms" id="mJourneySub"></span></button>
+      <button class="mode m-people wide" id="goPeople"><span class="art" data-art="icon_people" data-emoji="👤"></span><span class="mt" data-r="{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}"></span><span class="ms" id="mPeopleSub"></span></button>
       <button class="mode m-daily" id="goDaily"><span class="art" data-art="icon_daily" data-emoji="☀️"></span><span class="mt" data-r="{今日|きょう}の5{問|もん}"></span><span class="ms" id="mDailySub"></span></button>
       <button class="mode m-free" id="goFree"><span class="art" data-art="icon_free" data-emoji="🎯"></span><span class="mt">フリークイズ</span><span class="ms" data-r="{範囲|はんい}を{選|えら}んで10{問|もん}"></span></button>
       <button class="mode m-exam" id="goExam"><span class="art" data-art="icon_exam" data-emoji="🎓"></span><span class="mt" data-r="{聖書|せいしょ}{知識|ちしき}{検定|けんてい}"></span><span class="ms" id="mExamSub"></span></button>
@@ -103,7 +104,7 @@
         <p class="flabel">テーマ</p>
         <div class="seg wrap" id="themeSeg">
           <button data-theme="all" aria-pressed="true">すべて</button>
-          <button data-theme="人物" aria-pressed="false" data-r="{人物|じんぶつ}"></button>
+          <button data-theme="人物" aria-pressed="false" data-r="{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}"></button>
           <button data-theme="たとえ話" aria-pressed="false" data-r="たとえ{話|ばなし}"></button>
           <button data-theme="できごと" aria-pressed="false">できごと</button>
           <button data-theme="基本" aria-pressed="false" data-r="{聖書|せいしょ}の{基本|きほん}"></button>
@@ -135,6 +136,37 @@
     </div>
     <button class="btn gold" id="startBtn">スタート</button>
     <p class="status" id="statusLine"></p>
+  </section>
+
+  <!-- 聖書に出てくる人物(3つのヒントから当てる) -->
+  <section id="people" hidden>
+    <h2 class="ribbon"><span data-r="{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}"></span></h2>
+    <div class="cook" id="cookPeople"></div>
+    <div class="win">
+      <div class="field">
+        <p class="flabel">レベル</p>
+        <div class="seg" id="pLevelSeg">
+          <button data-level="1" aria-pressed="true">かんたん</button>
+          <button data-level="2" aria-pressed="false">ふつう</button>
+          <button data-level="3" aria-pressed="false">むずかしい</button>
+          <button data-level="mix" aria-pressed="false">ミックス</button>
+        </div>
+      </div>
+      <div class="field">
+        <p class="flabel" data-r="{出題|しゅつだい}{範囲|はんい}"></p>
+        <div class="seg" id="pCatSeg">
+          <button data-cat="all" aria-pressed="true">すべて</button>
+          <button data-cat="旧約" aria-pressed="false" data-r="{旧約|きゅうやく}"></button>
+          <button data-cat="新約" aria-pressed="false" data-r="{新約|しんやく}"></button>
+        </div>
+      </div>
+    </div>
+    <button class="btn gold" id="pStart"></button>
+    <div class="win plbook">
+      <h3 class="rl" data-r="であった {人|ひと}たち"></h3>
+      <p class="hint rl" id="pLead"></p>
+      <div id="pGrid"></div>
+    </div>
   </section>
 
   <!-- クイズ -->
@@ -237,6 +269,7 @@
 
 <script src="assets.js"></script>
 <script src="questions.js"></script>
+<script src="people.js"></script>
 <script src="books.js"></script>
 <script src="stickers.js"></script>
 <script src="core.js"></script>
