@@ -103,6 +103,7 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:#bde4e3}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:6px}
 </style>
 <script src="/analytics.js" defer></script>
+<script src="/emoji-ic.js" defer></script>
 <script src="/sfx.js"></script></head>
 <body>
 <header>
@@ -145,7 +146,7 @@ $('caption').innerHTML=R('PC：← → / A D で{移動|いどう}・スペー�
 const tell=t=>{$('notice').innerHTML=R(t)};
 
 /* ---------- 素材 ---------- */
-const IMG={};
+const IMG={};const icGrass=new Image();icGrass.src='/img/ic/olive.webp';
 const imgList=['sh_idle','sh_run1','sh_run2','sh_jump','sh_fall','sh_hurt','sh_call','sh_care','bg_meadow','bg_forest','bg_windmill','bg_moon','fg_grass','plat_grass','plat_wood','bridge','trough','gate','lantern','flag','bell','lever_base','lever_arm','ic_heart','ic_water','ic_moon','ic_care','ic_whistle','lion_walk','lion_run','bear_walk','bear_run','stone','sh_sling1','sh_sling2','sh_harp','sh_cheer','sh_carry','sh_pull','bg_river','bg_rocks'];
 const COLORS=[{k:'teal',hex:'#3aa597'},{k:'yellow',hex:'#e8c23a'},{k:'purple',hex:'#7b5ccc'},{k:'red',hex:'#e2633f'},{k:'pink',hex:'#d356a4'}];
 COLORS.forEach(cl=>['idle','run1','run2','happy','graze'].forEach(f=>imgList.push(`sheep_${cl.k}_${f}`)));
@@ -500,7 +501,7 @@ function drawStation(st){const x=st.x-cam;if(x<-170||x>1130)return;const near=Ma
  else if(st.type==='rest'){ellipse(x,floor-2,70,10,'#c9b98a')}
  else{for(let k=0;k<5;k++)ellipse(x-50+k*25,floor-4,12,10,'#8fbf5c');sprW('trough',x+20,floor-34,90)}
  g.fillStyle='#7a5532';g.fillRect(x-4,floor-120,8,118);g.fillStyle='#fff6dc';rr(x-72,floor-150,144,44,12);g.fill();g.strokeStyle='#8a6a3c';g.lineWidth=3;g.stroke();
- const ic={grass:null,water:'ic_water',rest:'ic_moon',all:'ic_care'}[st.type];if(ic)spr(ic,x-50,floor-110,32);else{g.font='26px system-ui';g.textAlign='center';g.fillText('🌿',x-50,floor-117)}
+ const ic={grass:null,water:'ic_water',rest:'ic_moon',all:'ic_care'}[st.type];if(ic)spr(ic,x-50,floor-110,32);else if(icGrass.naturalWidth)g.drawImage(icGrass,x-67,floor-144,34,34);else{g.font='26px system-ui';g.textAlign='center';g.fillText('🌿',x-50,floor-117)}
  label({grass:'くさを たべる',water:'みずを のむ',rest:'たてごと',all:'おせわひろば'}[st.type],x+14,floor-121,14,'#3c5a40');
  if(near)label('E / おせわ',x,floor-162,13,'#fff','#2f6e5ecc')}
 function sheepFrame(s){const moving=Math.abs(s.vx)>0;if(s.carried)return'run2';if(s.done)return'happy';if(!s.ground)return'run2';if(moving)return Math.floor(time*9+s.phase)%2?'run1':'run2';if(careTimer>0&&Math.abs(s.x-p.x)<240)return'graze';if(!s.active)return Math.sin(time*.8+s.phase)>.3?'graze':'idle';return'idle'}

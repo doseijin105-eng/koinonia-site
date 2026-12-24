@@ -47,3 +47,4 @@
 - 勇士カード:図鑑の11枚に絵を入れた(`CARDART`。今ある `p_*`・`david_sit`・`well`・`cave` と、新しい `card_asa` `card_all` `card_vic`)。金の枠 `frame_card`、まだのカードは裏面 `frame_card_off`
 - ショップの強化アイコン `up_gauge` `up_magnet`、敵の状態のしるし `fx_stun` `fx_freeze` `fx_note` `fx_twinkle`(`fxt()`。絵が読めないときは文字)、称号のメダル `ic_medal`、ミッションの巻物 `ic_scroll` とチェック欄 `ui_check_on/off`
 - 効果音 `assets/sfx/se_*.mp3`(ChatGPT):剣をふる・当たる・銀貨・アイテム・ダメージ。`KS()` で鳴らし、読めないときは今までの合成音。サイト共通の `/sfx.js`
+- 2026-12-24:画面の絵文字を、そろいの絵(`/img/ic/`、Gemini)で表示するようにした(共通の `/emoji-ic.js`)。コードには今までどおり絵文字で書けばよい。絵が読めないときは絵文字のまま出る

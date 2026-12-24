@@ -73,3 +73,4 @@
 - タイトル画面の一枚絵 `title.webp`(横長)と `title_tall.webp`(たて長の画面用、900×1600。2026-12-17 Gemini。上の空に題字がのる)、ステージえらびの絵 `stage_<id>.webp`(10こ)、鍵 `ui_lock`、クリアのリボン `fx_clear`、操作説明の指 `ui_hand`、メニューのアイコン `ic_cards` `ic_zukan` `ic_vs2` `ui_gear`
 - 曲:タイトル・ステージえらび `bgm_title`、夜の見はり `bgm_night`、たいせん `bgm_vs`、クリア `jingle_clear`、負け `jingle_over`(Gemini。8秒に切った)。鳴らせないときは今までの曲・合成音
 - 効果音 `assets/sfx/se_*.mp3`(ChatGPT)。`SEF` で合成音の名前と対応(thr→throw、pot・hit・crit→hit、pow→pray、ui→tap など)。サイト共通の `/sfx.js` で鳴らす
+- 2026-12-24:画面の絵文字を、そろいの絵(`/img/ic/`、Gemini)で表示するようにした(共通の `/emoji-ic.js`)。コードには今までどおり絵文字で書けばよい。絵が読めないときは絵文字のまま出る

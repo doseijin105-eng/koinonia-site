@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#8fd3f4">
 <link rel="icon" href="data:,">
 <script src="/analytics.js" defer></script>
+<script src="/emoji-ic.js" defer></script>
 <script src="/sfx.js"></script>
 <script src="/finale.js" defer></script>
 <style>
@@ -305,6 +306,7 @@ function pick(a){return a[Math.random()*a.length|0]}
 
 /* ---------- 絵の素材(assets/*.webp)。読めないときは コードで描いた絵にもどる ---------- */
 const IMG={};
+['pray','point'].forEach(n=>{const i=new Image();i.onload=()=>{i.ok=true};i.src='/img/ic/'+n+'.webp';IMG['ic_'+n]=i});
 ['bg_field','bread','fish','crumb','basket_bread','basket_fish','basket_crumb','basket_empty','bird1','bird2'].forEach(n=>{const i=new Image();i.onload=()=>{i.ok=true;if(n==='bg_field')bgC=null};i.src='assets/'+n+'.webp';IMG[n]=i});
 const ok=n=>IMG[n]&&IMG[n].ok;
 // 人々の絵(Gemini。1人につき ふつう・しょんぼり・大よろこび の3まい)
@@ -596,7 +598,7 @@ function drawBless(t){
  if(full&&!RM){cx.fillStyle='rgba(255,240,160,.7)';cx.beginPath();cx.arc(0,0,r*1.25+Math.sin(t*6)*4,0,7);cx.fill()}
  cx.fillStyle=G.blessT>0?'#ffe680':'#fff8e7';cx.strokeStyle='#4a2f1a';cx.lineWidth=3;cx.beginPath();cx.arc(0,0,r,0,7);cx.fill();cx.stroke();
  const v=G.blessT>0?G.blessT/6:G.bless;cx.strokeStyle=full||G.blessT>0?'#f2a100':'#f6c94a';cx.lineWidth=6;cx.beginPath();cx.arc(0,0,r-6,-Math.PI/2,-Math.PI/2+Math.PI*2*v);cx.stroke();
- cx.font=Math.round(r*.7)+'px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.globalAlpha=full||G.blessT>0?1:.45;cx.fillText('🙏',0,-r*.1);cx.globalAlpha=1;
+ cx.font=Math.round(r*.7)+'px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.globalAlpha=full||G.blessT>0?1:.45;if(IMG.ic_pray.ok)cx.drawImage(IMG.ic_pray,-r*.56,-r*.72,r*1.12,r*1.12);else cx.fillText('🙏',0,-r*.1);cx.globalAlpha=1;
  cx.font='900 '+Math.round(Math.max(11,r*.32))+'px sans-serif';cx.lineWidth=4;cx.strokeStyle='#fff';const lb=G.blessT>0?'しゅくふく':full?'いのる':'ゲージ';cx.strokeText(lb,0,r+12);cx.fillStyle='#4a2f1a';cx.fillText(lb,0,r+12);
  cx.restore();
 }
@@ -661,7 +663,7 @@ function drawFeed(t){
   const lab=(b.k==='b'?'パン':'さかな')+(on?'(えらんだ)':'');cx.lineWidth=4;cx.strokeStyle='#fff';cx.strokeText(lab,b.x,b.y+b.r*1.0);cx.fillText(lab,b.x,b.y+b.r*1.0);
  });
  // さいしょの ステージの手のヒント
- if(G.i===0&&!G.firstGive&&!RM){const b=G.baskets[0],gi=G.groups.findIndex(g=>g&&g.state==='wait');if(gi>=0){const p=SLOT_POS[gi],a=(t*.7)%1,x=b.x+(p.x-b.x)*Math.min(1,a*1.4),y=b.y+(p.y-b.y)*Math.min(1,a*1.4);cx.font=Math.round(34*Math.max(.9,U))+'px sans-serif';cx.globalAlpha=a<.8?1:1-(a-.8)*5;cx.fillText('👆',x+10,y+20);cx.globalAlpha=1}}
+ if(G.i===0&&!G.firstGive&&!RM){const b=G.baskets[0],gi=G.groups.findIndex(g=>g&&g.state==='wait');if(gi>=0){const p=SLOT_POS[gi],a=(t*.7)%1,x=b.x+(p.x-b.x)*Math.min(1,a*1.4),y=b.y+(p.y-b.y)*Math.min(1,a*1.4);cx.font=Math.round(34*Math.max(.9,U))+'px sans-serif';cx.globalAlpha=a<.8?1:1-(a-.8)*5;if(IMG.ic_point.ok){const z=48*Math.max(.9,U);cx.drawImage(IMG.ic_point,x+10-z*.35,y+4,z,z)}else cx.fillText('👆',x+10,y+20);cx.globalAlpha=1}}
  // とんでいるもの
  G.fly.forEach(f=>{const e=f.t,x=f.x0+(f.x1-f.x0)*e,y=f.y0+(f.y1-f.y0)*e-Math.sin(e*Math.PI)*60;(f.k==='b'?drawBread:drawFish)(x,y,1.1*Math.max(.9,U),e*6)});
  if(G.drag&&ptr&&ptr.moved)(G.drag.k==='b'?drawBread:drawFish)(G.drag.x,G.drag.y-20,1.3*Math.max(.9,U),0);
