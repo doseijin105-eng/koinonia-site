@@ -74,8 +74,9 @@ function show(name){
   if (name === "play" && ctx) Snd.bgm(ctx.kind === "gate" ? "gate" : ctx.kind === "exam" ? "exam" : ctx.kind === "chal" ? "chal" : ctx.theme === "クリスマス" ? "xmas" : ctx.bgm || "quiz");
   else if (BGM_OF[name]) Snd.bgm(BGM_OF[name]);
   const ba = $("#bgArt");
-  /* 背景はどの画面も宇宙(bg_space)。2026-12-25 新井さんの希望で、検定・チャレンジ・朝の別の背景はやめた */
-  if (ART.bg_space){ ba.style.backgroundImage = `url(assets/${ART.bg_space})`; ba.classList.add("on"); ba.classList.toggle("dim", name !== "home"); }
+  /* 背景はどの画面も宇宙。端末の時刻で空の色だけ変わる:朝5〜9時台・昼10〜15時台・夕方16〜18時台・夜はそれ以外(2026-12-25 新井さんの希望) */
+  const hr = new Date().getHours(), sk = "bg_space" + (hr >= 5 && hr < 10 ? "_morning" : hr >= 10 && hr < 16 ? "_day" : hr >= 16 && hr < 19 ? "_evening" : ""), sky = ART[sk] || ART.bg_space;
+  if (sky){ ba.style.backgroundImage = `url(assets/${sky})`; ba.classList.add("on"); ba.classList.toggle("dim", name !== "home"); }
   window.scrollTo(0,0);
 }
 $("#tbHome").addEventListener("click", goHome);
