@@ -74,9 +74,8 @@ function show(name){
   if (name === "play" && ctx) Snd.bgm(ctx.kind === "gate" ? "gate" : ctx.kind === "exam" ? "exam" : ctx.kind === "chal" ? "chal" : ctx.theme === "クリスマス" ? "xmas" : ctx.bgm || "quiz");
   else if (BGM_OF[name]) Snd.bgm(BGM_OF[name]);
   const ba = $("#bgArt");
-  const hr = new Date().getHours(), k = name === "exams" || (name === "play" && ctx && ctx.kind === "exam") ? "bg_exam" : name === "play" && ctx && ctx.kind === "chal" ? "bg_challenge" : name === "home" && hr >= 5 && hr < 9 && ART.bg_dawn ? "bg_dawn" : "bg_space";
-  const bk = ART[k] ? k : "bg_space";
-  if (ART[bk]){ ba.style.backgroundImage = `url(assets/${ART[bk]})`; ba.classList.add("on"); ba.classList.toggle("dim", name !== "home" && bk === "bg_space"); ba.classList.toggle("scene", bk !== "bg_space"); }
+  /* 背景はどの画面も宇宙(bg_space)。2026-12-25 新井さんの希望で、検定・チャレンジ・朝の別の背景はやめた */
+  if (ART.bg_space){ ba.style.backgroundImage = `url(assets/${ART.bg_space})`; ba.classList.add("on"); ba.classList.toggle("dim", name !== "home"); }
   window.scrollTo(0,0);
 }
 $("#tbHome").addEventListener("click", goHome);
