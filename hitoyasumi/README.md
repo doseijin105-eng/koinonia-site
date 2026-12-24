@@ -10,7 +10,7 @@
 
 ## 作り
 - ファイル:`index.html`(しくみと問題データ)、`img/`(絵)、`bgm_cafe.mp3`・`bgm_trip.mp3`
-- **ここのファイルを直接直さない。**ソースを直して `python3 build.py --site` で作り直し、`dist/site/hitoyasumi/` を入れる(README.md は残す)。ソースはドライブ「シニアのスマホ喫茶」のフォルダの `cook-kissa-hitoyasumi_src_v3.0.zip`
+- **ここのファイルを直接直さない。**ソースを直して `python3 build.py --site` で作り直し、`dist/site/hitoyasumi/` を入れる(README.md は残す)。ソースはドライブ「シニアのスマホ喫茶」のフォルダの `cook-kissa-hitoyasumi_src_v3.0.1.zip`
 - セーブ(localStorage):`cook-hitoyasumi-v1`(記録と呼び名)、`cook-hitoyasumi-v1-tryout`(ためし遊びの間だけ)、`cook-hitoyasumi-trial`(ためし遊びのまとめ)。端末の中だけ。v3.0で項目を足したが、キーの名前は同じで、v2.4の記録もそのまま読める
 - ランキング:使わない(競争にしない)。感想:ゲームひろばの「みんなの感想」(id `hitoyasumi`)
 - 訪問者分析:`game/hitoyasumi/start`・`end`(メモは話の番号か、`daily`・`play` だけ。ためし遊びの間は数えない)
