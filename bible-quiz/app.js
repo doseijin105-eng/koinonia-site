@@ -37,7 +37,7 @@ document.querySelectorAll("[data-r]").forEach(e => setR(e, e.dataset.r));
 const store = { getItem(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, setItem(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
 let questions = (window.QDATA || []).slice().sort((a,b) => (a.order||0) - (b.order||0));
 
-// 「聖書に出てくる人物」の60問。検定・チャレンジ・旅・今日の5問には出さないので、questions には まぜない
+// 「聖書に出てくる人物」の100問。検定・チャレンジ・旅・今日の5問には出さないので、questions には まぜない
 const PEOPLE = window.PEOPLE || [], allQs = () => questions.concat(PEOPLE);
 function qHTML(q){ return q.hints ? `<span class="whoq">${R(q.q)}</span>` + q.hints.map((h, i) => `<span class="whoh"><i>ヒント${i+1}</i><span>${R(h)}</span></span>`).join("") : R(q.q); }
 
@@ -146,7 +146,7 @@ const SPECIALS = [
   { id:"normal",  name:"{良|よ}い{牧者|ぼくしゃ}",           ico:"🧑‍🌾", desc:"フリークイズの「ふつう」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect2") },
   { id:"solomon", name:"ソロモンの{知恵|ちえ}",     ico:"👑", desc:"フリークイズの「むずかしい」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect3") },
   { id:"people",  name:"{人物|じんぶつ}{博士|はかせ}",           ico:"🧑‍🤝‍🧑", desc:"テーマ「{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_people") },
-  { id:"pfriend", name:"{聖書|せいしょ}の{人|ひと}たちの{友|とも}",   ico:"🤝", desc:"「{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}」の60{人|にん}{全員|ぜんいん}を{当|あ}てる", test:s => PEOPLE.length > 0 && PEOPLE.every(q => s.correctIds.includes(q.id)) },
+  { id:"pfriend", name:"{聖書|せいしょ}の{人|ひと}たちの{友|とも}",   ico:"🤝", desc:"「{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}」の100{人|にん}{全員|ぜんいん}を{当|あ}てる", test:s => PEOPLE.length > 0 && PEOPLE.every(q => s.correctIds.includes(q.id)) },
   { id:"parable", name:"たとえ{話|ばなし}の{名人|めいじん}",     ico:"🌾", desc:"テーマ「たとえ{話|ばなし}」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_parable") },
   { id:"events",  name:"{歴史|れきし}の{語|かた}り{部|べ}",       ico:"🏺", desc:"テーマ「できごと」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_events") },
   { id:"basics",  name:"みことばの{道|みち}しるべ", ico:"🧭", desc:"テーマ「{聖書|せいしょ}の{基本|きほん}」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_basics") },
@@ -494,7 +494,7 @@ function startPeople(l, c){
 function openPeople(){
   show("people"); document.body.classList.remove("kids");
   const n = peopleGot().length;
-  cook("#cookPeople", n >= PEOPLE.length ? "win" : "read", n >= PEOPLE.length ? "60{人|にん} みんなと であえたね!" : "3つの ヒントから、だれのことか {当|あ}ててね。{時間|じかん}は きにしなくて いいよ。");
+  cook("#cookPeople", n >= PEOPLE.length ? "win" : "read", n >= PEOPLE.length ? PEOPLE.length + "{人|にん} みんなと であえたね!" : "3つの ヒントから、だれのことか {当|あ}ててね。{時間|じかん}は きにしなくて いいよ。");
   updatePeople();
   setR($("#pLead"), `${PEOPLE.length}{人|にん}のうち ${n}{人|にん}。{当|あ}てた {人|ひと}を おすと、もう{一度|いちど} {読|よ}めます。`);
   const g = $("#pGrid"); g.innerHTML = "";
@@ -671,7 +671,7 @@ function finish(){
     cookLine = r.newBest && r.prev ? `{自己|じこ}ベスト {更新|こうしん}!${score}{問|もん}も {正解|せいかい}したよ!` : score >= 10 ? "すごい しゅうちゅう{力|りょく}!" : "つぎは もっと とおくまで いけるよ!";
   } else if (reviewing) title = "{復習|ふくしゅう}";
   else if (c.kind === "book") title = bookByName(c.book).rname;
-  else if (c.kind === "people"){ title = "{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}"; const n = peopleGot().length; cookPose = score >= total * .6 ? "win" : "happy"; cookLine = n >= PEOPLE.length ? "60{人|にん} みんなと であえたね!すごい!" : `これで ${n}{人|にん}と であったよ。のこりは ${PEOPLE.length - n}{人|にん}!`; nextStep = { label:"であった {人|ひと}たちを {見|み}る", go:openPeople }; }
+  else if (c.kind === "people"){ title = "{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}"; const n = peopleGot().length; cookPose = score >= total * .6 ? "win" : "happy"; cookLine = n >= PEOPLE.length ? PEOPLE.length + "{人|にん} みんなと であえたね!すごい!" : `これで ${n}{人|にん}と であったよ。のこりは ${PEOPLE.length - n}{人|にん}!`; nextStep = { label:"であった {人|ひと}たちを {見|み}る", go:openPeople }; }
   if (bonus){ core.bonus(bonus); xpRun += bonus; }
   { const k = todayKey(); core.track(k, "play", 1); if (perfect) core.track(k, "perfect", 1);
     if (c.kind === "stage" && cleared) core.track(k, "stage", 1); if (c.kind === "daily") core.track(k, "daily", 1);
