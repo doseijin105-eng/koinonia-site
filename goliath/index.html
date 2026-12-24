@@ -1378,5 +1378,6 @@ function loop(now){const raw=Math.min(.033,(now-last)/1000||0);last=now;TT+=raw;
 resize();requestAnimationFrame(loop);
 window.__game={get bgm(){return [bg.k,curA?curA.src.split('/').pop():null,curA?curA.paused:null,curA?curA.currentTime:null]},get g(){return g},S,SV,startStage,update,set dbg(v){DBG=v},set art(v){ART=v}};
 </script>
+<script src="/feedback.js" data-game="goliath" defer></script>
 </body>
 </html>
