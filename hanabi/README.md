@@ -36,6 +36,7 @@
 
 ## あそびかたガイド(2026-12-25)
 - `hanabi/guide.html`:どんなゲームか・あそびかた・おすすめの人と理由。遊び方を変えたら、ここも直す(見た目は `games/guide.css`)
+- 1分の紹介動画 `games/video/hanabi.mp4`(表紙は `.webp`):はじめの10秒の映像は Gemini、声は Google AI Studio(Gemini の読み上げ)、あとは実際の画面の録画
 
 ## 遊ぶ画面の景色の絵(2026-12-25 Gemini で作成)
 - `assets/map/`:木3種(`tree0〜2`)、家(`house1` 1マス・`house2` 2マス)、屋台(`stall_ame|tako|kingyo` 2マス・`stall_fusen` 3マス)、石灯籠(`toro`)、地面の模様(`grass`・`forest`・`pave`・`hedge`。となりとつながる)、遠くの山と町(`far`、窓の明かり `far_lights`)
