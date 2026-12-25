@@ -33,3 +33,7 @@
 - `assets/ch/ch1〜ch6.webp`:章のはじめ(第1〜3楽章・第4章・第5章・最終章)に、章の名前といっしょに場面の絵を出す(約3秒)。タイトルの絵と同じ絵柄
 - 原画:パソコンの「ダウンロード › 05_ゲーム制作 › midnight-song_sozai › 原画_章の場面6枚」
 - 確認:画面なしの Chrome で幅390と1100で自動演奏(`?auto=good&speed=4&noaudio`)で最後まで通し、6枚とも表示・エラーなし
+
+## あそびかたガイド(2026-12-25)
+- `midnight-song/guide.html`:どんなゲームか・あそびかた・おすすめの人と理由。遊び方を変えたら、ここも直す(見た目は `games/guide.css`)
+- 1分の紹介動画 `games/video/midnight-song.mp4`(表紙は `.webp`):はじめの10秒の映像は Gemini、声は Google AI Studio(Gemini の読み上げ)、あとは実際の画面の録画

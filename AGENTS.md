@@ -17,7 +17,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `deco.css` | 日本語と外国語のページ共通の水彩の飾り(アイコン・枠・区切り)。`site.css` / `intl.css` のあとに読む。絵は `img/deco/` の `ic_*`(アイコン)と `fr_*`(枠)。飾りだけなので、大事な情報は必ず文字でも書く | ― |
 | `deco-sub.css` | 記録・案内のページ(`report` `serve` `testimony` `giving` `seminar` `partner`)の水彩の飾り。`<body class="sub sub-ページ名">` で効く | ― |
 | `sheep-game.js` | 迷子の羊をさがせ(日本語は `play.html`、外国語は各言語の `play.html`) | `docs/games/sheep.md` |
-| `ichido800/` | 一騎当八百 〜ダビデの勇士伝〜 | `ichido800/README.md` |
+| `ichido800/` | GIBBORIM(ギボリム) 〜ダビデの勇士〜 | `ichido800/README.md` |
 | `shepherd/` | 羊飼いの旅 〜ダビデとひつじの冒険〜 | `shepherd/README.md` |
 | `goliath/` | ダビデとゴリヤテ 〜五つの石〜 | `goliath/README.md` |
 | `usagi-quiz/` | モフ博士のうさぎクイズ | `usagi-quiz/README.md` |
@@ -53,6 +53,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `hitoyasumi/` | 土星うさぎのクックと喫茶ひとやすみ(シニア向け・試作版) | `hitoyasumi/README.md` |
 | `feedback.js` | テストプレイのアンケート(Googleフォーム)の入口。ゲームでは画面のはしの「アンケート」、サイトでは `data-feedback` の付いたリンク。新しいゲームには `</body>` の前に1行入れ、`NAMES` に1つ足す | `docs/games/feedback.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
+| `<ゲーム>/guide.html` | あそびかたガイド(どんなゲームか・あそびかた・おすすめの人と理由)。見た目とふりがなの変換は `games/guide.css`・`games/guide.js` を共通で読む(`ichido800/`・`usagi-quiz/` は前からの単独のページ)。足したら `games/index.html` の `GAMES` に `guide:1` を書くと、カードに「あそびかた」が出る | このファイルの 7 |
 | `games/talk.html` | はなしてみよう(聖書のゲームのあとに話す問いかけ。1作品4つ、印刷すると1作品がA4の1枚)。聖書の本文は引用せず、箇所だけを書く。足すときは中の `T` と、`games/index.html` の `TALK` の両方に | このページの中のコメント |
 | `functions/api/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.js`)。保存先は Cloudflare D1 | このファイルの 6 |
 | `emoji-ic.js` | ゲームの画面の絵文字を、そろいの絵 `img/ic/*.webp`(128×128)に置きかえる共通スクリプト。`<head>` で `defer` で読みこむだけ。絵を足すときは `img/ic/` に置き、中の対応表 `M` に1つ足す。置きかえたくない所は class `no-ic` | ― |

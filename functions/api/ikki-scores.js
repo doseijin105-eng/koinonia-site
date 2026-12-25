@@ -1,4 +1,4 @@
-// 一騎当八百「みんなのランキング」(タイムアタック・サバイバル・畑を守れ・ベツレヘムの水・勇士の試練)
+// GIBBORIM(ギボリム。もとの題名は一騎当八百)「みんなのランキング」(タイムアタック・サバイバル・畑を守れ・ベツレヘムの水・勇士の試練)
 // Cloudflare D1 にボードごとの記録を保存します。
 import { getStore } from "../_lib/store.js";
 import { pidOf, upsert } from "../_lib/rank.js";
