@@ -3208,7 +3208,7 @@ K.SEAT = [
     const tw = el('div', { class: 'tTwo' }); [['喫茶室の棚', 'cup.' + (K.shelf.cup || 'hitsuji'), 'shelf'], ['学びの部屋', 'it.book', 'hub']].forEach(([t, k, v]) => tw.appendChild(el('button', { class: 'pic', onclick: () => close(v) }, [el('i', { html: im(k), 'aria-hidden': 'true' }), t]))); bt.appendChild(tw);
     const t2 = el('div', { class: 'tTwo sm' }); t2.appendChild(el('button', { text: '設定', onclick: () => K.openSet() })); t2.appendChild(el('button', { text: 'このゲームについて', onclick: () => K.openAbout() })); bt.appendChild(t2);
     wrap.appendChild(bt);
-    wrap.appendChild(el('div', { class: 'tFoot', html: '登場する人物・教会・出来事は、すべて架空です。<br>記録はこの端末の中だけに残り、外へは何も送りません。<br>聖書 新改訳2017 ©2017 新日本聖書刊行会　／　v' + K.VER }));
+    wrap.appendChild(el('div', { class: 'tFoot', html: '登場する人物・教会・出来事は、すべて架空です。<br>遊んだ記録は、この端末の中だけに残ります。<br>開かれた回数などは、個人が分からない形で数えます。<br>聖書 新改訳2017 ©2017 新日本聖書刊行会　／　v' + K.VER }));
     setTimeout(() => { if (!pic) K.fx.set('church', { rain: 2 }, cv); else if (!fin0) K.fx.set('title', { rain: 2 }, cv, K.$('.tPic', art)); }, 60);
   });
   K.titleLoop = async () => {

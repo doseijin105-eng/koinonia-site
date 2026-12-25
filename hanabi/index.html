@@ -1339,8 +1339,14 @@ const Art = (() => {
   const IMG = {}, ready = (n) => { const i = IMG[n]; return i && i.complete && i.naturalWidth ? i : null; };
   function loadImgs(done) {
     const names = ['tree0', 'tree1', 'tree2', 'house1', 'house2', 'toro', 'stall_ame', 'stall_tako', 'stall_kingyo', 'stall_fusen', 'grass', 'forest', 'pave', 'hedge', 'far', 'far_lights'];
-    let left = names.length; const fin = () => { if (--left === 0) done(); };
-    names.forEach((n) => { const i = IMG[n] = new Image(); i.onload = i.onerror = fin; i.src = 'assets/map/' + n + '.webp'; });
+    let left = names.length;
+    names.forEach((n) => {
+      const i = IMG[n] = new Image(), url = 'assets/map/' + n + '.webp'; let tries = 0, first = true;
+      const fin = () => { if (first) { first = false; if (--left === 0) done(); } else if (left === 0) done(); };     // あとから読めた絵も、地面を描き直して出す
+      i.onload = fin;
+      i.onerror = () => { if (tries < 3) { const k = ++tries; setTimeout(() => { i.src = url + '?r=' + k; }, [1000, 3000, 8000][k - 1]); } if (first) fin(); };   // 読めなかったら1・3・8秒おいて3回まで読み直す
+      i.src = url;
+    });
   }
   function pic(g, n, x, y, w, h) { const i = ready(n); if (!i) return false; g.imageSmoothingQuality = 'high'; g.drawImage(i, x, y, w, h); return true; }
   // 地面の模様:1マスぶんを、となりのマスとつながるように切り出す。u,v=絵の横・縦のマス数
