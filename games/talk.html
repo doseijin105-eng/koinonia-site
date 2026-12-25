@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>はなしてみよう ― ゲームのあとの問いかけ|コイノニア</title>
+<link rel="icon" href="/img/logo/koinonia-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<meta name="description" content="聖書のゲームで遊んだあとに、みんなで話せる短い問いかけ。15作品ぶん。教会学校や青年会で、そのまま印刷して使えます。">
+<meta name="theme-color" content="#F7FBFF">
+<meta property="og:title" content="はなしてみよう ― ゲームのあとの問いかけ">
+<meta property="og:description" content="聖書のゲームで遊んだあとに、みんなで話せる短い問いかけ。印刷して使えます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* はなしてみよう: ゲームひろば(games/index.html)と同じ配色。印刷すると、1作品がA4の1枚になる */
+:root{--sky:#F7FBFF;--paper:#fff;--ink:#1F3550;--muted:#5A6E84;--line:#DDEAF6;--sun-ink:#1E6CB8;--sun-soft:#E6F2FD;--leaf:#2E7A58;--leaf-soft:#E6F4EC;--cta:#F59A3A;--cta-ink:#1A2B40;--warm:#FFF6E6;--warm-ink:#8A5200;--rose-soft:#FBEAF0;--rose:#A33A63;
+ --f-head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;--f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--sky:#121C27;--paper:#182533;--ink:#E7EEF5;--muted:#9FB1C3;--line:#2A3B4D;--sun-ink:#9CCBFA;--sun-soft:#17304A;--leaf:#6CC79E;--leaf-soft:#173329;--warm:#33291a;--warm-ink:#FFCF8A;--rose-soft:#3a2130;--rose:#F5A9C4;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 16px/1.95 var(--f-body);letter-spacing:.02em}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--f-head);font-weight:900;line-height:1.5;margin:0;text-wrap:balance}p{margin:0}
+rt{font-size:.5em;font-weight:500;letter-spacing:0;line-height:1}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1E6CB8;outline-offset:3px;border-radius:8px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1em;border-radius:999px;background:#1F3550;color:#fff;font:700 .9rem var(--f-head);text-decoration:none}
+header{padding:14px 0 4px}h1{font-size:clamp(1.6rem,6vw,2.3rem);margin:18px 0 8px}.lead{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.5em 1.4em;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:700 .95rem var(--f-head);text-decoration:none;cursor:pointer}
+.btn.sun{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:22px}
+.box h2{font-size:1.2rem;margin-bottom:8px}.box ol,.box ul{margin:0;padding-left:1.4em}.box li+li{margin-top:4px}
+.draw{text-align:center;background:var(--warm);border:0}.draw #card{min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px;margin-bottom:12px}
+.draw .from{font-size:.88rem;color:var(--warm-ink);font-weight:700}.draw .qq{font:700 1.15rem/1.9 var(--f-head)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 1em;border-radius:999px;background:var(--sun-soft);color:var(--sun-ink);font:700 .86rem var(--f-head);text-decoration:none}
+.t{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:26px}
+.t .top{display:flex;gap:16px;align-items:center;padding:16px 20px 0}.t .top img{width:128px;height:80px;object-fit:cover;border-radius:12px;flex:none;display:block}
+.t h3{font-size:1.2rem}.ref{color:var(--sun-ink);font-weight:700;font-size:.9rem}
+.qs{list-style:none;margin:0;padding:8px 20px 4px}.qs li{padding:12px 0;border-top:1px dashed var(--line)}.qs li:first-child{border-top:0}
+.k{display:inline-block;font:700 .78rem/1.9 var(--f-head);padding:0 .9em;border-radius:999px;margin-bottom:2px}
+.k0{background:var(--sun-soft);color:var(--sun-ink)}.k1{background:var(--leaf-soft);color:var(--leaf)}.k2{background:var(--warm);color:var(--warm-ink)}.k3{background:var(--rose-soft);color:var(--rose)}
+.v{color:var(--muted);font-size:.86rem;white-space:nowrap}
+details{margin-top:2px}summary{cursor:pointer;color:var(--sun-ink);font-weight:700;font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}summary::before{content:'＋';margin-right:.4em}details[open] summary::before{content:'－'}
+.act{display:flex;gap:10px;flex-wrap:wrap;padding:6px 20px 20px}.act .btn{flex:1 1 130px}
+.w,.pt{display:none}
+footer{margin-top:44px;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.86rem;border-top:1px solid var(--line)}
+@media (max-width:420px){.t .top img{width:96px;height:60px}.box{padding:18px 16px}}
+@media print{
+ @page{size:A4;margin:14mm}
+ :root{--sky:#fff;--paper:#fff;--ink:#000;--muted:#333;--line:#999;--sun-ink:#000;--leaf:#000;--warm-ink:#000;--rose:#000;--sun-soft:#eee;--leaf-soft:#eee;--warm:#eee;--rose-soft:#eee;color-scheme:light}
+ header,.box,.chips,.act,details,.no-p,[id^=koinonia]{display:none!important}body{font-size:14pt;line-height:1.9}.wrap{max-width:none;padding:0}
+ .t{border:0;border-radius:0;margin:0;break-after:page;break-inside:avoid}.t:last-of-type{break-after:auto}body.one .t:not(.pr){display:none}body.one .t.pr{break-after:auto}
+ .t .top,.qs{padding-left:0;padding-right:0}.pt{display:flex;justify-content:space-between;font-size:11pt;border-bottom:1px solid #999;padding-bottom:4px}
+ .w{display:block;height:20mm;border-bottom:1px solid #aaa}footer{margin-top:4mm;padding:0;font-size:9pt;border:0}footer .no-p{display:none}
+}
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="back" href="./">ゲームひろばにもどる</a>
+ <h1 data-r="ゲームのあとに、はなしてみよう"></h1>
+ <p class="lead" data-r="{聖書|せいしょ}のゲームで{遊|あそ}んだあとに、{友|とも}だちや{家族|かぞく}、{教会|きょうかい}のなかまと{話|はな}せる、みじかい{問|と}いかけです。"></p>
+</div></header>
+<main class="wrap">
+ <section class="box draw" aria-labelledby="dh">
+  <h2 id="dh" data-r="{問|と}いかけカードを1まい{引|ひ}く"></h2>
+  <div id="card" aria-live="polite"><p data-r="だれかが{引|ひ}いて、みんなで{一人|ひとり}ずつ{話|はな}してみよう。"></p></div>
+  <button class="btn sun" type="button" id="draw" data-r="カードを{引|ひ}く"></button>
+ </section>
+ <section class="box" aria-labelledby="uh">
+  <h2 id="uh" data-r="{使|つか}いかた(15{分|ふん}くらい)"></h2>
+  <ol>
+   <li data-r="ゲームで{遊|あそ}ぶ。とちゅうまででも{大丈夫|だいじょうぶ}。"></li>
+   <li data-r="{聖書|せいしょ}の{同|おな}じところを、みんなで{読|よ}む。"></li>
+   <li data-r="{問|と}いかけを1つか2つえらんで{話|はな}す。ぜんぶ{話|はな}さなくていい。"></li>
+   <li data-r="さいごに、みじかく{祈|いの}る。"></li>
+  </ol>
+  <p style="margin-top:12px" data-r="{話|はな}したくないときは「パス」でいい。{友|とも}だちが{話|はな}したことは、ほかの{人|ひと}に{言|い}わない。{心配|しんぱい}なことを{聞|き}いたリーダーは、{一人|ひとり}でかかえず、{教会|きょうかい}の{責任者|せきにんしゃ}に{相談|そうだん}する。"></p>
+ </section>
+ <nav class="chips" id="chips" aria-label="ゲームをえらぶ"></nav>
+ <div id="list"></div>
+</main>
+<footer><div class="wrap">
+ <p data-r="{聖書|せいしょ}の{箇所|かしょ}と{名前|なまえ}は、{新改訳|しんかいやく}2017によります。このページは{聖書|せいしょ}の{本文|ほんぶん}をのせていません。{手|て}もとの{聖書|せいしょ}を{開|ひら}いて{読|よ}んでください。"></p>
+ <p class="no-p" data-r="{答|こた}えや{話|はな}したことは、このサイトには{記録|きろく}されません。"></p>
+ <p>© コイノニア / <ruby>新井智也<rt>あらいともなり</rt></ruby></p>
+</div></footer>
+<script>
+"use strict";
+var R=function(s){return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>")},$=function(q){return document.querySelector(q)};
+var K=["{見|み}つける","{考|かんが}える","わたしのこと","もう{一歩|いっぽ}({中高生|ちゅうこうせい}・{青年|せいねん})"];
+/* 1作品に4つ: [見つける(答えつき), 考える, わたしのこと, もう一歩]。v=節。聖書の本文は引用しない */
+var T=[
+{id:"jonah",name:"ヨナと{大|おお}きな{魚|さかな}",ref:"ヨナ{書|しょ}1〜4{章|しょう}",url:"../jonah/",q:[
+ ["ヨナは、{神|かみ}さまに{行|い}きなさいと{言|い}われた{町|まち}へ{行|い}かず、どこへ{行|い}こうとした?","1:3","タルシシュ。{行|い}きなさいと{言|い}われたのはニネベ。"],
+ ["ニネベの{人|ひと}たちが{悪|わる}い{道|みち}からはなれたとき、ヨナは{喜|よろこ}ばずに{怒|おこ}った。どうしてだろう?","3:10〜4:2"],
+ ["「{行|い}きたくないな」と{思|おも}って、にげたくなったことはある?"," "],
+ ["ヨナ{書|しょ}は、{神|かみ}さまの{問|と}いかけで{終|お}わり、ヨナの{答|こた}えは{書|か}かれていない。あなたなら、{何|なん}と{答|こた}える?","4:10〜11"]]},
+{id:"dawn153",name:"{夜明|よあ}けの153",ref:"ヨハネの{福音書|ふくいんしょ}21{章|しょう}1〜14{節|せつ}",url:"../dawn153/",q:[
+ ["{弟子|でし}たちは、{夜|よる}のあいだに{何|なん}びきとれた? イエスさまは、{網|あみ}を{舟|ふね}のどちらがわに{打|う}つように{言|い}った?","21:3・6","1ぴきもとれなかった。{舟|ふね}の{右|みぎ}がわ。"],
+ ["{岸|きし}では、イエスさまが{朝|あさ}ごはんのしたくをして{待|ま}っていた。{弟子|でし}たちは、どんな{気持|きも}ちだったと{思|おも}う?","21:9〜13"],
+ ["がんばってもうまくいかなかったとき、だれに、どうしてもらえたらうれしい?"," "],
+ ["ペテロは{前|まえ}に、{炭火|すみび}のそばで、イエスさまの{弟子|でし}ではないと{言|い}ってしまった。{同|おな}じ{炭火|すみび}のそばで{食事|しょくじ}に{招|まね}かれたことを、どう{受|う}けとめる?","18:17〜18・21:9〜12"]]},
+{id:"ruth",name:"ルツと{黄金|こがね}の{穂|ほ}",ref:"ルツ{記|き}2{章|しょう}",url:"../ruth/",q:[
+ ["ルツが{落|お}ち{穂|ぼ}を{拾|ひろ}いに{行|い}ったのは、だれの{畑|はたけ}だった?","2:3","ボアズの{畑|はたけ}。"],
+ ["ボアズは{若|わか}い{者|もの}たちに、ルツのために{穂|ほ}をわざと{落|お}としておくようにたのんだ。どうしてそうしたと{思|おも}う?","2:15〜16"],
+ ["だれかに、そっと{助|たす}けてもらったことはある?"," "],
+ ["ルツは、よその{国|くに}から{来|き}た{人|ひと}だった。{新|あたら}しく{来|き}た{人|ひと}が「ここにいていい」と{思|おも}えるために、{自分|じぶん}にできることは{何|なん}だろう?","2:10〜12"]]},
+{id:"moses",name:"モーセと{海|うみ}の{道|みち}",ref:"{出|しゅつ}エジプト{記|き}14{章|しょう}",url:"../moses/",q:[
+ ["{前|まえ}は{海|うみ}、{後|うし}ろからはエジプトの{軍勢|ぐんぜい}。{人々|ひとびと}はモーセに{何|なん}と{言|い}った?","14:10〜12","こわくなって、「エジプトにいたほうがよかった」ともんくを{言|い}った。"],
+ ["モーセは{人々|ひとびと}に、おそれないで、しっかり{立|た}つように{言|い}った。こわいときに{落|お}ちついて{立|た}っているには、{何|なに}がいると{思|おも}う?","14:13〜14"],
+ ["「もうだめだ」と{思|おも}ったのに、{道|みち}が{開|ひら}けたことはある?"," "],
+ ["{雲|くも}の{柱|はしら}は{後|うし}ろに{回|まわ}り、{一晩中|ひとばんじゅう}、{人々|ひとびと}と{軍勢|ぐんぜい}のあいだに{立|た}っていた。あとになって「あのとき{守|まも}られていた」と{気|き}づいたことはある?","14:19〜20"]]},
+{id:"shepherd",name:"{羊飼|ひつじか}いの{旅|たび}",ref:"サムエル{記|き}{第一|だいいち}16〜17{章|しょう}・{詩篇|しへん}23{篇|へん}",url:"../shepherd/",q:[
+ ["サムエルが{家|いえ}に{来|き}たとき、ダビデは{何|なに}をしていた?","Ⅰサムエル16:11","{羊|ひつじ}の{番|ばん}をしていた。"],
+ ["{人|ひと}は{見|み}た{目|め}を{見|み}るけれど、{神|かみ}さまはどこを{見|み}ると{書|か}いてある? それを{聞|き}いて、どう{思|おも}う?","Ⅰサムエル16:7"],
+ ["{詩篇|しへん}23{篇|へん}で、ダビデは{神|かみ}さまを{羊飼|ひつじか}いにたとえた。あなたなら、{神|かみ}さまを{何|なに}にたとえる?","{詩篇|しへん}23"],
+ ["だれも{見|み}ていないところで{羊|ひつじ}を{守|まも}ったことが、あとで{大|おお}きな{力|ちから}になった。いま、だれにも{気|き}づかれずに{続|つづ}けていることはある?","Ⅰサムエル17:34〜37"]]},
+{id:"goliath",name:"ダビデとゴリヤテ",ref:"サムエル{記|き}{第一|だいいち}17{章|しょう}",url:"../goliath/",q:[
+ ["ダビデが{川|かわ}で{選|えら}んだ、なめらかな{石|いし}はいくつ?","17:40","{五|いつ}つ。"],
+ ["ダビデは、サウル{王|おう}のよろいを{着|き}てみたけれど、ぬいだ。どうしてだろう?","17:38〜39"],
+ ["あなたにとって、ゴリヤテのように{大|おお}きくてこわいものは{何|なに}?"," "],
+ ["ダビデは、この{戦|たたか}いは{主|しゅ}の{戦|たたか}いだと{言|い}った。{自分|じぶん}の{力|ちから}でがんばることと、{神|かみ}さまを{信頼|しんらい}することは、どうつながるだろう?","17:45〜47"]]},
+{id:"ichido800",name:"{一騎当八百|いっきとうはっぴゃく}",ref:"サムエル{記|き}{第二|だいに}23{章|しょう}",url:"../ichido800/",q:[
+ ["ダビデが{飲|の}みたいと{言|い}ったのは、どこの{水|みず}?","23:15","ベツレヘムの{門|もん}のそばにある{井戸|いど}の{水|みず}。"],
+ ["3{人|にん}の{勇士|ゆうし}が{命|いのち}がけでくんできた{水|みず}を、ダビデは{飲|の}まずに、{主|しゅ}の{前|まえ}に{注|そそ}いだ。どうしてだろう?","23:16〜17"],
+ ["だれかが、あなたのためにがんばってくれたことはある?"," "],
+ ["{勇士|ゆうし}たちは{力|ちから}のかぎり{戦|たたか}い、{聖書|せいしょ}は、{勝利|しょうり}をくださったのは{主|しゅ}だと{書|か}いている。うまくいったとき、あなたはそれをどう{受|う}けとめている?","23:10・12"]]},
+{id:"jericho",name:"エリコの{城壁|じょうへき}",ref:"ヨシュア{記|き}6{章|しょう}",url:"../jericho/",q:[
+ ["{七日目|なのかめ}には、{町|まち}のまわりを{何回|なんかい}まわった?","6:4・15","7{回|かい}。それまでの6{日間|にちかん}は、1{日|にち}に1{回|かい}ずつ。"],
+ ["6{日間|にちかん}、{歩|ある}いても{何|なに}も{変|か}わらなかった。みんなは、どんな{気持|きも}ちで{歩|ある}いていたと{思|おも}う?","6:3・12〜14"],
+ ["すぐには{変|か}わらなくても、{続|つづ}けていることはある?"," "],
+ ["{町|まち}の{人|ひと}だったラハブとその{家族|かぞく}は{助|たす}け{出|だ}され、イスラエルの{中|なか}でくらした。{読|よ}んで、うれしいところと、わからないところはどこ?","6:21〜25"]]},
+{id:"noah-ark",name:"ノアの{箱舟|はこぶね}パズル",ref:"{創世記|そうせいき}6〜9{章|しょう}",url:"../noah-ark/",q:[
+ ["{水|みず}がへったかを{知|し}るために、ノアが{箱舟|はこぶね}から{放|はな}した{鳥|とり}は{何|なに}?","8:6〜12","カラスとハト。"],
+ ["ノアは、{洪水|こうずい}が{来|く}る{前|まえ}から{箱舟|はこぶね}をつくった。「どうしてそんなものをつくるの?」と{聞|き}かれたら、{何|なん}と{答|こた}えただろう?","6:13〜22"],
+ ["{虹|にじ}は、{神|かみ}さまの{約束|やくそく}のしるし。{約束|やくそく}を{守|まも}ってもらって、うれしかったことはある?","9:12〜16"],
+ ["{箱舟|はこぶね}を{出|で}たノアは、{祭壇|さいだん}をつくって{礼拝|れいはい}した。{長|なが}く{大変|たいへん}だったことが{終|お}わったとき、あなたは{何|なに}をしたい?","8:18〜20"]]},
+{id:"joseph",name:"ヨセフの{七|なな}つの{倉|くら}",ref:"{創世記|そうせいき}41{章|しょう}",url:"../joseph/",q:[
+ ["ファラオの{夢|ゆめ}に、あとから{出|で}てきたのは、どんな{牛|うし}が{何頭|なんとう}?","41:3〜4","やせた{牛|うし}が7{頭|とう}。よく{太|ふと}った7{頭|とう}を{食|た}べてしまった。"],
+ ["ヨセフは、{夢|ゆめ}の{意味|いみ}を{教|おし}えるのは{自分|じぶん}ではなく{神|かみ}さまだと{言|い}った。どうしてそう{言|い}ったのだろう?","41:15〜16"],
+ ["よいときにためておいて、こまったときに{分|わ}けられるものは{何|なに}があるだろう?","41:47〜49・55〜57"],
+ ["ヨセフは2{人|り}の{子|こ}に、{苦|くる}しみと{実|みの}りにつながる{名前|なまえ}をつけた。つらかった{場所|ばしょ}が、あとで{大切|たいせつ}な{場所|ばしょ}になったことはある?","41:50〜52"]]},
+{id:"star-journey",name:"{星|ほし}をたどって",ref:"マタイの{福音書|ふくいんしょ}2{章|しょう}1〜12{節|せつ}",url:"../star-journey/",q:[
+ ["{博士|はかせ}たちがイエスさまにささげた、3つのおくりものは{何|なに}?","2:11","{黄金|おうごん}、{乳香|にゅうこう}、{没薬|もつやく}。"],
+ ["{王|おう}が{生|う}まれたという{知|し}らせに、ヘロデ{王|おう}と{博士|はかせ}たちは、それぞれどうした? どうしてちがったのだろう?","2:1〜3・10〜11"],
+ ["イエスさまに{何|なに}か1つおくるとしたら、{何|なに}をおくりたい?"," "],
+ ["{博士|はかせ}たちは、{来|き}たときとは{別|べつ}の{道|みち}を{通|とお}って{帰|かえ}った。{出会|であ}いによって、{自分|じぶん}の{進|すす}む{道|みち}が{変|か}わったことはある?","2:12"]]},
+{id:"five-loaves",name:"{五|いつ}つのパンと{二匹|にひき}の{魚|さかな}",ref:"ヨハネの{福音書|ふくいんしょ}6{章|しょう}1〜15{節|せつ}",url:"../five-loaves/",q:[
+ ["{少年|しょうねん}が{持|も}っていた{食|た}べものは{何|なに}?","6:9","{大麦|おおむぎ}のパンが{五|いつ}つと、{魚|さかな}が{二|に}ひき。"],
+ ["{弟子|でし}たちは、これだけではとても{足|た}りないと{思|おも}った。あなたがそこにいたら、{何|なん}と{言|い}ったと{思|おも}う?","6:7〜9"],
+ ["{小|ちい}さくても、あなたがだれかに{分|わ}けられるものは{何|なに}?"," "],
+ ["みんながおなかいっぱいになったあと、イエスさまは、あまったパンを{集|あつ}めるように{言|い}った。どうしてだと{思|おも}う?","6:12〜13"]]},
+{id:"sheep",name:"{迷子|まいご}の{羊|ひつじ}をさがせ",ref:"ルカの{福音書|ふくいんしょ}15{章|しょう}1〜7{節|せつ}",url:"../play.html#game",q:[
+ ["{羊|ひつじ}は、ぜんぶで{何|なん}びき? いなくなったのは{何|なん}びき?","15:4","ぜんぶで100ぴき。いなくなったのは1ぴき。"],
+ ["{見|み}つけた{羊飼|ひつじか}いは、{羊|ひつじ}をどうやってつれて{帰|かえ}った? そのとき、どんな{気持|きも}ちだった?","15:5〜6"],
+ ["だれかに{探|さが}してもらって、うれしかったことはある?"," "],
+ ["このたとえは、イエスさまにもんくを{言|い}った{人|ひと}たちにも{話|はな}された。のこりの99ひきのほうから{見|み}ると、この{話|はなし}はどう{聞|き}こえるだろう?","15:1〜3・7"]]},
+{id:"zacchaeus",name:"{木|き}の{上|うえ}の{特等席|とくとうせき}",ref:"ルカの{福音書|ふくいんしょ}19{章|しょう}1〜10{節|せつ}",url:"../zacchaeus/",q:[
+ ["ザアカイは、どうして{木|き}にのぼった?","19:3〜4","イエスさまを{見|み}たかったけれど、{人|ひと}が{多|おお}く、{背|せ}が{低|ひく}くて{見|み}えなかったから。"],
+ ["イエスさまは、ザアカイを{名前|なまえ}でよんだ。よばれたザアカイは、どんな{気持|きも}ちだったと{思|おも}う?","19:5〜6"],
+ ["「あなたもいっしょにいよう」と{言|い}ってもらえて、うれしかったことはある?"," "],
+ ["まわりの{人|ひと}たちは、もんくを{言|い}った。あなたがその{中|なか}にいたら、どう{思|おも}ったと{思|おも}う? ザアカイはそのあと、どう{変|か}わった?","19:7〜8"]]},
+{id:"midnight-song",name:"{真夜中|まよなか}のうた",ref:"{使徒|しと}の{働|はたら}き16{章|しょう}22〜34{節|せつ}",url:"../midnight-song/",q:[
+ ["{真夜中|まよなか}、パウロとシラスは{牢|ろう}の{中|なか}で{何|なに}をしていた?","16:25","{祈|いの}りながら、{神|かみ}さまをほめたたえる{歌|うた}を{歌|うた}っていた。"],
+ ["ほかの{囚人|しゅうじん}たちは、その{歌|うた}に{聞|き}き{入|い}っていた。どんなことを{思|おも}いながら{聞|き}いていたのだろう?","16:25"],
+ ["つらいときや、こわいときに、{力|ちから}をくれる{歌|うた}はある?"," "],
+ ["{看守|かんしゅ}は、{救|すく}われるために{何|なに}をすればよいかをたずねた。いま{同|おな}じことを{友|とも}だちに{聞|き}かれたら、{自分|じぶん}のことばで{何|なん}と{答|こた}える?","16:30〜31"]]}
+];
+document.querySelectorAll("[data-r]").forEach(function(e){e.innerHTML=R(e.dataset.r)});
+var V=function(v){return v.trim()?' <span class="v">('+R(v)+')</span>':""};
+$("#chips").innerHTML=T.map(function(g){return '<a href="#'+g.id+'">'+R(g.name)+'</a>'}).join("");
+$("#list").innerHTML=T.map(function(g){
+ return '<article class="t" id="'+g.id+'"><p class="pt"><span>'+R("ゲームのあとに、はなしてみよう")+'</span><span>'+R("{名前|なまえ}")+':　　　　　　　　　　</span></p>'+
+ '<div class="top"><img src="../img/games/'+g.id+'.webp" alt="" width="800" height="500" loading="lazy"><div><h3>'+R(g.name)+'</h3><p class="ref">'+R("{読|よ}むところ:"+g.ref)+'</p></div></div><ul class="qs">'+
+ g.q.map(function(q,i){return '<li><span class="k k'+i+'">'+R(K[i])+'</span><p>'+R(q[0])+V(q[1])+'</p>'+(q[2]?'<details><summary>'+R("{答|こた}えを{見|み}る")+'</summary><p>'+R(q[2])+'</p></details>':"")+'<span class="w"></span></li>'}).join("")+
+ '</ul><div class="act"><a class="btn sun" href="'+g.url+'">'+R("ゲームで{遊|あそ}ぶ")+'</a><button class="btn" type="button" data-p="'+g.id+'">'+R("1{枚|まい}に{印刷|いんさつ}する")+'</button></div></article>'}).join("");
+/* 印刷: 選んだ作品だけをA4の1枚にする(ブラウザの印刷から出すと、全作品が1枚ずつになる) */
+document.addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b)return;
+ var a=document.getElementById(b.dataset.p),im=a.querySelector("img");a.classList.add("pr");document.body.classList.add("one");im.loading="eager";
+ window.kTrack&&kTrack("talk/print/"+b.dataset.p);
+ var go=function(){window.print()};im.complete?go():(im.onload=im.onerror=function(){im.onload=im.onerror=null;go()})});
+addEventListener("beforeprint",function(){document.querySelectorAll(".t img").forEach(function(i){i.loading="eager"})});
+addEventListener("afterprint",function(){document.body.classList.remove("one");document.querySelectorAll(".pr").forEach(function(a){a.classList.remove("pr")})});
+/* カード: 「見つける」以外の問いかけから1まい。全部出るまで、同じカードは出ない */
+var deck=[];
+$("#draw").addEventListener("click",function(){
+ if(!deck.length){T.forEach(function(g){[1,2,3].forEach(function(i){deck.push([g,i])})});for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t}}
+ var c=deck.pop(),g=c[0],q=g.q[c[1]];
+ $("#card").innerHTML='<p class="from">'+R(g.name)+" ― "+R(K[c[1]])+'</p><p class="qq">'+R(q[0])+V(q[1])+'</p>';
+ this.innerHTML=R("つぎのカードを{引|ひ}く");window.kTrack&&kTrack("talk/draw")});
+if(location.hash){var h=document.getElementById(location.hash.slice(1));h&&h.scrollIntoView()}
+</script>
+</body>
+</html>

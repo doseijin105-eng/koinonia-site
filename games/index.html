@@ -397,6 +397,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
       <div><p class="eyebrow">GUIDES &amp; LINKS</p><h2>あそびかた・リンク</h2></div>
     </div>
     <div class="links">
+      <a href="talk.html"><b>ゲームのあとに、はなしてみよう</b><span><ruby>聖書<rt>せいしょ</rt></ruby>のゲーム15<ruby>本<rt>ほん</rt></ruby>の<ruby>問<rt>と</rt></ruby>いかけ。<ruby>印刷<rt>いんさつ</rt></ruby>もできます</span></a>
       <a href="../ichido800/guide.html"><b><ruby>一騎当八百<rt>いっきとうはっぴゃく</rt></ruby> あそびかたガイド</b><span><ruby>動画<rt>どうが</rt></ruby>つき</span></a>
       <a href="../usagi-quiz/guide.html"><b>モフ<ruby>博士<rt>はかせ</rt></ruby>のうさぎクイズ あそびかたガイド</b><span><ruby>動画<rt>どうが</rt></ruby>つき</span></a>
       <a href="../#game"><b><ruby>迷子<rt>まいご</rt></ruby>の<ruby>羊<rt>ひつじ</rt></ruby>をさがせ</b><span>トップページですぐ<ruby>遊<rt>あそ</rt></ruby>べます</span></a>
@@ -521,6 +522,8 @@ function fmt(v){return typeof v==="number"&&v%1?v.toFixed(1):String(v)}
 function getJSON(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 
 /* ===== ゲームカード ===== */
+/* 「はなしてみよう」(talk.html)に問いかけがある作品。talk.html の T に足したら、ここにも足す */
+var TALK=["jonah","dawn153","ruth","moses","shepherd","goliath","ichido800","jericho","noah-ark","joseph","star-journey","five-loaves","sheep","zacchaeus","midnight-song"];
 function cardHTML(g){
   var tgt=g.ext?' target="_blank" rel="noopener"':"";
   var badge=g.badge?'<span class="badge'+(g.badge==="NEW"?" new":g.badge==="おすすめ"?" rec":"")+'">'+R(g.badge)+"</span>":"";
@@ -531,6 +534,7 @@ function cardHTML(g){
    '<div class="gact"><a class="btn sun small" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+'>あそぶ →</a>'+
    (g.video?'<button class="btn ghost small" type="button" data-track="hub/video/'+g.id+'" data-video="'+g.id+'">▶ '+R("{動画|どうが}")+'</button>':"")+
    (g.api?'<a class="btn ghost small" href="#ranking" data-track="hub/rank/'+g.id+'" data-rank="'+g.id+'">ランキング</a>':"")+
+   (TALK.indexOf(g.id)>=0?'<a class="btn ghost small" data-track="hub/talk/'+g.id+'" href="talk.html#'+g.id+'">'+R("{話|はな}してみよう")+'</a>':"")+
    '<a class="btn ghost small" href="#reviews" data-track="hub/review/'+g.id+'" data-review="'+g.id+'">'+R("{感想|かんそう}")+'</a></div></div></article>';
 }
 $("#game-grid").innerHTML=GAMES.filter(function(g){return g.cat!=="original"}).map(cardHTML).join("");
