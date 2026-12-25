@@ -3,7 +3,7 @@
    物語・聖書の参照先・分岐は 10_〜19_ のデータファイルにあり、ここには表示の仕組みだけを置く。 */
 (function(){
 'use strict';
-const K = window.K40 = { VER:'1.1.6', stages:{}, data:{} };
+const K = window.K40 = { VER:'1.2.0', stages:{}, data:{} };
 
 /* ---------- 小さな道具 ---------- */
 const esc = K.esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -41,7 +41,9 @@ const KEY = 'k40_save_v1';
 K.fresh = () => ({ v:1, set:{fs:1, snd:true, motion:true, save:true}, round:1, intro:false,
   st:{}, frag:{}, cards:{}, told:{}, tells:[], study:{}, last:null, seenAbout:false,
   /* v1.1.0: 寄り道・文様・今日の分・青いひも・宿営・見たもののしるし */
-  side:{}, gl:{g:{}, ok:{}}, day:{n:0, last:'', weak:[], seen:{}}, cord:[], camp:{}, saw:{}, t:0, vis:0 });
+  side:{}, gl:{g:{}, ok:{}}, day:{n:0, last:'', weak:[], seen:{}}, cord:[], camp:{}, saw:{}, t:0, vis:0,
+  /* v1.2.0: 手ならいと、はじめての遊び方を見たしるし */
+  tut:{how:{}} });
 K.now = () => new Date();
 K.today = () => { const d = K.now(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 K.S = K.fresh();
@@ -219,7 +221,7 @@ K.screen = function(o){
   if (o.bgm!==undefined) K.audio.bgm(o.bgm);
   K.audio.amb(o.amb!==undefined ? o.amb : kinds.includes('fire') ? 'fire' : kinds.includes('sea') ? 'sea' : kinds.includes('water') ? 'water' : kinds.includes('dust') || kinds.includes('sun') ? 'wind' : null);
   if (K.prog && K.prog.id===K.runId && !K.T){ const w = K.prog.i/K.prog.n*100, th = el('div', {class:'thr', role:'img', 'aria-label':'この地点の進み '+K.prog.i+' / '+K.prog.n, style:'width:'+(K.prog.w||0)+'%'}); s.append(th); setTimeout(() => { th.style.width = w+'%'; }, 60); K.prog.w = w; }
-  s.layer = layer; K.cur = s;
+  s.layer = layer; K.cur = s; K.howNow = null;
   return s;
 };
 K.top = function(o){
@@ -227,6 +229,7 @@ K.top = function(o){
   if (o.back) t.append(el('button', {class:'ib', 'aria-label':'もどる', 'data-act':'back', onclick:() => { K.audio.sfx('tap'); o.back(); }}, el('b',{html:K.ic('back','t')}), el('span', {class:'lb', text:o.backLabel||'もどる'})));
   t.append(el('h1', {html:(o.sub?'<small>'+o.sub+'</small>':'')+o.title}));
   if (o.book) t.append(el('button', {class:'ib', 'aria-label':'旅帳をひらく', 'data-act':'book', onclick:() => { K.audio.sfx('page'); K.journal && K.journal(); }}, el('b',{html:K.ic('book','t')}), el('span', {class:'lb', text:'旅帳'})));
+  if (o.how!==false && K.howOpen) t.append(el('button', {class:'ib qm', 'aria-label':'この場面の遊び方', 'data-act':'how', onclick:() => { K.audio.sfx('tap'); K.howOpen(); }}, el('b',{text:'？'})));
   t.append(el('button', {class:'ib', 'aria-label':'設定', 'data-act':'set', onclick:() => { K.audio.sfx('tap'); K.settings && K.settings(); }}, el('b',{html:K.ic('gear','t')})));
   return t;
 };
@@ -311,6 +314,7 @@ K.note = function(kind, html){ const n = el('div', {class:'note'}); n.append(K.b
 
 /* ---------- 札を置く遊びの土台(タップでも、つまんで運んでも) ---------- */
 K.placer = function(cfg){
+  K.how && K.how(cfg.how||'place');
   const root = el('div', {class:'placer'}), pool = el('div', {class:'pool', 'data-pool':1});
   const chips = {}, tgs = {}, where = {}, locked = {}; let sel = null, miss = 0, finished = false, resolve;
   const done = new Promise(r => resolve = r);
@@ -467,6 +471,7 @@ K.lensBar = function(lens, o){
 
 /* ---------- 輪あわせ(記念の絵札を元どおりに) ---------- */
 K.align = function(host, img, seed){
+  K.how && K.how('align');
   return new Promise(res => {
     const r = K.rng(seed||3); const ang = [0,0,0].map(() => (1+Math.floor(r()*5))*60);
     const box = el('div', {class:'align', role:'group', 'aria-label':'三つの輪を回して絵を合わせる'}); const rg = [];
@@ -486,6 +491,7 @@ K.align = function(host, img, seed){
 /* ---------- 砂を払う ---------- */
 K.scratch = function(host, imgSrc, o){
   o = o || {};
+  if (!o.paper && K.how) K.how('sand');
   return new Promise(res => {
     const box = el('div', {class:'scratch'}), im = el('img', {src:imgSrc, alt:''}), cv = el('canvas');
     if (o.pos) im.style.objectPosition = o.pos;
@@ -598,6 +604,18 @@ K.data.refs = {
  mt4_1_4:{b:'マタイの福音書 4章1〜4節', y:'荒野で試みを受けたイエスは、石をパンに変えよと誘われたとき、申命記8章3節のことばで答えられた。人はパンだけで生きるのではない、と。'},
  mt6_11:{b:'マタイの福音書 6章11節', y:'イエスが教えた祈りには、私たちの日ごとの糧を今日お与えください、という願いがある。'},
  co2_8_13_15:{b:'コリント人への手紙 第二 8章13〜15節', y:'パウロはマナの出来事を引いて、いま余っている人が足りない人を補い、互いに等しくなるように、と勧めた。'},
+ /* ---- 解説の年表と人物(v1.2.0で追加) ---- */
+ ex7_7:{b:'出エジプト記 7章7節', y:'ファラオに語ったとき、モーセは八十歳、アロンは八十三歳だった。'},
+ ex12_31_39:{b:'出エジプト記 12章31〜39節', y:'その夜、ファラオはモーセとアロンを呼び、民に出て行くように言った。民は、パン種の入っていない生地のまま、急いでエジプトを出た。'},
+ ex16_1:{b:'出エジプト記 16章1節', y:'民は、エジプトを出た次の月、第二の月の十五日に、エリムとシナイの間にあるシンの荒野に入った。'},
+ ex19_1_2:{b:'出エジプト記 19章1〜2節', y:'エジプトを出て第三の月に、民はシナイの荒野に入り、山を前にして宿営した。'},
+ nm10_11_13:{b:'民数記 10章11〜13節', y:'二年目の第二の月の二十日に、雲があかしの幕屋から離れて上り、民はシナイの荒野を出発した。'},
+ nm13_16:{b:'民数記 13章16節', y:'モーセは、ヌンの子ホセアをヨシュアと名づけた。'},
+ nm33_38_39:{b:'民数記 33章38〜39節', y:'祭司アロンは主の命によってホル山に登り、そこで死んだ。エジプトを出てから四十年目の、第五の月の一日のことで、百二十三歳だった。'},
+ dt1_3:{b:'申命記 1章3節', y:'四十年目の第十一の月の一日に、モーセは、主が命じられたすべてのことをイスラエルの子らに告げた。'},
+ dt1_46:{b:'申命記 1章46節', y:'民は、長い間カデシュにとどまった。'},
+ dt2_14:{b:'申命記 2章14節', y:'カデシュ・バルネアを出てからゼレデの谷を渡るまで、三十八年かかった。その間に、戦いに出る世代は宿営の中から絶えた。'},
+ jos3_14_17:{b:'ヨシュア記 3章14〜17節', y:'契約の箱を担ぐ祭司たちの足が水ぎわに入ると、川の水がせき止められ、民はエリコに面したところを渡った。祭司たちは、民がみな渡り終えるまで、川の真ん中の乾いた地に立っていた。'},
  /* ---- 寄り道・文様・宿営(v1.1.0で追加) ---- */
  ex13_21_22:{b:'出エジプト記 13章21〜22節', y:'主は、昼は雲の柱、夜は火の柱の中にいて、民の前を進まれた。昼も夜も進んで行けるように、道を導き、照らすためである。昼の雲の柱も、夜の火の柱も、民の前から離れることはなかった。'},
  ex17_8_13:{b:'出エジプト記 17章8〜13節', y:'アマレクがレフィディムに来て、イスラエルと戦った。モーセは神の杖を持って丘の頂に立った。モーセが手を上げている間はイスラエルが優勢になり、手を下ろすとアマレクが優勢になった。手が重くなると、アロンとフルは石を置いてモーセを座らせ、両側から手を支えた。両手は、日が沈むまでしっかり上げられていた。'},
@@ -1429,6 +1447,131 @@ X.stop = {t:'今日は、ここまで', lead:'つづきは、いつでも。こ�
 X.chap = {A:['第一の記憶','恐れと、歌'],B:['第二の記憶','七日間の器'],C:['第三の記憶','任せる一日'],D:['第四の記憶','三つに開く報告'],E:['第五の記憶','二つの岩'],F:['第六の記憶','三つの見開き']};
 })();
 
+/* ==== 18_text_guide.js ==== */
+/* v1.2.0 の文: 手ならい(チュートリアル)・その場の「？」・遊び方と解説の手引き。
+   k: yoshi=本文の要旨 / kai=解釈 / sui=歴史的な推定 / sou=創作。聖書の要旨は 10_refs.js から引く。 */
+(function(){
+const K = window.K40, D = K.data, G = D.guide = {};
+
+/* ---------- 手ならい ---------- */
+G.tut = {
+  t:'クックの手ならい', ask:'はじめに、手ならいをしますか？', askT:'この旅で使う手の動きを、クックといっしょに練習します。操作が五つと、画面のしるしの見分け方で、約2分。とちゅうでやめても、あとからでもできます。',
+  yes:'手ならいをする(約2分)', no:'すぐに物語をはじめる', skip:'この練習をとばす', quit:'手ならいを終える',
+  intro:[{w:'cook', f:'hello', t:'来てくれて、ありがとう。ぼくはクック。旅の記録係だよ。'},{w:'cook', f:'brush', t:'出発の前に、この帳面のすみっこで、手をならしておこう。まちがえても、なにも減らないからね。'}],
+  steps:[
+    {id:'ring', t:'輪で、のぞく', d:'「時を映す輪」を指でつまんで、光っているところに重ねます。少し待つと、見つかります。', ok:'見つけた！ 光るところに、しばらく重ねるのがこつだよ。'},
+    {id:'turn', t:'輪を、回す', d:'右の ⟳ を押すと、輪の中の時間が変わります。夜のあいだは見えないものを、朝にしてさがしましょう。', ok:'時間を変えると、見えるものも変わるんだ。'},
+    {id:'place', t:'札を、置く', d:'下の札を、合うところへ運びます。札をタップしてから、置く場所をタップしても同じです。', ok:'ちがう所に置いても、札はもどってくるだけ。ヒントも出るよ。'},
+    {id:'rub', t:'なでて、集める', d:'地面を指でなでると、小さな粒が器に集まります。器がいっぱいになるまで集めましょう。', ok:'さらさらって、いい音。'},
+    {id:'hold', t:'押しつづける', d:'ボタンを押しているあいだ、火が育ちます。はなすと、少しずつ小さくなります(短いタップをくり返しても、育ちます)。', ok:'あったかいね。押しつづける遊びは、寄り道に出てくるよ。'}],
+  mark:{t:'しるしを見分ける', d:'このゲームでは、聖書のことばと、ゲームが作ったことばを、しるしで分けています。それぞれの札は、どのしるしでしょう。', ok:'これだけは、覚えておいてね。ぼくのせりふは、ぜんぶ「☆ 創作」だよ。',
+    chips:[{id:'q', t:'聖書の本文を、そのまま写したことば'},{id:'y', t:'聖書の箇所を、ゲームのことばで短くまとめたもの'},{id:'s', t:'クックや子どもたちの、せりふや出来事'}], hint:'「そのまま」か、「まとめた」か、「作った」か。札のことばを、もう一度見てみよう。'},
+  end:[{w:'cook', f:'joy', t:'これで、ぜんぶ。忘れても大丈夫。こまったら、右上の「？」を押してね。'},{w:'cook', f:'calm', t:'さあ、焚き火のところへ行こう。子どもたちが待ってる。'}], endBack:'手ならいは、これでおしまい。またいつでも、できるからね。',
+  ringClue:{n:'星', x:'クックが帳面にかいた、いちばん星。'}, turnClue:{n:'朝の花', x:'夜は閉じていた、小さな花。'},
+  chips:[{id:'skin', t:'水の入った皮袋'},{id:'coat', t:'厚い外套'},{id:'lamp', t:'ともしび'}], slots:[{id:'a', label:'のどがかわいた時', accept:['skin']},{id:'b', label:'夜、寒い時', accept:['coat']},{id:'c', label:'夜、暗い時', accept:['lamp']}], placeHint:'その札で、こまっていることは助かるかな。', holdB:'火を育てる',
+  map:[['.map .pt.now','光っている地点が、つぎの行き先です。タップすると、遊ぶ・調べる・聖書と照らす、から選べます。'],['.map .pt.fire','六つの地点をたどると、焚き火で語れます。ここが、この旅の行き先です。'],['.hub','寄り道や、遊びの思い出が増えていく場所です。赤いしるしは「新しいものがあるよ」の合図。見なくても、旅は進みます。'],['.top [data-act=how]','操作にまよったら、いつでもここ。その場の遊び方が出ます。']]
+};
+
+/* ---------- その場の遊び方(「？」とはじめての時のカード) ---------- */
+/* a: はじめての時に自分から出す */
+G.how = {
+  ring2:{t:'輪を、器に重ねる', d:'turn', l:['輪をつまんで、器に重ねます(器をタップしても重なります)。','⟲ ⟳ で時間を回し、二つの器の「その日のことば」を見くらべます。'], c:'何が入っていたかより、「何と言われた日だったか」を見てみよう。'},
+  search:{t:'輪で、手がかりをさがす', d:'move', a:1, l:['輪をつまんで動かし、光っているところに少しの間重ねます。','⟲ ⟳ があるときは、時間を回すと、べつの手がかりが見えます。'], c:'見つからない時は「クックに聞く」。輪が近くまで動くよ。'},
+  place:{t:'札を、合うところへ置く', d:'place', a:1, l:['札をつまんで運ぶか、札→置く場所の順にタップします。','札がたくさんある時は、札の列を横になぞると続きが見えます。'], c:'ちがう所に置くと、札がもどってヒントが出るよ。何度でも大丈夫。'},
+  week:{t:'七日間、器で集める', d:'rub', a:1, l:['朝、地面をなでて集めます。「＋ すくう」「－ もどす」でも調節できます。','集めたら「日が高くなる」を押し、夕方に、残った分をどうするか決めます。','その日のことばは、□ のらんに書いてあります。'], c:'うまくいかなかったら、前の晩や朝にもどれるよ。'},
+  alone:{t:'ひとりで聞く一日', d:'tap', l:['「つぎの人の話を聞く」を押すと、日がかたむき、列が動きます。','四人ほど聞くと、夕方まで進めるボタンも出ます。'], c:'ここは、うまくやる場面じゃないよ。列がどうなるか、見ていてね。'},
+  cand:{t:'輪でのぞいて、人をえらぶ', d:'cand', l:['「輪でのぞく」を押すと、評判と、日ごろの姿が入れかわります。','よいと思う人を「えらぶ」。人数がそろうと、決められます。'], c:'助言に出てきた条件と、日ごろの姿をくらべてみよう。'},
+  run:{t:'三つの道に分ける', d:'run', a:1, l:['いちばん前の人の話を読み、だれが聞くとよいかを選びます。','「みんなに教える」「長に任せる」「モーセが聞く」で、日の進みかたが変わります。','日が沈むまでに列がなくなれば、できあがりです。'], c:'同じことを聞きに来た人は、何人いるかな。'},
+  cmp:{t:'二つを見くらべる', d:'cmp', a:1, l:['⟲ ⟳ を押すと、二つの内容が入れかわります。','ちがうところを見つけたら、その行をタップします。'], c:'何度入れかえても大丈夫。まず一行だけ、じっと見てみよう。'},
+  year:{t:'年を進める', d:'year', a:1, l:['輪を時計回りになぞると、年が進みます。','「輪を回して、年を進める」ボタンでも進みます。'], c:'四十年を、急がずに回してみて。'},
+  grid:{t:'○か×かを決める', d:'grid', l:['ますをタップするたびに、○と×が入れかわります。','四つとも入れると、答えが合っているか分かります。'], c:'「水が出たか」と「言われたとおりにしたか」は、べつべつに考えてみよう。'},
+  align:{t:'絵札を、もとどおりに', d:'align', a:1, l:['三つの輪をタップすると、少しずつ回ります。','絵がつながったら、できあがりです。下のボタンでも回せます。'], c:'まんなかから合わせると、わかりやすいよ。'},
+  sand:{t:'砂を払う', d:'rub', l:['砂のところを、指でこすります。','半分ほど見えたら、下にあるものが出てきます。'], c:'見つけたかけらは、焚き火で子どもたちに見せられるよ。'},
+  pick:{t:'三枚をえらぶ', d:'pick', a:1, l:['六枚の絵札から、語りたい三枚をタップします。もう一度タップすると外れます。','組み合わせで、子どもの問いが変わります。順番は、このあとで決めます。'], c:'正しい三枚は、ないよ。話したいものからどうぞ。'},
+  order:{t:'語る順番を決める', d:'order', l:['札を二枚タップすると、入れかわります。つまんで重ねても同じです。','はじめの札で語り出しが、さいごの札で結びが変わります。'], c:'下に、語り出しと結びのことばが出ているよ。'},
+  tell:{t:'かけらを見せ、糸でつなぐ', d:'thread', a:1, l:['記憶のかけらを一つえらんで、子どもたちに見せます。','左の札から右の札へ指をすべらせると、話がつながります(右の札のタップでも)。'], c:'かけらは、地点をたどったり、砂の下をさがしたりすると増えるよ。'},
+  quest:{t:'子どもの問いに答える', d:'tap', l:['語らなかった三枚のうち、一枚をひらいて答えます。','「問いのまま持って帰る」こともできます。まちがいではありません。'], c:'手がかりの聖書箇所も見られるよ。'},
+  cloud:{t:'雲といっしょに歩く', d:'hold', l:['雲が動いているあいだ、下のボタンを押しつづけます。','雲がとどまったら手をはなし、宿営の仕事を一つずつタップします。'], c:'とどまる長さは、毎回ちがうんだ。'},
+  hill:{t:'両側から、手を支える', d:'two', l:['はじめは一つのボタンを押して、手を上げます。','あとは左右の二つを、日が沈むまで押しつづけます。二人で片方ずつ持っても遊べます。'], c:'はなすと少しずつ下がる。押し直せば、また上がるよ。'},
+  horn:{t:'合図を、吹き分ける', d:'horn', l:['長く押すと長い音、二回短く押すと短い音の合図です。','まんなかのボタンは、二本いっしょに吹きます。','はじめは自由に試せます。用意ができたら始めます。'], c:'まよったら「合図の表を見る」。何度見てもいいよ。'},
+  glyph:{t:'文様の意味を、推理する', d:'glyph', l:['布の絵と、クックの走り書きを手がかりに、文様の意味を選びます。','正しい見当が三つそろうと、まとめて金の糸でとまります。一つずつの正解は、知らされません。'], c:'同じ文様が、べつの布にも出ていないかな。'},
+  camp:{t:'宿営を飾る', d:'camp', l:['棚の品をタップすると、宿営に置かれます。置いたものは、つまんで動かせます。','クックや子どもたちをタップすると、話してくれます。'], c:'飾りは、旅をすすめると増えるよ。'},
+  loom:{t:'旅の織物', d:'tap', l:['地点をたどるたびに一段、寄り道で細い帯、語りで金の糸が増えます。','織物をタップすると、どの旅の段かが分かります。'], c:'点数じゃなくて、思い出のしるしだよ。'},
+  cairn:{t:'十二の石', d:'tap', l:['遊びの思い出が、一つずつ石になります。石をタップすると、何の石かをたずねられます。'], c:'ぜんぶそろえなくても、大丈夫。'},
+  sky:{t:'語りの夜空', d:'tap', l:['焚き火で語ると、星がともります。星座は、三枚の組み合わせです。','星座をタップすると、その三枚で語りはじめられます。'], c:'星をうめることが、目的ではないよ。'},
+  day:{t:'今日の分', d:'wrong', l:['文の中の、まちがっているところをタップします。','正しいことばを思い出してから、めくって確かめます。','一日に三つ。六回目は二日分、七回目はお休みです。'], c:'思い出せなくても、めくっていいよ。べつの日に、また出てくるからね。'},
+  explore:{t:'荒野を、自由に調べる', d:'move', l:['輪でのぞくと、暮らしや土地のことが分かります。','左右のすみの、砂に埋もれたところもタップしてみましょう。'], c:'ここには、終わりの合図はないよ。好きなだけどうぞ。'}
+};
+
+/* ---------- 遊び方(手引きの一枚目) ---------- */
+G.flow = [['bg_fire','焚き火の問い','子どもたちが、旅のことをたずねます。旅帳の最後のページは、まだ白いままです。'],['map','六つの地点をたどる','海辺から川の手前まで。地点ごとに遊びがちがい、終わると記念の絵札が一枚もどります。'],['bg_tents','焚き火で語る','六枚から三枚をえらび、順番を決めて、子どもたちに語ります。問いにも答えます。'],['bg_dawn','最後のページ','子どもが、最後のページを描きます。二巡目は、同じ場所にちがう遊びも加わります。']];
+G.basic = ['ring:輪で、のぞく','turn:輪を、回す','place:札を、置く','rub:なでて、集める','hold:押しつづける'];
+G.play = {
+  A:['夕方・夜・朝の三つの時をのぞいて、手がかりを集める','三枚の透かし絵を、起きた順に重ねる','だれが、何をしたのか。ことばを入れて文を直す','「歌」の前に何があったかを、いちばん後ろから逆にたどると、順番が見えます。'],
+  B:['朝、地面をなでて、ひとり分を器に集める','夕方、残った分をどうするか決める。これを七日くり返す','七日間のきまりを、ことばにする','「□」のらんの、その日のことばが手がかりです。六日目だけ、ことばがちがいます。'],
+  C:['ひとりで聞く一日を、体験する','しゅうとの助言を、図に置く','任せる人を、輪でのぞいてえらぶ','相談を三つの道に分け、日が沈むまでに聞き終える','同じ相談が何人もいる時は、一度に教えると早く進みます。'],
+  D:['偵察の道と宿営で、手がかりを集める','報告を「見たこと」「どう受けとめたか」などに分ける','二つの報告を見くらべ、ちがうところをさがす','輪を回して、四十年を進める','「事実」は、二つの報告で同じです。ちがうのは、そのあとに続くことばです。'],
+  E:['一度目と二度目を入れかえて、ちがいをさがす','まちがった写しを直す','水が出たか、言われたとおりか。○と×で表にする','結果と、従ったかどうかは、べつの列で考えます。'],
+  F:['山の上から、遠くをのぞく','旅帳の、思いこみで書いた一行を消す','三つの見開きを仕上げる','死をあつかう場面です。はじめに「いまは、とばす」もえらべます。']
+};
+G.keep = [['tl_bowl','今日の分','「マナ」のあとから。一日一回、一分ほどのまちがいさがし','day'],['tl_shuttle','織物と文様解き','地点をたどるごとに布が増え、文様の意味を推理できます','glyph'],['tl_cairn','十二の石','はじめてできたことが、一つずつ石になります','cairn'],['tl_map','語りの夜空','120通りの語りが、20の星座になって残ります','sky'],['tl_vessel','宿営の飾り','増えた品を、好きなところに置けます','camp'],['tl_cord','青いひも','「いつ、だれに、何を」を一つだけ決めて結びます。端末の外には出ません',null]];
+G.use = [['一分だけ','「今日の分」。または、地図の「あたりを調べる」'],['十分くらい','地点を一つか、寄り道を一つ。とちゅうでやめても、続きから遊べます'],['ひとりで、じっくり','冒険。ぜんぶで約60分。何日かに分けるのがおすすめです'],['聖書研究会・リーダー会で','リーダー研修(30分)。進行役の手引きつき。ひとり用の記録は映りません'],['親子や、友だちとふたりで','語り継ぎ。寄り道の「丘の上の手」も、ふたりで遊べます'],['聖書を、くわしく読みたい','研究。紙の聖書をひらきながら、文脈・観察・福音・適用・祈りの順に進みます']];
+G.trouble = [['つぎに何をすればいいか、分からない','右上の「？」を押すと、その場の遊び方が出ます。地図では、光っている地点がつぎの行き先です。'],['答えが、どうしても合わない','ちがう所に置くと、ヒントが変わります。「クックに聞く」がある場面では、それも使ってください。罰も、時間切れもありません。'],['音が出ない','画面を一度さわると、鳴りはじめます。設定の「音」と、スマートフォンの消音・音量も確かめてください。音がなくても、最後まで遊べます。'],['文字が小さい・動きが気になる','設定(右上の歯車)で、文字の大きさは四段階、動きは「少なく」にできます。'],['記録が、なくなった','記録は、この端末の、このブラウザの中だけにあります。別のブラウザや、履歴を残さないモードでは、続きが出ません。'],['やめたい・休みたい','いつ閉じても大丈夫です。場面の区切りごとに記録しています。つらい話題があれば、とばしてかまいません。']];
+
+/* ---------- 解説(二枚目から) ---------- */
+G.about = '出エジプト記・民数記・申命記に書かれた、エジプトを出てから約束の地の手前までの四十年が舞台です。ここでは、遊びに出てくる場面を、聖書の流れの中に置き直します。';
+G.time = [
+  ['一年目・第一の月','過越の夜、民はエジプトを出る','ex12_31_39',null],
+  ['まもなく','海の中の、乾いた地を進む','ex14_21_22','A'],
+  ['第二の月','シンの荒野で、マナが与えられる','ex16_1','B'],
+  ['そのあと','レフィディムで、岩から水が出る。アマレクと戦う','ex17_5_6','E'],
+  ['シナイの山のふもと','しゅうとの助言。律法が与えられる(しゅうとが来た時期には、いくつかの見方があります)','ex19_1_2','C'],
+  ['二年目・第二の月','雲が上り、シナイを出発する','nm10_11_13',null],
+  ['カデシュ','十二人の偵察。民は、地に入ることを拒む','nm13_21_25','D'],
+  ['三十八年ほど','荒野の年月。出た時に大人だった世代が、世を去っていく','dt2_14','D'],
+  ['終わりのころ','ミリアムが死ぬ。カデシュで、二度目の岩','nm20_1_5','E'],
+  ['四十年目・第五の月','アロンが、ホル山で死ぬ','nm33_38_39',null],
+  ['四十年目・第十一の月','モアブの草原で、モーセが語りはじめる','dt1_3','F'],
+  ['そのあと','モーセが死に、ヨシュアが民と川を渡る','jos3_14_17','F']];
+G.timeN = '月の数え方は、聖書の中の暦です。年代は、前15世紀ごろとする説と、前13世紀ごろとする説があり、確定していません。「二度目の岩」の年は本文に書かれていませんが、四十年の終わりごろと読まれています。';
+G.fact = {
+  A:[['民は恐れて主に叫び、モーセを責めた(14:10〜12)','主が一晩中、強い東風で海を退かせ、民は乾いた地を進んだ(14:21〜22)','そのあとで、モーセと民は主に向かって歌った(15:1)'],['時を映す輪、三枚の透かし絵、貝殻の絵札','手がかりの置き場所。渡った場所は、特定していません']],
+  B:[['朝ごとに、それぞれが食べる分を集めた(16:21)','ふつうの日に翌朝まで残したものは、虫がわいて臭くなった(16:20)','六日目は二倍を集め、七日目は休んだ(16:22〜30)','四十年の間、マナを食べた(16:35)'],['器を使って量る遊びと、残りを足りない人の器へ移す場面','一オメルを二リットル前後とするのは、推定です']],
+  C:[['モーセは朝から夕方まで、ひとりで民をさばいていた(18:13〜14)','しゅうとは「良くない」と言い、任せることを助言した(18:17〜22)','モーセは、その言うことを聞き入れた(18:24)'],['相談に来た人たちの話と、候補の人たちの姿','列の人数と、日の進みかた']],
+  D:[['十二人は、四十日かけて同じ地を見た(13:25)','カレブとヨシュアは、住民が強いという報告を打ち消してはいない(13:30、14:6〜9)','荒野の年月は、偵察の四十日に合わせて四十年になった(14:34)'],['聞き込みをする場面と、年を進める輪','四十年の間の暮らしのようすの一部(☆ のしるしのことば)']],
+  E:[['一度目は「岩を打て」、二度目は「岩に命じよ」と言われた(出17:6、民20:8)','二度目、モーセは民に激しいことばを言い、岩を二度打った(民20:10〜11)','それでも、水は豊かにわき出た(民20:11)'],['まちがった写しを直す遊び','○と×の表。人の一生に点をつける表ではありません']],
+  F:[['モーセは山の上から地を見たが、渡ることはなかった(申34:1〜5)','百二十歳で死に、民は三十日の間、泣き悲しんだ(申34:7〜8)','先に立って進むのは主ご自身だと、モーセは語った(申31:3・8)'],['旅帳の書き直しと、しおりの絵札','本文に書かれていないモーセの気持ちは、言い切らないようにしました']]
+};
+G.who = [
+  ['モーセ','staff','民を率いた人。ファラオに語った時は八十歳、死んだ時は百二十歳でした。','ex7_7'],
+  ['アロン','robe','モーセの兄。三つ年上で、はじめの大祭司です。ホル山で死にました。','nm33_38_39'],
+  ['ミリアム','drum','モーセとアロンの姉。女預言者と呼ばれ、海を渡ったあと、タンバリンを手に踊りました。','ex15_20_21'],
+  ['しゅうと(イテロ)','ear','ミディアンの祭司。モーセの妻の父です。ひとりで抱えるモーセに、任せることを助言しました。','ex18_17_18'],
+  ['ヨシュア','path','ヌンの子。もとの名はホセアで、モーセがヨシュアと呼びました。偵察の一人で、モーセのあとを継ぎました。','nm13_16'],
+  ['カレブ','grape','エフンネの子で、ユダ部族の人。偵察から戻って、「上って行こう」と民に呼びかけました。','nm13_30'],
+  ['フル','hands','アロンといっしょに、丘の上でモーセの手を支えた人。くわしいことは、あまり書かれていません。','ex17_8_13'],
+  ['クックと子どもたち','fire','土星うさぎのクック、ハル、ミオ、ユイは、このゲームが作った登場人物です。聖書には出てきません。',null]];
+G.word = [
+  ['マナ','朝、露が上がったあとに残っていた、白くて細かいもの。民が「これは何だろう」と言い合ったことばと、名前が結びつけられています。','ex16_13_15'],
+  ['オメル','かさをはかる単位。一人の、一日分です。いまの量にすると二リットル前後と考えられますが、幅があります。',null],
+  ['安息日','週の七日目。仕事をやめて休む日です。十戒より前に、マナを通して教えられています。','ex16_25_30'],
+  ['会見の天幕','神が民と会われるしるしの天幕。宿営のまん中に置かれました。','nm9_15_23'],
+  ['マサとメリバ','「試み」と「争い」という意味の名。水のことで民が争った、レフィディムの場所につけられました。','ex17_7'],
+  ['カデシュ','偵察が送り出され、のちに二度目の岩の出来事があった、荒野の中の場所。','nm20_1_5'],
+  ['ネボ山','モアブの草原から上る山。モーセはここから、約束の地を見ました。','dt34_1_4'],
+  ['約束の地','神が、アブラハム、イサク、ヤコブに与えると誓われた、カナンの地です。','dt34_1_4']];
+G.faq = [
+  ['モーセは、なぜ約束の地に入れなかったのですか','kai','主は、モーセとアロンが「主を信頼せず、聖であることを現さなかった」ことを理由にあげられました。怒りのことばだったのか、岩を打ったことだったのか、どこが一番の問題だったかには、いくつかの見方があります。','nm20_12_13'],
+  ['民は、四十年間ずっと歩いていたのですか','yoshi','歩きつづけていたわけではありません。カデシュに長くとどまったことや、雲がとどまる間は宿営していたことが書かれています。','dt1_46'],
+  ['なぜ「四十年」だったのですか','yoshi','偵察の四十日の、一日を一年と数えて四十年、と告げられました。一方で申命記は、その年月を、主が民を養い、教えられた時としても語っています。','dt8_2_5'],
+  ['マナの正体は、何ですか','sui','荒野の木に付く甘い分泌物とする説もありますが、確定していません。注解者は、手段をせんさくするより、神が養われたことに目を向けるよう勧めています。','ex16_31_35'],
+  ['渡った海は、どこですか','sui','いくつかの説があり、分かっていません。このゲームの地図は模式図で、場所を特定するものではありません。',null],
+  ['二つの「岩」は、同じ出来事ですか','kai','時も場所もちがう、別の出来事として読むのがふさわしい、と注解者は言います。もとのことばでも「岩」を表す語がちがいます。このゲームも、別の出来事として扱っています。',null],
+  ['焚き火の語りに、正解はありますか','sou','ありません。三枚のえらび方も順番も自由です。変わるのは聖書の出来事ではなく、あなたが何をどの順に語るかです。',null],
+  ['クックの話は、聖書に書いてありますか','sou','書いてありません。クックと子どもたち、記念の絵札、織物や文様は創作です。「□ 要旨」と「■ 本文」のしるしがあるところで、聖書と照らしてください。',null]];
+G.src = '解説は、ゲームの中で使ったものと同じ本をもとにしています: ティンデル聖書注解『出エジプト記』(コール)・『民数記』(ウェナム)・『申命記』(トンプソン)、ビムソン『わかりやすい旧約時代の生活ハンドブック』、バレット『コンサイス聖書歴史地図』。要旨は、このゲームのことばです。ご自分の聖書でたしかめながらお読みください。';
+})();
+
 /* ==== 20_flow.js ==== */
 /* 題名・地図・旅帳・設定・地点の進行役 */
 (function(){
@@ -1449,10 +1592,9 @@ K.title = function(){
   const menu = el('div', {class:'menu'});
   if (started){
     menu.append(K.btn('<span>つづきから</span><small>'+(done<6 ? '記憶 '+done+' / 6' : '語りの星 '+Object.keys(S.told).length)+(S.round>1 ? '・'+S.round+'巡目' : '')+'</small>', () => { K.track('start'); K.map(); }, 'wide warm big', 'continue'));
-  } else menu.append(K.btn('旅帳をひらく', () => K.prologue(), 'wide warm big', 'start'));
+  } else menu.append(K.btn('旅帳をひらく', () => K.start(), 'wide warm big', 'start'));
   const row = el('div', {class:'btns'});
-  row.append(K.btn('遊び方をえらぶ', () => K.modes(), 'gls', 'modes'));
-  if (started) row.append(K.btn('はじめの場面', () => K.prologue(), 'gls', 'restart'));
+  row.append(K.btn('モードをえらぶ', () => K.modes(), 'gls', 'modes'), K.btn('遊び方と解説', () => K.guide(0), 'gls', 'guide'));
   menu.append(row);
   const row2 = el('div', {class:'mini'});
   const snd = K.btn('', () => { K.S.set.snd = !K.S.set.snd; K.save(); K.applySet(); lab(); }, 'txt', 'snd');
@@ -1466,19 +1608,21 @@ K.title = function(){
 /* ---------- 遊び方 ---------- */
 K.modes = function(){
   K.runId++; K.leaveT();
-  const s = K.screen({cls:'modesr', bg:'bg_title', pan:false, veil:'soft', fx:'stars', bgm:'bgm_fire', amb:null, top:{title:'遊び方をえらぶ', back:() => K.title()}});
+  const s = K.screen({cls:'modesr', bg:'bg_title', pan:false, veil:'soft', fx:'stars', bgm:'bgm_fire', amb:null, top:{title:'モードをえらぶ', how:false, back:() => K.title()}});
   const sh = el('div', {class:'cloth full'}); s.layer.append(sh);
   sh.append(el('p', {class:'lead', text:'どこから始めても大丈夫です。ひとりの旅の記録は、研修や語り継ぎの場面には表示されません。'}));
   const g = el('div', {class:'mgrid'});
   const tile = (bg, pos, ic, t, d, fn, act, big) => g.append(el('button', {class:'mtile'+(big?' bigt':''), 'data-act':act, style:'--bg:url('+new URL(K.A(bg), document.baseURI).href+');--pos:'+pos, onclick:() => { K.audio.sfx('tap'); fn(); }}, el('i', {html:K.ic(ic,'m')}), el('b', {text:t}), el('span', {text:d})));
-  tile('bg_dawn', '50% 70%', 'map', '冒険', 'クックと六つの地点をたどり、焚き火で語る。ひとりで約60分、中断できます', () => K.S.intro ? K.map() : K.prologue(), 'm_adv', 1);
+  tile('bg_dawn', '50% 70%', 'map', '冒険', 'クックと六つの地点をたどり、焚き火で語る。ひとりで約60分、中断できます', () => K.S.intro ? K.map() : K.start(), 'm_adv', 1);
   tile('bg_manna', '50% 62%', 'lens', '探索', '荒野を自由に調べ、記憶のかけらを集める', () => K.explore(), 'm_exp');
   tile('bg_nebo', '50% 70%', 'scroll', '研究', '聖書と照らす。文脈・観察・福音・適用・祈り', () => K.study(), 'm_study');
   tile('bg_tents', '50% 45%', 'hands', 'リーダー研修', '一場面をえらぶ30分。進行役の手引きつき', () => K.training(), 'm_train');
   tile('bg_fire', '50% 82%', 'fire', '語り継ぎ', 'ふたりで、親子で。相手の記憶を聞く', () => K.handover(), 'm_hand');
-  tile('bg_loom', '50% 50%', 'cards', '図鑑', '記念品・記憶のかけら・問い・語りの星をふりかえる', () => K.zukan(), 'm_zukan', 1);
+  tile('bg_loom', '50% 50%', 'cards', '図鑑', '記念品・記憶のかけら・問い・語りの星をふりかえる', () => K.zukan(), 'm_zukan');
+  tile('bg_manna', '50% 88%', 'hand', '手ならい', '手を動かして覚える練習。約2分', () => K.tut(K.S.intro ? null : K.prologue), 'm_tut');
+  tile('bg_title', '50% 78%', 'book', '遊び方と解説', '操作の見本、地点ごとのこつ、四十年の年表、人物とことば、よくある疑問', () => K.guide(0), 'm_guide', 1);
   sh.append(g);
-  sh.append(el('div', {class:'btns'}, K.btn('⚙ 設定', () => K.settings(), 'sub', 'set2'), K.btn('このゲームについて', () => K.about(), 'sub', 'about')));
+  sh.append(el('div', {class:'btns'}, K.btn('⚙ 設定', () => K.settings(), 'sub', 'set2'), K.btn('このゲームについて', () => K.about(), 'sub', 'about'), K.S.intro ? K.btn('はじめの場面を見る', () => K.prologue(), 'sub', 'restart') : ''));
 };
 
 /* ---------- 旅の地図(絵地図・模式図) ---------- */
@@ -1512,7 +1656,7 @@ K.map = function(){
   if (!free){ const ft = el('div', {class:'hubfoot'});
     if (next) ft.append(K.btn((nd ? 'つぎは' : 'はじめは')+'「'+D.cards[next].place+'」へ', () => K.place(next), 'wide warm', 'gonext'));
     else ft.append(K.btn(S.tells.length ? '🔥 もう一度、焚き火で語る' : '🔥 焚き火へ行く', () => K.finale(), 'wide warm', 'gofire'));
-    s.layer.append(ft); K.hubBar(s, 'map'); K.welcome(); }
+    s.layer.append(ft); K.hubBar(s, 'map'); K.welcome(); K.mapTour(s); }
 };
 /* 地点のしおり */
 K.place = function(id){
@@ -1623,7 +1767,7 @@ K.settings = function(){
     sh.append(el('p', {class:'small', text:'記録はこの端末の中だけに保存され、外には送られません。「しない」にすると、閉じたときに旅の記録は残りません。'}));
     const box = el('div', {class:'btns'}); sh.append(box);
     const del = K.btn('旅の記録を消す', () => { box.innerHTML = ''; box.append(el('p', {class:'small', style:'flex-basis:100%', text:'旅帳・絵札・かけら・語りの星が、すべて消えます。もとに戻せません。'}), K.btn('消す', () => { K.wipe(); close(); K.title(); }, 'warm', 'wipe2'), K.btn('やめる', () => close(), 'sub', 'cancel')); }, 'sub', 'wipe');
-    box.append(del, K.btn('このゲームについて', () => { close(); K.about(); }, 'sub', 'about'), K.btn('こまったとき・相談先', () => { close(); K.help(); }, 'sub', 'help'));
+    box.append(del, K.btn('遊び方と解説', () => { close(); K.guide(0); }, 'sub', 'guide2'), K.btn('このゲームについて', () => { close(); K.about(); }, 'sub', 'about'), K.btn('こまったとき・相談先', () => { close(); K.help(); }, 'sub', 'help'));
   });
 };
 K.help = function(){
@@ -1694,7 +1838,7 @@ K.prologue = async function(){
   s = K.screen({bg:'bg_manna', fx:'dew', veil:'soft', top:{title:'二つの器', sub:'輪を器に重ね、回して、前の晩をのぞく', back:() => K.title()}});
   const pic = el('div', {class:'grow', style:'position:relative;min-height:30vh', 'data-host':'ring2'}); s.layer.append(pic);
   const sh = el('div', {class:'sheet', style:'max-height:62%'}); s.layer.append(sh);
-  const vs = [0,1].map(i => { const v = el('button', {class:'vessel'+(i===0?' bad':''), 'data-act':'ves'+i, style:'position:absolute;left:'+(i?72:28)+'%;top:62%;margin:-3.1rem 0 0 -4.3rem;transform:scale(.82)', 'aria-label':(i?'ふたつめ':'ひとつめ')+'の器'}, el('img', {src:K.A('tl_vessel'), alt:''}), el('div', {class:'gr n1'})); pic.append(v); return v; });
+  K.how('ring2'); const vs = [0,1].map(i => { const v = el('button', {class:'vessel'+(i===0?' bad':''), 'data-act':'ves'+i, style:'position:absolute;left:'+(i?72:28)+'%;top:62%;margin:-3.1rem 0 0 -4.3rem;transform:scale(.82)', 'aria-label':(i?'ふたつめ':'ひとつめ')+'の器'}, el('img', {src:K.A('tl_vessel'), alt:''}), el('div', {class:'gr n1'})); pic.append(v); return v; });
   const seen = [[1,0,0],[1,0,0]]; let cur = -1, placed = false, lens = null, bar = null;
   const out = el('div', {class:'note', 'aria-live':'polite'}); const need = el('p', {class:'small'}); const zone = el('div');
   let finRes; const fin = new Promise(res => { finRes = res; });
@@ -1772,7 +1916,7 @@ K.icons = G;
 K.ic = (n, c) => '<svg class="lic '+(c||'')+'" viewBox="0 0 66 66" aria-hidden="true">'+(G[n]||G.star)+'</svg>';
 
 /* さがす輪: 手がかりの上に輪をしばらく置くと見つかる。場面のタップでも輪が動く */
-K.search = function(s, cfg){ return new Promise(res => {
+K.search = function(s, cfg){ K.how(cfg.how||'search'); return new Promise(res => {
   const host = s.pic, sh = s.sh, times = cfg.times || [{label:cfg.label||''}], left = cfg.clues.slice(), got = cfg.got || {}; let lens, tm = null, on = null, ended = false;
   const cnt = el('p', {class:'small center', role:'status'}), out = el('div', {class:'note', 'aria-live':'polite', style:'min-height:5.4rem'}), list = el('div', {class:'found'});
   out.append(cfg.first || '輪を動かして、光っているあたりを、ゆっくりのぞいてみよう。');
@@ -1796,7 +1940,7 @@ K.search = function(s, cfg){ return new Promise(res => {
 }); };
 
 /* 見くらべ: 輪を回すと右左が入れかわる表。ちがう行をさがす */
-K.compare = function(sh, o){ return new Promise(res => {
+K.compare = function(sh, o){ K.how('cmp'); return new Promise(res => {
   const need = o.rows.filter(r => r.d).length; let side = 0, n = 0;
   const now = el('div', {class:'now'}), bar = el('div', {class:'lensbar'}, el('button', {class:'ib', 'data-act':'flip', 'aria-label':'輪を回して入れかえる', onclick:flip}, el('b', {text:'⟲'})), now, el('button', {class:'ib', 'data-act':'flip2', 'aria-label':'輪を回して入れかえる', onclick:flip}, el('b', {text:'⟳'})));
   const box = el('div', {class:'cmp'}), c = el('p', {class:'small center', role:'status'}); sh.append(bar, box, c);
@@ -1902,7 +2046,7 @@ async function week(ctx){
   const unit = K.S.round > 1 ? 4 : 1, U = unit>1 ? '四人分' : 'ひとり分';
   const s = K.stage(ctx, {fx:'dew', pic:'22vh', sheet:'68%', shift:34}), sh = s.sh;
   const ves = el('div', {class:'vessel', style:'position:absolute;left:50%;bottom:.4rem;margin-left:-4.3rem'}, el('img', {src:K.A('tl_vessel'), alt:'器'}), el('div', {class:'gr'}));
-  s.pic.append(ves);
+  s.pic.append(ves); if (rec.day<=7) K.how('week');
   const days = el('div', {class:'dayrow', role:'list'}), body = el('div', {'aria-live':'polite'});
   for (let d=1; d<=7; d++) days.append(el('i', {class:d===7?'sab':'', text:d===7?'7 休':String(d)}));
   sh.append(el('h2', {text:(unit>1?'天幕の四人分':'ひとり分')+'の七日間'}), days, body);
@@ -2026,7 +2170,7 @@ function dayUI(sh, n, kinds){ const sun = el('div', {class:'sun', role:'img', 'a
   const api = {n, add(k){ for (let i=0;i<k;i++) q.append(el('span')); api.n += k; }, pop(k){ const a = [...q.children].filter(x => !x.classList.contains('go')); for (let i=0;i<k && i<a.length;i++){ a[i].classList.add('go'); setTimeout(() => a[i].remove(), K.fast?1:400); } api.n -= k; },
     time(d){ t = Math.min(100, t+d); sun.firstChild.style.left = t+'%'; api.lab(); return t; }, get t(){ return t; }, lab(){ tm.textContent = (t<15?'朝':t<45?'昼まえ':t<70?'昼すぎ':t<100?'夕方':'日没')+'　列に '+api.n+' 人'; }};
   const k = n; api.n = 0; api.add(k); api.time(3); return api; }
-async function cAlone(ctx){ const X = TX.C, s = K.stage(ctx, {fx:'dust', pic:'26vh', sheet:'66%', shift:22}), sh = s.sh; H(sh, X.aloneTitle, X.aloneLead);
+async function cAlone(ctx){ const X = TX.C, s = K.stage(ctx, {fx:'dust', pic:'26vh', sheet:'66%', shift:22}), sh = s.sh; H(sh, X.aloneTitle, X.aloneLead); K.how('alone');
   const day = dayUI(sh, 12), box = el('div', {class:'note', 'aria-live':'polite', style:'min-height:4.6rem'}), b = el('div'); sh.append(box, b); let i = 0;
   const cs = X.cases; box.append('いちばん前の人が、口をひらこうとしています。');
   while (day.t<100){ await new Promise(r => { b.innerHTML = ''; b.append(K.btn('つぎの人の話を聞く', () => r(), 'wide', 'go')); if (i>=4) b.append(K.btn('このまま夕方まで聞きつづける', () => { i = 99; r(); }, 'sub wide', 'skip')); });
@@ -2037,7 +2181,7 @@ async function cAlone(ctx){ const X = TX.C, s = K.stage(ctx, {fx:'dust', pic:'26
 async function cDia(ctx){ const X = TX.C, s = K.stage(ctx, {fx:'dust', pic:'8vh', sheet:'88%'}), sh = s.sh; H(sh, X.diaTitle, X.diaLead);
   const P = K.placer({seed:6, strip:true, chips:X.diaC, targets:X.diaT, hint:hintBy(X.diaHint), build(root, tg, pool){ root.append(el('div', {class:'dia'}, el('div', {class:'nd g', text:'神'}), tg('g'), el('div', {class:'nd', text:'モーセ'}), el('div', {class:'lk'}, tg('b'), tg('t')), el('div', {class:'nd', style:'background:var(--olive)', text:'千人・百人・五十人・十人の長'}), tg('s'), el('div', {class:'nd', style:'background:var(--ink2)', text:'民'})), pool); }});
   sh.append(P.node); await P.done; sh.append(K.ref('ex18_19_20', {plain:true}), K.ref('ex18_21_22', {plain:true})); await K.wait(sh, '任せる人をさがす', 'warm'); }
-async function cPick(ctx){ const X = TX.C, s = K.stage(ctx, {fx:'dust', pic:'6vh', sheet:'90%'}), sh = s.sh; H(sh, X.candTitle, X.candLead); sh.append(K.note('sou', X.candNote));
+async function cPick(ctx){ const X = TX.C, s = K.stage(ctx, {fx:'dust', pic:'6vh', sheet:'90%'}), sh = s.sh; H(sh, X.candTitle, X.candLead); K.how('cand'); sh.append(K.note('sou', X.candNote));
   const L = r2() ? X.cands.slice(1,5).concat(X.cands2) : X.cands, need = L.filter(c => c.ok).length, sel = new Set(), g = el('div', {class:'cand'}); sh.append(g);
   sh.querySelector('.lead').textContent = X.candLead.replace('三人', ['','一人','二人','三人','四人'][need]);
   L.forEach(c => { const face = el('p'), pk = el('button', {class:'btn sub', 'data-act':'peek', 'aria-label':c.n+'を輪でのぞく', html:'<i class="mring"></i>輪でのぞく'}), ch = el('button', {class:'btn sub', 'data-act':'cand', 'aria-pressed':'false', text:'えらぶ'}), n = el('div', {class:'cd'}, el('b', {text:c.n}), face, el('div', {class:'btns'}, pk, ch)); let seen = false; if (c.ok) ch.dataset.bot = 'cand';
@@ -2046,7 +2190,7 @@ async function cPick(ctx){ const X = TX.C, s = K.stage(ctx, {fx:'dust', pic:'6vh
   let ok; await new Promise(r => { ok = K.btn('この人たちに任せる', () => { const bad = [...sel].find(c => !c.ok); if (bad){ K.audio.sfx('ng'); K.toast('「'+bad.n+'」… '+bad.ng, {cook:'think'}); return; } K.audio.sfx('ok'); r(); }, 'wide warm', 'candok'); ok.disabled = true; ok.dataset.bot = 'candok'; sh.append(ok); });
   ok.remove(); }
 async function cRun(ctx){ const X = TX.C;
-  for (;;){ const s = K.stage(ctx, {fx:'dust', pic:'20vh', sheet:'74%', shift:22}), sh = s.sh; H(sh, X.runTitle, X.runLead);
+  for (;;){ const s = K.stage(ctx, {fx:'dust', pic:'20vh', sheet:'74%', shift:22}), sh = s.sh; H(sh, X.runTitle, X.runLead); K.how('run');
     let L = r2() ? K.shuffle(X.cases, 31) : X.cases.slice(); const day = dayUI(sh, L.length), box = el('div', {class:'note', 'aria-live':'polite', style:'min-height:4rem'}), res = el('p', {class:'small', style:'min-height:3.4em'}), rt = el('div', {class:'routes'}); sh.append(box, rt, res);
     while (L.length && day.t<100){ const c = L[0]; box.innerHTML = ''; box.append(K.bd('sou','教材の例'), '「'+c.t+'」');
       const a = await new Promise(r => { rt.innerHTML = ''; [['teach','word'],['small','ten'],['big','hand']].forEach(o => { const b = el('button', {class:'btn sub', 'data-act':'rt_'+o[0], html:K.ic(o[1],'m')+X.routes[o[0]]}); if (o[0]===({same:'teach', small:'small', big:'big'})[c.k]) b.dataset.bot = 'route'; b.onclick = () => r(o[0]); rt.append(b); }); });
@@ -2067,7 +2211,7 @@ async function dSort(ctx){ const X = TX.D, s = K.stage(ctx, {fx:'sun', pic:'6vh'
   sh.append(P.node); await P.done; sh.append(K.note('kai', '危険を見て、そのまま報告したこと自体は、まちがいではありませんでした。')); await K.wait(sh, 'つぎへ', 'warm'); }
 async function dCmp(ctx){ const X = TX.D, s = K.stage(ctx, {fx:'sun', pic:'10vh', sheet:'86%'}), sh = s.sh; H(sh, X.cmpTitle, X.cmpLead);
   await K.compare(sh, {rows:X.cmpRows, labels:['十人の報告','ヨシュアとカレブ'], short:['十人','二人'], same:X.cmpSame}); K.gain('d2', true); K.toast(X.cmpOk, {cook:'think'}); sh.append(K.ref('nm14_5_10', {plain:true})); await K.wait(sh, 'つぎへ', 'warm'); }
-async function dYear(ctx){ const X = TX.D, s = K.stage(ctx, {bg:'bg_dawn', fx:['stars','dust'], pic:'22vh', sheet:'72%'}), sh = s.sh; H(sh, X.yearTitle, X.yearLead);
+async function dYear(ctx){ const X = TX.D, s = K.stage(ctx, {bg:'bg_dawn', fx:['stars','dust'], pic:'22vh', sheet:'72%'}), sh = s.sh; H(sh, X.yearTitle, X.yearLead); K.how('year');
   const ring = el('div', {class:'yring', role:'slider', tabindex:0, 'aria-label':'年を進める輪', 'aria-valuemin':0, 'aria-valuemax':40}), yn = el('b'), out = el('div', {class:'note', 'aria-live':'polite', style:'min-height:5.6rem'}); ring.append(el('i'), el('div', {}, yn, el('small', {text:'年'}))); sh.append(ring, out);
   await new Promise(res => { let y = 0, ang = 0, last = null, done = false; const seen = new Set();
     const btn = K.btn('輪を回して、年を進める', () => { const nx = X.years.find(r => r[0]>Math.floor(y)); set(nx ? nx[0] : 40); }, 'sub wide', 'year'); btn.dataset.bot = 'year'; sh.append(btn);
@@ -2088,7 +2232,7 @@ async function eDraft(ctx){ const X = TX.E, s = K.stage(ctx, {fx:'water', pic:'1
   const P = K.placer({seed:15, strip:true, chips:X.draftC, targets:[{id:'d1', slot:true, accept:['say'], label:'主が言われたこと'},{id:'d2', slot:true, accept:['we'], label:'モーセのことば'},{id:'d3', slot:true, accept:['two'], label:'モーセがしたこと'},{id:'d4', slot:true, accept:['out'], label:'水は'}], hint:hintBy(X.draftHint),
     build(root, tg, pool){ root.append(el('div', {class:'jpage sent'}, '主は、', del('岩を打て'), tg('d1'), 'と言われた。', el('br'), 'モーセは民に、「逆らう者たちよ。', tg('d2'), '」と言い、', del('そのとおりに行った'), tg('d3'), '。', el('br'), '水は、', tg('d4'), '。'), pool); }});
   sh.append(P.node); await P.done; sh.append(K.ref('nm20_9_11', {plain:true})); await K.wait(sh, 'つぎへ', 'warm'); }
-async function eGrid(ctx){ const X = TX.E, s = K.stage(ctx, {fx:'water', pic:'8vh', sheet:'88%'}), sh = s.sh; H(sh, X.gridTitle, X.gridLead);
+async function eGrid(ctx){ const X = TX.E, s = K.stage(ctx, {fx:'water', pic:'8vh', sheet:'88%'}), sh = s.sh; H(sh, X.gridTitle, X.gridLead); K.how('grid');
   const v = [[null,null],[null,null]], tb = el('table', {class:'tbl'}); tb.append(el('tr', {}, el('th'), X.gridCols.map(c => el('th', {text:c})))); let res; const fin = new Promise(r => { res = r; });
   ['レフィディム(一度目)','カデシュ(二度目)'].forEach((n, i) => tb.append(el('tr', {}, el('th', {text:n}), [0,1].map(j => { const b = el('button', {class:'tog', 'data-act':'tog'+i+j, 'aria-label':n+' '+X.gridCols[j], text:'・'}); b.dataset.bot = 'tog'; b.onclick = () => { v[i][j] = v[i][j]===1 ? 0 : 1; b.textContent = v[i][j] ? '○' : '×'; K.audio.sfx('pick'); if (v[i][j]===X.gridAns[i][j]) delete b.dataset.bot; else b.dataset.bot = 'tog'; if (v.every(r => r.every(x => x!==null))){ if (v.every((r, a) => r.every((x, c) => x===X.gridAns[a][c]))) res(); else K.toast(X.gridBad, {cook:'think'}); } }; return el('td', {}, b); }))));
   sh.append(tb); await fin; K.audio.sfx('ok'); tb.querySelectorAll('button').forEach(b => { b.disabled = true; }); K.gain('e1', true);
@@ -2195,7 +2339,7 @@ K.stop = function(next){ K.runId++; const S = K.S, W = X.stop, s = K.screen({cls
 /* ---------- 切りかえ帯(地図・宿営・織物・石塚・夜空) ---------- */
 const TABS = [['map','地図','map',() => K.map()],['camp','宿営','tent',() => K.camp()],['loom','織物','loom',() => K.loom()],['stone','石塚','cairn',() => K.cairn()],['sky','夜空','sky',() => K.sky()]];
 K.hubBar = function(s, cur){ if (K.T) return; const nw = K.news(), n = el('nav', {class:'hub', 'aria-label':'場所の切りかえ'}); TABS.forEach(t => n.append(el('button', {class:t[0]===cur?'on':'', 'data-act':'hub_'+t[0], 'aria-current':t[0]===cur?'page':null, 'aria-label':t[1]+(nw[t[0]] && t[0]!==cur?'(新しいものがあります)':''), onclick:() => { if (t[0]===cur) return; K.audio.sfx('page'); t[3](); }, html:K.ic(t[2],'h')+'<span>'+t[1]+'</span>'+(nw[t[0]] && t[0]!==cur ? '<i class="dot"></i>' : '')}))); s.layer.append(n); return n; };
-K.hub = function(cur, o){ const s = K.screen(Object.assign({cls:'hubs', top:{title:o.title, sub:o.sub, back:() => K.title(), backLabel:'題名', book:true}}, o)); return s; };
+K.hub = function(cur, o){ const s = K.screen(Object.assign({cls:'hubs', top:{title:o.title, sub:o.sub, back:() => K.title(), backLabel:'題名', book:true}}, o)); K.how && K.how({stone:'cairn'}[cur]||cur); return s; };
 })();
 
 /* ==== 26_side.js ==== */
@@ -2228,7 +2372,7 @@ K.side.cloud = async function(){
   K.runId++; const my = K.runId, T = X.cloud;
   K.screen({bg:'bg_dawn', fx:'dust', bgm:'bgm_play', top:{title:T.t, sub:T.no+'　'+T.ref, back:() => K.map()}}); await K.say(T.intro); if (!live(my)) return;
   const s = K.screen({cls:'march', bgm:'bgm_play', amb:'wind', top:{title:T.t, sub:T.no+'　'+T.ref, back:() => K.map()}});
-  const sky = el('div', {class:'msky'}, el('div', {class:'nt'}), el('div', {class:'mstars'}), el('i', {class:'sunm'})), rg = el('div', {class:'mrange', style:'background-image:url('+K.A('range')+')'}), gd = el('div', {class:'mground'}), pl = el('div', {class:'mpil'}, el('i', {class:'c', style:'background-image:url('+K.A('pl_cloud')+')'}), el('i', {class:'f', style:'background-image:url('+K.A('pl_fire')+')'})), cv = el('div', {class:'mcar'}, el('img', {src:K.A('caravan'), alt:'歩いていく民の列(影絵)'})), camp = el('div', {class:'mcamp', html:tents()}), life = el('div', {class:'mlife'});
+  K.how('cloud'); const sky = el('div', {class:'msky'}, el('div', {class:'nt'}), el('div', {class:'mstars'}), el('i', {class:'sunm'})), rg = el('div', {class:'mrange', style:'background-image:url('+K.A('range')+')'}), gd = el('div', {class:'mground'}), pl = el('div', {class:'mpil'}, el('i', {class:'c', style:'background-image:url('+K.A('pl_cloud')+')'}), el('i', {class:'f', style:'background-image:url('+K.A('pl_fire')+')'})), cv = el('div', {class:'mcar'}, el('img', {src:K.A('caravan'), alt:'歩いていく民の列(影絵)'})), camp = el('div', {class:'mcamp', html:tents()}), life = el('div', {class:'mlife'});
   const field = el('div', {class:'mfieldx'}, sky, pl, gd, rg, camp, cv, life); s.insertBefore(field, s.firstChild);
   const msg = el('div', {class:'mmsg', role:'status', 'aria-live':'polite'}), days = el('div', {class:'mdays'}), dots = el('div', {class:'mdots', html:'<i></i><i></i><i></i><i></i>'}), bt = el('button', {class:'holdb', 'data-act':'walk', 'data-bot':'walk'}, el('span', {html:K.ic('foot','m')}), el('b', {text:T.bar}));
   s.layer.append(dots, days, el('div', {class:'grow', style:'pointer-events:none'}), msg, bt);
@@ -2260,7 +2404,7 @@ K.side.hill = async function(){
   K.runId++; const my = K.runId, T = X.hill, fine = window.matchMedia && matchMedia('(pointer:fine)').matches;
   K.screen({bg:'bg_hill', fx:'sun', bgm:'bgm_play', top:{title:T.t, sub:T.no+'　'+T.ref, back:() => K.map()}}); await K.say(T.intro); if (!live(my)) return;
   const s = K.screen({cls:'hill', bgm:'bgm_play', amb:'wind', top:{title:T.t, sub:T.no+'　'+T.ref, back:() => K.map()}}), c = K.cover(s, 'bg_hill', innerHeight<700 ? {focus:[50,60], at:.36, zoom:1.3} : {focus:[50,60], at:.43, zoom:1.04}), F = el('div', {class:'figbox', html:fig()}), dusk = el('div', {class:'dusk'}); c.append(dusk, F);
-  const mo = F.querySelector('.mo'), aL = F.querySelector('.armL'), aR = F.querySelector('.armR'), aa = F.querySelector('.aa'), hu = F.querySelector('.hu');
+  K.how('hill'); const mo = F.querySelector('.mo'), aL = F.querySelector('.armL'), aR = F.querySelector('.armR'), aa = F.querySelector('.aa'), hu = F.querySelector('.hu');
   const val = el('div', {class:'valley', role:'status'}, el('i'), el('span')), tip = el('div', {class:'mmsg in', role:'status', 'aria-live':'polite'}), sun = el('div', {class:'sunbar', 'aria-label':'日が沈むまで'}, el('i')), pad = el('div', {class:'pads'}), sub = el('p', {class:'padnote'}); s.layer.append(sun, val, el('div', {class:'grow', style:'pointer-events:none'}), tip, pad, sub); sun.style.visibility = 'hidden';
   let L = 1, R = 1, tire = .16, mode = 0, hl = false, hr = false, t = 0, last = performance.now(), cyc = 0; const say = x => { tip.textContent = x; tip.classList.remove('in'); void tip.offsetWidth; tip.classList.add('in'); };
   function draw(){ const a = v => (1-v)*78; aL.style.transform = 'rotate('+(-a(L))+'deg)'; aR.style.transform = 'rotate('+a(R)+'deg)'; aa.querySelector('.arm').style.transform = 'rotate('+(a(L)*.62)+'deg)'; hu.querySelector('.arm').style.transform = 'rotate('+(a(R)*.62)+'deg)';
@@ -2284,7 +2428,7 @@ K.side.horn = async function(){
   K.runId++; const my = K.runId, T = X.horn;
   K.screen({bg:'bg_tents', fx:'dust', bgm:'bgm_play', top:{title:T.t, sub:T.no+'　'+T.ref, back:() => K.map()}}); await K.say(T.intro); if (!live(my)) return;
   const s = K.screen({cls:'horn', bg:'bg_tents', pan:false, veil:'soft', bgm:null, amb:'wind', top:{title:T.t, sub:T.no+'　'+T.ref, back:() => K.map()}}), sh = el('div', {class:'sheet full hornsh'}); s.layer.append(sh);
-  const bd = el('div', {class:'hcamp'}), g = campBoard(bd), q = el('div', {class:'hq', role:'status', 'aria-live':'polite'}), tb = el('table', {class:'tbl htab'}); T.table.forEach(r => tb.append(el('tr', {}, el('th', {text:r[0]}), el('td', {text:r[1]})))); const peek = K.btn(T.peek, () => { tb.hidden = !tb.hidden; peek.innerHTML = tb.hidden ? T.peek : T.hide; }, 'sub', 'peek');
+  K.how('horn'); const bd = el('div', {class:'hcamp'}), g = campBoard(bd), q = el('div', {class:'hq', role:'status', 'aria-live':'polite'}), tb = el('table', {class:'tbl htab'}); T.table.forEach(r => tb.append(el('tr', {}, el('th', {text:r[0]}), el('td', {text:r[1]})))); const peek = K.btn(T.peek, () => { tb.hidden = !tb.hidden; peek.innerHTML = tb.hidden ? T.peek : T.hide; }, 'sub', 'peek');
   const pads = el('div', {class:'horns'}), mk = (n, id, k) => el('button', {class:'hornb '+id, 'data-act':'h_'+id}, el('i', {class:'len'}), el('img', {src:K.A('tl_horn'), alt:''}), id==='B' ? el('img', {src:K.A('tl_horn'), alt:''}) : null, el('b', {text:n})), bL = mk(T.btnL,'L'), bB = mk(T.btnB,'B'), bR = mk(T.btnR,'R'); pads.append(bL, bB, bR);
   sh.append(bd, q, tb, pads, el('p', {class:'small center', text:T.how}), el('div', {class:'btns'}, peek)); q.textContent = '合図の表を見ながら、吹いてみよう。'; peek.style.display = 'none';
   /* 吹いた長さと本数から、合図を聞き分ける */
@@ -2347,7 +2491,7 @@ K.loom = function(){
 /* ---------- 文様帳: 布と絵から、意味を推理する ---------- */
 K.glyphs = function(){
   K.runId++; const s = K.screen({cls:'gbook', bg:'bg_loom', pan:false, veil:'soft', bgm:'bgm_fire', amb:'fire', top:{title:G.t, back:() => K.loom()}}), sh = el('div', {class:'sheet full'}); s.layer.append(sh); const st = K.S.gl, strips = K.got.strips(); K.see('g', strips);
-  sh.append(el('p', {class:'lead', text:G.lead}));
+  K.how('glyph'); sh.append(el('p', {class:'lead', text:G.lead}));
   if (!strips.length){ sh.append(el('div', {class:'jpage blank', text:'まだ、布がありません。地点を一つたどると、はじめの布が手に入ります。'}), K.btn('地図へ', () => K.map(), 'wide warm', 'tomap')); return; }
   const seen = seenG(), grid = el('div', {class:'ggrid'}), cnt = el('p', {class:'small center', role:'status'}), rest = 9-strips.length;
   const lab = g => st.ok[g] ? G.ans[g] : st.g[g] || '？';
@@ -2434,7 +2578,7 @@ K.sky = function(){
 /* ---------- 今日の分(一日一回・一分ほど。続けた日数は数えない) ---------- */
 K.dayDone = () => K.S.day.last===K.today();
 K.day = async function(){
-  K.runId++; const my = K.runId, S = K.S.day, T = X.day, n = S.n+1, d7 = n%7===0, back = () => K.map(); const s = K.screen({cls:'dayr', bg:'bg_manna', fx:'dew', veil:'soft', bgm:'bgm_play', amb:'wind', top:{title:T.t, sub:K.S.day.n ? T.cnt(K.S.day.n) : null, back, book:true}}), pic = el('div', {class:'grow daypic'}), sh = el('div', {class:'sheet', style:'max-height:74%'}); s.layer.append(pic, sh);
+  K.runId++; const my = K.runId, S = K.S.day, T = X.day, n = S.n+1, d7 = n%7===0, back = () => K.map(); const s = K.screen({cls:'dayr', bg:'bg_manna', fx:'dew', veil:'soft', bgm:'bgm_play', amb:'wind', top:{title:T.t, sub:K.S.day.n ? T.cnt(K.S.day.n) : null, back, book:true}}), pic = el('div', {class:'grow daypic'}), sh = el('div', {class:'sheet', style:'max-height:74%'}); s.layer.append(pic, sh); K.how('day');
   const bowl = el('div', {class:'bowl'}, el('img', {src:K.A('tl_vessel'), alt:''}), el('i')); pic.append(bowl); const lv = f => bowl.style.setProperty('--f', f);
   const row = () => { const c = S.n%7, r = el('div', {class:'mornings', 'aria-label':T.cnt(S.n)}); for (let i=0;i<7;i++) r.append(el('i', {class:(i<(c||(S.n && K.dayDone()?7:0))?'on':'')+(i===6?' sab':'')+(i===5?' two':'')})); return r; };
   function foot(first){ sh.innerHTML = ''; lv(1); sh.append(el('h2', {text:first ? T.done : T.again}), row(), el('p', {class:'center', text:T.cnt(S.n)+'　'}, el('small', {text:T.cntNote})), el('div', {class:'talkin lt'}, el('img', {src:K.A('cook_calm'), alt:'クック'}), el('p', {text:'「'+T.words[S.n%T.words.length]+' '+T.done2+'」'}))); const it = X.camp.items.find(i => (i.from==='day3' && S.n===3)||(i.from==='day7' && S.n===7)); if (first && it) sh.append(el('div', {class:'gains'}, el('div', {class:'gain'}, el('img', {src:K.A(it.id), alt:''}), el('b', {text:it.n}), el('small', {text:'宿営の飾り'}))), el('p', {class:'center small', text:T.gift})); if (first && S.n===6) sh.append(el('p', {class:'center', text:'石塚に、「六つの朝」の石が積まれました。'})); sh.append(el('p', {class:'small'}, K.bd('sou'), T.sou), el('div', {class:'btns'}, K.btn('地図へ', back, 'warm', 'go'), K.btn('今日は、ここまで', () => K.stop(back), 'sub', 'stop'))); sh.scrollTop = 0; }
@@ -2462,6 +2606,137 @@ K.cord = function(){ const T = X.cord, v = {w:null, p:null, t:null, c:''}; K.mod
 K.cordAsk = function(c){ const T = X.cord; K.modal((sh, close) => { sh.append(el('div', {class:'dcv'}, el('img', {src:K.A('tl_cord'), alt:''})), el('p', {class:'bigq center', text:K.cordText(c)}), el('div', {class:'talkin lt'}, el('img', {src:K.A('cook_hello'), alt:'クック'}), el('p', {text:'「'+T.ask+'」'}))); const b = el('div', {class:'btns col'}); T.opt.forEach(o => b.append(K.btn(o[1], () => { if (o[0]==='redo'){ c.s = 'away'; K.save(); close(); K.cord(); return; } if (o[0]==='keep') c.a = K.now().getTime(); else { c.s = o[0]; c.e = K.now().getTime(); } K.save(); K.audio.sfx(o[0]==='done'?'gold':'knot'); sh.innerHTML = ''; sh.append(el('div', {class:'talkin lt', style:'margin-top:1rem'}, el('img', {src:K.A(o[0]==='done'?'cook_joy':'cook_calm'), alt:'クック'}), el('p', {text:'「'+T.res[o[0]]+'」'})), K.btn('とじる', () => { close(); refresh(); }, 'wide', 'cordok')); }, o[0]==='done'?'warm':'sub', 'co_'+o[0]))); sh.append(b, el('p', {class:'small', text:T.sens})); }); };
 function refresh(){ const c = K.cur; if (c && c.classList.contains('campr')) K.camp(); else if (c && c.classList.contains('mapr')) K.map(); }
 K.cordList = function(){ const on = K.S.cord.filter(c => c.s==='on'); if (!on.length){ K.cord(); return; } K.modal((sh, close) => { sh.append(el('h2', {text:'かけてある青いひも'})); on.forEach(c => sh.append(el('button', {class:'frag', 'data-act':'cordi', onclick:() => { close(); K.cordAsk(c); }}, el('i', {class:'med', html:K.ic('knot','m')}), el('div', {}, el('b', {text:K.cordText(c)}), el('span', {text:'タップして、どうなったかを伝える'}))))); sh.append(K.btn('もう一つ結ぶ', () => { close(); K.cord(); }, 'sub wide', 'cordnew'), el('p', {class:'small', text:X.cord.priv})); }); };
+})();
+
+/* ==== 29_guide.js ==== */
+/* 手ならい(チュートリアル)・その場の「？」・遊び方と解説の手引き。文は 18_text_guide.js */
+(function(){
+'use strict';
+const K = window.K40, el = K.el, D = K.data, G = D.guide, T = G.tut, ORD = 'ABCDEF'.split('');
+
+/* ---------- 動く見本(自作の線画) ---------- */
+const HD = '<path d="M0 0c3-3 7-1 8 3l4 13 3-2c4-2 8 0 9 4l2 12c1 8-4 14-12 15-6 1-11-1-14-6l-8-11c-2-4 2-8 6-5l4 4-7-22C-6 3-3 1 0 0z" fill="#fff8e6" stroke="#3b2417" stroke-width="2" stroke-linejoin="round"/>';
+const hd = (c, x, y) => '<g transform="translate('+x+' '+y+')"><g class="hd '+c+'">'+HD+'</g></g>';
+const star = (x, y, c) => '<path class="'+(c||'')+'" transform="translate('+x+' '+y+')" d="M0-10l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#e0a02c"/>';
+const cd = (x, y, w, h, t, c) => '<g class="'+(c||'')+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="#fffaf0" stroke="#b98a34" stroke-width="1.6"/>'+(t ? '<text x="'+(x+w/2)+'" y="'+(y+h/2+5)+'">'+t+'</text>' : '')+'</g>';
+const rg = (x, y, r, c) => '<g transform="translate('+x+' '+y+')"><circle class="'+(c||'')+'" r="'+r+'" fill="#24325f22" stroke="#c8922e" stroke-width="5"/></g>';
+const dots = (n, x0, x1, y0, y1, s) => { const r = K.rng(s); let h = ''; for (let i=0;i<n;i++){ const x = x0+(x1-x0)*i/(n-1); h += '<circle style="animation-delay:'+(i/n*1.9).toFixed(2)+'s" class="dt" cx="'+x.toFixed(0)+'" cy="'+(y0+r()*(y1-y0)).toFixed(0)+'" r="3.4" fill="#fff" stroke="#b9a77c"/>'; } return h; };
+const bar = (x, y, w, c) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="9" rx="4.5" fill="#24325f" class="'+(c||'')+'"/>';
+const DEMO = {
+  move:() => star(222,46,'tw')+'<g class="mvA">'+rg(78,66,27)+hd('',88,74)+'</g>',
+  turn:() => rg(118,56,34)+'<circle class="fA" cx="118" cy="56" r="13" fill="#e9b949"/><path class="fB" d="M124 43a14 14 0 1 0 6 21 16 16 0 0 1-6-21z" fill="#5a6cae"/>'+cd(188,36,48,40,'⟳','pr')+hd('tp',214,62),
+  place:() => '<rect x="182" y="26" width="92" height="42" rx="7" fill="none" stroke="#24325f" stroke-width="2" stroke-dasharray="5 4"/><text x="228" y="20" class="s">置く場所</text><g class="mvB">'+cd(26,66,76,34,'札')+hd('',72,88)+'</g>',
+  rub:() => dots(17,50,200,34,84,4)+'<path d="M226 58h50q-2 34-25 34t-25-34z" fill="#b5653a"/><ellipse class="gr" cx="251" cy="59" rx="22" ry="6" fill="#fff"/>'+hd('rb',52,52),
+  tap:() => cd(104,34,92,40,'タップ','pr')+hd('tp',154,58),
+  cand:() => cd(48,22,86,72,'','')+'<circle cx="91" cy="50" r="13" fill="#d9a27a"/><path d="M68 90q23-34 46 0" fill="#3d5190"/><g class="fB">'+rg(91,54,30)+'</g>'+cd(166,40,92,36,'のぞく','pr')+hd('tp',214,62),
+  run:() => '<g class="mvC">'+cd(20,42,54,32,'話')+'</g>'+cd(170,10,104,28,'みんなに')+cd(170,46,104,28,'長に','pr')+cd(170,82,104,28,'モーセが')+hd('tp',236,64),
+  cmp:() => cd(58,14,184,26,'同じことば')+cd(58,48,184,26,'','hiL')+'<text class="fA" x="150" y="66">一つめ</text><text class="fB" x="150" y="66">二つめ</text>'+cd(58,82,184,26,'同じことば')+hd('tp',206,64),
+  year:() => rg(150,60,42)+'<text x="150" y="66">年</text><g transform="translate(150 60)"><g class="sp"><g transform="translate(0 -42)">'+HD+'</g></g></g>',
+  grid:() => cd(74,20,70,40,'')+cd(152,20,70,40,'○')+cd(74,66,70,40,'○')+cd(152,66,70,40,'×')+'<text class="fA" x="109" y="46">○</text><text class="fB" x="109" y="46">×</text>'+hd('tp',116,46),
+  align:() => '<g transform="translate(130 60)"><circle r="48" fill="#f3e2b8" stroke="#8a5a2b"/><g class="tn1"><path d="M-48 0A48 48 0 0 1 48 0" fill="#b9cbe6" stroke="#8a5a2b"/></g><g class="tn2"><circle r="30" fill="#f3e2b8" stroke="#8a5a2b"/><path d="M-30 0A30 30 0 0 1 30 0" fill="#b9cbe6"/></g><circle r="13" fill="#f3e2b8" stroke="#8a5a2b"/><path d="M-13 0A13 13 0 0 1 13 0" fill="#b9cbe6"/></g>'+hd('tp',160,84),
+  pick:() => [0,1,2,3,4,5].map(i => cd(24+i*43,32,37,52,'',[0,2,3].includes(i)?'pk p'+[0,2,3].indexOf(i):'')+([0,2,3].includes(i)?'<text class="pn p'+[0,2,3].indexOf(i)+'" x="'+(42+i*43)+'" y="64">'+([0,2,3].indexOf(i)+1)+'</text>':'')).join(''),
+  order:() => '<g class="swA">'+cd(62,30,50,60,'1')+'</g>'+cd(126,30,50,60,'2')+'<g class="swB">'+cd(190,30,50,60,'3')+'</g>',
+  thread:() => cd(44,30,50,60,'')+cd(206,30,50,60,'')+'<path class="ln" pathLength="1" d="M94 62Q150 92 206 62" fill="none" stroke="#a8442f" stroke-width="3.5"/>'+hd('th',94,62),
+  hold:() => '<circle cx="150" cy="58" r="34" fill="#24325f"/><circle class="fl" pathLength="1" transform="rotate(-90 150 58)" cx="150" cy="58" r="41" fill="none" stroke="#e0a02c" stroke-width="7"/><text x="150" y="52" fill="#fff" class="w">押す</text>'+hd('hl',156,64),
+  two:() => '<rect x="42" y="40" width="96" height="48" rx="12" fill="#24325f"/><rect x="162" y="40" width="96" height="48" rx="12" fill="#24325f"/><text x="90" y="34" class="s">左</text><text x="210" y="34" class="s">右</text>'+hd('hl',84,62)+hd('hl',204,62),
+  horn:() => '<text x="50" y="38">長く</text>'+bar(84,29,150,'g1')+'<text x="50" y="86">短く</text>'+bar(84,77,30,'g2')+bar(124,77,30,'g3'),
+  glyph:() => [0,1,2].map(i => cd(48+i*74,26,58,58,'','pk p'+i)+'<g transform="translate('+(77+i*74)+' 55)" fill="none" stroke="#24325f" stroke-width="3">'+['<path d="M-16 4l8-8 8 8 8-8 8 8"/>','<path d="M-14 12L0-14 14 12z"/>','<path d="M0-14l14 14L0 14-14 0z"/>'][i]+'</g>').join('')+'<text x="150" y="106" class="s">三つそろうと、とまる</text>',
+  camp:() => '<path d="M150 88l44-56 44 56z" fill="#6b4a5e"/><path d="M182 88l12-24 12 24z" fill="#ffc070"/><g class="mvD"><path d="M42 62h34q-2 30-17 30T42 62z" fill="#b5653a" stroke="#5a2f18"/>'+hd('',62,80)+'</g>',
+  wrong:() => '<rect x="26" y="34" width="248" height="40" rx="6" fill="#fffaf0" stroke="#b98a34"/><text x="78" y="60">朝、露が</text><rect class="hiL" x="120" y="40" width="72" height="28" rx="5" fill="#f4c6b8"/><text x="156" y="60">ちがう所</text><text x="232" y="60">あった。</text>'+hd('tp',160,62)
+};
+K.demo = id => el('div', {class:'demo', 'aria-hidden':'true', html:'<svg viewBox="0 0 300 120">'+(DEMO[id]||DEMO.tap)()+'</svg>'});
+
+/* ---------- その場の「？」 ---------- */
+const tut = () => (K.S.tut = K.S.tut || {how:{}});
+K.howNow = null; K.noTut = !!window.__noTut;   // 自動の試験の時だけ、案内を出さない
+/* 場面が、いまの遊び方を知らせる。はじめての操作なら、一度だけ自分から出す */
+K.how = function(id){
+  if (K.inTut || !G.how[id]) return; K.howNow = id; const S = tut(), h = G.how[id]; S.how = S.how || {};
+  if (!h.a || S.how[id] || K.T || K.noTut || (K.here && K.S.cards[K.here] && id!=='pick' && id!=='tell')) return;
+  S.how[id] = 1; K.save(); const s = K.cur; setTimeout(() => { if (s===K.cur && s.isConnected && K.howNow===id && !K.app().querySelector('.modal')) card(id, true); }, K.fast ? 0 : 260);
+};
+function card(id, first){ const h = G.how[id]; K.modal((sh, close) => { sh.classList.add('howc');
+  sh.append(el('h2', {html:(first ? '<small>はじめての遊び方</small>' : '<small>この場面の遊び方</small>')+h.t}), K.demo(h.d), el('ol', {class:'howl'}, h.l.map(t => el('li', {text:t}))), el('div', {class:'cooktip'}, el('img', {src:K.A('cook_calm'), alt:'クック'}), el('p', {text:'「'+h.c+'」'})));
+  const b = el('div', {class:'btns'}); b.append(K.btn(first ? 'やってみる' : '場面にもどる', close, 'warm', 'howok')); if (!first) b.append(K.btn('遊び方と解説', () => { close(); K.guide(0); }, 'sub', 'howmore')); sh.append(b); }); }
+K.howOpen = () => K.howNow ? card(K.howNow) : K.guide(0);
+
+/* ---------- 手ならい ---------- */
+K.tutAsk = function(go){ K.modal((sh, close) => { sh.classList.add('howc'); sh.append(el('div', {class:'dcv'}, el('img', {src:K.A('cook_hello'), alt:'クック'})), el('h2', {text:T.ask}), el('p', {text:T.askT}), el('div', {class:'btns col'}, K.btn(T.yes, () => { close(); K.tut(go); }, 'warm wide', 'tutyes'), K.btn(T.no, () => { tut().no = 1; K.save(); close(); go(); }, 'sub wide', 'tutno'))); }); };
+K.start = () => (tut().done || tut().no || K.S.intro || K.noTut) ? K.prologue() : K.tutAsk(K.prologue);
+
+K.tut = async function(go){
+  K.runId++; K.leaveT(); K.here = null; K.inTut = true; const my = K.runId, live = () => my===K.runId, story = !!go; const out = () => { K.inTut = false; (story ? K.title : K.modes)(); };
+  const N = T.steps.length+1, top = (i, t) => ({title:t||T.t, sub:i==null ? '創作の練習帳' : (T.t+'　'+(i+1)+' / '+N), back:out, how:false});
+  const fin = r => { K.inTut = false; tut().done = 1; ['search','place'].forEach(x => { tut().how[x] = 1; }); K.save(); r(); };
+  K.screen({bg:'bg_fire', fx:['stars','fire'], bgm:'bgm_fire', top:top()}); await K.say(T.intro); if (!live()) return;
+  for (let i=0;i<T.steps.length;i++){ const st = T.steps[i];
+    const s = K.screen({cls:'tutr', bg:['bg_title','bg_dawn','bg_tents','bg_manna','bg_camp'][i], fx:[ 'stars','dust','dust','dew','fire'][i], veil:'soft', bgm:'bgm_fire', top:top(i, st.t)}), pic = el('div', {class:'grow', style:'position:relative;min-height:'+(st.id==='place' ? '6vh' : '38vh')}), sh = el('div', {class:'sheet', style:'max-height:'+(st.id==='place' ? '88%' : '56%')}); s.layer.append(pic, sh); s.pic = pic; s.sh = sh;
+    sh.append(prog(i, N), el('h2', {text:st.t}), el('p', {class:'lead', text:st.d})); const zone = el('div'); sh.append(zone); let skipR; const skipP = new Promise(r => { skipR = r; }), sk = K.btn(T.skip, () => skipR('skip'), 'sub wide', 'tutskip');
+    s.sh = zone; const p = STEP[st.id](s, zone); sh.append(sk); const r = await Promise.race([p, skipP]); if (!live()) return; sk.remove(); s.pic.querySelectorAll('.ghosth').forEach(n => n.remove());
+    if (r!=='skip'){ K.audio.sfx('ok'); K.burst && K.burst(s.layer, 50, 34, 14); zone.innerHTML = ''; zone.append(tip(st.ok, 'cook_joy')); await K.wait(zone, i<T.steps.length-1 ? 'つぎの練習へ' : 'さいごの練習へ', 'warm'); if (!live()) return; } }
+  /* しるしの見分け */
+  const M = T.mark, s = K.screen({cls:'tutr', bg:'bg_fire', fx:['stars','fire'], veil:'soft', bgm:'bgm_fire', top:top(N-1, M.t)}), sh = el('div', {class:'sheet', style:'margin-top:auto;max-height:90%'}); s.layer.append(sh); sh.append(prog(N-1, N), el('h2', {text:M.t}), el('p', {class:'lead', text:M.d}));
+  const P = K.placer({seed:3, chips:M.chips, targets:[{id:'q', label:K.bdh('honbun'), accept:['q']},{id:'y', label:K.bdh('yoshi'), accept:['y']},{id:'s', label:K.bdh('sou','創作'), accept:['s']}], hint:() => M.hint}); sh.append(P.node); await P.done; if (!live()) return;
+  sh.append(tip(M.ok, 'cook_brush')); await K.wait(sh, '練習をおえる', 'warm'); if (!live()) return;
+  K.screen({bg:'bg_fire', fx:['stars','fire'], bgm:'bgm_fire', top:top()}); await K.say(story ? T.end : [T.end[0], {w:'cook', f:'calm', t:T.endBack}]); if (!live()) return; fin(story ? go : K.modes);
+};
+const prog = (i, n) => el('div', {class:'tdots', role:'img', 'aria-label':(i+1)+' / '+n}, Array.from({length:n}, (_, j) => el('i', {class:j<i?'ok':j===i?'on':''})));
+const tip = (t, im) => el('div', {class:'cooktip'}, el('img', {src:K.A(im||'cook_calm'), alt:'クック'}), el('p', {text:'「'+t+'」'}));
+/* 手本の指: さわるまで、動いて見せる */
+function ghost(host, x0, y0, x1, y1){ const g = el('div', {class:'ghosth', 'aria-hidden':'true', style:'--x0:'+x0+'%;--y0:'+y0+'%;--x1:'+x1+'%;--y1:'+y1+'%', html:'<svg viewBox="-10 -4 40 52">'+HD+'</svg>'}); host.append(g); host.addEventListener('pointerdown', () => g.remove(), {once:true, capture:true}); return g; }
+const STEP = {
+  ring:s => { const p = K.search(s, {clues:[{id:'s', t:0, x:76, y:34, ic:'star', n:T.ringClue.n, k:'sou', x1:T.ringClue.x}], x:27, y:62, next:'できた', first:'光っているところが、見えますか。'}); ghost(s.pic, 27, 62, 76, 34); return p; },
+  turn:s => K.search(s, {times:[{label:'夜'},{label:'朝'}], bf:['brightness(.5) hue-rotate(200deg)','brightness(1.5)'], clues:[{id:'f', t:1, x:60, y:56, ic:'plant', n:T.turnClue.n, k:'sou', x1:T.turnClue.x}], x:36, y:40, next:'できた', first:'いまは夜。右の ⟳ を押してみましょう。'}),
+  place:(s, z) => { const P = K.placer({seed:7, chips:T.chips, targets:T.slots, hint:() => T.placeHint}); z.append(P.node); return P.done; },
+  rub:(s, z) => new Promise(res => { const f = el('div', {class:'mfield'}), r = K.rng(8), gs = []; let got = 0, down = false; for (let i=0;i<34;i++){ const n = el('i', {style:'left:'+(6+r()*88)+'%;top:'+(34+r()*60)+'%'}); f.append(n); gs.push(n); } s.pic.append(f); ghost(s.pic, 20, 60, 78, 72);
+    const m = el('div', {class:'omer', role:'status'}, el('div', {class:'bar'}, el('i')), el('span', {text:'器は、からっぽ'})); z.append(m); const add = n => { if (n._g || got>=20) return; n._g = 1; n.classList.add('go'); got++; m.querySelector('i').style.width = (got/20*100)+'%'; m.querySelector('span').textContent = got>=20 ? 'いっぱいになった' : '集まってきた'; if (got===20) setTimeout(res, K.fast?5:500); };
+    const rub = e => { let any = false; gs.forEach(n => { if (n._g) return; const b = n.getBoundingClientRect(); if (Math.hypot(b.left+b.width/2-e.clientX, b.top+b.height/2-e.clientY)<32){ add(n); any = true; } }); if (any && Math.random()<.5) K.audio.sfx('sand'); };
+    f.addEventListener('pointerdown', e => { down = true; rub(e); }); f.addEventListener('pointermove', e => { if (down) rub(e); }); const up = () => { down = false; if (!f.isConnected) window.removeEventListener('pointerup', up); }; window.addEventListener('pointerup', up);
+    const b = K.btn('＋ すくう', () => { gs.filter(n => !n._g).slice(0,7).forEach(add); K.audio.sfx('sand'); }, 'sub wide', 'tutscoop'); b.dataset.bot = 'scoop'; z.append(el('p', {class:'small center', text:'なでる代わりに、ボタンでも集められます。'}), b); }),
+  hold:(s, z) => new Promise(res => { const fl = el('div', {class:'tflame'}, el('i'), el('span', {html:K.ic('fire','l')})); s.pic.append(fl); let v = 0, on = false, fin = false, last = performance.now(); const b = el('button', {class:'btn warm wide holdt', 'data-act':'tuthold', html:K.ic('fire','i')+T.holdB}); z.append(b);
+    let t0 = 0; const dn = e => { on = true; t0 = performance.now(); b.classList.add('dn'); try { e.pointerId!=null && b.setPointerCapture(e.pointerId); } catch(_){} }, up = () => { on = false; b.classList.remove('dn'); }; b.addEventListener('pointerdown', dn); ['pointerup','pointercancel','lostpointercapture'].forEach(t => b.addEventListener(t, up)); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('keydown', e => { if (e.key===' '||e.key==='Enter'){ e.preventDefault(); dn(e); } }); b.addEventListener('keyup', up); b.addEventListener('blur', up); b.dataset.bot = 'tuthold'; b.addEventListener('click', () => { if (performance.now()-t0 < 300) v = Math.min(.99, v+.14); if (K.fast){ v = .99; on = true; } });
+    (function f(now){ if (!fl.isConnected || fin) return; now = now||performance.now(); const dt = Math.min(.05, (now-last)/1000); last = now; v = K.clamp(v+(on ? .5 : -.16)*dt, 0, 1); fl.style.setProperty('--v', v.toFixed(3)); if (v>=1){ fin = true; setTimeout(res, K.fast?5:350); return; } requestAnimationFrame(f); })(); })
+};
+
+/* ---------- はじめて地図を見た時の案内 ---------- */
+K.mapTour = function(s){ if (K.T || K.noTut || K.inTut || tut().map || Object.keys(K.S.cards).length) return; tut().map = 1; K.save(); let i = -1; const hole = el('div', {class:'thole'}), b = el('div', {class:'tbub'}), tap = el('button', {class:'tapall', 'data-act':'next', 'aria-label':'つぎへ'}), w = el('div', {class:'ttour', role:'dialog', 'aria-label':'地図の見方'}, hole, b, tap);
+  const next = () => { K.audio.sfx('tap'); i++; if (i>=T.map.length){ w.remove(); return; } const q = s.querySelector(T.map[i][0]); if (!q){ next(); return; } const hb = s.querySelector('.hubbody'); if (hb.contains(q)) hb.scrollTop += q.getBoundingClientRect().top - hb.getBoundingClientRect().top - hb.clientHeight*.68; const a = s.getBoundingClientRect(), r = q.getBoundingClientRect(), p = 7; hole.style.cssText = 'left:'+(r.left-a.left-p)+'px;top:'+(r.top-a.top-p)+'px;width:'+(r.width+2*p)+'px;height:'+(r.height+2*p)+'px;border-radius:'+(r.width>200 ? 14 : 60)+'px';
+      b.innerHTML = ''; b.append(el('img', {src:K.A('cook_think'), alt:''}), el('div', {}, el('p', {text:T.map[i][1]}), el('small', {text:(i+1)+' / '+T.map.length+'　▼ タップ'}))); const low = (r.top+r.bottom)/2-a.top > a.height*.5; b.style.top = low ? '' : (r.bottom-a.top+22)+'px'; b.style.bottom = low ? (a.bottom-r.top+22)+'px' : ''; };
+  tap.onclick = next; setTimeout(() => { if (!s.isConnected) return; s.append(w); next(); }, K.fast ? 0 : 900); };
+
+/* ---------- 遊び方と解説(手引き) ---------- */
+const TABS = ['遊び方','地点ごと','四十年','人とことば','困った時'];
+K.guide = function(tab, sub){ K.modal((sh, close) => { sh.classList.add('guide'); const tabs = el('div', {class:'tabs gtabs', role:'tablist'}), body = el('div', {role:'tabpanel'}); sh.append(el('h2', {text:'遊び方と解説'}), tabs, body);
+  TABS.forEach((t, i) => tabs.append(el('button', {role:'tab', 'data-act':'gt'+i, text:t, onclick:() => { K.audio.sfx('tap'); show(i); }})));
+  function show(i, o){ [...tabs.children].forEach((b, j) => { b.classList.toggle('on', i===j); b.setAttribute('aria-selected', String(i===j)); }); body.innerHTML = ''; PAGE[i](body, close, o); sh.scrollTop = 0; tabs.scrollLeft = tabs.children[i].offsetLeft - tabs.clientWidth/2 + tabs.children[i].offsetWidth/2; }
+  show(tab||0, sub); }); };
+const H = (b, t) => b.append(el('h3', {class:'gh', text:t}));
+const fold = (t, kids, open) => { const d = el('details', {class:'look gfold'}, el('summary', {html:t})); kids.forEach(k => k && d.append(k)); if (open) d.open = true; return d; };
+const plc = r => r ? el('div', {class:'small', text:'📖 '+D.refs[r].b}) : null;
+const refd = r => r ? el('details', {class:'gref'}, el('summary', {text:'📖 '+D.refs[r].b}), el('p', {}, K.bd('yoshi'), D.refs[r].y)) : null;
+const free = () => !K.T && !!K.cur && /title|modesr|hubs/.test(K.cur.className);   // 遊びの途中では、画面を切りかえるボタンを出さない
+const PAGE = [
+  (b, close) => { H(b, '旅のながれ'); b.append(el('ol', {class:'gflow'}, G.flow.map((f, i) => el('li', {}, el('img', {src:K.A(f[0]), alt:''}), el('div', {}, el('b', {text:(i+1)+'. '+f[1]}), el('p', {text:f[2]}))))));
+    if (free()) b.append(K.btn('手ならいをする(約2分)', () => { close(); K.tut(K.S.intro ? null : K.prologue); }, 'warm wide', 'gtut'));
+    H(b, '手の動かし方'); [['move','輪で、のぞく',T.steps[0].d],['turn','輪を、回す',T.steps[1].d],['place','札を、置く',T.steps[2].d],['rub','なでて、集める',T.steps[3].d],['hold','押しつづける',T.steps[4].d]].forEach((r, i) => b.append(fold(r[1], [K.demo(r[0]), el('p', {text:r[2]})], i===0)));
+    b.append(el('p', {class:'small', text:'指で動かす遊びの多くは、ボタンやキーボードでも進められます。速さをくらべるものはありません。'}));
+    H(b, '画面のしるし'); [['honbun','新改訳2017の本文をそのまま引いたところ'],['yoshi','聖書の箇所を、ゲームのことばでまとめたもの'],['kai','注解などにもとづく読み方。ほかの読み方もあります'],['teki','いまの奉仕に当てはめて考える問い'],['sou','クックや子どもたちなど、ゲームが作ったもの'],['sui','暮らしや地理についての推定']].forEach(r => b.append(el('p', {class:'gbd'}, K.bd(r[0]), r[1])));
+    H(b, '時間と人数でえらぶ'); b.append(el('table', {class:'tbl gtbl'}, G.use.map(r => el('tr', {}, el('th', {text:r[0]}), el('td', {text:r[1]})))));
+    H(b, '続けて遊ぶと、増えていくもの'); G.keep.forEach(k => b.append(el('div', {class:'gkeep'}, el('img', {src:K.A(k[0]), alt:''}), el('div', {}, el('b', {text:k[1]}), el('p', {text:k[2]}))))); b.append(el('p', {class:'small', text:'どれも遊びの思い出で、信仰を量るものではありません。何日休んでも、減りません。'})); },
+  (b, close, o) => { b.append(el('p', {class:'lead', text:'地点ごとの遊び方と、聖書の解説です。遊ぶ前に読むと先が分かるので、気になる人は、たどってからどうぞ。'}));
+    ORD.forEach(id => { const C = D.cards[id], P = G.play[id], F = G.fact[id], done = K.S.cards[id] || K.T; b.append(fold('<img src="'+K.A(C.img)+'" alt=""><span><b>'+C.place+'</b><small>'+C.ref+(done?'':'　(まだ)')+'</small></span>', [
+      el('h4', {text:'遊び方'}), el('ol', {class:'howl'}, P.slice(0,-1).map(t => el('li', {text:t}))), fold('考え方のこつ', [el('p', {text:P[P.length-1]})]),
+      el('h4', {text:'この場面の前とあと'}), el('p', {text:D.study[id].ctx}),
+      el('h4', {text:'聖書に書かれていること'}), el('ul', {class:'gul'}, F[0].map(t => el('li', {text:t}))), el('h4', {text:'ゲームが作ったこと'}), el('ul', {class:'gul mk'}, F[1].map(t => el('li', {text:t}))),
+      K.note('kai', D.tx[id].kai || D.tx.B.kai), K.note('kai', '福音とのつながり: '+D.study[id].gos), K.note('teki', D.tx[id].teki),
+      free() ? K.btn('聖書と照らす(研究)', () => { close(); K.study(id); }, 'sub wide', 'gstudy') : null], o===id)); });
+    H(b, '寄り道'); ['cloud','hill','horn'].forEach(id => { const X = D.tx.side[id]; b.append(fold('<img src="'+K.A({cloud:'tl_map',hill:'tl_cairn',horn:'tl_horn'}[id])+'" alt=""><span><b>'+X.t+'</b><small>'+X.ref+'</small></span>', [el('h4', {text:'遊び方'}), el('ol', {class:'howl'}, G.how[id].l.map(t => el('li', {text:t}))), K.note('kai', X.kai), K.note('teki', X.teki)])); });
+    H(b, '焚き火の語り'); b.append(el('ol', {class:'howl'}, ['pick','order','tell','quest'].map(k => el('li', {}, el('b', {text:G.how[k].t+' '}), G.how[k].l.join(''))))); },
+  b => { b.append(el('p', {class:'lead', text:G.about}), el('ol', {class:'gtime'}, G.time.map(t => el('li', {class:t[3]?'pl':''}, el('small', {text:t[0]}), el('b', {text:t[1]}), refd(t[2]), t[3] ? el('span', {class:'gtag', text:'地点「'+D.cards[t[3]].place+'」'}) : null))), el('p', {class:'small'}, K.bd('sui','年代'), G.timeN));
+    H(b, 'よくある疑問'); G.faq.forEach(f => b.append(fold(f[0], [el('p', {}, K.bd(f[1]), f[2]), refd(f[3])]))); b.append(el('p', {class:'small', text:G.src})); },
+  b => { H(b, '出てくる人'); G.who.forEach(w => b.append(el('div', {class:'gwho'}, el('i', {html:K.ic(w[1],'m')}), el('div', {}, el('b', {text:w[0]}), el('p', {}, w[3] ? null : K.bd('sou'), w[2]), refd(w[3]))))); H(b, 'ことば'); G.word.forEach(w => b.append(el('div', {class:'gword'}, el('b', {text:w[0]}), el('p', {text:w[1]}), refd(w[2])))); },
+  (b, close) => { G.trouble.forEach((t, i) => b.append(fold(t[0], [el('p', {text:t[1]})], i===0))); b.append(el('div', {class:'btns'}, K.btn('設定をひらく', () => { close(); K.settings(); }, 'sub', 'gset'), K.btn('相談先', () => { close(); K.help(); }, 'sub', 'ghelp'))); }
+];
 })();
 
 /* ==== 30_finale.js ==== */
@@ -2512,7 +2787,7 @@ K.finale = async function(o){
 function pick(f, back, live){ return new Promise(res => {
   const s = scr({top:{title:X().pickTitle, sub:'焚き火の語り', back}, veil:'soft'});
   const sh = el('div', {class:'sheet', style:'margin-top:auto;max-height:88%'}); s.layer.append(sh);
-  sh.append(el('p', {class:'lead', text:X().pickLead}));
+  sh.append(el('p', {class:'lead', text:X().pickLead})); K.how('pick');
   const g = el('div', {class:'cards six'}), info = el('div', {class:'note', 'aria-live':'polite', style:'min-height:4.6rem'}); sh.append(g, info);
   const ok = K.btn('この三枚で語る', () => { f.ord = f.sel.join(''); f.step = 'order'; res(); }, 'wide warm', 'pickok'); sh.append(ok);
   const nodes = {};
@@ -2529,7 +2804,7 @@ function pick(f, back, live){ return new Promise(res => {
 function order(f, back){ return new Promise(res => {
   const s = scr({top:{title:X().orderTitle, sub:'焚き火の語り', back}, veil:'soft'});
   const sh = el('div', {class:'sheet', style:'margin-top:auto;max-height:90%'}); s.layer.append(sh);
-  sh.append(el('p', {class:'lead', text:X().orderLead}));
+  sh.append(el('p', {class:'lead', text:X().orderLead})); K.how('order');
   const row = el('div', {class:'cards ordrow'}), out = el('div'); sh.append(row, el('div', {class:'small center', text:'札を二枚タップすると入れかわります(つまんで重ねても入れかわります)。'}), out);
   let sel = null;
   function swap(a, b){ if (a===b) return; const t = f.ord.split(''); const x = t[a]; t[a] = t[b]; t[b] = x; f.ord = t.join(''); f.sel = t; K.audio.sfx('place'); K.save(); sel = null; draw(); }
@@ -2559,7 +2834,7 @@ async function tell(f, back, live){
     const id = ids[f.i], C = D.cards[id], R = D.react[id];
     const s = scr({top:{title:'その'+'一二三'[f.i]+' ― '+C.n, sub:'焚き火の語り', back}, veil:'soft'});
     const sh = el('div', {class:'sheet', style:'margin-top:auto;max-height:92%'}); s.layer.append(sh);
-    sh.append(popup(C.bg, C.img), el('p', {class:'telltx', text:C.tell}));
+    K.how('tell'); sh.append(popup(C.bg, C.img), el('p', {class:'telltx', text:C.tell}));
     const kids = el('div', {class:'kidrow'}); ['haru','mio','yui'].forEach(k => kids.append(el('img', {src:K.A('kid_'+k+'_'+(R.w===k?R.f:'smile')), alt:KIDN[k], class:R.w===k?'on':''}))); 
     sh.append(kids, el('p', {class:'center kidsay', text:KIDN[R.w]+'「'+R.t+'」'}));
     const got = D.frags[id].filter(x => K.S.frag[x.id] || K.T);
@@ -2603,7 +2878,7 @@ async function question(f, back, live){
   await K.say([{w:Q.who, f:'ask', t:'「'+Q.q+'」'}]); if (!live()) return;
   const s = scr({top:{title:X().qTitle, sub:'焚き火の語り', back}, veil:'soft'}), sh = el('div', {class:'sheet', style:'margin-top:auto;max-height:92%'}); s.layer.append(sh);
   sh.append(el('div', {class:'jpage'}, el('img', {class:'qkid', src:K.A('kid_'+Q.who+'_ask'), alt:KIDN[Q.who]}), el('p', {class:'bigq', 'data-q':T.set, text:'「'+Q.q+'」'})));
-  sh.append(el('p', {class:'lead', text:X().qLead}));
+  sh.append(el('p', {class:'lead', text:X().qLead})); K.how('quest');
   const det = el('details', {class:'look'}, el('summary', {text:'手がかりの聖書箇所を見る'})); Q.look.forEach(r => det.append(K.ref(r, {plain:true}))); sh.append(det);
   sh.append(el('h3', {text:X().qOpen}));
   const row = el('div', {class:'cards'}); sh.append(row); let keepB;
@@ -2688,7 +2963,7 @@ K.explore = async function(id){
   const pre = {}; L.forEach(l => { if (got[l.id]) pre[l.id] = 1; });
   const clues = L.map(l => Object.assign({t:0}, l));
   if (L.every(l => got[l.id])){ s.sh.append(el('h2', {text:'この場所で見つけたもの'})); L.forEach(l => s.sh.append(lookNote(l))); more(s.sh, id, back); return; }
-  const p = K.search(s, {label:'時を映す輪', clues, got:{}, y:14, first:'輪でのぞいて、光るものを調べよう。左右のすみの、砂に埋もれたところもさわってみて。', next:'見つけたものを読み返す', onFind:c => { got[c.id] = 1; K.save(); }});
+  const p = K.search(s, {how:'explore', label:'時を映す輪', clues, got:{}, y:14, first:'輪でのぞいて、光るものを調べよう。左右のすみの、砂に埋もれたところもさわってみて。', next:'見つけたものを読み返す', onFind:c => { got[c.id] = 1; K.save(); }});
   await p; if (my!==K.runId) return; s.sh.innerHTML = ''; s.sh.append(el('h2', {text:'この場所で見つけたもの'})); L.forEach(l => s.sh.append(lookNote(l))); more(s.sh, id, back);
 };
 function lookNote(l){ const n = K.note(l.k, ''); n.insertAdjacentHTML('beforeend', '<b>'+K.ic(l.ic,'s')+l.n+'</b><br>'+l.x1+'<div class="small">'+l.src+'</div>'); return n; }
