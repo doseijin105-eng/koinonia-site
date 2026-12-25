@@ -44,12 +44,14 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `emoji-ic.js` | ゲームの画面の絵文字を、そろいの絵 `img/ic/*.webp`(128×128)に置きかえる共通スクリプト。`<head>` で `defer` で読みこむだけ。絵を足すときは `img/ic/` に置き、中の対応表 `M` に1つ足す。置きかえたくない所は class `no-ic` | ― |
 | `finale.js` | ぜんぶクリアの おいわい演出(花火・ファンファーレ)。`typing/`・`bible-quiz/` で使う | `docs/games/finale.md` |
 | `analytics.js` | 訪問者分析(GoatCounter。Cookieなし)。全ページの `<head>` で読み込む | `docs/訪問者分析.md` |
+| `tools/share-cards/make.py` | ゲームの紹介画像(LINEやSNSで送ったときに出る、題名入りの絵。`img/games/share/<id>.jpg`)を作り、各ゲームの `<head>` に入れる道具。題名・聖書箇所は `games/index.html` の `GAMES` から取る | このファイルの 1 の最後 |
 | `docs/` | 運用ガイド、ゲームの仕様メモ、企画メモのひな形(`docs/games/_template.md`) | ― |
 | `.github/` | プルリクエストのひな形(確認項目) | ― |
 
 新しいゲームは、`ゲーム名(半角英小文字とハイフン)/` のフォルダを作り、中に `index.html` と `README.md`(仕様メモ。`docs/games/_template.md` を写して書く)を置きます。
 `play.html` と各言語の `play.html` の「あそぶ・まなぶ」にカードを足し(トップページの `index.html` ではありません)、`games/index.html` の `GAMES` に1件足すのも忘れずに(サムネイルは `img/games/<ゲーム>.webp`、800×500)。`functions/api/reviews.js` の `GAMES` にも同じ id を足すと感想が書けるようになります。
 聖書の題材ではないゲームは、`games/index.html` の `GAMES` のそのゲームに `cat:"original"` を書きます。ゲームひろばの「オリジナルゲーム」の欄(聖書のゲームの下)に出ます。
+`GAMES` に足したら、`python3 tools/share-cards/make.py <id>` で紹介画像を作り、`<head>` に入れます(題名や絵を変えたときも)。
 新しいページ・ゲームには `<script src="/analytics.js" defer></script>` を入れ、ゲームの開始・終了で `window.kTrack&&kTrack('game/<ゲーム>/start')` / `…/end` を呼びます(`docs/訪問者分析.md`)。
 
 「次の集まり」の案内は、トップ・`koinonia.html` と、各言語の同じ2ページに書いてあります。`data-until` の時刻を過ぎると「準備中」の案内に自動で変わります。次が決まったら、中の文・申し込みリンク・`data-until` を全部のページで書きかえます。
