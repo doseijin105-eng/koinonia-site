@@ -17,7 +17,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `deco.css` | 日本語と外国語のページ共通の水彩の飾り(アイコン・枠・区切り)。`site.css` / `intl.css` のあとに読む。絵は `img/deco/` の `ic_*`(アイコン)と `fr_*`(枠)。飾りだけなので、大事な情報は必ず文字でも書く | ― |
 | `deco-sub.css` | 記録・案内のページ(`report` `serve` `testimony` `giving` `seminar` `partner`)の水彩の飾り。`<body class="sub sub-ページ名">` で効く | ― |
 | `sheep-game.js` | 迷子の羊をさがせ(日本語は `play.html`、外国語は各言語の `play.html`) | `docs/games/sheep.md` |
-| `ichido800/` | 一騎当八百 〜ダビデの勇士伝〜 | `ichido800/README.md` |
+| `ichido800/` | GIBBORIM(ギボリム) 〜ダビデの勇士〜 | `ichido800/README.md` |
 | `shepherd/` | 羊飼いの旅 〜ダビデとひつじの冒険〜 | `shepherd/README.md` |
 | `goliath/` | ダビデとゴリヤテ 〜五つの石〜 | `goliath/README.md` |
 | `usagi-quiz/` | モフ博士のうさぎクイズ | `usagi-quiz/README.md` |

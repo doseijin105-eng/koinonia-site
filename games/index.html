@@ -47,6 +47,7 @@ rt{font-size:.5em;font-weight:500;letter-spacing:0;line-height:1}
 .eyebrow{font-family:var(--f-head);font-size:.85rem;letter-spacing:.2em;color:var(--sun-ink);font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+#g-ichido800 h3{word-break:keep-all}
 .badge.rec{background:#2E7A58;color:#fff}
 .gbody .rec{margin:0;padding:10px 12px;border-radius:14px;background:var(--leaf-soft);color:var(--ink);font-size:.88rem;line-height:1.7}
 .gbody .rec b{display:inline-block;margin-right:.5em;padding:0 .6em;border-radius:999px;background:var(--leaf);color:#fff;font:700 .74rem/1.8 var(--f-head)}
@@ -401,7 +402,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     </div>
     <div class="links">
       <a href="talk.html"><b>ゲームのあとに、はなしてみよう</b><span><ruby>聖書<rt>せいしょ</rt></ruby>のゲーム15<ruby>本<rt>ほん</rt></ruby>の<ruby>問<rt>と</rt></ruby>いかけ。<ruby>印刷<rt>いんさつ</rt></ruby>もできます</span></a>
-      <a href="../ichido800/guide.html"><b><ruby>一騎当八百<rt>いっきとうはっぴゃく</rt></ruby> あそびかたガイド</b><span><ruby>動画<rt>どうが</rt></ruby>つき</span></a>
+      <a href="../ichido800/guide.html"><b>ギボリム あそびかたガイド</b><span><ruby>動画<rt>どうが</rt></ruby>つき</span></a>
       <a href="../usagi-quiz/guide.html"><b>モフ<ruby>博士<rt>はかせ</rt></ruby>のうさぎクイズ あそびかたガイド</b><span><ruby>動画<rt>どうが</rt></ruby>つき</span></a>
       <a href="../#game"><b><ruby>迷子<rt>まいご</rt></ruby>の<ruby>羊<rt>ひつじ</rt></ruby>をさがせ</b><span>トップページですぐ<ruby>遊<rt>あそ</rt></ruby>べます</span></a>
       <a href="../#play"><b>トップページの「あそぶ・まなぶ」</b><span>コイノニアのサイトにもどる</span></a>
@@ -443,7 +444,7 @@ var GAMES=[
  {id:"ruth",video:1,guide:1,rec:"{落|お}ち{穂|ぼ}を{拾|ひろ}うパズルが{好|す}きな{子|こ}に。だれかがわざと{残|のこ}してくれた{一穂|ひとほ}から、{思|おも}いやりについて{考|かんが}えられます。",short:"ルツと{黄金|おうごん}の{穂|ほ}",name:"ルツと{黄金|おうごん}の{穂|ほ}",url:"../ruth/",ref:"ルツ{記|き}2{章|しょう}",img:"ruth",tags:["kids"],meta:["パズル","{全|ぜん}16{面|めん}"],badge:"NEW",
   desc:"{麦畑|むぎばたけ}で{落|お}ち{穂|ぼ}を{拾|ひろ}うルツ。{一度|いちど}{動|うご}くと{麦束|むぎたば}や{畑|はたけ}の{端|はし}まで{止|と}まれません。ぜんぶの{穂|ほ}を{拾|ひろ}って、かごへ{運|はこ}ぼう。"},
  {id:"moses",video:1,guide:1,name:"モーセと海の道",url:"../moses/",ref:"出エジプト{記|き}14{章|しょう}",img:"moses",tags:["kids"],meta:["パズル","全12面"],badge:"NEW",desc:"一度動くと、岩か道の{端|はし}まで止まれない！ モーセといっしょに全員をむかえに行き、右上の{旗|はた}をめざそう。いちばん少ない手数でクリアすると王かんがもらえるよ。",rec:"先を読んで道を見つけるのが好きな子に。こまったらヒントを見てみよう。"},
- {id:"ichido800",guide:1,rec:"アクションゲームが{好|す}きな{中高生|ちゅうこうせい}や{大人|おとな}に。{技|わざ}を{組|く}み{合|あ}わせて{戦|たたか}う{手|て}ごたえの{中|なか}で、ダビデの{勇士|ゆうし}たちの{物語|ものがたり}に{出会|であ}えます。",video:1,short:"{一騎当八百|いっきとうはっぴゃく}",name:"{一騎当八百|いっきとうはっぴゃく} 〜ダビデの{勇士伝|ゆうしでん}〜",url:"../ichido800/",ref:"サムエル{記|き}{第二|だいに}23{章|しょう}",img:"ichido800",tags:["action","rank"],meta:["アクション","{中学生|ちゅうがくせい}から"],badge:"{人気|にんき}",
+ {id:"ichido800",guide:1,rec:"アクションゲームが{好|す}きな{中高生|ちゅうこうせい}や{大人|おとな}に。{技|わざ}を{組|く}み{合|あ}わせて{戦|たたか}う{手|て}ごたえの{中|なか}で、ダビデの{勇士|ゆうし}たちの{物語|ものがたり}に{出会|であ}えます。",video:1,short:"ギボリム",name:"GIBBORIM(ギボリム) 〜ダビデの{勇士|ゆうし}〜",url:"../ichido800/",ref:"サムエル{記|き}{第二|だいに}23{章|しょう}",img:"ichido800",tags:["action","rank"],meta:["アクション","{中学生|ちゅうがくせい}から"],badge:"{人気|にんき}",
   desc:"5{人|にん}の{勇士|ゆうし}で、おしよせる{大軍|たいぐん}に{立|た}ち{向|む}かおう。{回転斬|かいてんぎ}り・{投|な}げ{槍|やり}・{必殺技|ひっさつわざ}。ストーリーやサバイバルなどモードもいろいろ。",
   api:"/api/ikki-scores",boards:[
    {k:"ta",label:"タイムアタック",q:"board=ta",val:"time",unit:"{秒|びょう}",asc:true},
