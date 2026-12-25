@@ -330,7 +330,9 @@ const MEL={
 let bg={k:null,i:0,tm:0};
 const mf=n=>440*Math.pow(2,(n-69)/12);
 /* BGM は Gemini で作った mp3(assets/music/)。鳴らせないときは、その場で作る音で代用 */
-const BG={};['field','boss','ending','title','night','vs'].forEach(k=>{const a=new Audio();a.preload=(k=='field'||k=='title')?'auto':'none';a.src='assets/music/bgm_'+k+'.mp3';a.loop=k!='ending';a.volume=k=='boss'?.38:.45;BG[k]=a});
+const BG={};['field','boss','ending','title','night','vs'].forEach(k=>{const a=new Audio();a.preload=k=='title'?'auto':'none';a.src='assets/music/bgm_'+k+'.mp3';a.loop=k!='ending';a.volume=k=='boss'?.38:.45;BG[k]=a});
+/* 野の曲は、開いたときではなく、はじめて画面にさわったあとに読みはじめる(開くときの通信を約1.4MB軽くする) */
+addEventListener('pointerdown',()=>{BG.field.preload='auto'},{once:true});
 /* クリア・負けの短い曲(Gemini)。鳴らせないときは合成音 */
 const JG={};['clear','over'].forEach(k=>{const a=new Audio();a.preload='none';a.src='assets/music/jingle_'+k+'.mp3';a.volume=.5;JG[k]=a});
 function jingle(k,fb){if(!SV.snd){return}const a=JG[k];if(a&&!a.error){if(curA){curA.pause()}try{a.currentTime=0}catch(e){}const p=a.play();if(p&&p.catch)p.catch(()=>fb());return}fb()}
