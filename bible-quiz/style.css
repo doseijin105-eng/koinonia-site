@@ -144,6 +144,7 @@ body:not(.noruby) .bubble, body:not(.noruby) .readlist li, body:not(.noruby) .tl
 .chap > *:not(.bg){position:relative}
 .chap .art{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);border:3px solid var(--gold);box-shadow:0 3px 0 rgba(0,0,0,.3)}
 .chap .art .emo{font-size:1.9rem}
+.chap .art img,.node .art img,.bookcover .art img{width:84%;height:84%}   /* 丸い枠から はみ出さないように */
 .chap .cn{display:block;font-size:1.12rem;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 .chap .cs{display:block;font-size:.78rem;opacity:.95}
 .chap .no{display:block;font-size:.7rem;letter-spacing:.08em;color:var(--gold2)}
