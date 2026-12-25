@@ -30,3 +30,4 @@
 
 ## あそびかたガイド(2026-12-25)
 - `joseph/guide.html`:どんなゲームか・あそびかた・おすすめの人と理由。遊び方を変えたら、ここも直す(見た目は `games/guide.css`)
+- 1分の紹介動画 `games/video/joseph.mp4`(表紙は `.webp`):はじめの10秒の映像は Gemini、声は Google AI Studio(Gemini の読み上げ)、あとは実際の画面の録画
