@@ -226,7 +226,7 @@
       K[s.k]($('.f'),s);
     }else{
       dlg.innerHTML='<h2 tabindex="-1">'+kid('じゅんび かんりょう！','準備ができました')+'</h2><ul class="tips">'+D.tips.map(function(t){return '<li>'+R(t)+'</li>'}).join('')+'</ul><div class="row"><button type="button" class="k" id="b">'+kid('もういちど','もう一度')+'</button><button type="button" class="k go pop" id="n">'+kid('あそぶ','始める')+'</button></div>'+
-        (D.guide?'<p style="text-align:center;margin:10px 0 0;font-size:14px"><a href="'+D.guide+'" style="color:var(--c)">'+kid('くわしい あそびかた','くわしい解説を読む')+'</a></p>':'');
+        '<p style="text-align:center;margin:10px 0 0;font-size:14px"><a href="'+(game==='sheep'?'/sheep/':'./')+'guide.html" style="color:var(--c)">'+kid('くわしい あそびかた','くわしい解説を読む')+'</a></p>';
       $('#b').onclick=function(){step=0;render()};
     }
     $('#n').onclick=function(){if(step>=N)return close();step++;render()};
