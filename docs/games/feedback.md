@@ -22,7 +22,7 @@
 
 1. `feedback.js` の `NAMES` に、id と名前を1つ足す(フォームの「遊んだゲームの名前」に入る)
 2. 画面のはしに「アンケート」のつまみが出る。`kTrack('game/<id>/start')` で消え、`end`・`win`・`lose`・`clear` で出る
-3. 開いてすぐ遊びが始まるゲームは `data-when="end"` を付ける(終わったときだけ出る)。`zacchaeus` と、シニア向けの `hitoyasumi` がこの形
+3. 開いてすぐ遊びが始まるゲームは `data-when="end"` を付ける(終わったときだけ出る)。`zacchaeus` と、シニア向けの `hitoyasumi`、リーダー向けの `arano` がこの形
 
 つまみは、ボタンと文字をさけて自動で置きます。置ける所がなければ出しません。`<dialog>` を開いている間は、その後ろになります(`ruth`・`moses`)。
 

@@ -36,6 +36,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `akaito/` | 夜行列車と赤い糸 | `akaito/README.md` |
 | `kaze/` | 風を縫う | `kaze/README.md` |
 | `hyakunen/` | 背中の上の百年市 | `hyakunen/README.md` |
+| `arano/` | 荒野の四十年 〜土星うさぎのクックと六つの記憶〜(リーダー・中学生から大人向け) | `arano/README.md` |
 | `hitoyasumi/` | 土星うさぎのクックと喫茶ひとやすみ(シニア向け・試作版) | `hitoyasumi/README.md` |
 | `feedback.js` | テストプレイのアンケート(Googleフォーム)の入口。ゲームでは画面のはしの「アンケート」、サイトでは `data-feedback` の付いたリンク。新しいゲームには `</body>` の前に1行入れ、`NAMES` に1つ足す | `docs/games/feedback.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |

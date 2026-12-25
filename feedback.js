@@ -22,7 +22,7 @@
     goliath:'ダビデとゴリヤテ 〜五つの石〜','bible-quiz':'聖書クイズ',sheep:'迷子の羊をさがせ','usagi-quiz':'モフ博士のうさぎクイズ',
     'star-journey':'星をたどって 〜博士たちの旅〜','noah-ark':'ノアの箱舟パズル','five-loaves':'五つのパンと二匹の魚',
     jericho:'エリコの城壁 〜七日目のラッパ〜',joseph:'ヨセフの七つの倉',zacchaeus:'木の上の特等席',
-    'midnight-song':'真夜中のうた 〜扉がひらいた、そのあとで〜',hitoyasumi:'土星うさぎのクックと喫茶ひとやすみ',
+    'midnight-song':'真夜中のうた 〜扉がひらいた、そのあとで〜',hitoyasumi:'土星うさぎのクックと喫茶ひとやすみ',arano:'荒野の四十年 〜土星うさぎのクックと六つの記憶〜',
     hanabi:'花火まで、あと20秒。',wasuremono:'午前零時の忘れ物係',akaito:'夜行列車と赤い糸',kaze:'風を縫う',hyakunen:'背中の上の百年市'
   };
   var me=document.currentScript,game=me&&me.getAttribute('data-game')||'',endOnly=me&&me.getAttribute('data-when')==='end';
