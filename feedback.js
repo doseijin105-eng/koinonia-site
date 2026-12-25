@@ -27,14 +27,14 @@
     sagashite:'ひつじをさがして！',yane:'屋根から、ともだち！',arashi:'あらしのあとに残る家',utsuwa:'つぎの器、お願い！',emmaus:'エマオまでのふたり旅',kishibe:'276人の岸辺',kumo:'雲の柱、火の柱 〜荒野の旅〜',yohaku:'帰り道の余白 〜信仰と、日常と、僕らの選択。〜',isu:'最後の椅子 〜あなたが席を外したあとで〜',hitsujikai:'羊を飼う人 〜言葉にならない日曜日〜',shokutaku:'ひび割れた食卓 〜土星うさぎのクックと消えた四食〜',amaoto:'雨音の仕立て屋',shippo:'まるいしっぽの向こうに、朝が来る'
   };
   var me=document.currentScript,game=me&&me.getAttribute('data-game')||'',endOnly=me&&me.getAttribute('data-when')==='end';
-  var idle=!endOnly,host,root,tab,dlg,cur='',at=null;
+  var idle=!endOnly,playing=false,host,root,tab,dlg,cur='',at=null;
 
   // 遊びはじめ・終わりを知る(訪問者分析の kTrack を通る合図を見るだけ。分析はそのまま動く)
   if(game){
     var inner=window.kTrack;
     var hook=function(name){
       var m=/^game\/[^\/]+\/(start|exam|end|win|lose|clear)$/.exec(String(name||''));
-      if(m){idle=!(m[1]==='start'||m[1]==='exam');place()}
+      if(m){playing=m[1]==='start'||m[1]==='exam';idle=!playing;place()}
       if(typeof inner==='function')return inner.apply(this,arguments);
     };
     try{Object.defineProperty(window,'kTrack',{configurable:true,get:function(){return hook},set:function(f){inner=f}})}catch(e){}
@@ -130,6 +130,8 @@
     }
     tab.hidden=true;
   }
+  // チュートリアル(tutorial.js)の「れんしゅう」のつまみが、同じ決まりで置き場所をさがすために使う
+  window.KEdge={free:free,spots:SPOTS,idle:function(){return !playing&&!(dlg&&dlg.open)},at:function(){return tab&&!tab.hidden?at:null}};
   function boot(){
     if(game){init();place();setInterval(place,1200);addEventListener('resize',place)}
     document.addEventListener('click',function(e){
