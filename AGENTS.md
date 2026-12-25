@@ -36,18 +36,38 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `akaito/` | 夜行列車と赤い糸 | `akaito/README.md` |
 | `kaze/` | 風を縫う | `kaze/README.md` |
 | `hyakunen/` | 背中の上の百年市 | `hyakunen/README.md` |
+| `arano/` | 荒野の四十年 〜土星うさぎのクックと六つの記憶〜(リーダー・中学生から大人向け) | `arano/README.md` |
+| `sagashite/` | ひつじをさがして！ | `sagashite/README.md` |
+| `yane/` | 屋根から、ともだち！ | `yane/README.md` |
+| `arashi/` | あらしのあとに残る家 | `arashi/README.md` |
+| `utsuwa/` | つぎの器、お願い！ | `utsuwa/README.md` |
+| `emmaus/` | エマオまでのふたり旅 | `emmaus/README.md` |
+| `kishibe/` | 276人の岸辺 | `kishibe/README.md` |
+| `kumo/` | 雲の柱、火の柱 〜荒野の旅〜 | `kumo/README.md` |
+| `yohaku/` | 帰り道の余白 〜信仰と、日常と、僕らの選択。〜(大学生・青年向け) | `yohaku/README.md` |
+| `isu/` | 最後の椅子 〜あなたが席を外したあとで〜(奉仕するリーダー向け) | `isu/README.md` |
+| `hitsujikai/` | 羊を飼う人 〜言葉にならない日曜日〜(青年・大人向け) | `hitsujikai/README.md` |
+| `shokutaku/` | ひび割れた食卓 〜土星うさぎのクックと消えた四食〜(青年・大人向け) | `shokutaku/README.md` |
+| `amaoto/` | 雨音の仕立て屋 | `amaoto/README.md` |
+| `shippo/` | まるいしっぽの向こうに、朝が来る | `shippo/README.md` |
+| `hitoyasumi/` | 土星うさぎのクックと喫茶ひとやすみ(シニア向け・試作版) | `hitoyasumi/README.md` |
+| `feedback.js` | テストプレイのアンケート(Googleフォーム)の入口。ゲームでは画面のはしの「アンケート」、サイトでは `data-feedback` の付いたリンク。新しいゲームには `</body>` の前に1行入れ、`NAMES` に1つ足す | `docs/games/feedback.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
+| `games/talk.html` | はなしてみよう(聖書のゲームのあとに話す問いかけ。1作品4つ、印刷すると1作品がA4の1枚)。聖書の本文は引用せず、箇所だけを書く。足すときは中の `T` と、`games/index.html` の `TALK` の両方に | このページの中のコメント |
 | `functions/api/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.js`)。保存先は Cloudflare D1 | このファイルの 6 |
 | `emoji-ic.js` | ゲームの画面の絵文字を、そろいの絵 `img/ic/*.webp`(128×128)に置きかえる共通スクリプト。`<head>` で `defer` で読みこむだけ。絵を足すときは `img/ic/` に置き、中の対応表 `M` に1つ足す。置きかえたくない所は class `no-ic` | ― |
 | `finale.js` | ぜんぶクリアの おいわい演出(花火・ファンファーレ)。`typing/`・`bible-quiz/` で使う | `docs/games/finale.md` |
 | `analytics.js` | 訪問者分析(GoatCounter。Cookieなし)。全ページの `<head>` で読み込む | `docs/訪問者分析.md` |
 | `pass.js` | ゲームどうしの「通行手形」。その端末で遊んだゲームの id だけを `koinonia.pass.v1` に残す(点数・名前は書かない。送信もしない)。新しいゲームでは `/analytics.js` のあとに1行足す | `docs/games/pass.md` |
+| `tools/share-cards/make.py` | ゲームの紹介画像(LINEやSNSで送ったときに出る、題名入りの絵。`img/games/share/<id>.jpg`)を作り、各ゲームの `<head>` に入れる道具。題名・聖書箇所は `games/index.html` の `GAMES` から取る | このファイルの 1 の最後 |
+| `rokuon/` | 新井さん個人用の道具「録音の文字起こし」の案内と個人情報の扱い。Googleの許可の画面がこの2つのURLを使うので、消さない・場所を変えない。サイトのメニューには載せない(検索にも出さない)。訪問者分析は入れない | ― |
 | `docs/` | 運用ガイド、ゲームの仕様メモ、企画メモのひな形(`docs/games/_template.md`) | ― |
 | `.github/` | プルリクエストのひな形(確認項目) | ― |
 
 新しいゲームは、`ゲーム名(半角英小文字とハイフン)/` のフォルダを作り、中に `index.html` と `README.md`(仕様メモ。`docs/games/_template.md` を写して書く)を置きます。
 `play.html` と各言語の `play.html` の「あそぶ・まなぶ」にカードを足し(トップページの `index.html` ではありません)、`games/index.html` の `GAMES` に1件足すのも忘れずに(サムネイルは `img/games/<ゲーム>.webp`、800×500)。`functions/api/reviews.js` の `GAMES` にも同じ id を足すと感想が書けるようになります。
 聖書の題材ではないゲームは、`games/index.html` の `GAMES` のそのゲームに `cat:"original"` を書きます。ゲームひろばの「オリジナルゲーム」の欄(聖書のゲームの下)に出ます。
+`GAMES` に足したら、`python3 tools/share-cards/make.py <id>` で紹介画像を作り、`<head>` に入れます(題名や絵を変えたときも)。
 新しいページ・ゲームには `<script src="/analytics.js" defer></script>` を入れ、ゲームの開始・終了で `window.kTrack&&kTrack('game/<ゲーム>/start')` / `…/end` を呼びます(`docs/訪問者分析.md`)。
 
 「次の集まり」の案内は、トップ・`koinonia.html` と、各言語の同じ2ページに書いてあります。`data-until` の時刻を過ぎると「準備中」の案内に自動で変わります。次が決まったら、中の文・申し込みリンク・`data-until` を全部のページで書きかえます。

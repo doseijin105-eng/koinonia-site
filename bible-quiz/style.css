@@ -144,6 +144,7 @@ body:not(.noruby) .bubble, body:not(.noruby) .readlist li, body:not(.noruby) .tl
 .chap > *:not(.bg){position:relative}
 .chap .art{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);border:3px solid var(--gold);box-shadow:0 3px 0 rgba(0,0,0,.3)}
 .chap .art .emo{font-size:1.9rem}
+.chap .art img,.node .art img,.bookcover .art img{width:84%;height:84%}   /* 丸い枠から はみ出さないように */
 .chap .cn{display:block;font-size:1.12rem;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 .chap .cs{display:block;font-size:.78rem;opacity:.95}
 .chap .no{display:block;font-size:.7rem;letter-spacing:.08em;color:var(--gold2)}
@@ -411,3 +412,9 @@ body.hasbg .logo .l2{background:rgba(15,23,64,.72)}
 .pl1{min-height:48px;padding:6px 4px;border:2px dashed #d8c48a;border-radius:12px;background:#f3ecd6;color:#8a7a48;font-weight:800;font-size:.86rem;line-height:1.35}
 .pl1.got{border:2px solid var(--gold-dd);background:linear-gradient(180deg,#ffe08a,#f2b93b);color:#3b2504}
 .phints{margin:10px 0;padding-left:1.3em;text-align:left;font-weight:700}
+
+/* ---- 地名と土地・聖書の動物(テーマの100問) ---- */
+.m-places{background:linear-gradient(160deg,#2fa7a0,#1c6f86)} .m-animals{background:linear-gradient(160deg,#9cbf4a,#5d8a34)}
+.set-animals .plist{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
+.set-places .pl1{font-size:.82rem}
+.pq{margin:10px 0 4px;text-align:left;font-weight:700} .pa{margin:0 0 8px;text-align:left;font-weight:800;color:#9a5a12}

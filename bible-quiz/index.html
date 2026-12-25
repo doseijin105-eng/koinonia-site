@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>聖書クイズ 〜クックと聖書の旅〜</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="コイノニア ゲームひろば">
+<meta property="og:title" content="聖書クイズ 〜クックと聖書の旅〜">
+<meta property="og:description" content="土星うさぎのクックといっしょに、聖書66巻をめぐるクイズの旅。ふりがなつきで、小学生から大人まで楽しく学べます。">
+<meta property="og:url" content="https://koinonia-nagoya.pages.dev/bible-quiz/">
+<meta property="og:image" content="https://koinonia-nagoya.pages.dev/img/games/share/bible-quiz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="土星うさぎのクックといっしょに、聖書66巻をめぐるクイズの旅。ふりがなつきで、小学生から大人まで楽しく学べます。">
 <meta name="theme-color" content="#101a44">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +53,8 @@
     <div class="modes">
       <button class="mode m-journey wide" id="goJourney"><span class="art" data-art="icon_journey" data-emoji="🗺️"></span><span class="mt" data-r="{聖書|せいしょ}の{旅|たび}"></span><span class="ms" id="mJourneySub"></span></button>
       <button class="mode m-people wide" id="goPeople"><span class="art" data-art="icon_people" data-emoji="👤"></span><span class="mt" data-r="{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}"></span><span class="ms" id="mPeopleSub"></span></button>
+      <button class="mode m-places" id="goPlaces"><span class="art" data-art="icon_places" data-emoji="🗺️"></span><span class="mt" data-r="{地名|ちめい}と {土地|とち}"></span><span class="ms" id="mPlacesSub"></span></button>
+      <button class="mode m-animals" id="goAnimals"><span class="art" data-art="icon_animals" data-emoji="🐑"></span><span class="mt" data-r="{聖書|せいしょ}の {動物|どうぶつ}"></span><span class="ms" id="mAnimalsSub"></span></button>
       <button class="mode m-daily" id="goDaily"><span class="art" data-art="icon_daily" data-emoji="☀️"></span><span class="mt" data-r="{今日|きょう}の5{問|もん}"></span><span class="ms" id="mDailySub"></span></button>
       <button class="mode m-free" id="goFree"><span class="art" data-art="icon_free" data-emoji="🎯"></span><span class="mt">フリークイズ</span><span class="ms" data-r="{範囲|はんい}を{選|えら}んで10{問|もん}"></span></button>
       <button class="mode m-exam" id="goExam"><span class="art" data-art="icon_exam" data-emoji="🎓"></span><span class="mt" data-r="{聖書|せいしょ}{知識|ちしき}{検定|けんてい}"></span><span class="ms" id="mExamSub"></span></button>
@@ -105,6 +116,8 @@
         <div class="seg wrap" id="themeSeg">
           <button data-theme="all" aria-pressed="true">すべて</button>
           <button data-theme="人物" aria-pressed="false" data-r="{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}"></button>
+          <button data-theme="地名" aria-pressed="false" data-r="{地名|ちめい}と {土地|とち}"></button>
+          <button data-theme="動物" aria-pressed="false" data-r="{聖書|せいしょ}に{出|で}てくる{動物|どうぶつ}"></button>
           <button data-theme="たとえ話" aria-pressed="false" data-r="たとえ{話|ばなし}"></button>
           <button data-theme="できごと" aria-pressed="false">できごと</button>
           <button data-theme="基本" aria-pressed="false" data-r="{聖書|せいしょ}の{基本|きほん}"></button>
@@ -138,9 +151,9 @@
     <p class="status" id="statusLine"></p>
   </section>
 
-  <!-- 聖書に出てくる人物(3つのヒントから当てる) -->
+  <!-- テーマの100問(聖書に出てくる人物・地名と土地・聖書に出てくる動物)。文字は app.js の SETS から入れる -->
   <section id="people" hidden>
-    <h2 class="ribbon"><span data-r="{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}"></span></h2>
+    <h2 class="ribbon"><span id="pTitle"></span></h2>
     <div class="cook" id="cookPeople"></div>
     <div class="win">
       <div class="field">
@@ -163,7 +176,7 @@
     </div>
     <button class="btn gold" id="pStart"></button>
     <div class="win plbook">
-      <h3 class="rl" data-r="であった {人|ひと}たち"></h3>
+      <h3 class="rl" id="pGridTitle"></h3>
       <p class="hint rl" id="pLead"></p>
       <div id="pGrid"></div>
     </div>
@@ -270,6 +283,8 @@
 <script src="assets.js"></script>
 <script src="questions.js"></script>
 <script src="people.js"></script>
+<script src="places.js"></script>
+<script src="animals.js"></script>
 <script src="books.js"></script>
 <script src="stickers.js"></script>
 <script src="core.js"></script>
@@ -277,5 +292,6 @@
 <script src="sound.js"></script>
 <script src="/finale.js"></script>
 <script src="app.js"></script>
+<script src="/feedback.js" data-game="bible-quiz" defer></script>
 </body>
 </html>
