@@ -60,9 +60,11 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `finale.js` | ぜんぶクリアの おいわい演出(花火・ファンファーレ)。`typing/`・`bible-quiz/` で使う | `docs/games/finale.md` |
 | `i18n.js` | ゲームを英語でも遊べるようにする共通スクリプト。ゲームの日本語は書きかえず、各ゲームの `en.js`(英語の辞書)で、画面に出る直前に差しかえる。日本語の文を変えたら `en.js` も合わせる | `docs/games/i18n.md` |
 | `analytics.js` | 訪問者分析(GoatCounter。Cookieなし)。全ページの `<head>` で読み込む | `docs/訪問者分析.md` |
+| `tutorial.js`・`tutorial/<id>.js` | ゲーム共通のチュートリアル「れんしゅう」。本物と同じ指の動きを、小さな画面で練習する(はじめて開いたとき1回だけ案内。`?tutorial=1` でいつでも開ける)。新しいゲームでは `/feedback.js` のあとに1行足し、`tutorial/<id>.js` を書く。`ichido800/`・`arano/`・`shippo/` は、ゲームの中に自分の練習がある | `docs/games/tutorial.md` |
 | `pass.js` | ゲームどうしの「通行手形」。その端末で遊んだゲームの id だけを `koinonia.pass.v1` に残す(点数・名前は書かない。送信もしない)。新しいゲームでは `/analytics.js` のあとに1行足す | `docs/games/pass.md` |
 | `tools/share-cards/make.py` | ゲームの紹介画像(LINEやSNSで送ったときに出る、題名入りの絵。`img/games/share/<id>.jpg`)を作り、各ゲームの `<head>` に入れる道具。題名・聖書箇所は `games/index.html` の `GAMES` から取る | このファイルの 1 の最後 |
 | `rokuon/` | 新井さん個人用の道具「録音の文字起こし」の案内と個人情報の扱い。Googleの許可の画面がこの2つのURLを使うので、消さない・場所を変えない。サイトのメニューには載せない(検索にも出さない)。訪問者分析は入れない | ― |
+| `sheep/guide.html` | 「迷子の羊をさがせ」のあそびかたガイド(ゲーム本体は `play.html`) | `docs/games/sheep.md` |
 | `docs/` | 運用ガイド、ゲームの仕様メモ、企画メモのひな形(`docs/games/_template.md`) | ― |
 | `.github/` | プルリクエストのひな形(確認項目) | ― |
 
