@@ -3,7 +3,7 @@
    物語・聖書の参照先・分岐は 10_〜19_ のデータファイルにあり、ここには表示の仕組みだけを置く。 */
 (function(){
 'use strict';
-const K = window.K40 = { VER:'1.1.4', stages:{}, data:{} };
+const K = window.K40 = { VER:'1.1.5', stages:{}, data:{} };
 
 /* ---------- 小さな道具 ---------- */
 const esc = K.esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -53,11 +53,11 @@ K.load = function(){
   try { const raw = st.getItem(KEY); if (raw){ const o = JSON.parse(raw); if (o && o.v===1) K.S = Object.assign(K.fresh(), o, {set:Object.assign(K.fresh().set, o.set||{})}); } } catch(e){}
 };
 K.save = function(){
-  if (K.T) return;
-  const st = store(); if (!st) return;
+  /* 研修・語り継ぎ中は、その場の進みぐあいは書かない。設定(保存する・しない等)だけが、一人用の記録といっしょに残る */
+  const me = K.T ? solo : K.S, st = store(); if (!st || !me) return;
   try {
-    if (K.S.set.save) st.setItem(KEY, JSON.stringify(K.S));
-    else { st.removeItem(KEY); st.setItem(KEY+'_set', JSON.stringify(K.S.set)); }
+    if (me.set.save) st.setItem(KEY, JSON.stringify(me));
+    else { st.removeItem(KEY); st.setItem(KEY+'_set', JSON.stringify(me.set)); }
   } catch(e){}
 };
 K.loadSet = function(){ const st = store(); if (!st) return; try { const r = st.getItem(KEY+'_set'); if (r && !st.getItem(KEY)) Object.assign(K.S.set, JSON.parse(r)); } catch(e){} };
