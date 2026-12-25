@@ -3,7 +3,7 @@
    物語・聖書の参照先・分岐は 10_〜19_ のデータファイルにあり、ここには表示の仕組みだけを置く。 */
 (function(){
 'use strict';
-const K = window.K40 = { VER:'1.1.3', stages:{}, data:{} };
+const K = window.K40 = { VER:'1.1.4', stages:{}, data:{} };
 
 /* ---------- 小さな道具 ---------- */
 const esc = K.esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -2566,7 +2566,7 @@ async function tell(f, back, live){
     if (got.length){
       sh.append(el('h3', {text:X().tellPick}));
       const box = el('div'), said = el('div', {class:'note', style:'display:none'});
-      await new Promise(r => { got.forEach(fr => { const b = el('button', {class:'frag', 'data-act':'showfrag'}, el('i', {class:'med', html:K.ic(K.emoName(fr.ic),'m')}), el('div', {}, el('b', {text:fr.t}), el('span', {text:'📖 '+(fr.ref ? D.refs[fr.ref].b : '暮らしの推定')}))); b.onclick = () => { if (f.fr[id]) return; f.fr[id] = fr.id; K.audio.sfx('star'); [...box.children].forEach(c => { if (c!==b) c.remove(); }); b.classList.add('got'); said.style.display = ''; said.innerHTML = K.bdh(fr.k)+'「'+fr.tell+'」'; r(); }; box.append(b); }); sh.append(box, said); });
+      await new Promise(r => { let chosen = false;  /* えらんだあとで中断しても、再開した時にえらび直せる */ got.forEach(fr => { const b = el('button', {class:'frag', 'data-act':'showfrag'}, el('i', {class:'med', html:K.ic(K.emoName(fr.ic),'m')}), el('div', {}, el('b', {text:fr.t}), el('span', {text:'📖 '+(fr.ref ? D.refs[fr.ref].b : '暮らしの推定')}))); b.onclick = () => { if (chosen) return; chosen = true; f.fr[id] = fr.id; K.audio.sfx('star'); [...box.children].forEach(c => { if (c!==b) c.remove(); }); b.classList.add('got'); said.style.display = ''; said.innerHTML = K.bdh(fr.k)+'「'+fr.tell+'」'; r(); }; box.append(b); }); sh.append(box, said); });
       if (!live()) return;
     }
     if (f.i<2){
