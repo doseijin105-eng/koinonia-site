@@ -72,7 +72,7 @@ window.getTitleInfo=function(speed){
 const passportSeals=[
  {id:'stage1',title:'エルサレム',asset:'seal-jerusalem',motif:'オリーブの印',description:'旅の始まりの町。木の枝を印にしたよ。',kind:'map',index:0},
  {id:'stage2',title:'ダマスコ',asset:'seal-damascus',motif:'明かりの印',description:'暗い所を照らす、昔の明かりの形だよ。',kind:'map',index:1},
- {id:'stage3',title:'アンテオケ',asset:'seal-antioch',motif:'船の印',description:'次の旅へ。海を渡る船の形だよ。',kind:'map',index:2},
+ {id:'stage3',title:'アンティオキア',asset:'seal-antioch',motif:'船の印',description:'次の旅へ。海を渡る船の形だよ。',kind:'map',index:2},
  {id:'stage4',title:'エペソ',asset:'seal-ephesus',motif:'巻物の印',description:'昔の人が言葉を書いた、巻物の形だよ。',kind:'map',index:3},
  {id:'stage5',title:'ローマ',asset:'seal-rome',motif:'門の印',description:'旅のゴール。町へ続く大きな門の形だよ。',kind:'map',index:4},
  {id:'boss1',title:'エジプト',asset:'seal-egypt',motif:'戦車の印',description:'エジプトの追手をクリアすると集まるよ。',kind:'boss',index:0},
