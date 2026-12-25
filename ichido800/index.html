@@ -37,6 +37,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1d14;font-family:"H
 .tcard h1{font-size:44px;margin:0;line-height:1.5;color:#ffe680;text-shadow:0 3px 0 #7a2f12,0 0 12px rgba(0,0,0,.6);letter-spacing:.04em}
 .tcard h1 .logo{display:block;width:min(86vw,340px);height:auto;margin:0 auto}
 .tcard .sub{font-size:16px;line-height:2;text-shadow:0 2px 4px #000;margin:0 0 6px}
+@media(min-width:900px) and (max-height:860px){.lineup{bottom:calc(4vh + 145px)}}
 .tbtns{position:fixed;left:0;right:0;bottom:4vh;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 12px}
 .tbtns button{margin:0;width:46%;max-width:200px;font-size:17px;padding:10px 8px}
 .tbtns .tcopy{width:100%;text-align:center}
@@ -915,9 +916,9 @@ function showRank(kind,hi,scope,pending){
   scope=scope||'all';const token=Symbol();showRank.tk=token;
   const main=r=>(kind==='ta'||kind==='trial')?Number(r.time).toFixed(1)+'s':(kind==='surv'||kind==='water')?r.score:'WAVE '+r.wave;
   const sub=r=>kind==='ta'?r.score+'('+taRank(r.time)+')':kind==='trial'?'ランク'+trialRank(r.time):kind==='water'?Math.floor(r.time)+'s':kind==='surv'?Math.floor(r.sec)+'s':r.score;
-  const face=r=>scope==='all'?`<img src="${face(r.char||'yosh')}" alt="" style="height:32px;vertical-align:middle;margin-right:4px">`:'';
+  const pface=r=>scope==='all'?`<img src="${face(r.char||'yosh')}" alt="" style="height:32px;vertical-align:middle;margin-right:4px">`:'';
   const isMe=r=>scope==='all'?r.name===save.name:r.id===hi;
-  const row=(r,i)=>`<tr style="${isMe(r)?'background:#ffe9b0;font-weight:bold':''}"><td style="padding:4px 6px">${i+1}</td><td style="padding:4px 6px;text-align:left">${face(r)}${esc(r.name)}</td><td style="padding:4px 6px">${main(r)}</td><td style="padding:4px 6px;font-size:12px">${sub(r)}</td></tr>`;
+  const row=(r,i)=>`<tr style="${isMe(r)?'background:#ffe9b0;font-weight:bold':''}"><td style="padding:4px 6px">${i+1}</td><td style="padding:4px 6px;text-align:left">${pface(r)}${esc(r.name)}</td><td style="padding:4px 6px">${main(r)}</td><td style="padding:4px 6px;font-size:12px">${sub(r)}</td></tr>`;
   const table=list=>list.length?`<table style="width:100%;border-collapse:collapse;font-size:15px;margin:8px 0"><tr style="color:#7a6650;font-size:12px"><th>#</th><th>${ruby('{名前|なまえ}')}</th><th>${(kind==='ta'||kind==='trial')?'タイム':(kind==='surv'||kind==='water')?'スコア':'WAVE'}</th><th>${kind==='ta'?'スコア':kind==='trial'?'ランク':(kind==='surv'||kind==='water')?'じかん':'スコア'}</th></tr>${list.map(row).join('')}</table>`:`<p>${ruby('まだ{記録|きろく}がないよ。ちょうせんしよう!')}</p>`;
   const tab=(k,l)=>`<button class="${kind===k?'':'sub2'}" data-t="${k}" style="padding:7px 12px;font-size:14px;min-height:44px">${ruby(l)}</button>`;
   const sc=(k,l)=>`<button class="${scope===k?'':'sub2'}" data-s="${k}" style="padding:5px 12px;font-size:13px;min-height:44px">${ruby(l)}</button>`;
