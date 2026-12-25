@@ -3,7 +3,7 @@
    物語・聖書の参照先・分岐は 10_〜19_ のデータファイルにあり、ここには表示の仕組みだけを置く。 */
 (function(){
 'use strict';
-const K = window.K40 = { VER:'1.1.2', stages:{}, data:{} };
+const K = window.K40 = { VER:'1.1.3', stages:{}, data:{} };
 
 /* ---------- 小さな道具 ---------- */
 const esc = K.esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -61,7 +61,8 @@ K.save = function(){
   } catch(e){}
 };
 K.loadSet = function(){ const st = store(); if (!st) return; try { const r = st.getItem(KEY+'_set'); if (r && !st.getItem(KEY)) Object.assign(K.S.set, JSON.parse(r)); } catch(e){} };
-K.wipe = function(){ const set = K.S.set; K.S = K.fresh(); K.S.set = set; const st = store(); try { st && st.removeItem(KEY); } catch(e){} K.save(); };
+/* 研修・語り継ぎの途中で消した時も、取っておいた一人用の記録ごと消す */
+K.wipe = function(){ K.leaveT(); const set = K.S.set; K.S = K.fresh(); K.S.set = set; const st = store(); try { st && st.removeItem(KEY); } catch(e){} K.save(); };
 K.enterT = function(){ if (!K.T){ solo = K.S; K.S = K.fresh(); K.S.set = solo.set; K.S.intro = true; K.T = true; } };
 K.leaveT = function(){ if (K.T){ K.S = solo; solo = null; K.T = false; } };
 K.applySet = function(){
@@ -1531,7 +1532,7 @@ K.place = function(id){
 K.run = async function(id, o){
   o = o || {}; K.runId++; const my = K.runId;
   const stg = K.stages[id]; const S = K.S; const rec = S.st[id] = S.st[id] || {step:0};
-  if (rec.done && !rec.step) rec.step = 0;
+  if (rec.done && !rec.step){ Object.keys(rec).forEach(k => { delete rec[k]; }); rec.done = true; rec.step = 0; }  /* たどり終えた地点は、はじめの状態からもう一度(とちゅうなら続きから) */
   S.last = id; K.save();
   const ctx = { id, rec, back:() => (o.back || K.map)() };
   const firstTime = !S.cards[id];
