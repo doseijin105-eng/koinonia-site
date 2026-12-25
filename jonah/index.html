@@ -357,8 +357,9 @@ function spawn3(){
   const day=c3.day,animal=day>=1&&rnd()<.28;
   const spot=animal?'street':rnd()<.55?'window':rnd()<.6?'door':'street';
   const yy=spot==='window'?.385+rnd()*.12:spot==='door'?.72:.8;
-  let x,tries=0; // まど・戸口は 家(はば180)の かべの中に おさめる
-  do{x=c3.scroll+VW*(.36+rnd()*.58);if(spot!=='street'){const b=floor(x/180)*180;x=clamp(x,b+42,b+134)}tries++}while(tries<12&&c3.people.some(p=>p.state!=='gone'&&abs(p.x-x)<95&&abs(p.y-yy)<.2));
+  let x,tries=0;const near=()=>c3.people.some(p=>p.state!=='gone'&&abs(p.x-x)<95&&abs(p.y-yy)<.2); // まど・戸口は 家(はば180)の かべの中に おさめる
+  do{x=c3.scroll+VW*(.36+rnd()*.58);if(spot!=='street'){const b=floor(x/180)*180;x=clamp(x,b+42,b+134)}tries++}while(tries<12&&near());
+  if(spot!=='street'&&near())return; // あいた場所がないときは、まど・戸口を重ねて出さない
   c3.people.push({x,y:yy,spot,kind:animal?(rnd()<.5?'cow':'sheep'):KINDS[floor(rnd()*KINDS.length)],state:'in',t:0,life:(HD()?[3.6,3,2.5]:[5,4.3,3.6])[day],hue:floor(rnd()*5)});
 }
 function tap3(x,y){
@@ -756,7 +757,7 @@ function drawCh3(){
   ell(lerp(VW*.1,VW*.9,dayT),VH*(.3-ev*.18),30,30,'#fff1c2');}
   // 遠くの町なみ
   const tf=art('town_far');
-  if(tf){const h=VH*.2,w=h*tf.naturalWidth/tf.naturalHeight,off=(cam*.3)%w;for(let x=-off;x<VW;x+=w-1)g.drawImage(tf,x,VH*.38-h,w,h);g.fillStyle=seinen?vgrad(VH*.38,VH*.8,['#4b3a63','#241c3a']):'#d8bd92';g.fillRect(0,VH*.38-2,VW,VH*.44)}
+  if(tf){const h=VH*.2,w=h*tf.naturalWidth/tf.naturalHeight,off=(cam*.3)%w;for(let x=-off;x<VW;x+=w-1)g.drawImage(tf,x,VH*.38-h,w,h);g.fillStyle=seinen?vgrad(VH*.38,VH*.8,['#6a5079','#4b3a63','#352a50','#241c3a']):'#d8bd92';g.fillRect(0,VH*.38-2,VW,VH*.44)}
   else{g.fillStyle='#d9b88caa';
   for(let i=-1;i<VW/70+2;i++){const wx=i*70-(cam*.3%70),h=VH*(.18+.1*abs(sin((i+floor(cam*.3/70))*1.7)));g.fillRect(wx,VH*.62-h,60,h);}}
   // 手前の家(上の窓・戸口の位置はひとごとに絵を足す)
@@ -764,6 +765,11 @@ function drawCh3(){
   for(let i=first;i<first+VW/bw+3;i++){
     const x=i*bw-cam,h=VH*(.5+.06*sin(i*2.1)),col=WALL[((i%4)+4)%4],hs=art('house_'+(((i%4)+4)%4+1));
     if(c3.king&&hs&&palaceW()&&abs(x+bw/2-(c3.king.x-cam))<palaceW()/2-10)continue; // 宮殿のうしろは空ける
+    if(hs&&seinen){ // 青年版の壁:屋根かざりと日よけ(上の cap)は形をたもち、れんがの段(1周期 L)を下へ継ぎ足す。引きのばさない
+      const nw=hs.naturalWidth,nh=hs.naturalHeight,k=(bw+2)/nw,cap=nh-324,L=302,top=VH*(.21-.03*sin(i*2.1)),y1=top+(cap-(nh-530))*k,yb=VH*.8+4;
+      g.drawImage(hs,0,0,nw,cap,x-4,y1-cap*k,bw+2,cap*k+1);
+      for(let y=y1;y<yb;y+=L*k){const n=min(L,(yb-y)/k);g.drawImage(hs,0,cap,nw,n,x-4,y,bw+2,n*k+1)}
+      const q=g.createLinearGradient(0,VH*.62,0,yb);q.addColorStop(0,'rgba(20,12,34,0)');q.addColorStop(1,'rgba(20,12,34,.5)');g.fillStyle=q;g.fillRect(x-1,VH*.62,bw-4,yb-VH*.62);continue}
     if(hs){ // 絵の家:下の300が かべ、その上は植木ばち。屋根と日よけは形をたもち、下のかべだけを のばす
       const nw=hs.naturalWidth,nh=hs.naturalHeight,k=(bw+2)/nw,cut=nh-300+130,top=VH*(.21-.03*sin(i*2.1)),y1=top+130*k;
       g.drawImage(hs,0,0,nw,cut,x-4,y1-cut*k,bw+2,cut*k+1);g.drawImage(hs,0,cut,nw,nh-cut-2,x-4,y1,bw+2,VH*.8+4-y1);continue}
