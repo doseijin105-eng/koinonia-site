@@ -130,6 +130,8 @@
     }
     tab.hidden=true;
   }
+  // チュートリアル(tutorial.js)の「れんしゅう」のつまみが、同じ決まりで置き場所をさがすために使う
+  window.KEdge={free:free,spots:SPOTS,idle:function(){return idle&&!(dlg&&dlg.open)},at:function(){return tab&&!tab.hidden?at:null}};
   function boot(){
     if(game){init();place();setInterval(place,1200);addEventListener('resize',place)}
     document.addEventListener('click',function(e){
