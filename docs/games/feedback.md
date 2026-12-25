@@ -29,3 +29,5 @@
 ## サイトのページに入れる
 
 `feedback.js` を `data-game` なしで読みこみ、`<a href="(フォームAのURL)" data-feedback="">` を置きます。`data-feedback` にゲームの id を書くと、そのゲームの名前で開きます。空なら、窓の中でゲームを選べます。
+
+`isu`(最後の椅子)は、ゲームの中に自前の「感想を書く」があるので、`feedback.js` を読みこまない(二重に出さないため)。`yohaku`・`hitsujikai`・`shokutaku`・`amaoto`・`shippo`・`arashi` は `data-when="end"`。

@@ -23,7 +23,8 @@
     'star-journey':'星をたどって 〜博士たちの旅〜','noah-ark':'ノアの箱舟パズル','five-loaves':'五つのパンと二匹の魚',
     jericho:'エリコの城壁 〜七日目のラッパ〜',joseph:'ヨセフの七つの倉',zacchaeus:'木の上の特等席',
     'midnight-song':'真夜中のうた 〜扉がひらいた、そのあとで〜',hitoyasumi:'土星うさぎのクックと喫茶ひとやすみ',arano:'荒野の四十年 〜土星うさぎのクックと六つの記憶〜',
-    hanabi:'花火まで、あと20秒。',wasuremono:'午前零時の忘れ物係',akaito:'夜行列車と赤い糸',kaze:'風を縫う',hyakunen:'背中の上の百年市'
+    hanabi:'花火まで、あと20秒。',wasuremono:'午前零時の忘れ物係',akaito:'夜行列車と赤い糸',kaze:'風を縫う',hyakunen:'背中の上の百年市',
+    sagashite:'ひつじをさがして！',yane:'屋根から、ともだち！',arashi:'あらしのあとに残る家',utsuwa:'つぎの器、お願い！',emmaus:'エマオまでのふたり旅',kishibe:'276人の岸辺',kumo:'雲の柱、火の柱 〜荒野の旅〜',yohaku:'帰り道の余白 〜信仰と、日常と、僕らの選択。〜',isu:'最後の椅子 〜あなたが席を外したあとで〜',hitsujikai:'羊を飼う人 〜言葉にならない日曜日〜',shokutaku:'ひび割れた食卓 〜土星うさぎのクックと消えた四食〜',amaoto:'雨音の仕立て屋',shippo:'まるいしっぽの向こうに、朝が来る'
   };
   var me=document.currentScript,game=me&&me.getAttribute('data-game')||'',endOnly=me&&me.getAttribute('data-when')==='end';
   var idle=!endOnly,host,root,tab,dlg,cur='',at=null;

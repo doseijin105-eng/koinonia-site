@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#fbf1dc">
+<title>あらしのあとに残る家</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="コイノニア ゲームひろば">
+<meta property="og:title" content="あらしのあとに残る家">
+<meta property="og:description" content="雲をおして雨をふらせ、砂の上の家と岩の上の家をくらべる実験ゲーム。マタイの福音書7章のたとえから。小学生向け。無料・登録なし。">
+<meta property="og:url" content="https://koinonia-nagoya.pages.dev/arashi/">
+<meta property="og:image" content="https://koinonia-nagoya.pages.dev/img/games/share/arashi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="雲をおして雨をふらせ、砂の上の家と岩の上の家をくらべる実験ゲーム。マタイの福音書7章のたとえから。小学生向け。無料・登録なし。">
+<script src="/analytics.js" defer></script>
+<link rel="icon" href="/favicon.ico">
+<!-- 『あらしのあとに残る家』v1.1(2026-12-15)/ マタイの福音書7章24〜27節 / 外部通信なし・この1ファイルだけで動きます。
+     聖書の本文は引用せず要約しています。二軒の模型・雲を押す操作・三つの面・家のパーツ選び・砂を払う遊び・見本の家・実験ノート・砂場モードはゲーム用の創作です。 -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-touch-callout:none;background:#e6d6b8;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","BIZ UDPGothic","Yu Gothic UI","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#4a3a2e}
+#desk{position:fixed;left:0;top:0;right:0;bottom:0;background:#e6d6b8;background-image:radial-gradient(rgba(120,90,50,.13) 1.2px,transparent 1.4px),radial-gradient(rgba(255,255,255,.35) 1.2px,transparent 1.4px);background-size:22px 22px,22px 22px;background-position:0 0,11px 11px}
+#stage{position:absolute;left:0;top:0;width:360px;height:640px;transform-origin:0 0;overflow:hidden;background:#fbf1dc;box-shadow:0 6px 26px rgba(70,50,20,.28)}
+#cv{position:absolute;left:0;top:0;width:360px;height:100%;touch-action:none;display:block}
+#cv:focus{outline:none}
+#grain{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;background-size:90px 90px}
+ruby{ruby-position:over}
+rt{font-size:.5em;font-weight:600;letter-spacing:0}
+#top{position:absolute;left:0;right:0;top:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:4px 6px 0 8px;pointer-events:none}
+#chip{background:#fffaf0;border:2px solid #4a3a2e;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:5px 12px 3px;font-weight:800;font-size:15px;line-height:1.75;max-width:232px;box-shadow:2px 3px 0 rgba(74,58,46,.18)}
+.tr{display:flex;gap:6px;align-items:center;pointer-events:auto}
+button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.btn{min-height:50px;min-width:50px;padding:4px 14px 2px;font-size:16.5px;font-weight:800;line-height:1.7;border:2.5px solid #4a3a2e;border-radius:26px 14px 24px 16px/16px 24px 14px 26px;background:#fff6dc;box-shadow:2px 3px 0 rgba(74,58,46,.28);transition:transform .08s}
+.btn:active{transform:translate(1px,2px) scale(.97);box-shadow:1px 1px 0 rgba(74,58,46,.28)}
+.btn.pri{background:#ffd76a}
+.btn.sm{font-size:14px;padding:2px 10px 0}
+.btn:focus-visible,.ico:focus-visible,.opt:focus-visible{outline:3px solid #3f7fc4;outline-offset:2px}
+.ico{width:50px;height:50px;border:2.5px solid #4a3a2e;border-radius:50% 46% 52% 48%/48% 52% 46% 50%;background:#fffaf0;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:2px 3px 0 rgba(74,58,46,.22)}
+.ico svg{width:28px;height:28px}
+#under{position:absolute;left:8px;bottom:148px;z-index:3;display:flex;align-items:center;gap:6px;font-size:15px;padding:2px 12px 0 8px;background:#fffaf0}
+#under[aria-pressed="true"]{background:#bfe3f2}
+#under svg{width:26px;height:26px;flex:none}
+#under.pulse{animation:pulse .9s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09);box-shadow:0 0 0 6px rgba(255,200,60,.55)}}
+#note{position:absolute;left:54%;bottom:178px;z-index:3;background:#fffdf5;border:2px solid #4a3a2e;border-radius:10px 14px 8px 12px;padding:2px 5px 4px;font-size:10px;font-weight:800;box-shadow:2px 3px 0 rgba(74,58,46,.2);transform:translateX(-50%) rotate(1deg)}
+#note table{border-collapse:collapse}
+#note th{padding:1px 3px;text-align:center;line-height:1.2;white-space:nowrap}
+#note td{border:1.5px dashed #b79f7f;width:30px;height:24px;text-align:center;font-size:17px;font-weight:900;line-height:1}
+#note .ok{color:#2f8a57}#note .ng{color:#c8503f}
+#note .nt{text-align:center;border-bottom:1.5px solid #4a3a2e;margin-bottom:2px;line-height:1.6;font-size:11px}
+#panel{position:absolute;left:0;right:0;bottom:0;height:140px;padding:6px 10px 8px;background:#fffaf0;border-top:2.5px solid #4a3a2e;border-radius:18px 26px 0 0/10px 14px 0 0;display:flex;flex-direction:column;gap:5px;z-index:4}
+#hint{word-break:keep-all;overflow-wrap:anywhere;line-break:strict;margin:0;font-size:16px;font-weight:700;line-height:2;min-height:32px;flex:1 1 auto;overflow:hidden}
+#hint.pop{animation:hp .35s ease-out}
+@keyframes hp{0%{transform:translateY(6px);opacity:.2}100%{transform:none;opacity:1}}
+#btns,#opts{display:flex;gap:8px;justify-content:center;flex:none}
+#btns .btn,#opts .btn{flex:1 1 0;white-space:nowrap}
+#btns:empty{display:none}
+.opt{flex:1 1 0;min-height:66px;border:2.5px solid #4a3a2e;border-radius:16px 22px 14px 20px/20px 14px 22px 16px;background:#fff6dc;padding:2px 2px 0;display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:800;line-height:1.3;box-shadow:2px 3px 0 rgba(74,58,46,.25)}
+.opt canvas{width:84px;height:46px;display:block}
+.opt:active{transform:translate(1px,2px)}
+#opts .btn{font-size:14.5px;padding:2px 6px 0}
+#opts .btn b{color:#b8551f}
+#opts .btn.w2{flex:2.3 1 0}
+#opts{gap:6px}
+#legs{display:flex;gap:8px;justify-content:center;font-size:14px;font-weight:800;flex:none}
+#legs span{border:2px solid #4a3a2e;border-radius:14px;padding:0 10px;line-height:2;background:#f3e3bd}
+#legs span.on{background:#ffe27a}
+#sheet{position:absolute;left:0;right:0;bottom:0;max-height:74%;z-index:6;background:#fffaf0;border-top:3px solid #4a3a2e;border-radius:26px 20px 0 0/16px 12px 0 0;padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -6px 20px rgba(70,50,20,.22);animation:up .4s ease-out}
+@keyframes up{0%{transform:translateY(40%);opacity:0}100%{transform:none;opacity:1}}
+#sheetIn{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;font-size:17px;font-weight:700;line-height:2.15}
+#sheetIn p{margin:0 0 6px}
+#sheetIn p.q{background:#fff0bf;border-left:5px solid #e8b84a;border-radius:4px 12px 12px 4px;padding:4px 10px}
+#sheetIn p.s{font-size:14.5px;color:#6a5646}
+#sheetIn p.big{font-size:22px;text-align:center;line-height:2.1;margin:6px 0 10px}
+#sheetIn .cr{font-size:12.5px;font-weight:600;line-height:2;color:#6a5646;border-top:1.5px dashed #b79f7f;padding-top:4px;margin-top:6px}
+#sheetBtns{display:flex;gap:8px;flex:none}
+#sheetBtns .btn{flex:1 1 0}
+[hidden]{display:none!important}
+#turn{position:absolute;left:0;top:0;right:0;bottom:0;z-index:20;background:#fbf1dc;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;text-align:center;padding:20px}
+.plate{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:32/15;margin:0 auto 8px;border:2px solid #4a3a2e;border-radius:12px 16px 10px 14px;background:#f9eed6}
+#sheetIn p{word-break:keep-all;overflow-wrap:anywhere}
+.opt span{line-height:1.6}
+</style>
+</head>
+<body>
+<div id="desk"><div id="stage">
+<canvas id="cv" tabindex="0" aria-label="じっけんの がめん。そらを おすと あめが ふります"></canvas>
+<div id="grain"></div>
+<div id="top"><div id="chip"></div><div class="tr"><button id="restart" class="btn sm" hidden>さいしょから</button><button id="mute" class="ico" aria-label="おとを けす" aria-pressed="false"></button></div></div>
+<button id="under" class="btn" aria-pressed="false"><svg viewBox="0 0 26 26" fill="none" stroke="#4a3a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c4-3 6 2 10 0s6-2 10 0v13H3z" fill="#f2d998"/><path d="M3 15c4-2 7 2 11 0s5-1 9 1v5H3z" fill="#9aa5b0"/></svg><span>じめんの<ruby>下<rt>した</rt></ruby></span></button>
+<div id="note" hidden></div>
+<div id="panel"><p id="hint" aria-live="polite"></p><div id="legs" hidden></div><div id="opts" hidden></div><div id="btns"></div></div>
+<div id="sheet" hidden><div id="sheetIn"></div><div id="sheetBtns"></div></div>
+</div><div id="turn" hidden><div>📱 スマホを たてに して あそんでね</div></div></div>
+<script>
+/* ===== じめんと いえの けいさん(sim) =====
+   地面を はば3pxの 細い列に 分け、列ごとに「岩の高さ・砂のあつさ・水の量」を もつ。
+   家は 左右2本の あし(土台)の 下の 高さだけで かたむきが きまる。 */
+var COL = 3, NCOL = 120, WW = 360;
+var P = {
+  DT: 1 / 60, SUB: 4,
+  RAIN: 6.5,            // 雨のつよさ1のとき 1秒に ふる水(px)
+  A0: 0.08, AMAX: 0.45, FR: 0.9, // 水の はやさ(くだの ひろさ・まさつ)
+  KD: 0.03, EMAX: 0.14, KS: 0.1, SMAX: 0.25, YIELD: 1.6, MAXDIG: 26, // KS=雨つぶが 砂を はねとばす つよさ            // 水が 砂を けずる つよさ
+  SL0: 0.35, SL1: 0.5,  // 坂が きついほど よく けずれる
+  INF: 0.45,            // しみこみ(px/秒)
+  RD: 3.4, RWET: 2.2,   // 砂が くずれる かたむき(かわいた砂 / ぬれた砂)
+  DEPB: 0.004, DEPS: 0.08,
+  FALL: 0.27,           // これより かたむくと たおれる(ラジアン)
+  TILT: 0.07, SINK: 5   // 「かたむいた」「しずんだ」と みなす さかい
+};
+var HOUSE = { W: 56, RW: 62, WALL: 32, PAD: 2 };
+
+function lerpPts(pts, x) {
+  if (x <= pts[0][0]) return pts[0][1];
+  for (var i = 1; i < pts.length; i++) {
+    if (x <= pts[i][0]) {
+      var a = pts[i - 1], b = pts[i], t = (x - a[0]) / (b[0] - a[0]);
+      t = t * t * (3 - 2 * t) * 0.5 + t * 0.5; // すこし まるく
+      return a[1] + (b[1] - a[1]) * t;
+    }
+  }
+  return pts[pts.length - 1][1];
+}
+function wob(x, k) { return Math.sin(x * 0.21 + k) * 0.5 + Math.sin(x * 0.087 + k * 2.3) * 0.8; }
+
+function buildTerrain(def) {
+  var T = {
+    rock: new Float32Array(NCOL), sand: new Float32Array(NCOL), water: new Float32Array(NCOL),
+    sed: new Float32Array(NCOL), wet: new Float32Array(NCOL), drain: new Uint8Array(NCOL),
+    s0: new Float32Array(NCOL), sandInit: null, flux: new Float32Array(NCOL + 1),
+    rainAcc: new Float32Array(NCOL), ero: new Float32Array(NCOL),
+    sea: def.sea || 0, brushDepth: def.brushDepth || 0, dw: new Float32Array(NCOL), ds: new Float32Array(NCOL), de: new Float32Array(NCOL), F: new Float32Array(NCOL), land: new Float32Array(NCOL), sc: new Float32Array(NCOL), base: new Float32Array(NCOL)
+  };
+  for (var i = 0; i < NCOL; i++) {
+    var x = (i + 0.5) * COL, s = def.surf(x), r = Math.min(s, def.rock(x));
+    if (s - r < 0.6) r = s;
+    T.rock[i] = r; T.sand[i] = s - r; T.s0[i] = s; T.drain[i] = def.drain(x) ? 1 : 0;
+  }
+  if (T.sea) for (i = 0; i < NCOL; i++) if (T.s0[i] < T.sea - 0.5 && (def.drain((i + 0.5) * COL - 12) || def.drain((i + 0.5) * COL + 12))) T.drain[i] = 1;
+  // これより 下には けずれない 高さ(水の 出口より ひくく ならない)
+  for (i = 0; i < NCOL; i++) {
+    var lv = 1e9, j;
+    for (j = i; j >= 0; j--) if (T.drain[j]) { lv = Math.min(lv, (T.sea && T.s0[j] < T.sea) ? T.sea - 6 : T.s0[j] + 0.3); break; }
+    for (j = i; j < NCOL; j++) if (T.drain[j]) { lv = Math.min(lv, (T.sea && T.s0[j] < T.sea) ? T.sea - 6 : T.s0[j] + 0.3); break; }
+    T.base[i] = lv > 1e8 ? 0 : lv;
+  }
+  T.sandInit = new Float32Array(T.sand);
+  if (T.sea) for (i = 0; i < NCOL; i++) if (T.drain[i]) T.water[i] = Math.max(0, T.sea - T.s0[i]);
+  return T;
+}
+
+/* 家を 地面に おく:左右の あしが どこまで とどくかを きめる */
+function placeHouse(T, h) {
+  var c0 = Math.round((h.x - HOUSE.W / 2) / COL), c1 = c0 + Math.round(HOUSE.W / COL) - 1;
+  if (c0 < 1) { c1 += 1 - c0; c0 = 1; } if (c1 > NCOL - 2) { c0 -= c1 - (NCOL - 2); c1 = NCOL - 2; }
+  h.c0 = c0; h.c1 = c1; h.x = (c0 + c1 + 1) * COL / 2;
+  var top = -1e9, i;
+  for (i = c0; i <= c1; i++) top = Math.max(top, T.rock[i] + T.sand[i]);
+  var sL = -1e9, rL = -1e9, sR = -1e9, rR = -1e9;
+  for (i = 0; i < HOUSE.PAD; i++) {
+    sL = Math.max(sL, T.rock[c0 + i] + T.sand[c0 + i]); rL = Math.max(rL, T.rock[c0 + i]);
+    sR = Math.max(sR, T.rock[c1 - i] + T.sand[c1 - i]); rR = Math.max(rR, T.rock[c1 - i]);
+  }
+  h.slab = top + 3;
+  h.tipL = Math.max(rL, sL - h.D); h.tipR = Math.max(rR, sR - h.D);
+  h.lenL = h.slab - h.tipL; h.lenR = h.slab - h.tipR;
+  h.tipL0 = h.tipL; h.tipR0 = h.tipR;
+  h.onL = h.tipL - rL < 0.6; h.onR = h.tipR - rR < 0.6;
+  h.xL = (c0 + HOUSE.PAD / 2) * COL; h.xR = (c1 + 1 - HOUSE.PAD / 2) * COL;
+  h.eaveL = c0 - 1; h.eaveR = c1 + 1; // 屋根の はしから 水が おちる 列
+  h.ang = 0; h.state = 'ok'; h.fall = 0; h.fallTo = 0; h.rain = 0; h.placed = true; h.creak = 0;
+  return h;
+}
+function houseAngle(h) { return Math.atan2((h.tipR + h.lenR) - (h.tipL + h.lenL), h.xR - h.xL); }
+function houseSink(h) { return ((h.tipL0 - h.tipL) + (h.tipR0 - h.tipR)) / 2; }
+function houseResult(h) {
+  if (h.state === 'fallen') return 'fall';
+  if (Math.abs(h.ang) >= P.TILT || houseSink(h) >= P.SINK) return 'tilt';
+  return 'ok';
+}
+function surfAt(T, x) { var i = Math.max(0, Math.min(NCOL - 1, Math.floor(x / COL))); return T.rock[i] + T.sand[i]; }
+
+/* たおれた家が 地面に よりかかる 角度を さがす */
+function fallAngle(T, h) {
+  var dir = h.ang < 0 ? 1 : -1; // ang<0 = 右が ひくい → 右へ たおれる
+  var px = dir > 0 ? h.xR : h.xL, py = dir > 0 ? h.tipR : h.tipL;
+  var lx = dir > 0 ? HOUSE.W / 2 - 4 : -(HOUSE.W / 2 - 4);
+  var pts = [[dir * HOUSE.RW / 2, HOUSE.WALL + 8], [0, HOUSE.WALL + 34], [dir * (HOUSE.W / 2 - 2), HOUSE.WALL + 6]];
+  var a0 = Math.abs(h.ang), best = 1.45;
+  for (var a = a0; a < 1.6; a += 0.03) {
+    var hit = false;
+    for (var k = 0; k < pts.length; k++) {
+      var ux = pts[k][0] - lx, uy = pts[k][1] + (dir > 0 ? h.lenR : h.lenL);
+      var c = Math.cos(a), s = Math.sin(a);
+      var wx = px + ux * c + dir * uy * s, wy = py - dir * ux * s + uy * c;
+      if (wx < 0 || wx > WW) continue;
+      if (wy <= surfAt(T, wx) + 1) { hit = true; break; }
+    }
+    if (hit) { best = a; break; }
+  }
+  return best;
+}
+
+/* 1コマ(1/60秒)すすめる。rain = {x, w, i, flat} か null */
+function stepSim(W, rain) {
+  var T = W.T, n = NCOL, r = T.rock, s = T.sand, w = T.water, sed = T.sed, fl = T.flux, dw = T.dw, ds = T.ds;
+  var i, k, hs = W.houses, h, j;
+  var ev = { ero: 0, creak: 0, fell: 0 };
+  // --- あめ(屋根に ふった 雨は のきさきから おちる)---
+  if (rain && rain.i > 0) {
+    var half = rain.w / 2, c0 = Math.max(0, Math.ceil((rain.x - half) / COL - 0.5)), c1 = Math.min(n - 1, Math.floor((rain.x + half) / COL - 0.5)), land = T.land;
+    for (i = 0; i < n; i++) land[i] = 0;
+    for (i = c0; i <= c1; i++) {
+      var xc = (i + 0.5) * COL, u = (xc - rain.x) / half;
+      var amt = P.RAIN * rain.i * (rain.flat ? 1 : (1 - 0.45 * u * u)) * P.DT, tc = i;
+      T.rainAcc[i] += amt;
+      for (j = 0; j < hs.length; j++) {
+        h = hs[j];
+        if (h.placed && h.state !== 'fallen' && i >= h.eaveL && i <= h.eaveR) { tc = xc < h.x ? h.eaveL : h.eaveR; h.rain += amt; break; }
+      }
+      land[tc] += amt;
+    }
+    for (i = c0 - 1; i <= c1 + 1; i++) {
+      if (i < 0 || i >= n || land[i] <= 0) continue;
+      w[i] += land[i];
+      if (s[i] > 0 && !T.drain[i]) { // 雨つぶが 砂を はねとばす
+        var sp = Math.min(P.KS * land[i], P.SMAX, s[i], Math.max(0, r[i] + s[i] - Math.max(T.base[i], T.s0[i] - P.MAXDIG)));
+        if (sp > 0) { s[i] -= sp; sed[i] += sp; T.ero[i] += sp; ev.ero += sp; }
+      }
+    }
+  }
+  // --- 水の ながれ(となりどうしを つなぐ「水の くだ」)と 砂の けずれ ---
+  var de = T.de, F = T.F, sc = T.sc, base = T.base;
+  for (k = 0; k < P.SUB; k++) {
+    for (i = 0; i < n - 1; i++) {
+      var d = r[i] + s[i] + w[i] - r[i + 1] - s[i + 1] - w[i + 1];
+      var A = P.A0 * (d > 0 ? w[i] : w[i + 1]); if (A > P.AMAX) A = P.AMAX;
+      var f = F[i] * P.FR + A * d;
+      if (f > 0 && w[i] <= 1e-4) f = 0; if (f < 0 && w[i + 1] <= 1e-4) f = 0;
+      F[i] = f;
+    }
+    for (i = 0; i < n; i++) {
+      var out = (i < n - 1 && F[i] > 0 ? F[i] : 0) + (i > 0 && F[i - 1] < 0 ? -F[i - 1] : 0);
+      sc[i] = out > w[i] * 0.9 ? w[i] * 0.9 / out : 1; dw[i] = 0; ds[i] = 0; de[i] = 0;
+    }
+    for (i = 0; i < n - 1; i++) {
+      f = F[i]; if (f === 0) { fl[i] = 0; continue; }
+      var src = f > 0 ? i : i + 1, dst = f > 0 ? i + 1 : i;
+      f = Math.abs(f) * sc[src]; F[i] = src === i ? f : -f; fl[i] = F[i];
+      if (f <= 0) continue;
+      dw[src] -= f; dw[dst] += f;
+      var sm = sed[src] * Math.min(0.9, f / w[src]); ds[src] -= sm; ds[dst] += sm;
+      var drop = r[src] + s[src] - r[dst] - s[dst];
+      if (drop > 0 && s[src] > 0 && !T.drain[src]) {
+        var e = P.KD * f * (P.SL0 + P.SL1 * Math.min(2, drop / COL));
+        de[src] += e > P.EMAX ? P.EMAX : e;
+      }
+    }
+    for (i = 0; i < n; i++) {
+      w[i] += dw[i]; if (w[i] < 0) w[i] = 0;
+      if (de[i] > 0) {
+        var e2 = Math.min(de[i], s[i], Math.max(0, r[i] + s[i] - Math.max(base[i], T.s0[i] - P.MAXDIG)));
+        if (e2 > 0) { s[i] -= e2; ds[i] += e2; T.ero[i] += e2; ev.ero += e2; }
+      }
+      sed[i] += ds[i]; if (sed[i] < 0) sed[i] = 0;
+      if (T.drain[i]) { w[i] = T.sea ? Math.max(0, T.sea - r[i] - s[i]) : 0; sed[i] = 0; continue; }
+      if (sed[i] > 0) {
+        var act = w[i] > 0.05 ? Math.min(1, (Math.abs(fl[i]) + (i > 0 ? Math.abs(fl[i - 1]) : 0)) / (w[i] * 0.25)) : 0;
+        var dep = w[i] < 0.05 ? sed[i] : sed[i] * (P.DEPB + P.DEPS * (1 - act));
+        sed[i] -= dep; s[i] += dep;
+      }
+    }
+  }
+  // --- しみこみ・ぬれぐあい・砂の くずれ ---
+  for (i = 0; i < n; i++) {
+    if (w[i] > 0) { w[i] -= P.INF * P.DT; if (w[i] < 0) w[i] = 0; }
+    T.wet[i] += (w[i] > 0.15 ? 2.2 : -0.45) * P.DT; if (T.wet[i] > 1) T.wet[i] = 1; if (T.wet[i] < 0) T.wet[i] = 0;
+    T.ero[i] *= 0.9;
+  }
+  slump(T);
+  for (i = 0; i < n; i++) if (T.drain[i]) { s[i] = T.sandInit[i]; }
+  // --- 家:左右の あしの 下を しらべる ---
+  for (j = 0; j < hs.length; j++) {
+    h = hs[j]; if (!h.placed) continue;
+    if (h.state === 'fallen') { // たおれた あとも 地面に ねたまま(ういたり しない)
+      if (h.fall < 1) h.fall = Math.min(1, h.fall + P.DT / 0.9);
+      var lowR = h.ang < 0, sLow = -1e9;
+      for (i = 0; i < HOUSE.PAD; i++) sLow = Math.max(sLow, lowR ? r[h.c1 - i] + s[h.c1 - i] : r[h.c0 + i] + s[h.c0 + i]);
+      if (lowR) { if (sLow < h.tipR) h.tipR = sLow; } else if (sLow < h.tipL) h.tipL = sLow;
+      if (h.fall >= 1 && W.tick % 6 === 0) { var fa = fallAngle(T, h); if (fa > h.fallTo) h.fallTo = Math.min(fa, h.fallTo + 0.03); }
+      continue;
+    }
+    var sL = -1e9, sR = -1e9, rL = -1e9, rR = -1e9, wL = 0, wR = 0;
+    for (i = 0; i < HOUSE.PAD; i++) {
+      sL = Math.max(sL, r[h.c0 + i] + s[h.c0 + i]); sR = Math.max(sR, r[h.c1 - i] + s[h.c1 - i]);
+      rL = Math.max(rL, r[h.c0 + i]); rR = Math.max(rR, r[h.c1 - i]);
+      wL = Math.max(wL, T.wet[h.c0 + i]); wR = Math.max(wR, T.wet[h.c1 - i]);
+    }
+    if (sL < h.tipL) h.tipL = sL; if (sR < h.tipR) h.tipR = sR;
+    // かたむいた家は ひくい がわの あしに おもさが かかり、ぬれた砂に しずみこむ(岩は しずまない)
+    var a0 = houseAngle(h);
+    if (Math.abs(a0) > 0.012) {
+      var yz = P.YIELD * Math.min(3, Math.abs(a0) / 0.1) * P.DT;
+      if (a0 < 0) { if (wR > 0.4) h.tipR = Math.max(rR, h.tipR - yz * wR); }
+      else if (wL > 0.4) h.tipL = Math.max(rL, h.tipL - yz * wL);
+    }
+    var na = houseAngle(h);
+    if (Math.abs(na) - h.creak > 0.035) { h.creak = Math.abs(na); ev.creak = 1; }
+    h.ang = na;
+    h.state = Math.abs(na) >= P.TILT ? 'tilt' : 'ok';
+    if (Math.abs(na) >= P.FALL) { h.state = 'fallen'; h.fall = 0; h.fallTo = fallAngle(T, h); ev.fell = 1; }
+  }
+  W.tick++;
+  return ev;
+}
+function slump(T) { // 左右 おなじ あつかいで くずす
+  var r = T.rock, s = T.sand, w = T.water, n = NCOL, i, d, lim, m, de = T.de;
+  for (i = 0; i < n; i++) de[i] = 0;
+  for (i = 0; i < n - 1; i++) {
+    d = r[i] + s[i] - r[i + 1] - s[i + 1]; lim = (w[i] > 0.2 || w[i + 1] > 0.2) ? P.RWET : P.RD;
+    if (d > lim && s[i] > 0) { m = Math.min(s[i] * 0.5, (d - lim) * 0.25); de[i] -= m; de[i + 1] += m; }
+    else if (d < -lim && s[i + 1] > 0) { m = Math.min(s[i + 1] * 0.5, (-d - lim) * 0.25); de[i + 1] -= m; de[i] += m; }
+  }
+  for (i = 0; i < n; i++) { s[i] += de[i]; if (s[i] < 0) s[i] = 0; }
+}
+function totalWater(T) { var t = 0; for (var i = 0; i < NCOL; i++) t += T.water[i]; return t; }
+
+/* ゆびで 砂を はらう。もどりね = {out: とりのぞいた砂, hit: あたらしく 岩が 見えたか} */
+function brushSand(T, x, power) {
+  var out = 0, hit = false, c = Math.floor(x / COL);
+  for (var i = c - 4; i <= c + 4; i++) {
+    if (i < 1 || i >= NCOL - 1 || T.drain[i]) continue;
+    var u = ((i + 0.5) * COL - x) / 13, g = Math.max(0, 1 - u * u) * power;
+    var floor = Math.max(T.rock[i], T.s0[i] - T.brushDepth), cur = T.rock[i] + T.sand[i];
+    var m = Math.min(g, cur - floor);
+    if (m > 0) { var before = T.sand[i]; T.sand[i] -= m; out += m; if (before >= 0.5 && T.sand[i] < 0.5) { T.sand[i] = 0; hit = true; } }
+  }
+  return { out: out, hit: hit };
+}
+
+function snapWorld(W) {
+  return {
+    sand: new Float32Array(W.T.sand), water: new Float32Array(W.T.water), sed: new Float32Array(W.T.sed),
+    wet: new Float32Array(W.T.wet), rainAcc: new Float32Array(W.T.rainAcc), tick: W.tick,
+    hs: W.houses.map(function (h) { var o = {}; for (var k in h) if (typeof h[k] !== 'object') o[k] = h[k]; return o; })
+  };
+}
+function restoreWorld(W, S) {
+  W.T.sand.set(S.sand); W.T.water.set(S.water); W.T.sed.set(S.sed); W.T.wet.set(S.wet); W.T.rainAcc.set(S.rainAcc); W.tick = S.tick;
+  W.T.ero.fill(0); W.T.F.fill(0);
+  for (var j = 0; j < W.houses.length; j++) { var o = S.hs[j]; if (o) for (var k in o) W.houses[j][k] = o[k]; }
+}
+
+/* ===== 面(とち)の かたち ===== */
+function mirror(f) { return function (x) { return f(x > 180 ? 360 - x : x); }; }
+var LEVELS = {
+  exp: function () {
+    var sf = mirror(function (x) { return lerpPts([[0, 60], [38, 69], [44, 71], [60, 92], [78, 103], [136, 110], [180, 113]], x); });
+    return {
+      surf: sf,
+      rock: function (x) { return x < 182 ? 15 + wob(x, 1) * 1.5 : sf(x) - 3; },
+      drain: function (x) { return x < 3 || x > 357; },
+      houses: [{ x: 109.5, D: 4 }, { x: 250.5, D: 4 }]
+    };
+  },
+  s1: function () {
+    var sf = function (x) { return lerpPts([[0, 42], [36, 56], [46, 63], [120, 82], [188, 99], [208, 107], [236, 110], [300, 112], [334, 108], [350, 97], [360, 90]], x) + (x > 206 && x < 340 ? wob(x, 4) * 0.9 : 0); };
+    return {
+      surf: sf, sea: 62,
+      rock: function (x) { return x < 178 ? 22 + wob(x, 2) * 2 : (x < 207 ? lerpPts([[178, 24], [207, 108]], x) : sf(x)); },
+      drain: function (x) { return x < 36 || x > 357; },
+      houses: [{ x: 150, D: 4 }]
+    };
+  },
+  s2: function () {
+    var sf = function (x) { return lerpPts([[0, 42], [36, 56], [46, 63], [110, 78], [200, 95], [300, 110], [352, 116], [360, 114]], x) + (x > 60 ? wob(x, 7) * 0.8 : 0); };
+    var dep = function (x) {
+      if (x >= 106 && x <= 131) return 5;
+      if (x >= 196 && x <= 302) return x < 230 ? 6 : (x < 236 ? lerpPts([[230, 6], [236, 11]], x) : (x < 262 ? 11 : (x < 268 ? lerpPts([[262, 11], [268, 8]], x) : 8)));
+      if (x > 302) return 26;
+      return 70;
+    };
+    return {
+      surf: sf, sea: 62, brushDepth: 16,
+      rock: function (x) { return Math.max(20 + wob(x, 3) * 2, sf(x) - dep(x)); },
+      drain: function (x) { return x < 36 || x > 357; },
+      houses: [{ x: 150, D: 4 }]
+    };
+  },
+  s3: function () {
+    var sf = mirror(function (x) { return lerpPts([[0, 60], [40, 69], [46, 71], [62, 95], [78, 108], [136, 116], [162, 118], [174, 100], [180, 96]], x); });
+    return {
+      surf: sf,
+      rock: function (x) { return Math.max(12, sf(x) - 22 - wob(x > 180 ? 360 - x : x, 5) * 0.8); },
+      drain: function (x) { return x < 3 || x > 357 || (x > 176 && x < 184); },
+      houses: [{ x: 109.5, D: 4 }, { x: 250.5, D: 4 }]
+    };
+  },
+  box0: function () {
+    var sf = function (x) { return lerpPts([[0, 42], [36, 56], [46, 63], [130, 86], [200, 98], [250, 108], [300, 111], [334, 107], [350, 97], [360, 90]], x) + (x > 60 ? wob(x, 9) * 0.8 : 0); };
+    return {
+      surf: sf, sea: 62, brushDepth: 20,
+      rock: function (x) { return x < 140 ? 22 + wob(x, 2) * 2 : (x < 150 ? lerpPts([[140, 24], [150, sf(150) - 9]], x) : (x < 236 ? sf(x) - 9 + wob(x, 6) * 2 : (x < 250 ? lerpPts([[236, sf(236) - 9], [250, sf(250)]], x) : sf(x)))); },
+      drain: function (x) { return x < 36 || x > 357; },
+      houses: [{ x: 110, D: 4 }]
+    };
+  },
+  box1: function () {
+    var sf = function (x) { return lerpPts([[0, 86], [24, 98], [70, 112], [120, 104], [160, 84], [180, 76], [200, 84], [250, 104], [300, 114], [340, 104], [360, 92]], x) + wob(x, 11) * 0.7; };
+    return {
+      surf: sf, brushDepth: 20,
+      rock: function (x) { return x < 180 ? Math.max(14, sf(x) - 7 - Math.max(0, 70 - x) * 0.5) : Math.max(14, sf(x) - 14 - Math.max(0, x - 250) * 0.9); },
+      drain: function (x) { return x < 3 || x > 357 || (x > 176 && x < 184); },
+      houses: [{ x: 250, D: 4 }]
+    };
+  },
+  box2: function () {
+    var sf = function (x) { return lerpPts([[0, 42], [36, 56], [46, 63], [100, 92], [150, 108], [210, 108], [260, 92], [314, 63], [324, 56], [360, 42]], x) + (x > 60 && x < 300 ? wob(x, 13) * 0.8 : 0); };
+    return {
+      surf: sf, sea: 62, brushDepth: 20,
+      rock: function (x) { return Math.max(18, sf(x) - 4 - Math.abs(x - 205) * 0.42); },
+      drain: function (x) { return x < 36 || x > 324; },
+      houses: [{ x: 120, D: 4 }]
+    };
+  }
+};
+function makeWorld(id) {
+  var def = LEVELS[id](), W = { id: id, T: buildTerrain(def), houses: [], tick: 0 };
+  def.houses.forEach(function (o) { W.houses.push({ x: o.x, D: o.D, placed: false, state: 'ok', ang: 0, fall: 0, rain: 0, design: { wall: 0, win: 0, roof: 0 } }); });
+  return W;
+}
+
+/* ===== え(絵)を かく ===== */
+var INK = '#4a3a2e', PAPER = '#fbf1dc';
+var COLS = {
+  sand: '#f2d998', sandWet: '#d9b874', sandIn: '#f6e2ad', rock: '#9aa5b0', rockD: '#6d7985', rockL: '#c4ccd3',
+  soil: '#c9a173', soilD: '#b0885a', water: 'rgba(86,154,214,0.80)', waterL: '#d5ecfb', mud: 'rgba(150,140,110,0.85)'
+};
+var WALLS = [['#fff3dc', '#e9d3ad'], ['#dc946c', '#b96f4b'], ['#cc9d63', '#a67a45']];
+var ROOFS = ['#d9604d', '#5b8fc8', '#5ea67c'];
+var BOIL = 0;
+function hsh(n) { n = Math.sin(n * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n); }
+function jit(seed, amp) { return (hsh(seed) - 0.5) * 2 * amp; }
+function skPath(c, pts, close, seed, amp) {
+  c.beginPath();
+  for (var k = 0; k < pts.length; k++) {
+    var x = pts[k][0] + jit(seed + k * 7.3 + BOIL * 13.1, amp), y = pts[k][1] + jit(seed + k * 3.7 + 50 + BOIL * 5.3, amp);
+    if (k) c.lineTo(x, y); else c.moveTo(x, y);
+  }
+  if (close) c.closePath();
+}
+function skFill(c, pts, fill, seed, amp, lw) {
+  skPath(c, pts, true, seed, amp == null ? 0.6 : amp);
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  c.strokeStyle = INK; c.lineWidth = lw || 1.6; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke();
+}
+function skLine(c, pts, col, lw, seed, amp) { skPath(c, pts, false, seed, amp == null ? 0.6 : amp); c.strokeStyle = col || INK; c.lineWidth = lw || 1.4; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); }
+
+/* もよう(クレヨンの つぶ・岩の ひび・土の しま) */
+var PAT = {};
+function makePatterns(c) {
+  function mk(w, h, fn) { var cv = document.createElement('canvas'); cv.width = w; cv.height = h; var g = cv.getContext('2d'); fn(g); return c.createPattern(cv, 'repeat'); }
+  PAT.sand = mk(48, 48, function (g) { for (var i = 0; i < 46; i++) { g.fillStyle = i % 3 ? 'rgba(190,150,80,0.55)' : 'rgba(255,250,225,0.8)'; g.beginPath(); g.arc(hsh(i) * 48, hsh(i + 9.1) * 48, 0.6 + hsh(i + 3.3) * 0.9, 0, 7); g.fill(); } });
+  PAT.rock = mk(64, 64, function (g) { g.lineCap = 'round'; for (var i = 0; i < 9; i++) { var x = hsh(i * 2.1) * 64, y = hsh(i * 5.7 + 1) * 64; g.strokeStyle = i % 2 ? 'rgba(80,92,104,0.55)' : 'rgba(225,232,238,0.6)'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + jit(i, 9), y + 6 + hsh(i) * 7); g.lineTo(x + jit(i + 4, 12), y + 14 + hsh(i + 2) * 6); g.stroke(); } });
+  PAT.soil = mk(40, 40, function (g) { g.lineCap = 'round'; for (var i = 0; i < 12; i++) { var x = hsh(i * 3.3) * 40, y = hsh(i * 7.9 + 2) * 40; g.strokeStyle = i % 2 ? 'rgba(150,108,62,0.45)' : 'rgba(232,200,150,0.5)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 7 + hsh(i) * 5, y - 2 + jit(i, 2)); g.stroke(); } });
+  PAT.paperCv = null; PAT.paper = mk(90, 90, function (g) { PAT.paperCv = g.canvas; for (var i = 0; i < 260; i++) { g.fillStyle = i % 2 ? 'rgba(120,90,50,0.05)' : 'rgba(255,255,255,0.10)'; g.fillRect(hsh(i * 1.7) * 90, hsh(i * 2.9 + 4) * 90, 1 + hsh(i) * 2, 1 + hsh(i + 1) * 1.5); } });
+}
+
+function surfY(V, i) { var T = V.W.T; return V.baseY - T.rock[i] - T.sand[i]; }
+function surfYx(V, x) { return surfY(V, Math.max(0, Math.min(NCOL - 1, Math.floor(x / COL)))); }
+function groundPath(c, V, topFn, bottom) {
+  c.beginPath(); c.moveTo(0, bottom); c.lineTo(0, topFn(0));
+  for (var i = 0; i < NCOL; i++) c.lineTo((i + 0.5) * COL, topFn(i));
+  c.lineTo(WW, topFn(NCOL - 1)); c.lineTo(WW, bottom); c.closePath();
+}
+
+/* そら(うごかない ぶぶんは 1まいの えに して おく) */
+function paintBack(c, V) {
+  var H = V.H, g = c.createLinearGradient(0, 0, 0, V.baseY - 60), x;
+  g.addColorStop(0, '#cfe7ee'); g.addColorStop(0.6, '#eaf1e2'); g.addColorStop(1, '#f9eed6');
+  c.fillStyle = g; c.fillRect(0, 0, WW, H);
+  c.fillStyle = '#d6e3c6'; c.beginPath(); c.moveTo(0, V.baseY - 96);
+  for (x = 0; x <= WW; x += 12) c.lineTo(x, V.baseY - 118 - Math.sin(x * 0.021 + 1) * 16 - Math.sin(x * 0.05) * 5);
+  c.lineTo(WW, V.baseY); c.lineTo(0, V.baseY); c.fill();
+  // とおくの 木(まるい 木と とがった 木)
+  var trees = [[22, 0], [58, 1], [92, 0], [214, 1], [236, 0], [318, 0], [342, 1]];
+  for (var k = 0; k < trees.length; k++) {
+    var tx = trees[k][0], ty = V.baseY - 118 - Math.sin(tx * 0.021 + 1) * 16 - Math.sin(tx * 0.05) * 5 + 4;
+    c.strokeStyle = '#8c9e7c'; c.lineWidth = 2; c.beginPath(); c.moveTo(tx, ty); c.lineTo(tx, ty - 7); c.stroke();
+    c.fillStyle = k % 2 ? '#a9c497' : '#b5cfa2';
+    if (trees[k][1]) { c.beginPath(); c.moveTo(tx - 7, ty - 5); c.lineTo(tx, ty - 24); c.lineTo(tx + 7, ty - 5); c.closePath(); c.fill(); }
+    else { c.beginPath(); c.arc(tx, ty - 12, 8, 0, 7); c.arc(tx - 5, ty - 8, 5, 0, 7); c.arc(tx + 5, ty - 8, 5, 0, 7); c.fill(); }
+  }
+  c.fillStyle = '#c3d8b6'; c.beginPath(); c.moveTo(0, V.baseY - 80);
+  for (x = 0; x <= WW; x += 12) c.lineTo(x, V.baseY - 96 - Math.sin(x * 0.017 + 4) * 12 - Math.sin(x * 0.043 + 2) * 6);
+  c.lineTo(WW, V.baseY); c.lineTo(0, V.baseY); c.fill();
+  // ちいさな 花
+  var fc = ['#f2a6a0', '#fff2b8', '#d8c1ec', '#ffffff'];
+  for (k = 0; k < 26; k++) { var fx = hsh(k * 4.1) * WW, fy = V.baseY - 92 - Math.sin(fx * 0.017 + 4) * 12 - Math.sin(fx * 0.043 + 2) * 6 + 6 + hsh(k * 2.3) * 14; c.fillStyle = fc[k % 4]; c.beginPath(); c.arc(fx, fy, 1.4, 0, 7); c.fill(); }
+  // とおい くも
+  c.fillStyle = 'rgba(255,255,255,0.55)';
+  [[60, 150, 1], [250, 190, 0.8], [150, 230, 0.6]].forEach(function (q) { var y = q[1] * (V.baseY / 500), r = 12 * q[2]; c.beginPath(); c.ellipse(q[0], y, r * 2.6, r, 0, 0, 7); c.ellipse(q[0] + r * 1.2, y - r * 0.6, r * 1.4, r * 0.9, 0, 0, 7); c.fill(); });
+}
+function drawSky(c, V) {
+  var st = V.storm, k;
+  if (!V.back || V.backKey !== V.k + '/' + V.H + '/' + V.baseY) {
+    V.back = V.back || document.createElement('canvas'); V.back.width = Math.round(WW * V.k); V.back.height = Math.round(V.H * V.k);
+    var bc = V.back.getContext('2d'); bc.setTransform(V.k, 0, 0, V.k, 0, 0); paintBack(bc, V); V.backKey = V.k + '/' + V.H + '/' + V.baseY;
+  }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(V.back, 0, 0); c.restore();
+  var sa = Math.max(0, 1 - st * 1.6);
+  if (sa > 0.02) { // おひさま
+    c.save(); c.globalAlpha = sa; c.translate(304, 92 + (V.H - 560) * 0.1);
+    c.fillStyle = '#ffd86b'; c.strokeStyle = '#e9a23b'; c.lineWidth = 2;
+    for (k = 0; k < 10; k++) { var a = k * 0.628 + V.t * 0.15; c.beginPath(); c.moveTo(Math.cos(a) * 24, Math.sin(a) * 24); c.lineTo(Math.cos(a) * (31 + (k % 2) * 4), Math.sin(a) * (31 + (k % 2) * 4)); c.stroke(); }
+    c.beginPath(); c.arc(0, 0, 19, 0, 7); c.fill(); c.stroke(); c.restore();
+  }
+  if (V.rainbow > 0.01) { // にじ
+    c.save(); c.globalAlpha = V.rainbow * 0.75; c.lineWidth = 5; var rc = ['#e8705f', '#f2a655', '#f4d867', '#8cc98a', '#6aa9dc', '#9a86c9'];
+    for (k = 0; k < 6; k++) { c.strokeStyle = rc[k]; c.beginPath(); c.arc(180, V.baseY - 96, 168 - k * 5, Math.PI * 1.06, Math.PI * (1.06 + 0.88 * Math.min(1, V.rainbow * 1.2))); c.stroke(); }
+    c.restore();
+  }
+  // とり(はれて いる とき だけ)
+  if (sa > 0.3) {
+    c.save(); c.globalAlpha = sa * 0.8; c.strokeStyle = INK; c.lineWidth = 1.4; c.lineCap = 'round';
+    for (k = 0; k < 3; k++) {
+      var bx = ((V.t * (9 + k * 3) + k * 140) % (WW + 80)) - 40, by = 170 + k * 22 + Math.sin(V.t * 0.8 + k) * 6, fl = Math.sin(V.t * 7 + k * 2) * 3;
+      c.beginPath(); c.moveTo(bx - 6, by - fl); c.quadraticCurveTo(bx - 3, by - 3, bx, by); c.quadraticCurveTo(bx + 3, by - 3, bx + 6, by - fl); c.stroke();
+    }
+    c.restore();
+  }
+  if (st > 0.01) { c.fillStyle = 'rgba(72,84,108,' + (st * 0.42) + ')'; c.fillRect(0, 0, WW, V.H); }
+  if (V.bolt > 0) { // いなびかり(とおくで ぴかっ)
+    c.fillStyle = 'rgba(255,253,235,' + (V.bolt * 0.35) + ')'; c.fillRect(0, 0, WW, V.H);
+    if (V.bolt > 0.5) { c.save(); c.strokeStyle = 'rgba(255,240,170,' + V.bolt + ')'; c.lineWidth = 2.2; c.lineJoin = 'round'; var lx = V.boltX; c.beginPath(); c.moveTo(lx, V.cloud.y + 20); c.lineTo(lx - 8, V.cloud.y + 46); c.lineTo(lx + 2, V.cloud.y + 50); c.lineTo(lx - 7, V.cloud.y + 78); c.stroke(); c.restore(); }
+  }
+}
+
+/* じめんの 中(だんめん) */
+function drawSection(c, V) {
+  var T = V.W.T, b = V.H + 4, i;
+  groundPath(c, V, function (i) { return V.baseY - T.rock[i] - T.sand[i]; }, b);
+  c.fillStyle = COLS.sandIn; c.fill(); c.fillStyle = PAT.sand; c.fill();
+  // ぬれた砂
+  for (i = 0; i < NCOL; i++) if (T.wet[i] > 0.05 && T.sand[i] > 0.5) {
+    c.fillStyle = 'rgba(176,134,70,' + (0.5 * T.wet[i]) + ')';
+    c.fillRect(i * COL, V.baseY - T.rock[i] - T.sand[i], COL + 0.5, Math.min(T.sand[i], 5 + 9 * T.wet[i]));
+  }
+  groundPath(c, V, function (i) { return V.baseY - T.rock[i]; }, b);
+  c.fillStyle = COLS.rock; c.fill(); c.fillStyle = PAT.rock; c.fill();
+  c.beginPath(); for (i = 0; i < NCOL; i++) { var y = V.baseY - T.rock[i]; if (i) c.lineTo((i + 0.5) * COL, y); else c.moveTo(0, y); }
+  c.strokeStyle = COLS.rockD; c.lineWidth = 2; c.lineJoin = 'round'; c.stroke();
+}
+/* じめんの 前の かべ(中は 見えない) */
+function drawPanel(c, V) {
+  var T = V.W.T, b = V.H + 4, i;
+  groundPath(c, V, function (i) { return V.baseY - T.rock[i] - T.sand[i]; }, b);
+  c.fillStyle = COLS.soil; c.fill(); c.fillStyle = PAT.soil; c.fill();
+  // 上の おび:砂か 岩か(岩は あつめに ぬって 見やすく)
+  c.lineCap = 'butt'; c.lineJoin = 'round';
+  var st = 0;
+  for (i = 1; i <= NCOL; i++) {
+    var k0 = T.sand[st] < 0.5, k1 = i < NCOL ? T.sand[i] < 0.5 : !k0;
+    if (k1 === k0) continue;
+    var off = k0 ? 7 : 4, x0 = st === 0 ? 0 : st * COL, x1 = i === NCOL ? WW : i * COL, j;
+    c.beginPath(); c.moveTo(x0, surfY(V, st) + off);
+    for (j = st; j < i; j++) c.lineTo((j + 0.5) * COL, surfY(V, j) + off);
+    c.lineTo(x1, surfY(V, i - 1) + off);
+    c.lineWidth = k0 ? 14 : 8; c.strokeStyle = k0 ? COLS.rock : COLS.sand; c.stroke();
+    if (k0) { c.lineWidth = 1.2; c.strokeStyle = 'rgba(80,92,104,0.6)'; c.beginPath(); for (j = st + 1; j < i - 1; j += 4) { var yy = surfY(V, j) + 3; c.moveTo((j + 0.5) * COL, yy); c.lineTo((j + 0.5) * COL + jit(j, 3), yy + 5 + hsh(j) * 4); } c.stroke(); }
+    st = i;
+  }
+  for (i = 0; i < NCOL; i++) if (T.wet[i] > 0.05 && T.sand[i] >= 0.5) { c.fillStyle = 'rgba(170,125,60,' + (0.45 * T.wet[i]) + ')'; c.fillRect(i * COL, surfY(V, i), COL + 0.5, 8); }
+}
+function drawGrass(c, V) {
+  var T = V.W.T, sw = 0.5 + V.storm * 3.5;
+  c.strokeStyle = '#7fa36a'; c.lineWidth = 1.3; c.lineCap = 'round'; c.beginPath();
+  for (var i = 3; i < NCOL - 3; i += 5) {
+    if (T.drain[i] || T.sand[i] < 3 || T.water[i] > 1.2 || hsh(i * 1.7) < 0.35) continue;
+    var x = (i + 0.5) * COL + jit(i, 1), y = surfY(V, i), wv = Math.sin(V.t * (2 + V.storm * 4) + i * 0.7) * sw;
+    for (var b = -1; b <= 1; b++) { c.moveTo(x + b * 2, y + 0.5); c.quadraticCurveTo(x + b * 2.5 + wv * 0.5, y - 3, x + b * 3.5 + wv, y - 5 - (b === 0 ? 2 : 0)); }
+  }
+  c.stroke();
+}
+function drawSurfaceLine(c, V) {
+  c.beginPath(); c.moveTo(0, surfY(V, 0));
+  for (var i = 0; i < NCOL; i++) c.lineTo((i + 0.5) * COL, surfY(V, i) + jit(i * 1.3, 0.35));
+  c.lineTo(WW, surfY(V, NCOL - 1)); c.strokeStyle = INK; c.lineWidth = 1.8; c.lineJoin = 'round'; c.stroke();
+}
+function drawWater(c, V) {
+  var T = V.W.T, i, on = false, st = 0;
+  for (i = 0; i <= NCOL; i++) {
+    var wv = i < NCOL ? T.water[i] : 0, vis = wv > 0.22;
+    if (vis && !on) { on = true; st = i; }
+    if (!vis && on) {
+      on = false; c.beginPath();
+      var k; for (k = st; k < i; k++) { var x = (k + 0.5) * COL, y = surfY(V, k) - T.water[k] - (T.drain[k] && T.sea ? Math.sin(V.t * 2 + k * 0.5) * 0.8 : 0); if (k === st) c.moveTo(st * COL, y); c.lineTo(x, y); }
+      c.lineTo(i * COL, surfY(V, i - 1) - T.water[i - 1]);
+      for (k = i - 1; k >= st; k--) c.lineTo((k + 0.5) * COL, surfY(V, k) + 0.5);
+      c.lineTo(st * COL, surfY(V, st) + 0.5); c.closePath();
+      c.fillStyle = COLS.water; c.fill();
+      c.beginPath(); for (k = st; k < i; k++) { x = (k + 0.5) * COL; y = surfY(V, k) - T.water[k]; if (k === st) c.moveTo(x, y); else c.lineTo(x, y); }
+      c.strokeStyle = COLS.waterL; c.lineWidth = 1.2; c.stroke();
+    }
+  }
+}
+
+/* いえ(だれも いない もけい)。ローカルざひょう:土台の 下の まん中が (0,0)、下が +y */
+function drawHouseLocal(c, h, lenL, lenR) {
+  var d = h.design, sd = (h.seed || 1) * 31, hw = HOUSE.W / 2;
+  // あし
+  var legs = [[-hw, lenL, 0], [hw - 6, lenR, 1]];
+  for (var k = 0; k < 2; k++) {
+    var lx = legs[k][0], ln = Math.max(2, legs[k][1]);
+    skFill(c, [[lx, -1], [lx + 6, -1], [lx + 6, ln], [lx, ln]], '#8c7a69', sd + k * 9, 0.4, 1.4);
+    skLine(c, [[lx - 1.5, ln], [lx + 7.5, ln]], INK, 2.2, sd + 5 + k, 0.3);
+  }
+  skFill(c, [[-hw - 1, -5], [hw + 1, -5], [hw + 1, 0], [-hw - 1, 0]], '#bba791', sd + 1, 0.5);
+  if (d.wall < 0) return;
+  // かべ
+  var wc = WALLS[d.wall], top = -5 - HOUSE.WALL;
+  skFill(c, [[-25, top], [25, top], [25, -5], [-25, -5]], wc[0], sd + 2, 0.6);
+  c.strokeStyle = wc[1]; c.lineWidth = 1.1; c.beginPath();
+  if (d.wall === 1) { for (var r = 0; r < 5; r++) { var yy = top + 5 + r * 6; c.moveTo(-23, yy); c.lineTo(23, yy); for (var q = -20 + (r % 2) * 6; q < 23; q += 12) { c.moveTo(q, yy); c.lineTo(q, yy + 6 > -5 ? -6 : yy + 6); } } }
+  else if (d.wall === 2) { for (r = 0; r < 4; r++) { yy = top + 7 + r * 7; c.moveTo(-23, yy + jit(r, 0.6)); c.lineTo(23, yy + jit(r + 3, 0.6)); } }
+  else { c.moveTo(-23, -9); c.lineTo(23, -9); }
+  c.stroke();
+  // とびら
+  skFill(c, [[-17, -24], [-6, -24], [-6, -5], [-17, -5]], '#a8744a', sd + 3, 0.5, 1.4);
+  c.fillStyle = '#ffd86b'; c.beginPath(); c.arc(-8.5, -14, 1.3, 0, 7); c.fill();
+  // まど
+  if (d.win >= 0) {
+    c.fillStyle = '#bfe3f2'; c.strokeStyle = INK; c.lineWidth = 1.5;
+    if (d.win === 0) { skFill(c, [[3, -30], [18, -30], [18, -15], [3, -15]], '#bfe3f2', sd + 4, 0.5, 1.5); skLine(c, [[10.5, -30], [10.5, -15]], INK, 1.1, sd + 6, 0.3); skLine(c, [[3, -22.5], [18, -22.5]], INK, 1.1, sd + 7, 0.3); }
+    else if (d.win === 1) { c.beginPath(); c.arc(10.5, -22, 8, 0, 7); c.fill(); c.stroke(); skLine(c, [[10.5, -30], [10.5, -14]], INK, 1.1, sd + 6, 0.3); skLine(c, [[2.5, -22], [18.5, -22]], INK, 1.1, sd + 7, 0.3); }
+    else { c.beginPath(); c.moveTo(3, -14); c.lineTo(3, -24); c.arc(10.5, -24, 7.5, Math.PI, 0); c.lineTo(18, -14); c.closePath(); c.fill(); c.stroke(); skLine(c, [[10.5, -31], [10.5, -14]], INK, 1.1, sd + 6, 0.3); }
+  }
+  // かざり(つよさには かんけい なし)
+  if (d.deco === 0) { // 花だん
+    skFill(c, [[1, -14], [20, -14], [19, -10], [2, -10]], '#a8744a', sd + 21, 0.3, 1.2);
+    var fl = ['#e8705f', '#f4d867', '#f29bc0', '#e8705f'];
+    for (var q2 = 0; q2 < 4; q2++) { c.fillStyle = fl[q2]; c.strokeStyle = INK; c.lineWidth = 0.8; c.beginPath(); c.arc(4.5 + q2 * 4.2, -16, 2.1, 0, 7); c.fill(); c.stroke(); }
+  } else if (d.deco === 2) { // ポスト
+    skLine(c, [[-31, -5], [-31, -15]], INK, 1.6, sd + 22, 0.2);
+    skFill(c, [[-35, -22], [-27, -22], [-27, -15], [-35, -15]], '#d9604d', sd + 23, 0.3, 1.3);
+    skLine(c, [[-34, -19.5], [-28, -19.5]], '#fff3dc', 1, sd + 24, 0.1);
+  }
+  // やね
+  if (d.roof >= 0) {
+    var rc = ROOFS[d.roof], rw = HOUSE.RW / 2;
+    if (d.roof === 0) { skFill(c, [[-rw, top], [0, top - 25], [rw, top]], rc, sd + 8, 0.7); skLine(c, [[-15, top - 12], [15, top - 12]], 'rgba(120,40,30,0.5)', 1.2, sd + 9, 0.5); skLine(c, [[-23, top - 6], [23, top - 6]], 'rgba(120,40,30,0.5)', 1.2, sd + 10, 0.5); }
+    else if (d.roof === 1) { c.beginPath(); c.moveTo(-rw, top); c.bezierCurveTo(-rw, top - 34, rw, top - 34, rw, top); c.closePath(); c.fillStyle = rc; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.6; c.stroke(); c.fillStyle = '#ffd86b'; c.beginPath(); c.arc(0, top - 27, 3, 0, 7); c.fill(); c.stroke(); skLine(c, [[-20, top - 9], [20, top - 9]], 'rgba(30,60,110,0.45)', 1.2, sd + 9, 0.5); }
+    else { skFill(c, [[-rw, top], [-3, top - 34], [3, top - 34], [rw, top]], rc, sd + 8, 0.7); skLine(c, [[0, top - 34], [0, top - 46]], INK, 1.5, sd + 11, 0.2); skFill(c, [[0, top - 46], [11, top - 42], [0, top - 38]], '#f2a655', sd + 12, 0.4, 1.3); skLine(c, [[-20, top - 8], [20, top - 8]], 'rgba(30,90,60,0.45)', 1.2, sd + 9, 0.5); }
+    if (d.deco === 1) { // えんとつと けむり
+      var cy0 = top - 10; skFill(c, [[-20, cy0], [-20, top - 30], [-12, top - 30], [-12, cy0 - 6]], '#b96f4b', sd + 25, 0.3, 1.3);
+      var tt = (typeof performance !== 'undefined' ? performance.now() : 0) / 1000;
+      c.fillStyle = 'rgba(255,255,255,0.75)'; c.strokeStyle = 'rgba(74,58,46,0.35)'; c.lineWidth = 1;
+      for (var sm = 0; sm < 3; sm++) { var ph = (tt * 0.6 + sm / 3) % 1; c.beginPath(); c.arc(-16 + Math.sin(ph * 6) * 2 + ph * 6, top - 34 - ph * 16, 2 + ph * 3, 0, 7); c.fill(); c.stroke(); }
+    }
+    if (h.fancy) { // ごうかな かざり
+      skLine(c, [[-rw, top - 1], [rw, top - 1]], '#e8b84a', 3.2, sd + 13, 0.4);
+      skFill(c, [[16, top - 2], [16, top - 22], [28, top - 22], [28, top - 2]], '#fff3dc', sd + 14, 0.5, 1.4);
+      skFill(c, [[13, top - 22], [22, top - 38], [31, top - 22]], '#e8b84a', sd + 15, 0.5, 1.4);
+      c.fillStyle = '#bfe3f2'; c.fillRect(20, top - 17, 4, 7); c.strokeRect(20, top - 17, 4, 7);
+      skLine(c, [[22, top - 38], [22, top - 47]], INK, 1.3, sd + 16, 0.2); skFill(c, [[22, top - 47], [31, top - 44], [22, top - 41]], '#d9604d', sd + 17, 0.4, 1.2);
+      var fc = ['#d9604d', '#f4d867', '#6aa9dc', '#8cc98a'];
+      for (var f = 0; f < 4; f++) { var fx = -24 + f * 9; skFill(c, [[fx, top + 2], [fx + 6, top + 2], [fx + 3, top + 8]], fc[f], sd + 18 + f, 0.3, 1); }
+      c.fillStyle = '#ffd86b'; c.strokeStyle = '#c98a1e'; c.lineWidth = 1; c.beginPath();
+      for (var s5 = 0; s5 < 10; s5++) { var an = -Math.PI / 2 + s5 * Math.PI / 5, rr = s5 % 2 ? 2.2 : 5; c.lineTo(-12 + Math.cos(an) * rr, top - 14 + Math.sin(an) * rr); } c.closePath(); c.fill(); c.stroke();
+    }
+  }
+}
+/* いえの いち・かたむきを きめて かく */
+function housePose(V, h) {
+  var hw = HOUSE.W / 2 - 3, bY = V.baseY;
+  if (!h.placed) return { x: h.hx, y: h.hy, a: 0, px: 0, py: 0 };
+  var low = h.ang < 0 ? 1 : -1;            // ひくい がわ(右=1)
+  var px = low > 0 ? h.xR : h.xL, py = bY - (low > 0 ? h.tipR : h.tipL), len = low > 0 ? h.lenR : h.lenL;
+  var a = -h.ang;
+  if (h.state === 'fallen') { var e = h.fall * h.fall * (3 - 2 * h.fall), bounce = h.fall >= 1 ? 0 : Math.sin(h.fall * Math.PI) * 0.03; a = a + (low * h.fallTo - a) * e - low * bounce; }
+  return { x: px, y: py, a: a, px: low * hw, py: len };
+}
+function drawHouse(c, V, h) {
+  var p = housePose(V, h);
+  c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.translate(-p.px, -p.py);
+  if (h.pop > 0) { var s = 1 + Math.sin(h.pop * 12) * 0.08 * h.pop * 4; c.scale(1 / s, s); }
+  drawHouseLocal(c, h, h.placed ? h.lenL : h.vL, h.placed ? h.lenR : h.vR);
+  c.restore();
+}
+function drawGhost(c, V, g) { // まえの けっか(点線)
+  c.save(); c.translate(g.x, g.y); c.rotate(g.a); c.translate(-g.px, -g.py); c.setLineDash([4, 4]); c.strokeStyle = 'rgba(74,58,46,0.55)'; c.lineWidth = 1.6;
+  var top = -5 - HOUSE.WALL, rw = HOUSE.RW / 2; c.beginPath(); c.moveTo(-28, 0); c.lineTo(-28, -5); c.lineTo(-25, -5); c.lineTo(-25, top); c.lineTo(-rw, top); c.lineTo(0, top - 26); c.lineTo(rw, top); c.lineTo(25, top); c.lineTo(25, -5); c.lineTo(28, -5); c.lineTo(28, 0); c.closePath(); c.stroke();
+  c.setLineDash([]); c.fillStyle = 'rgba(74,58,46,0.7)'; c.font = 'bold 11px sans-serif'; c.textAlign = 'center'; c.fillText('まえ', 0, top - 32); c.restore();
+}
+
+/* くも */
+function drawCloud(c, V) {
+  var cl = V.cloud; if (cl.alpha <= 0.01) return;
+  var w = cl.w * (cl.wide ? 1 : cl.scale), q = cl.sq, n = Math.max(4, Math.round(w / 26)), r0 = cl.wide ? 22 : 21 * cl.scale + 4, k;
+  c.save(); c.globalAlpha = cl.alpha; c.translate(cl.x, cl.y + q * 4 + Math.sin(V.t * 1.6) * 2 * (1 - q));
+  c.scale(1 + q * 0.1, 1 - q * 0.2);
+  var gray = Math.round(255 - 70 * cl.dark), fill = 'rgb(' + gray + ',' + (gray + 2) + ',' + Math.min(255, gray + 10) + ')';
+  var cs = [];
+  for (k = 0; k < n; k++) { var u = n > 1 ? k / (n - 1) : 0.5, rr = r0 * (0.72 + 0.34 * Math.abs(Math.sin(k * 1.9 + 0.8))) * (cl.wide ? 1 : (0.75 + 0.5 * Math.sin(u * Math.PI))); cs.push([(-w / 2 + r0 * 0.8) + u * (w - r0 * 1.6), -rr * 0.35, rr]); }
+  for (var pass = 0; pass < 2; pass++) {
+    c.fillStyle = pass ? fill : INK;
+    for (k = 0; k < n; k++) { c.beginPath(); c.arc(cs[k][0] + jit(k + BOIL * 3, 0.5), cs[k][1], cs[k][2] + (pass ? 0 : 1.8), 0, 7); c.fill(); }
+    c.beginPath(); var bw = w / 2 - r0 * 0.5, bh = r0 * 0.62; c.ellipse(0, r0 * 0.25, bw + (pass ? 0 : 1.8), bh + (pass ? 0 : 1.8), 0, 0, 7); c.fill();
+  }
+  // かお
+  c.strokeStyle = INK; c.fillStyle = INK; c.lineWidth = 1.8; c.lineCap = 'round';
+  var fs = cl.wide ? 1.15 : 0.8 + 0.3 * cl.scale;
+  c.scale(fs, fs);
+  if (q > 0.3) { c.beginPath(); c.moveTo(-12, -4); c.lineTo(-7, -1); c.lineTo(-12, 2); c.moveTo(12, -4); c.lineTo(7, -1); c.lineTo(12, 2); c.stroke(); c.beginPath(); c.ellipse(0, 6, 3, 3.5, 0, 0, 7); c.stroke(); }
+  else if (cl.happy) { c.beginPath(); c.arc(-9, 0, 3, Math.PI, 0); c.moveTo(12, 0); c.arc(9, 0, 3, Math.PI, 0); c.stroke(); c.beginPath(); c.arc(0, 3, 5, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke(); }
+  else { c.beginPath(); c.arc(-9, -1, 1.8, 0, 7); c.arc(9, -1, 1.8, 0, 7); c.fill(); c.beginPath(); c.arc(0, 3, 4, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke(); }
+  c.fillStyle = 'rgba(244,150,140,0.55)'; c.beginPath(); c.ellipse(-16, 5, 4, 2.6, 0, 0, 7); c.ellipse(16, 5, 4, 2.6, 0, 0, 7); c.fill();
+  c.restore();
+}
+
+function tag(c, x, y, txt, bg) {
+  c.font = 'bold 12px "Hiragino Maru Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  var w = c.measureText(txt).width + 14; c.fillStyle = bg || '#fffaf0'; c.strokeStyle = INK; c.lineWidth = 1.4;
+  c.beginPath(); if (c.roundRect) c.roundRect(x - w / 2, y - 10, w, 20, 9); else c.rect(x - w / 2, y - 10, w, 20); c.fill(); c.stroke();
+  c.fillStyle = INK; c.fillText(txt, x, y + 0.5);
+}
+
+/* ぜんぶ かく */
+function drawAll(c, V) {
+  var T = V.W.T, i, k, hs = V.W.houses, p;
+  BOIL = Math.floor(V.t * 4) % 3;
+  drawSky(c, V);
+  // あめ(いえの うしろ)
+  c.strokeStyle = 'rgba(72,128,196,0.85)'; c.lineWidth = 1.7; c.lineCap = 'round'; c.beginPath();
+  for (i = 0; i < V.parts.length; i++) { p = V.parts[i]; if (p.k === 0) { c.moveTo(p.x, p.y); c.lineTo(p.x - 1.2, p.y - 8); } }
+  c.stroke();
+  if (V.under > 0.01 || V.mask) drawSection(c, V);
+  for (i = 0; i < hs.length; i++) if (hs[i].placed) drawHouse(c, V, hs[i]);
+  // 前の かべ
+  if (V.mask) {
+    var L = V.layer, lc = V.lctx; lc.setTransform(V.k, 0, 0, V.k, 0, 0); lc.globalCompositeOperation = 'source-over'; lc.clearRect(0, 0, WW, V.H);
+    drawPanel(lc, V); lc.globalCompositeOperation = 'destination-out'; lc.setTransform(1, 0, 0, 1, 0, 0); lc.drawImage(V.mask, 0, 0, L.width, L.height);
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(L, 0, 0); c.restore();
+  } else if (V.under < 0.99) { c.save(); c.globalAlpha = 1 - V.under; drawPanel(c, V); c.restore(); }
+  drawSurfaceLine(c, V);
+  if (V.under < 0.5 && !V.mask) drawGrass(c, V);
+  drawWater(c, V);
+  // 岩に とどいた あしの しるし(だんめんを 見ている とき)
+  var showMarks = V.under > 0.5 || V.mask;
+  for (i = 0; i < hs.length; i++) {
+    var h = hs[i]; if (!h.placed || h.state === 'fallen') continue;
+    if (showMarks || V.legMarks) { markLeg(c, V, h.xL, V.baseY - h.tipL, h.onL, showMarks ? 1 : 0.9); markLeg(c, V, h.xR, V.baseY - h.tipR, h.onR, showMarks ? 1 : 0.9); }
+  }
+  if (V.under > 0.5 && !V.mask) {
+    c.save(); c.globalAlpha = (V.under - 0.5) * 2;
+    for (i = 0; i < V.labels.length; i++) tag(c, V.labels[i].x, V.labels[i].y, V.labels[i].t, V.labels[i].t === 'いわ' ? '#e3e9ee' : '#fff3c9');
+    c.restore();
+  }
+  if (V.ghost) drawGhost(c, V, V.ghost);
+  // もちあげた いえ
+  for (i = 0; i < hs.length; i++) if (!hs[i].placed && hs[i].hx != null) {
+    h = hs[i]; c.save(); c.setLineDash([3, 4]); c.strokeStyle = 'rgba(74,58,46,0.6)'; c.lineWidth = 1.4; c.beginPath();
+    c.moveTo(h.vxL, h.hy + h.vL); c.lineTo(h.vxL, V.baseY - h.vtL); c.moveTo(h.vxR, h.hy + h.vR); c.lineTo(h.vxR, V.baseY - h.vtR); c.stroke(); c.restore();
+    if (V.legMarks) { markLeg(c, V, h.vxL, V.baseY - h.vtL, h.vonL, 1); markLeg(c, V, h.vxR, V.baseY - h.vtR, h.vonR, 1); }
+    drawHouse(c, V, h);
+  }
+  for (i = 0; i < V.tags.length; i++) tag(c, V.tags[i].x, V.tags[i].y, V.tags[i].t);
+  // あまつぶ・砂つぶ・きらきら
+  for (i = 0; i < V.parts.length; i++) {
+    p = V.parts[i]; var a = Math.max(0, Math.min(1, p.life / p.max * 2));
+    if (p.k === 1) { c.strokeStyle = 'rgba(120,170,225,' + a + ')'; c.lineWidth = 1.2; c.beginPath(); c.arc(p.x, p.y, (1 - p.life / p.max) * 4 + 1, Math.PI, 0); c.stroke(); }
+    else if (p.k === 2) { c.fillStyle = 'rgba(160,116,56,' + a + ')'; c.fillRect(p.x - 1, p.y - 1, 2.2, 2.2); }
+    else if (p.k === 3) { c.fillStyle = 'rgba(226,196,130,' + a + ')'; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); }
+    else if (p.k === 4) { c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.fillStyle = p.col; c.globalAlpha = a; c.beginPath(); for (k = 0; k < 8; k++) { var an = k * Math.PI / 4, rr = k % 2 ? p.r * 0.4 : p.r; c.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } c.fill(); c.restore(); }
+  }
+  if (V.gauges) for (i = 0; i < V.gauges.length; i++) drawGauge(c, V, V.gauges[i]);
+  drawCloud(c, V);
+  // のこりの あめ
+  if (V.cloud.budget < 1e8 && V.cloud.alpha > 0.5) {
+    var left = Math.max(0, V.cloud.budget / V.cloud.budget0), nd = 6;
+    for (k = 0; k < nd; k++) { var f = Math.max(0, Math.min(1, left * nd - k)); dropIcon(c, 14 + k * 15, 66, f); }
+  }
+  if (V.finger > 0.01) drawFinger(c, V);
+  if (V.flash > 0) { c.fillStyle = 'rgba(255,246,214,' + V.flash * 0.6 + ')'; c.fillRect(0, 0, WW, V.H); }
+  if (V.rew) { c.fillStyle = 'rgba(120,96,160,0.14)'; c.fillRect(0, 0, WW, V.H); c.fillStyle = 'rgba(74,58,46,0.75)'; c.beginPath(); for (k = 0; k < 2; k++) { var bx = 172 + k * 22 - (V.t * 60 % 8); c.moveTo(bx + 14, 60); c.lineTo(bx, 72); c.lineTo(bx + 14, 84); } c.fill(); }
+}
+function markLeg(c, V, x, y, on, al) {
+  c.save(); c.globalAlpha = al;
+  if (on) { c.translate(x, y); c.rotate(Math.sin(V.t * 3) * 0.2); c.fillStyle = '#ffd43b'; c.strokeStyle = INK; c.lineWidth = 1.1; c.beginPath(); for (var k = 0; k < 8; k++) { var an = k * Math.PI / 4, rr = k % 2 ? 2.6 : 6.5; c.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } c.closePath(); c.fill(); c.stroke(); }
+  else { c.fillStyle = 'rgba(160,116,56,0.9)'; for (var j = 0; j < 3; j++) { c.beginPath(); c.arc(x - 4 + j * 4, y + 3 + Math.sin(V.t * 4 + j) * 1, 1.3, 0, 7); c.fill(); } }
+  c.restore();
+}
+function dropIcon(c, x, y, f) {
+  c.beginPath(); c.moveTo(x, y - 7); c.bezierCurveTo(x + 6, y, x + 5, y + 6, x, y + 6); c.bezierCurveTo(x - 5, y + 6, x - 6, y, x, y - 7);
+  c.fillStyle = 'rgba(255,255,255,0.7)'; c.fill();
+  if (f > 0) { c.save(); c.clip(); c.fillStyle = '#5a9bd8'; c.fillRect(x - 7, y + 6 - 13 * f, 14, 13 * f); c.restore(); }
+  c.strokeStyle = INK; c.lineWidth = 1.2; c.stroke();
+}
+function drawGauge(c, V, g) { // あめの りょうを はかる コップ(ぼうの 上に のっている)
+  var y = g.y, lv = Math.min(1, g.v), gy = surfYx(V, g.x);
+  skLine(c, [[g.x, y], [g.x, Math.max(y + 2, gy + 3)]], '#8c7a69', 3, g.x + 1, 0.2);
+  c.fillStyle = 'rgba(255,255,255,0.8)'; c.fillRect(g.x - 7, y - 26, 14, 26);
+  c.fillStyle = '#5a9bd8'; c.fillRect(g.x - 7, y - 23 * lv, 14, 23 * lv);
+  skLine(c, [[g.x - 7, y - 27], [g.x - 7, y], [g.x + 7, y], [g.x + 7, y - 27]], INK, 1.7, g.x, 0.3);
+  c.strokeStyle = 'rgba(74,58,46,0.5)'; c.lineWidth = 1; c.beginPath(); for (var k = 1; k < 4; k++) { c.moveTo(g.x + 2, y - k * 6); c.lineTo(g.x + 7, y - k * 6); } c.stroke();
+}
+function drawFinger(c, V) { // 「ぎゅっ」の さそい
+  var cl = V.cloud, b = (Math.sin(V.t * 5) + 1) / 2, x = cl.x + 34, y = cl.y + 30 - b * 8;
+  c.save(); c.globalAlpha = V.finger; c.translate(x, y); c.rotate(-0.5);
+  c.fillStyle = '#ffe2c4'; c.strokeStyle = INK; c.lineWidth = 1.6; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(-4, -16); c.quadraticCurveTo(0, -21, 4, -16); c.lineTo(4, -2); c.quadraticCurveTo(13, -2, 13, 8); c.quadraticCurveTo(13, 18, 2, 18); c.quadraticCurveTo(-9, 18, -9, 8); c.lineTo(-9, 2); c.quadraticCurveTo(-7, -1, -4, 1); c.closePath(); c.fill(); c.stroke();
+  c.restore();
+  c.save(); c.globalAlpha = V.finger; c.font = 'bold 15px "Hiragino Maru Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif'; c.textAlign = 'center';
+  c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,0.9)'; c.strokeText('ぎゅっ', cl.x - 44, cl.y + 44 - b * 3); c.fillStyle = INK; c.fillText('ぎゅっ', cl.x - 44, cl.y + 44 - b * 3); c.restore();
+}
+
+/* ===== さいごの ページの さしえ(コードで かいた え) ===== */
+function drawPlate(cv2, kind, t) {
+  var c = cv2.getContext('2d'), W2 = 320, H2 = 150, k = cv2.width / W2, i, x;
+  c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W2, H2);
+  var g = c.createLinearGradient(0, 0, 0, H2); g.addColorStop(0, kind === 0 ? '#c9d6de' : '#cfe7ee'); g.addColorStop(1, '#f9eed6');
+  c.fillStyle = g; c.fillRect(0, 0, W2, H2);
+  function mini(hx, hy, ang, roof, sc) { // ちいさな もけいの いえ
+    c.save(); c.translate(hx, hy); c.rotate(ang); c.scale(sc, sc);
+    skFill(c, [[-14, -18], [14, -18], [14, 0], [-14, 0]], '#fff3dc', 3, 0.4, 1.4);
+    skFill(c, [[-6, -11], [-1, -11], [-1, 0], [-6, 0]], '#a8744a', 4, 0.3, 1.1);
+    skFill(c, [[3, -14], [10, -14], [10, -8], [3, -8]], '#bfe3f2', 5, 0.3, 1.1);
+    skFill(c, [[-18, -18], [0, -32], [18, -18]], roof, 6, 0.4, 1.4); c.restore();
+  }
+  if (kind === 0) { // おなじ 雨、ちがう 土台
+    c.fillStyle = 'rgba(255,255,255,0.9)'; for (i = 0; i < 9; i++) { c.beginPath(); c.arc(30 + i * 33, 20 + (i % 2) * 4, 18, 0, 7); c.fill(); }
+    c.strokeStyle = 'rgba(72,128,196,0.7)'; c.lineWidth = 1.4; c.beginPath();
+    for (i = 0; i < 46; i++) { x = (hsh(i * 3.1) * W2 + t * 40) % W2; var y = 36 + ((hsh(i * 1.7) * 70 + t * 90) % 60); c.moveTo(x, y); c.lineTo(x - 1, y - 7); } c.stroke();
+    c.fillStyle = COLS.sandIn; c.beginPath(); c.moveTo(0, 104); c.quadraticCurveTo(80, 96, 158, 106); c.lineTo(158, H2); c.lineTo(0, H2); c.fill();
+    c.fillStyle = PAT.sand || COLS.sand; c.fill();
+    c.fillStyle = COLS.rock; c.beginPath(); c.moveTo(162, 102); c.quadraticCurveTo(240, 92, 320, 104); c.lineTo(320, H2); c.lineTo(162, H2); c.fill();
+    c.fillStyle = PAT.rock || COLS.rock; c.fill();
+    skLine(c, [[160, 100], [160, H2]], INK, 1.6, 9, 0.4);
+    mini(78, 103, -0.5, '#d9604d', 1.15); mini(240, 97, 0, '#d9604d', 1.15);
+    c.fillStyle = INK; c.font = 'bold 13px sans-serif'; c.textAlign = 'center';
+    tag(c, 78, 132, 'すなの うえ', '#fff3c9'); tag(c, 240, 132, 'いわの うえ', '#e3e9ee');
+  } else if (kind === 1) { // おかの うえで はなす イエスさまと、きく 人びと(うしろすがた)
+    c.fillStyle = '#d6e3c6'; c.beginPath(); c.moveTo(0, 70); c.quadraticCurveTo(110, 30, 220, 52); c.quadraticCurveTo(280, 62, 320, 58); c.lineTo(320, H2); c.lineTo(0, H2); c.fill();
+    c.fillStyle = '#b9d3a4'; c.beginPath(); c.moveTo(0, 96); c.quadraticCurveTo(150, 74, 320, 100); c.lineTo(320, H2); c.lineTo(0, H2); c.fill();
+    c.fillStyle = '#ffd86b'; c.beginPath(); c.arc(276, 30, 12, 0, 7); c.fill();
+    // はなす 人(とおく、おかの 上)
+    c.save(); c.translate(120, 58);
+    skFill(c, [[-6, 0], [6, 0], [4, -18], [-4, -18]], '#f6efe0', 31, 0.3, 1.3);
+    skFill(c, [[-5, -10], [5, -10], [5, -6], [-5, -6]], '#c9a173', 32, 0.2, 1);
+    c.fillStyle = '#e9c7a1'; c.strokeStyle = INK; c.lineWidth = 1.2; c.beginPath(); c.arc(0, -22, 4.2, 0, 7); c.fill(); c.stroke();
+    skLine(c, [[3, -15], [10, -24]], INK, 1.4, 33, 0.2); c.restore();
+    // きいて いる 人たち(すわって いる うしろすがた)
+    var cols = ['#d9604d', '#5b8fc8', '#5ea67c', '#e8b84a', '#9a86c9', '#dc946c', '#6aa9dc', '#c8503f'];
+    for (i = 0; i < 17; i++) {
+      var row = i < 7 ? 0 : (i < 13 ? 1 : 2), n = [7, 6, 4][row], j = i - [0, 7, 13][row];
+      var px = 40 + (240 / n) * (j + 0.5) + row * 10, py = 98 + row * 17, sc = 0.8 + row * 0.18;
+      c.save(); c.translate(px, py); c.scale(sc, sc);
+      skFill(c, [[-8, 6], [8, 6], [6, -8], [-6, -8]], cols[(i * 3) % 8], 40 + i, 0.4, 1.2);
+      c.fillStyle = i % 3 ? '#4a3a2e' : '#7a5a3e'; c.strokeStyle = INK; c.lineWidth = 1.1; c.beginPath(); c.arc(0, -12, 5, 0, 7); c.fill(); c.stroke();
+      c.restore();
+    }
+    for (i = 0; i < 4; i++) { var sx = 110 + Math.cos(t * 1.5 + i * 1.6) * 3 + i * 6, sy = 40 - i * 5 - (t * 8 % 6); c.fillStyle = 'rgba(255,210,90,0.8)'; c.beginPath(); c.arc(sx + 18, sy, 1.6, 0, 7); c.fill(); }
+  } else { // いわの 上の いえと にじ
+    var rc = ['#e8705f', '#f2a655', '#f4d867', '#8cc98a', '#6aa9dc', '#9a86c9'];
+    c.lineWidth = 5; for (i = 0; i < 6; i++) { c.strokeStyle = rc[i]; c.globalAlpha = 0.7; c.beginPath(); c.arc(160, 150, 128 - i * 5, Math.PI * 1.08, Math.PI * 1.92); c.stroke(); } c.globalAlpha = 1;
+    c.fillStyle = COLS.rock; c.beginPath(); c.moveTo(90, H2); c.quadraticCurveTo(160, 96, 230, H2); c.fill(); c.fillStyle = PAT.rock || COLS.rock; c.fill();
+    skLine(c, [[90, H2], [160, 120.5], [230, H2]], INK, 1.6, 50, 0.5);
+    mini(160, 121, 0, '#5b8fc8', 1.35);
+    for (i = 0; i < 6; i++) { var a = t * 2 + i; c.fillStyle = ['#ffd43b', '#f29bc0', '#8cc98a'][i % 3]; c.beginPath(); c.arc(100 + i * 24 + Math.sin(a) * 4, 70 + Math.cos(a * 1.3) * 8 + (i % 2) * 14, 2.4, 0, 7); c.fill(); }
+  }
+}
+
+/* ===== おと(さいしょに さわった あとで はじまる。けしても あそべる) ===== */
+var AU = {
+  ctx: null, master: null, music: null, rainG: null, muted: false, started: false, timer: null, nextT: 0, step: 0, duck: 1, last: {},
+  start: function () {
+    if (this.started) { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { this.started = true; return; }
+    try {
+      var c = this.ctx = new AC(); this.started = true;
+      this.master = c.createGain(); this.master.gain.value = this.muted ? 0 : 0.9; this.master.connect(c.destination);
+      this.music = c.createGain(); this.music.gain.value = 0.5; this.lp = c.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 6000;
+      this.music.connect(this.lp); this.lp.connect(this.master);
+      // あめの おと(ノイズ)
+      var len = c.sampleRate * 2, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      this.noise = buf;
+      var src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+      var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1700; bp.Q.value = 0.5;
+      this.rainG = c.createGain(); this.rainG.gain.value = 0; src.connect(bp); bp.connect(this.rainG); this.rainG.connect(this.master); src.start();
+      // かぜの おと(ひくい ノイズ)
+      var ws = c.createBufferSource(); ws.buffer = buf; ws.loop = true; ws.playbackRate.value = 0.5;
+      var wl = c.createBiquadFilter(); wl.type = 'lowpass'; wl.frequency.value = 420; this.windF = wl;
+      this.windG = c.createGain(); this.windG.gain.value = 0; ws.connect(wl); wl.connect(this.windG); this.windG.connect(this.master); ws.start();
+      this.nextT = c.currentTime + 0.15; var self = this;
+      this.timer = setInterval(function () { self.sched(); }, 90);
+    } catch (e) { this.ctx = null; }
+  },
+  setMute: function (m) { this.muted = m; if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.9, this.ctx.currentTime, 0.03); },
+  tone: function (f0, f1, dur, type, vol, when, dest) {
+    if (!this.ctx) return; var c = this.ctx, t = (when || c.currentTime), o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest || this.master); o.start(t); o.stop(t + dur + 0.03);
+  },
+  burst: function (dur, freq, vol, type, when) {
+    if (!this.ctx) return; var c = this.ctx, t = when || c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.noise; f.type = type || 'lowpass'; f.frequency.value = freq; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(this.master); s.start(t, Math.random()); s.stop(t + dur + 0.02);
+  },
+  lim: function (k, ms) { var n = Date.now(); if (this.last[k] && n - this.last[k] < ms) return false; this.last[k] = n; return true; },
+  /* こうかおん */
+  pyu: function () { this.tone(520, 300, 0.13, 'sine', 0.22); },
+  drip: function () { this.tone(900, 1500, 0.07, 'sine', 0.14); },
+  pop: function () { this.tone(620, 930, 0.09, 'triangle', 0.2); },
+  knock: function () { this.burst(0.07, 700, 0.35); this.tone(150, 80, 0.12, 'sine', 0.3); },
+  creak: function () { if (this.lim('creak', 350)) { this.tone(95, 70, 0.28, 'sawtooth', 0.07); this.tone(190, 150, 0.2, 'triangle', 0.05); } },
+  thud: function () { this.tone(120, 42, 0.4, 'sine', 0.4); this.burst(0.25, 320, 0.3); },
+  chime: function () { if (!this.ctx) return; var t = this.ctx.currentTime, n = [698.5, 880, 1046.5, 1397]; for (var i = 0; i < 4; i++) { this.tone(n[i], n[i], 0.7, 'triangle', 0.16, t + i * 0.1); this.tone(n[i] * 2, n[i] * 2, 0.5, 'sine', 0.05, t + i * 0.1); } },
+  sad: function () { if (!this.ctx) return; var t = this.ctx.currentTime; this.tone(587, 560, 0.35, 'triangle', 0.13, t); this.tone(466, 440, 0.55, 'triangle', 0.13, t + 0.3); },
+  rewind: function (dur) { if (!this.ctx) return; var t = this.ctx.currentTime; for (var i = 0; i < 9; i++) this.tone(300 + i * 70, 340 + i * 70, 0.09, 'triangle', 0.09, t + i * dur / 9); },
+  brush: function () { if (this.lim('brush', 70)) this.burst(0.06, 2600, 0.07, 'highpass'); },
+  kachi: function () { if (this.lim('kachi', 120)) { this.tone(1900, 1900, 0.05, 'triangle', 0.18); this.tone(1270, 1270, 0.09, 'sine', 0.12); } },
+  twinkle: function () { if (this.lim('tw', 110)) { var n = [1046.5, 1174.7, 1318.5, 1568, 1760]; this.tone(n[Math.floor(Math.random() * 5)], 0, 0.3, 'sine', 0.06); } },
+  wind: function (lv) { if (!this.windG || Math.abs(lv - (this._wl || 0)) < 0.03) return; this._wl = lv; var t = this.ctx.currentTime; this.windG.gain.setTargetAtTime(lv * 0.16, t, 0.5); this.windF.frequency.setTargetAtTime(300 + lv * 500, t, 0.5); },
+  thunder: function () { if (!this.ctx) return; var t = this.ctx.currentTime + 0.25; this.burst(1.6, 160, 0.32, 'lowpass', t); this.burst(0.9, 260, 0.18, 'lowpass', t + 0.15); this.tone(55, 38, 1.3, 'sine', 0.18, t); },
+  fanfare: function () { if (!this.ctx) return; var t = this.ctx.currentTime, n = [[65, 0], [69, 0.14], [72, 0.28], [77, 0.42]]; for (var i = 0; i < 4; i++) { this.tone(mtof(n[i][0]), 0, 0.5, 'triangle', 0.15, t + n[i][1]); } this.tone(mtof(77), 0, 1.4, 'triangle', 0.13, t + 0.56); this.tone(mtof(81), 0, 1.4, 'sine', 0.08, t + 0.56); this.tone(mtof(53), 0, 1.6, 'triangle', 0.1, t + 0.56); this.tone(mtof(84), 0, 1.0, 'sine', 0.05, t + 0.7); },
+  rain: function (lv) { if (this.rainG) this.rainG.gain.setTargetAtTime(lv * 0.2, this.ctx.currentTime, 0.08); },
+  storm: function (on) { if (!this.ctx) return; this.music.gain.setTargetAtTime(on ? 0.2 : 0.5, this.ctx.currentTime, 0.4); this.lp.frequency.setTargetAtTime(on ? 900 : 6000, this.ctx.currentTime, 0.4); },
+  /* みじかい オリジナルきょく(ヘ長調・8しょうせつを くりかえす) */
+  MEL: [[69, 1], [72, 1], [77, 1.5], [76, .5], [74, 1], [72, 1], [69, 2], [70, 1], [74, 1], [72, 1.5], [69, .5], [67, 3], [0, 1],
+        [69, 1], [72, 1], [77, 1.5], [79, .5], [81, 1], [79, 1], [77, 1], [74, 1], [72, 1], [69, 1], [67, 1.5], [69, .5], [65, 3], [0, 1]],
+  MEL2: [[72, 2], [70, 1], [69, 1], [67, 2], [65, 2], [69, 1.5], [70, .5], [72, 1], [74, 1], [72, 4],
+         [77, 2], [76, 1], [74, 1], [72, 2], [69, 2], [70, 1], [69, 1], [67, 1], [69, 1], [65, 4]],
+  CH2: [[53, 57, 60], [46, 53, 58], [53, 57, 60], [48, 55, 60], [50, 57, 62], [46, 53, 58], [48, 55, 58], [53, 57, 60]],
+  CH: [[53, 57, 60], [58, 62, 65], [58, 62, 65], [48, 55, 60], [53, 57, 60], [50, 57, 62], [48, 55, 58], [53, 57, 60]],
+  sched: function () {
+    var c = this.ctx; if (!c || c.state !== 'running') return;
+    var end = this.mode === 1, beat = 60 / (end ? 76 : 92), MEL = end ? this.MEL2 : this.MEL, CHS = end ? this.CH2 : this.CH; if (this.nextT < c.currentTime) this.nextT = c.currentTime + 0.06;
+    while (this.nextT < c.currentTime + 0.35) {
+      var bar = this.step % 8, t0 = this.nextT, ch = CHS[bar], k, f;
+      this.tone(mtof(ch[0] - 12), 0, beat * 3.2, 'triangle', 0.10, t0, this.music);
+      for (k = 1; k < 4; k++) { f = mtof(ch[k % 3] + (k === 3 ? 12 : 0)); this.tone(f, 0, beat * 0.9, 'sine', 0.055, t0 + k * beat, this.music); }
+      // この しょうせつの メロディ
+      var acc = 0, s0 = bar * 4;
+      for (k = 0; k < MEL.length; k++) {
+        var n = MEL[k];
+        if (acc >= s0 && acc < s0 + 4 && n[0]) { f = mtof(n[0]); this.tone(f, 0, n[1] * beat * 1.5, 'triangle', 0.13, t0 + (acc - s0) * beat, this.music); this.tone(f * 2, 0, n[1] * beat * 0.9, 'sine', 0.035, t0 + (acc - s0) * beat, this.music); }
+        acc += n[1];
+      }
+      this.nextT += beat * 4; this.step++;
+    }
+  }
+};
+function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+/* ===== ゲームの ながれ ===== */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), cv = $('cv'), ctx = cv.getContext('2d'), hintEl = $('hint'), btnsEl = $('btns'), chipEl = $('chip'),
+    underBtn = $('under'), muteBtn = $('mute'), noteEl = $('note'), sheetEl = $('sheet'), sheetIn = $('sheetIn'), sheetBtns = $('sheetBtns'),
+    optsEl = $('opts'), legsEl = $('legs'), restartBtn = $('restart'), panelEl = $('panel');
+  /* {漢字|よみ} → ふりがなつき */
+  function R(s) { return s.replace(/\{([^|{}]+)\|([^|{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>'); }
+  var DT = P.DT, S = 1;
+  var V = {
+    W: null, H: 640, baseY: 500, k: 1, t: 0, storm: 0, rainbow: 0, parts: [], under: 0, mask: null, mctx: null, layer: null, lctx: null,
+    labels: [], tags: [], ghost: null, gauges: null, finger: 0, flash: 0, rew: false, legMarks: false,
+    cloud: { x: 180, y: 108, w: 112, scale: 1, sq: 0, dark: 0, alpha: 1, wide: false, happy: false, budget: 1e9, budget0: 1e9, movable: true }
+  };
+  var G = {
+    scene: '', phase: '', panelH: 140, press: false, tx: 180, hold: 0, int: 0, rec: null, replay: null, snap0: null, hist: [], rew: null,
+    design: { wall: 0, win: 0, roof: 0, deco: -1 }, mineFancy: false, mineDeep: false, note: {}, seenUnder: false, underOn: false, fails: 0, drag: null,
+    brushing: false, tracing: false, lastP: null, hintKey: '', keys: {}, rainTime: 0, settleT: 0, auto: null, zones: null, boxK: 0, boxDirty: true,
+    expStage: 0, expDone: false, toldModel: false, ptr: null, phaseT: 0, lastInt: -1, labelT: 0, firstPress: false, traceDone: false
+  };
+  var CHIP = {
+    title: 'あらしの あとに {残|のこ}る {家|いえ}', exp: 'さいしょの {実験|じっけん}', s1: '{第|だい}1{面|めん}　どこに {建|た}てる？',
+    s2: '{第|だい}2{面|めん}　{岩|いわ}は どこ？', s3: '{第|だい}3{面|めん}　{二|ふた}つの {丘|おか}', fin: 'さいごの {発見|はっけん}', box: 'すなばモード'
+  };
+  var RANGE = { s1: [100, 300], s2: [100, 300], box0: [100, 300], box1: [46, 314], box2: [100, 260] };
+  function chip(k) { chipEl.innerHTML = R(CHIP[k]); }
+  function setHint(key, html) {
+    if (G.hintKey === key) return; G.hintKey = key; hintEl.innerHTML = R(html);
+    hintEl.classList.remove('pop'); void hintEl.offsetWidth; hintEl.classList.add('pop');
+  }
+  function mkBtn(b) {
+    var el = document.createElement('button'); el.className = 'btn ' + (b.cls || ''); el.innerHTML = R(b.label); if (b.id) el.id = b.id;
+    el.addEventListener('click', function (e) { AU.start(); if (e.detail > 0) el.blur(); if (G.rew) return; AU.pop(); b.fn(el); }); return el;
+  }
+  function setBtns(list) { btnsEl.innerHTML = ''; list.forEach(function (b) { btnsEl.appendChild(mkBtn(b)); }); }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  /* ---------- がめんの 大きさ ---------- */
+  function layout() {
+    var vw = window.innerWidth || 360, vh = window.innerHeight || 640;
+    S = Math.min(vw / 360, vh / (vw / vh > 0.7 ? 680 : 560)); var H = Math.floor(Math.min(760, vh / S));
+    V.H = H; stage.style.height = H + 'px'; stage.style.transform = 'scale(' + S + ')';
+    stage.style.left = Math.max(0, (vw - 360 * S) / 2) + 'px'; stage.style.top = Math.max(0, (vh - H * S) / 2) + 'px';
+    V.k = clamp(S * Math.min(window.devicePixelRatio || 1, 3), 1, 2);
+    var cw = Math.round(360 * V.k), ch = Math.round(H * V.k);
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+    panelEl.style.height = G.panelH + 'px'; underBtn.style.bottom = (G.panelH + 8) + 'px'; noteEl.style.bottom = (G.panelH + 8) + 'px';
+    V.baseY = H - G.panelH - (H >= 620 ? 24 : 6); V.cloud.y = 104 + (H - 560) * 0.2;
+    if (V.layer) { V.layer.width = cw; V.layer.height = ch; }
+    if (V.W) {
+      V.W.houses.forEach(function (h) { if (!h.placed && h.hx != null) setHover(h, h.hx); });
+      if (V.gauges) V.gauges.forEach(function (g) { g.y = V.baseY - V.W.T.s0[Math.floor(g.x / COL)] - 12; });
+      if (V.mask && V.mask.height !== H) { var old = V.mask; V.mask = document.createElement('canvas'); V.mask.width = 360; V.mask.height = H; V.mctx = V.mask.getContext('2d'); V.mctx.drawImage(old, 0, H - old.height); if (V.tags[0]) V.tags[0].y = V.gauges[0].y - 44; }
+      if (G.scene === 's3' && V.tags.length) s3Tags();
+    }
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches; $('turn').hidden = !(coarse && vw > vh && vh < 520);
+  }
+  window.addEventListener('resize', layout); window.addEventListener('orientationchange', function () { setTimeout(layout, 250); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', layout);
+
+  /* ---------- ばめんに 入る ---------- */
+  function enter(scene) {
+    G.scene = scene; G.hintKey = ''; AU.mode = scene === 'fin' ? 1 : 0; G.press = false; G.replay = null; G.rec = null; G.hist = []; G.snap0 = null; G.fails = 0; G.drag = null;
+    G.auto = null; G.int = 0; G.hold = 0; G.rainTime = 0; G.prev = null; G.phaseT = 0; G.brushing = false; G.tracing = false; G.rew = null; V.rew = false;
+    V.ghost = null; V.mask = null; V.gauges = null; V.tags = []; V.rainbow = 0; V.legMarks = false; V.parts.length = 0; V.finger = 0; V.flash = 1;
+    noteEl.hidden = true; optsEl.hidden = true; legsEl.hidden = true; sheetEl.hidden = true; restartBtn.hidden = scene !== 'box'; underBtn.hidden = false;
+    setUnder(false); underBtn.classList.remove('pulse'); setBtns([]);
+    var c = V.cloud; c.wide = false; c.w = 112; c.x = G.tx = 180; c.scale = 1; c.alpha = 1; c.happy = false; c.budget = c.budget0 = 1e9; c.movable = true;
+    G.panelH = scene === 'box' ? 196 : (scene === 's3' ? 170 : 140);
+    var W, h;
+    if (scene === 'exp') {
+      W = V.W = makeWorld('exp'); W.houses.forEach(function (hh, j) { hh.design = { wall: 0, win: 0, roof: 0 }; hh.seed = j + 1; placeHouse(W.T, hh); });
+      G.snap0 = snapWorld(W); G.phase = 'play'; G.expStage = 0; chip(G.firstPress ? 'exp' : 'title'); V.finger = 1;
+      setHint('e0', 'くもを、ぎゅっ。おしている あいだ {雨|あめ}が ふるよ');
+      if (G.expDone) expButtons();
+    } else if (scene === 's1') {
+      W = V.W = makeWorld('s1'); h = W.houses[0]; h.design = { wall: -1, win: -1, roof: -1, deco: -1 }; h.seed = 3; G.design = { wall: 0, win: 0, roof: 0, deco: -1 };
+      layout(); setHover(h, 150); c.alpha = 0; G.phase = 'place'; chip('s1');
+      setHint('p0', '{土台|どだい}を ゆびで うごかして、{建|た}てる ばしょを きめよう');
+      setBtns([{ label: 'ここに おく', cls: 'pri', id: 'bPlace', fn: placeFoundation }]);
+    } else if (scene === 's2') {
+      W = V.W = makeWorld('s2'); h = W.houses[0]; h.design = copyDesign(); h.seed = 3; V.legMarks = true;
+      layout(); setHover(h, 160); c.alpha = 0; G.phase = 'search'; chip('s2'); legsEl.hidden = false; underBtn.hidden = true; // 岩さがしの あいだは 中を のぞけない
+      setHint('q0', 'ゆびで {砂|すな}を はらって、{岩|いわ}を さがそう');
+      setBtns([{ label: 'ここに {建|た}てる', cls: 'pri', id: 'bPlace', fn: function () { dropHouse(V.W.houses[0]); readyPhase(false); } }]);
+    } else if (scene === 's3') {
+      W = V.W = makeWorld('s3'); var a = W.houses[0], b = W.houses[1];
+      a.design = { wall: 0, win: 2, roof: 2 }; a.fancy = true; a.seed = 5; a.D = 4; placeHouse(W.T, a);
+      b.design = copyDesign(); b.seed = 3; G.mineFancy = false; G.mineDeep = false; b.fancy = false; b.D = 4; placeHouse(W.T, b);
+      c.wide = true; c.w = 330; c.movable = false; G.note = {}; chip('s3'); noteEl.hidden = false; drawNote();
+      readyPhase(false);
+    } else if (scene === 'fin') {
+      W = V.W = makeWorld('exp'); W.houses.forEach(function (hh, j) { hh.design = { wall: 0, win: 0, roof: 0 }; hh.seed = j + 1; placeHouse(W.T, hh); });
+      c.wide = true; c.w = 330; c.movable = false; c.budget = c.budget0 = 8.5; G.snap0 = snapWorld(W); underBtn.hidden = true; chip('fin');
+      V.gauges = [{ x: 160.5, v: 0, y: 0 }, { x: 199.5, v: 0, y: 0 }]; G.phase = 'intro'; G.traceDone = false;
+      setHint('f0', 'さいしょの 2けんを もう{一度|いちど}。こんどは おなじ {雨|あめ}が ふるよ');
+    } else if (scene === 'box') {
+      W = V.W = makeWorld('box' + G.boxK); h = W.houses[0]; h.design = copyDesign(); h.seed = 3; h.fancy = G.mineFancy; h.D = G.mineDeep ? 26 : 4;
+      placeHouse(W.T, h); V.legMarks = true; G.phase = 'play'; G.boxDirty = true; chip('box'); legsEl.hidden = false; optsEl.hidden = false;
+      setHint('b0', 'すきに {建|た}てて、{実験|じっけん}しよう！');
+      boxOpts();
+      setBtns([{ label: 'もどす', id: 'bRew', fn: function () { if (G.snap0 && G.hist.length) startRewind(function () { G.boxDirty = false; }); } },
+        { label: 'おなじ{雨|あめ}', id: 'bSame', fn: function () { if (G.rec && G.rec.n > 0 && !G.replay) replayStart(); } },
+        { label: 'べつの とち', id: 'bLand', fn: function () { G.boxK = (G.boxK + 1) % 3; enter('box'); } }]);
+    }
+    layout(); G.labelT = 0; syncLegs();
+  }
+  function copyDesign() { return { wall: G.design.wall, win: G.design.win, roof: G.design.roof, deco: G.design.deco }; }
+
+  /* ---------- さいしょの じっけん ---------- */
+  function expButtons() {
+    setBtns([{ label: 'もう{一度|いちど}', id: 'bAgain', fn: function () { startRewind(function () { G.expStage = 1; G.hintKey = ''; V.W.houses.forEach(function (h) { h.rain = 0; }); }); } },
+      { label: 'つぎへ', cls: 'pri', id: 'bNext', fn: function () { enter('s1'); } }]);
+  }
+  function expLogic() {
+    var hs = V.W.houses, A = houseResult(hs[0]) !== 'ok', B = hs[1].rain > 150, C = G.seenUnder;
+    if (G.expStage < 1 && G.rainTime > 0.9) G.expStage = 1;
+    if (A && B && C) {
+      if (G.expStage < 4) { G.expStage = 4; G.expDone = true; AU.chime(); expButtons(); underBtn.classList.remove('pulse'); burst(250, V.baseY - 190, 14); }
+    } else if (A && B) { if (G.expStage < 3) { G.expStage = 3; underBtn.classList.add('pulse'); } }
+    else if (A && G.expStage < 2) G.expStage = 2;
+    var st = G.expStage;
+    if (st === 4) setHint('e4', 'ちがいは じめんの {下|した}。{砂|すな}の {上|うえ}と {岩|いわ}の {上|うえ}だったね！');
+    else if (st === 3) setHint('e3', 'かたほうだけ かたむいた！ 「じめんの{下|した}」を おして くらべよう');
+    else if (st === 2) setHint('e2', '{右|みぎ}の {家|いえ}にも {雨|あめ}を ふらせて、くらべよう');
+    else if (st === 1) {
+      if (hs[1].rain > 700 && hs[0].rain < 150) setHint('e1b', '{左|ひだり}の {家|いえ}にも {雨|あめ}を ふらせて、くらべよう');
+      else setHint('e1', 'これは もけいの {家|いえ}。くもを {左右|さゆう}に うごかして、2けんに {雨|あめ}を ふらせよう');
+    }
+  }
+
+  /* ---------- いえを もつ・おく ---------- */
+  function setHover(h, x) {
+    var T = V.W.T, rg = RANGE[V.W.id] || [46, 314];
+    x = clamp(x, rg[0], rg[1]);
+    var tmp = { x: x, D: h.D }; placeHouse(T, tmp);
+    h.placed = false; h.hx = tmp.x; h.hy = V.baseY - tmp.slab - 24; h.vL = tmp.lenL; h.vR = tmp.lenR;
+    h.vtL = tmp.tipL; h.vtR = tmp.tipR; h.vxL = tmp.xL; h.vxR = tmp.xR;
+    var cl = h.vonL !== tmp.onL && tmp.onL, cr = h.vonR !== tmp.onR && tmp.onR;
+    h.vonL = tmp.onL; h.vonR = tmp.onR; h.x = tmp.x; h.ang = 0; h.state = 'ok'; h.fall = 0;
+    if ((cl || cr) && V.legMarks) AU.kachi();
+    updateLegs();
+  }
+  function dropHouse(h) {
+    h.x = h.hx; placeHouse(V.W.T, h); h.pop = 0.25; AU.knock(); G.boxDirty = true;
+    puffs(h.xL, V.baseY - h.tipL0 - h.D, 5); puffs(h.xR, V.baseY - h.tipR0 - h.D, 5); updateLegs();
+  }
+  function syncLegs() { var sc = G.scene, ph = G.phase; legsEl.hidden = !(sc === 'box' || (sc === 's2' && (ph === 'search' || ph === 'ready'))); if (!legsEl.hidden) { legsEl.dataset.k = ''; updateLegs(); } }
+  function updateLegs() {
+    if (legsEl.hidden) return; var h = V.W.houses[0], l = h.placed ? h.onL : h.vonL, r = h.placed ? h.onR : h.vonR;
+    var key = (l ? 1 : 0) + '' + (r ? 1 : 0); if (legsEl.dataset.k === key) return; legsEl.dataset.k = key;
+    legsEl.innerHTML = R('<span class="' + (l ? 'on' : '') + '">{左|ひだり}の あし：' + (l ? '{岩|いわ}に のった' : '{砂|すな}の {中|なか}') + '</span><span class="' + (r ? 'on' : '') + '">{右|みぎ}：' + (r ? '{岩|いわ}に のった' : '{砂|すな}の {中|なか}') + '</span>');
+  }
+  /* 第1面:土台 → かべ → まど → やね */
+  function placeFoundation() { dropHouse(V.W.houses[0]); buildStep('wall'); }
+  var PARTS = { wall: ['{壁|かべ}を えらぼう', ['しろ', 'れんが', 'き']], win: ['{窓|まど}を えらぼう', ['しかく', 'まる', 'アーチ']], roof: ['{屋根|やね}を えらぼう', ['さんかく', 'まる', 'とんがり']], deco: ['かざりを えらぼう（つよさは かわらないよ）', ['{花|はな}だん', 'えんとつ', 'ポスト']] };
+  function buildStep(part) {
+    G.phase = part; setBtns([]); optsEl.hidden = false; optsEl.innerHTML = ''; setHint('p_' + part, PARTS[part][0]);
+    for (var i = 0; i < 3; i++) (function (i) {
+      var b = document.createElement('button'); b.className = 'opt'; b.id = 'o' + i;
+      var mc = document.createElement('canvas'); mc.width = 168; mc.height = 92; var g = mc.getContext('2d');
+      var d = copyDesign(); d.deco = -1; if (part === 'wall') { d.wall = i; d.win = -1; d.roof = -1; } else if (part === 'win') { d.win = i; d.roof = -1; } else if (part === 'roof') d.roof = i; else d.deco = i;
+      g.scale(2, 2); g.translate(42, part === 'roof' || part === 'deco' ? 44 : (part === 'win' ? 40 : 41)); var sc = part === 'roof' || part === 'deco' ? 0.56 : 0.74; g.scale(sc, sc);
+      if (part === 'win') g.translate(-8, 6);
+      drawHouseLocal(g, { design: d, seed: 3 }, 3, 3);
+      var sp = document.createElement('span'); sp.innerHTML = R(PARTS[part][1][i]); b.appendChild(mc); b.appendChild(sp);
+      b.addEventListener('click', function () {
+        AU.start(); AU.knock(); G.design[part] = i; var h = V.W.houses[0]; h.design[part] = i; h.pop = 0.25;
+        burst(h.x, V.baseY - h.slab - 30, 6);
+        if (part === 'wall') buildStep('win'); else if (part === 'win') buildStep('roof'); else if (part === 'roof') buildStep('deco'); else { optsEl.hidden = true; readyPhase(false); }
+      });
+      optsEl.appendChild(b);
+    })(i);
+  }
+  /* あらしの じゅんび(くもが くる) */
+  function readyPhase(again) {
+    var c = V.cloud, sc = G.scene; G.phase = 'ready'; G.phaseT = 0; G.replay = null; G.int = 0; G.press = false;
+    c.alpha = Math.max(c.alpha, 0.01); c.happy = false; c.budget0 = sc === 's3' ? 7 : 9; c.budget = c.budget0; c.scale = 1;
+    if (sc !== 's3') { c.x = G.tx = clamp(V.W.houses[0].x, 60, 300); }
+    syncLegs(); V.ghost = again ? (G.prev || null) : null;
+    var list = [];
+    if (again && G.rec && G.rec.n > 0) list.push({ label: 'おなじ{雨|あめ}で もう{一度|いちど}', cls: 'pri', id: 'bSame', fn: replayStart });
+    setBtns(list);
+    if (sc === 's1') setHint(again ? 'r1b' : 'r1', again ? '{家|いえ}を うごかして、おなじ {雨|あめ}で くらべてみよう' : 'できた！ くもを ぎゅっと して、あらしを おこそう');
+    else if (sc === 's2') setHint(again ? 'r2b' : 'r2', again ? '{砂|すな}を はらって、{岩|いわ}に のる ばしょを さがそう' : 'あしは {岩|いわ}に のった？ くもを ぎゅっ！');
+    else if (sc === 's3') { optsEl.hidden = false; s3Opts(); setHint(again ? 'r3b' : 'r3', again ? 'くみあわせを かえて、もう{一度|いちど} くらべよう' : '{屋根|やね}と {土台|どだい}を えらんで、くもを ぎゅっ！'); s3Tags(); }
+  }
+  function s3Tags() { var hs = V.W.houses; V.tags = [{ x: hs[0].x, y: V.baseY - hs[0].slab - 96, t: 'みほん' }, { x: hs[1].x, y: V.baseY - hs[1].slab - (hs[1].fancy ? 96 : 84), t: 'きみの いえ' }]; }
+  function s3Opts() {
+    optsEl.innerHTML = '';
+    optsEl.appendChild(mkBtn({ label: '{屋根|やね}：<b>' + (G.mineFancy ? 'ごうか' : 'ふつう') + '</b> ⇄', id: 'oRoof', fn: function () { if (G.phase !== 'ready') return; G.mineFancy = !G.mineFancy; var h = V.W.houses[1]; h.fancy = G.mineFancy; h.pop = 0.25; s3Opts(); s3Tags(); } }));
+    optsEl.appendChild(mkBtn({ label: '{土台|どだい}：<b>' + (G.mineDeep ? '{岩|いわ}まで' : 'あさい') + '</b> ⇄', id: 'oFound', fn: function () { if (G.phase !== 'ready') return; G.mineDeep = !G.mineDeep; var h = V.W.houses[1]; h.D = G.mineDeep ? 26 : 4; placeHouse(V.W.T, h); h.pop = 0.25; AU.knock(); s3Opts(); } }));
+  }
+  function drawNote() {
+    function cell(k) { var v = G.note[k]; return '<td id="n' + k + '" class="' + (v === 'ok' ? 'ok' : (v ? 'ng' : '')) + '">' + (v === 'ok' ? '○' : (v ? '×' : '')) + '</td>'; }
+    noteEl.innerHTML = '<div class="nt">じっけんノート</div><table><tr><th></th><th>やね<br>ふつう</th><th>やね<br>ごうか</th></tr><tr><th>どだい<br>あさい</th>' + cell('00') + cell('10') + '</tr><tr><th>どだい<br>いわまで</th>' + cell('01') + cell('11') + '</tr></table>';
+  }
+  function boxOpts() {
+    optsEl.innerHTML = ''; var h = V.W.houses[0];
+    function cyc(label, id, fn) { optsEl.appendChild(mkBtn({ label: label, id: id, cls: id === 'oFound' ? 'w2' : '', fn: function () { if (G.int > 0 || G.replay) return; fn(); h.pop = 0.25; G.boxDirty = true; boxOpts(); } })); }
+    cyc('かべ', 'oWall', function () { G.design.wall = (G.design.wall + 1) % 3; h.design.wall = G.design.wall; });
+    cyc('まど', 'oWin', function () { G.design.win = (G.design.win + 1) % 3; h.design.win = G.design.win; });
+    cyc('やね', 'oRoof', function () { var n = (G.design.roof + (G.mineFancy ? 3 : 0) + 1) % 6; G.design.roof = n % 3; G.mineFancy = n >= 3; h.design.roof = G.design.roof; h.fancy = G.mineFancy; });
+    cyc('かざり', 'oDeco', function () { G.design.deco = G.design.deco >= 2 ? -1 : G.design.deco + 1; h.design.deco = G.design.deco; });
+    cyc('どだい<b>' + (G.mineDeep ? 'ふかい' : 'あさい') + '</b>', 'oFound', function () { G.mineDeep = !G.mineDeep; h.D = G.mineDeep ? 26 : 4; if (h.placed) { placeHouse(V.W.T, h); AU.knock(); } else setHover(h, h.hx); legsEl.dataset.k = ''; updateLegs(); });
+  }
+
+  /* ---------- あらし ---------- */
+  function newRec() { return { x: new Float32Array(2400), i: new Float32Array(2400), n: 0, idle: 0 }; }
+  function recPush(x, i) { var r = G.rec; if (!r) return; if (i <= 0) { r.idle++; if (r.idle > 30) return; } else r.idle = 0; if (r.n < r.x.length) { r.x[r.n] = x; r.i[r.n] = i; r.n++; } }
+  function startStorm() {
+    var W = V.W; G.phase = 'storm'; G.phaseT = 0; W.houses.forEach(function (h) { h.rain = 0; });
+    G.snap0 = snapWorld(W); G.rec = newRec(); G.rec.hx0 = W.houses[0].x; G.hist = []; V.ghost = G.prev || null; optsEl.hidden = true; setBtns([]);
+    setHint('st', G.scene === 's3' ? 'くもが からっぽに なるまで、ぎゅっ！' : 'くもが からっぽに なるまで、ぎゅっ！ {左右|さゆう}にも うごかせるよ'); syncLegs();
+  }
+  function replayStart() {
+    var W = V.W, cur = W.houses.map(function (h) { return { x: h.placed ? h.x : h.hx, D: h.D, fancy: h.fancy }; });
+    restoreWorld(W, G.snap0);
+    W.houses.forEach(function (h, j) { h.x = cur[j].x; h.D = cur[j].D; h.fancy = cur[j].fancy; placeHouse(W.T, h); });
+    G.snap0 = snapWorld(W); G.hist = []; G.replay = { k: 0 }; G.boxDirty = false; V.ghost = G.prev || null; V.cloud.budget = V.cloud.budget0; V.cloud.happy = false;
+    if (G.scene !== 'box') { G.phase = 'storm'; G.phaseT = 0; optsEl.hidden = true; setBtns([]); setHint('rp', 'さっきと おなじ {雨|あめ}を ふらせているよ…'); }
+    G.replay.dx = (G.scene === 's3' || !G.rec.hx0) ? 0 : W.houses[0].x - G.rec.hx0; syncLegs();
+    AU.storm(true); updateLegs();
+  }
+  function endStorm() { G.phase = 'settle'; G.settleT = 0; G.stableT = 0; G.sig = 0; G.press = false; G.int = 0; G.replay = null; G.auto = null; V.cloud.happy = true; AU.storm(false); AU.rain(0); }
+  function poseOf(h) { var p = housePose(V, h); return { x: p.x, y: p.y, a: p.a, px: p.px, py: p.py }; }
+  function result() {
+    var W = V.W, sc = G.scene, h, r; G.phase = 'result'; G.phaseT = 0; syncLegs();
+    if (sc === 'fin') { tracePhase(); return; }
+    var back = { label: 'じかんを もどす', id: 'bRew', fn: function () { startRewind(function () { readyPhase(true); }); } };
+    var next = { label: 'つぎへ', cls: 'pri', id: 'bNext', fn: function () { enter(sc === 's1' ? 's2' : (sc === 's2' ? 's3' : 'fin')); } };
+    if (sc === 's1' || sc === 's2') {
+      h = W.houses[0]; r = houseResult(h); G.prev = poseOf(h); underBtn.hidden = false;
+      var rock = h.onL && h.onR, dry = h.rain < 250 && !rock;
+      if (r === 'ok' && !dry) {
+        AU.chime(); burst(h.x, V.baseY - h.slab - 50, 18);
+        setHint('ok', rock ? (sc === 's1' ? 'のこった！ {岩|いわ}の {上|うえ}の {家|いえ}は、あらしに たえたよ' : 'のこった！ {土台|どだい}の {左|ひだり}も {右|みぎ}も、{岩|いわ}に とどいていたね')
+          : 'のこった！ {砂|すな}が ながれても、すぐ {下|した}の {岩|いわ}が ささえたよ');
+        setBtns([back, next]);
+      } else if (r === 'ok') {
+        setHint('dry', '{雨|あめ}が {家|いえ}に あまり あたらなかったよ。じかんを もどして、もう{一度|いちど}'); back.cls = 'pri'; setBtns([back]);
+      } else {
+        G.fails++; AU.sad(); back.cls = 'pri'; next.cls = '';
+        var what = r === 'fall' ? 'たおれちゃった' : (Math.abs(h.ang) >= P.TILT ? 'かたむいちゃった' : 'しずんじゃった');
+        setHint('ng' + G.fails, '{家|いえ}が ' + what + '…。じめんの{下|した}を {見|み}て、じかんを もどそう'); underBtn.classList.add('pulse'); setBtns(G.fails >= 2 ? [back, next] : [back]);
+      }
+    } else if (sc === 's3') {
+      var a = W.houses[0]; h = W.houses[1]; r = houseResult(h); var key = (G.mineFancy ? '1' : '0') + (G.mineDeep ? '1' : '0');
+      G.note[key] = r === 'ok' ? 'ok' : 'ng'; drawNote(); var sampleNg = houseResult(a) !== 'ok';
+      if (r === 'ok') { AU.chime(); burst(h.x, V.baseY - h.slab - 50, 18); setHint('s3ok' + key, 'きみの {家|いえ}は のこった！ ' + (sampleNg ? '{見本|みほん}は {屋根|やね}が りっぱでも だめだったね' : '')); }
+      else { AU.sad(); setHint('s3ng' + key, 'どちらも だめだった…。{屋根|やね}と {土台|どだい}、どっちを かえる？'); underBtn.classList.add('pulse'); }
+      back.label = 'かえて もう{一度|いちど}'; if (r !== 'ok') { back.cls = 'pri'; next.cls = ''; }
+      setBtns([back, next]);
+    }
+  }
+
+  /* ---------- じかんを もどす ---------- */
+  function histPush() {
+    var W = V.W; G.hist.push({ s: new Float32Array(W.T.sand), w: new Float32Array(W.T.water), hs: W.houses.map(function (h) { return { tipL: h.tipL, tipR: h.tipR, ang: h.ang, state: h.state, fall: h.fall, fallTo: h.fallTo }; }) });
+    if (G.hist.length > 900) G.hist = G.hist.filter(function (_, i) { return i % 2 === 0; });
+  }
+  function startRewind(done) {
+    if (!G.snap0 || G.rew) return;
+    G.rew = { i: G.hist.length, step: Math.max(1, Math.ceil(G.hist.length / 66)), done: done }; V.rew = true; G.press = false; G.int = 0; G.replay = null; G.auto = null;
+    AU.rewind(Math.min(1.1, G.hist.length / G.rew.step / 60 + 0.15)); AU.rain(0); AU.storm(false); underBtn.classList.remove('pulse');
+  }
+  function stepRewind() {
+    var r = G.rew, W = V.W; r.i -= r.step;
+    if (r.i <= 0) { restoreWorld(W, G.snap0); G.hist = []; G.rew = null; V.rew = false; V.parts.length = 0; V.cloud.happy = false; updateLegs(); if (r.done) r.done(); return; }
+    var f = G.hist[r.i]; W.T.sand.set(f.s); W.T.water.set(f.w);
+    f.hs.forEach(function (o, j) { for (var k in o) W.houses[j][k] = o[k]; });
+  }
+
+  /* ---------- さいごの はっけん ---------- */
+  function tracePhase() {
+    var H = V.H; G.phase = 'trace'; G.phaseT = 0;
+    V.mask = document.createElement('canvas'); V.mask.width = 360; V.mask.height = H; V.mctx = V.mask.getContext('2d');
+    V.layer = document.createElement('canvas'); V.layer.width = cv.width; V.layer.height = cv.height; V.lctx = V.layer.getContext('2d');
+    G.zones = V.W.houses.map(function (h) { var pts = []; for (var a = -2; a <= 2; a++) for (var b = 0; b < 4; b++) pts.push({ x: h.x + a * 13, y: V.baseY - h.slab + 12 + b * 13, hit: false }); return pts; });
+    V.tags = [{ x: 180, y: V.gauges[0].y - 44, t: 'あめの りょうは おなじ！' }];
+    setHint('t0', '{雨|あめ}が あがったよ。じめんを ゆびで なぞって、{下|した}を のぞいてみよう');
+  }
+  function trace(p0, p1) {
+    var m = V.mctx; m.lineCap = 'round'; m.lineJoin = 'round'; m.lineWidth = 54; m.strokeStyle = '#000';
+    m.beginPath(); m.moveTo(p0.x, p0.y); m.lineTo(p1.x + 0.01, p1.y + 0.01); m.stroke(); AU.twinkle();
+    var done = 0; G.zones.forEach(function (z) { var n = 0; z.forEach(function (q) { var dx = q.x - p1.x, dy = q.y - p1.y; if (dx * dx + dy * dy < 30 * 30) q.hit = true; if (q.hit) n++; }); if (n >= z.length * 0.6) done++; });
+    if (done === 2 && !G.traceDone) traceDone();
+  }
+  function traceDone() {
+    G.traceDone = true; AU.fanfare(); var hs = V.W.houses;
+    V.tags.push({ x: hs[0].x, y: V.baseY - 40, t: 'すな' }, { x: hs[1].x, y: V.baseY - 40, t: 'いわ' });
+    setHint('t1', 'おなじ {雨|あめ}が ふったのに…。ちがったのは、{土台|どだい}の {下|した}だったね');
+    setBtns([{ label: 'つぎへ', cls: 'pri', id: 'bNext', fn: function () { openSheet(0); } }]);
+  }
+  var SHEET = [
+    '<p>{雨|あめ}は、どちらの {家|いえ}にも おなじだけ ふりました。</p><p>ちがっていたのは、{家|いえ}の {下|した}。<br>{砂|すな}の {上|うえ}か、{岩|いわ}の {上|うえ}か。</p>',
+    '<p>イエスさまは、こんな たとえを {話|はな}しました。</p><p class="q">わたしの ことばを {聞|き}いて、そのとおりに {行|おこな}う {人|ひと}は、{岩|いわ}の {上|うえ}に {家|いえ}を {建|た}てた {人|ひと}に にています。{聞|き}いても {行|おこな}わない {人|ひと}は、{砂|すな}の {上|うえ}に {建|た}てた {人|ひと}に にています。</p><p class="s">（マタイの{福音書|ふくいんしょ} 7{章|しょう}24〜27{節|せつ}を やさしく まとめました）</p><p>あらしは、どちらの {家|いえ}にも やってきます。ちがいは、{土台|どだい}です。</p>',
+    '<p class="big">きょう、{聞|き}いたことを<br>{一|ひと}つ やってみるなら？</p><p class="s" style="text-align:center">おうちの {人|ひと}や ともだちと、{話|はな}してみよう。</p><div class="cr">{聖書|せいしょ}の ばしょ：マタイの{福音書|ふくいんしょ} 7{章|しょう}24〜27{節|せつ}。{聖書|せいしょ}の ことばは そのまま {引用|いんよう}せず、やさしく まとめています。たとえでは {雨|あめ}が ふり、{洪水|こうずい}が おしよせ、{風|かぜ}が ふきつけますが、ゲームでは {雨|あめ}だけに しています。<br>ゲームの ための {創作|そうさく}：{二|に}けんの {模型|もけい}の {家|いえ}、{雲|くも}を おす しくみ、3つの {面|めん}、{壁|かべ}・{窓|まど}・{屋根|やね}えらび、{砂|すな}を はらう あそび、{見本|みほん}の {家|いえ}、{実験|じっけん}ノート、すなばモード。これらは {聖書|せいしょ}には {出|で}てきません。</div>'
+  ];
+  function openSheet(i) {
+    AU.mode = 1;
+    sheetEl.hidden = false; sheetIn.innerHTML = '<canvas id="plate" class="plate" width="640" height="300" aria-hidden="true"></canvas>' + R(SHEET[i]); sheetIn.scrollTop = 0; G.plate = { cv: $('plate'), kind: i, t: 0 }; sheetBtns.innerHTML = ''; underBtn.hidden = true; G.sheetPage = i;
+    if (i < 2) sheetBtns.appendChild(mkBtn({ label: 'つぎへ', cls: 'pri', id: 'bSheet', fn: function () { openSheet(i + 1); } }));
+    else {
+      window.kTrack&&kTrack('game/arashi/end');
+      sheetBtns.appendChild(mkBtn({ label: 'さいしょから', id: 'bRestart', fn: restart }));
+      sheetBtns.appendChild(mkBtn({ label: 'すなばモードで あそぶ', cls: 'pri', id: 'bBox', fn: function () { enter('box'); } }));
+    }
+  }
+  function plateTick(dt) { var pl = G.plate; if (!pl || sheetEl.hidden || !pl.cv.isConnected) return; pl.t += dt; if (Math.floor(pl.t * 30) !== pl.f) { pl.f = Math.floor(pl.t * 30); drawPlate(pl.cv, pl.kind, pl.t); } }
+  function restart() { G.expDone = false; G.seenUnder = false; G.toldModel = false; G.prev = null; G.design = { wall: 0, win: 0, roof: 0, deco: -1 }; G.mineFancy = false; G.mineDeep = false; enter('exp'); }
+  restartBtn.addEventListener('click', function () { AU.start(); AU.pop(); restart(); });
+
+  /* ---------- じめんの下 ---------- */
+  function setUnder(on) { G.underOn = on; underBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) { G.seenUnder = true; underBtn.classList.remove('pulse'); } }
+  underBtn.addEventListener('click', function (e) { AU.start(); if (e.detail > 0) underBtn.blur(); AU.pop(); setUnder(!G.underOn); });
+  function computeLabels() {
+    var T = V.W.T, bs = -1, bi = 0, br = -1e9, ri = -99, i;
+    for (i = 10; i < NCOL - 10; i++) { if (T.drain[i]) continue; var rv = T.rock[i] - T.sand[i] * 2; if (T.rock[i] > 34 && rv > br) { br = rv; ri = i; } }
+    for (i = 10; i < NCOL - 10; i++) { if (T.drain[i] || Math.abs(i - ri) < 26) continue; if (T.sand[i] > bs) { bs = T.sand[i]; bi = i; } }
+    V.labels = [];
+    if (bs > 12) V.labels.push({ x: clamp((bi + 0.5) * COL, 34, 326), y: V.baseY - T.rock[bi] - T.sand[bi] + clamp(T.sand[bi] / 2, 14, 30), t: 'すな' });
+    if (ri >= 0) V.labels.push({ x: clamp((ri + 0.5) * COL, 34, 326), y: Math.min(V.baseY - 12, V.baseY - T.rock[ri] + 22), t: 'いわ' });
+  }
+
+  /* ---------- おと ---------- */
+  var ICON_ON = '<svg viewBox="0 0 28 28" fill="none" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v6h4l6 5V6l-6 5z" fill="#ffd76a"/><path d="M18 10c1.6 1.2 1.6 6.800 0 8M21 7c3.500 2.800 3.500 11.200 0 14"/></svg>';
+  var ICON_OFF = '<svg viewBox="0 0 28 28" fill="none" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v6h4l6 5V6l-6 5z" fill="#e2d6c0"/><path d="M19 11l6 6M25 11l-6 6"/></svg>';
+  function setMute(m) { AU.setMute(m); muteBtn.innerHTML = m ? ICON_OFF : ICON_ON; muteBtn.setAttribute('aria-pressed', m ? 'true' : 'false'); muteBtn.setAttribute('aria-label', m ? 'おとを つける' : 'おとを けす'); }
+  muteBtn.addEventListener('click', function (e) { AU.start(); if (e.detail > 0) muteBtn.blur(); setMute(!AU.muted); if (!AU.muted) AU.pop(); });
+  setMute(false);
+  document.addEventListener('visibilitychange', function () { if (AU.ctx) { if (document.hidden) AU.ctx.suspend(); else AU.ctx.resume(); } });
+
+  /* ---------- ゆび・マウス・キーボード ---------- */
+  function cloudActive() {
+    if (G.replay || G.rew || V.cloud.alpha < 0.9) return false; var sc = G.scene;
+    if (sc === 'exp' || sc === 'box') return G.phase === 'play' && V.W.houses[0].placed;
+    if (sc === 'fin') return false;
+    return (G.phase === 'ready' && V.W.houses.every(function (h) { return h.placed; })) || (G.phase === 'storm' && V.cloud.budget > 0);
+  }
+  function pressOn(x) {
+    var c = V.cloud; G.press = true; if (c.movable && x != null) G.tx = clamp(x, 40, 320);
+    if (!G.firstPress) { G.firstPress = true; window.kTrack&&kTrack('game/arashi/start'); if (G.scene === 'exp') chip('exp'); }
+    if (G.phase === 'ready') startStorm();
+    if (G.scene === 'box' && (G.boxDirty || !G.snap0)) { G.snap0 = snapWorld(V.W); G.rec = newRec(); G.rec.hx0 = V.W.houses[0].x; G.hist = []; G.boxDirty = false; V.ghost = null; }
+    AU.pyu(); AU.storm(true);
+  }
+  function pressOff() { if (!G.press) return; G.press = false; AU.drip(); if (G.phase !== 'storm') AU.storm(false); }
+  function houseAt(p) {
+    var sc = G.scene, ph = G.phase, ok = (sc === 's1' && (ph === 'place' || ph === 'ready')) || (sc === 's2' && (ph === 'search' || ph === 'ready')) || (sc === 'box' && ph === 'play' && G.int <= 0 && !G.replay);
+    if (!ok) return null; var h = V.W.houses[0], cx = h.placed ? h.x : h.hx, sy = h.placed ? V.baseY - h.slab : h.hy;
+    if (sc === 's1' && ph === 'place') return p.y > V.cloud.y + 62 ? h : null;
+    if (Math.abs(p.x - cx) < 40 && p.y > sy - 84 && p.y < sy + 26) return h; return null;
+  }
+  function canBrush() { var sc = G.scene, ph = G.phase; return V.W.T.brushDepth > 0 && ((sc === 's2' && (ph === 'search' || ph === 'ready')) || (sc === 'box' && ph === 'play' && G.int <= 0 && !G.replay)); }
+  function brushAt(p0, p1) {
+    var T = V.W.T, h = V.W.houses[0], n = Math.max(1, Math.ceil(Math.abs(p1.x - p0.x) / 4)), any = 0, hit = false;
+    for (var k = 1; k <= n; k++) {
+      var x = p0.x + (p1.x - p0.x) * k / n; if (h.placed && Math.abs(x - h.x) < 36) continue;
+      var r = brushSand(T, x, 1.15); any += r.out; if (r.hit) hit = true;
+      if (r.out > 0.2 && Math.random() < 0.8) V.parts.push({ k: 3, x: x + (Math.random() - 0.5) * 10, y: surfYx(V, x) - 2, vx: (p1.x - p0.x) * 3 + (Math.random() - 0.5) * 60, vy: -60 - Math.random() * 70, g: 320, r: 1.4 + Math.random() * 1.8, life: 0.5, max: 0.5 });
+    }
+    if (any > 0) { AU.brush(); G.boxDirty = true; if (!h.placed) setHover(h, h.hx); if (G.scene === 's2' && G.hintKey === 'q0' && hit) setHint('q1', '{岩|いわ}だ！ {左右|さゆう}の あしを {岩|いわ}に のせよう'); }
+    if (hit) { AU.kachi(); burst(p1.x, surfYx(V, p1.x), 4); }
+  }
+  function pos(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / S, y: (e.clientY - r.top) / S }; }
+  function down(p) {
+    if (G.rew || !sheetEl.hidden) return; G.lastP = p;
+    if (G.scene === 'fin') { if (G.phase === 'trace') { G.tracing = true; trace(p, p); } return; }
+    if (p.y < V.cloud.y + 62) { if (cloudActive()) pressOn(p.x); return; }
+    var h = houseAt(p);
+    if (h) { G.drag = { h: h, dx: p.x - (h.placed ? h.x : h.hx) }; V.ghost = G.scene === 'box' ? null : V.ghost; setHover(h, p.x - G.drag.dx); AU.pop(); return; }
+    if (canBrush() && p.y > surfYx(V, p.x) - 30) { G.brushing = true; brushAt(p, p); }
+  }
+  function move(p) {
+    if (G.tracing) trace(G.lastP, p);
+    else if (G.press) { if (V.cloud.movable) G.tx = clamp(p.x, 40, 320); }
+    else if (G.drag) setHover(G.drag.h, p.x - G.drag.dx);
+    else if (G.brushing) brushAt(G.lastP, p);
+    G.lastP = p;
+  }
+  function up() {
+    if (G.press) pressOff();
+    if (G.drag) { var h = G.drag.h; G.drag = null; if (G.phase === 'ready' || G.scene === 'box') dropHouse(h); }
+    G.brushing = false; G.tracing = false;
+  }
+  cv.addEventListener('pointerdown', function (e) { e.preventDefault(); AU.start(); if (G.ptr != null) return; G.ptr = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (x) { } down(pos(e)); });
+  cv.addEventListener('pointermove', function (e) { if (e.pointerId !== G.ptr) return; e.preventDefault(); move(pos(e)); });
+  function pend(e) { if (e.pointerId !== G.ptr) return; G.ptr = null; up(); }
+  cv.addEventListener('pointerup', pend); cv.addEventListener('pointercancel', pend); cv.addEventListener('lostpointercapture', pend);
+  cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('touchmove', function (e) { if (!(e.target.closest && e.target.closest('#sheetIn'))) e.preventDefault(); }, { passive: false });
+  ['pointerup', 'touchend', 'click'].forEach(function (n) { document.addEventListener(n, function () { if (G.firstPress || n === 'click') AU.start(); }, true); });
+  window.addEventListener('keydown', function (e) {
+    var tag = document.activeElement && document.activeElement.tagName; if (e.repeat) { if (e.key === ' ' && tag !== 'BUTTON') e.preventDefault(); return; }
+    AU.start();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { G.keys[e.key] = true; e.preventDefault(); }
+    else if (e.key === ' ' && tag !== 'BUTTON') { e.preventDefault(); if (cloudActive() && !G.press) { G.keyPress = true; pressOn(null); } }
+  });
+  window.addEventListener('keyup', function (e) { G.keys[e.key] = false; if (e.key === ' ' && G.keyPress) { G.keyPress = false; pressOff(); } });
+
+  /* ---------- こまかい え(つぶ) ---------- */
+  function burst(x, y, n) { var cols = ['#ffd43b', '#f29b6b', '#8cc98a', '#6aa9dc', '#f4a6c0']; for (var i = 0; i < n; i++) V.parts.push({ k: 4, x: x + (Math.random() - 0.5) * 30, y: y + (Math.random() - 0.5) * 20, vx: (Math.random() - 0.5) * 120, vy: -40 - Math.random() * 110, g: 160, r: 3 + Math.random() * 3.5, rot: Math.random() * 3, col: cols[i % 5], life: 0.9 + Math.random() * 0.5, max: 1.4 }); }
+  function puffs(x, y, n) { for (var i = 0; i < n; i++) V.parts.push({ k: 3, x: x + (Math.random() - 0.5) * 10, y: y, vx: (Math.random() - 0.5) * 90, vy: -30 - Math.random() * 60, g: 260, r: 1.5 + Math.random() * 2.2, life: 0.45, max: 0.45 }); }
+  function roofY(x) {
+    var hs = V.W.houses;
+    for (var j = 0; j < hs.length; j++) { var h = hs[j]; if (h.placed && h.state !== 'fallen' && h.design.roof >= 0 && Math.abs(x - h.x) < HOUSE.RW / 2) return V.baseY - (h.tipL + h.lenL + h.tipR + h.lenR) / 2 - 5 - HOUSE.WALL - 24 * (1 - Math.abs(x - h.x) / (HOUSE.RW / 2)); }
+    return 1e9;
+  }
+  function updateFx(dt) {
+    var c = V.cloud, T = V.W.T, i, p, raining = G.int > 0;
+    c.sq += ((raining ? 1 : (G.press ? 0.5 : 0)) - c.sq) * Math.min(1, dt * 14); c.dark += ((raining ? 0.45 + 0.55 * G.int : 0) - c.dark) * Math.min(1, dt * 3);
+    V.storm += ((raining ? 0.25 + 0.6 * G.int : (G.phase === 'storm' ? 0.2 : 0)) - V.storm) * Math.min(1, dt * 1.6);
+    if (c.budget0 < 1e8) c.scale += ((0.62 + 0.38 * Math.max(0, c.budget / c.budget0)) - c.scale) * Math.min(1, dt * 6);
+    if (c.alpha > 0 && c.alpha < 1 && !(G.scene === 'fin' && G.phase === 'trace')) c.alpha = Math.min(1, c.alpha + dt * 1.6);
+    if (G.firstPress && V.finger > 0) V.finger = Math.max(0, V.finger - dt * 3);
+    V.under += ((G.underOn ? 1 : 0) - V.under) * Math.min(1, dt * 9);
+    if (V.flash > 0) V.flash = Math.max(0, V.flash - dt * 2.4);
+    if (V.bolt > 0) V.bolt = Math.max(0, V.bolt - dt * 3.2);
+    G.boltCd = (G.boltCd || 0) - dt;
+    if (G.int > 0.75 && V.storm > 0.55 && G.boltCd <= 0 && Math.random() < dt * 0.35) { V.bolt = 1; V.boltX = c.x + (Math.random() - 0.5) * c.w * 0.6; G.boltCd = 4.5; AU.thunder(); }
+    if (G.scene === 'fin' && G.phase === 'trace' && c.alpha > 0) c.alpha = Math.max(0, c.alpha - dt * 0.5);
+    AU.wind(G.int > 0 ? V.storm : 0);
+    if (G.scene === 'fin' && (G.phase === 'trace')) V.rainbow = Math.min(1, V.rainbow + dt * 0.7);
+    V.W.houses.forEach(function (h) { if (h.pop > 0) h.pop = Math.max(0, h.pop - dt); });
+    if (raining) { // あまつぶ
+      var n = (c.wide ? 7 : 3.2) * G.int * (dt * 60), rw = c.wide ? c.w : c.w * 0.96;
+      for (n += Math.random(); n >= 1; n--) { var x = c.x + (Math.random() - 0.5) * rw; V.parts.push({ k: 0, x: x, y: c.y + 14 + Math.random() * 10, vx: 0, vy: 430 + Math.random() * 120, g: 0, ty: Math.min(surfYx(V, x), roofY(x)), life: 3, max: 3 }); }
+    }
+    for (i = 6; i < NCOL - 2; i += 1) { // ながされる 砂つぶ
+      if (T.ero[i] > 0.03 && T.water[i] > 0.2 && Math.random() < Math.min(0.5, T.ero[i] * 0.6)) { var f = T.F[i] || 0; V.parts.push({ k: 2, x: (i + Math.random()) * COL, y: 0, vx: (f > 0 ? 1 : (f < 0 ? -1 : (Math.random() < 0.5 ? 1 : -1))) * (40 + Math.random() * 70), vy: 0, g: 0, life: 0.55, max: 0.55 }); }
+    }
+    for (i = V.parts.length - 1; i >= 0; i--) {
+      p = V.parts[i]; p.life -= dt; p.x += p.vx * dt; p.vy += p.g * dt;
+      if (p.k === 2) { var ci = clamp(Math.floor(p.x / COL), 0, NCOL - 1); p.y = surfY(V, ci) - T.water[ci] * 0.5 - 1; if (T.drain[ci]) p.life = 0; }
+      else p.y += p.vy * dt;
+      if (p.k === 0 && p.y >= p.ty) { p.k = 1; p.y = p.ty; p.vx = p.vy = 0; p.life = p.max = 0.22; }
+      if (p.k === 4) p.rot += dt * 3;
+      if (p.life <= 0 || p.x < -10 || p.x > WW + 10) V.parts.splice(i, 1);
+    }
+    if (V.parts.length > 900) V.parts.splice(0, V.parts.length - 900);
+    G.labelT -= dt; if (G.labelT <= 0) { G.labelT = 0.4; if (V.under > 0.3) computeLabels(); }
+    if (V.gauges) { var tot = P.RAIN * 8.5; V.gauges.forEach(function (g) { g.v = T.rainAcc[Math.floor(g.x / COL)] / tot; }); }
+  }
+
+  /* ---------- 1コマ(1/60秒) ---------- */
+  function tick() {
+    var c = V.cloud, W = V.W, rain = null, sc = G.scene;
+    if (G.rew) { stepRewind(); return; }
+    G.phaseT += DT;
+    if (G.keys.ArrowLeft && c.movable) G.tx = clamp(G.tx - 3, 40, 320); if (G.keys.ArrowRight && c.movable) G.tx = clamp(G.tx + 3, 40, 320);
+    if (G.replay) {
+      var rp = G.replay, rc = G.rec;
+      if (rp.k < rc.n) { c.x = G.tx = clamp(rc.x[rp.k] + (rp.dx || 0), 40, 320); G.int = rc.i[rp.k]; rp.k++; }
+      else { G.int = 0; if (sc === 'box') { G.replay = null; AU.storm(false); } else endStorm(); }
+    } else if (G.auto) { G.auto.t += DT; G.int = c.budget > 0 ? Math.min(1, 0.45 + 0.55 * G.auto.t / 1.2) : 0; if (c.budget <= 0) endStorm(); }
+    else {
+      if (c.movable) c.x += (G.tx - c.x) * 0.22;
+      if (G.press && cloudActive() && c.budget > 0) { G.hold += DT; G.int = Math.min(1, 0.45 + 0.55 * G.hold / 1.2); } else { G.int = 0; G.hold = 0; }
+      if (G.phase === 'storm' && c.budget <= 0) endStorm();
+    }
+    if (G.int > 0) { rain = { x: c.x, w: c.w, i: G.int, flat: c.wide }; c.budget -= G.int * DT; G.rainTime += DT; }
+    if (G.rec && !G.replay && (G.phase === 'storm' || (sc === 'box' && G.phase === 'play'))) recPush(c.x, G.int);
+    if (Math.abs(G.int - G.lastInt) > 0.04 || (G.int === 0 && G.lastInt !== 0)) { G.lastInt = G.int; AU.rain(G.int); }
+    var ev = stepSim(W, rain);
+    if (ev.creak) AU.creak();
+    if (ev.fell) { AU.thud(); W.houses.forEach(function (h) { if (h.state === 'fallen' && h.fall < 0.05) puffs(h.ang < 0 ? h.xR + 24 : h.xL - 24, V.baseY - (h.ang < 0 ? h.tipR : h.tipL) - 4, 12); }); }
+    if (G.snap0 && (G.phase === 'storm' || G.phase === 'settle' || ((sc === 'exp' || sc === 'box') && (G.int > 0 || W.tick % 4 === 0 && totalWater(W.T) > 1.5))) && W.tick % 4 === 0) histPush();
+    // ばめんごとの すすみ
+    if (sc === 'exp') expLogic();
+    else if (sc === 'fin') {
+      if (G.phase === 'intro' && G.phaseT > 1.6) { G.phase = 'storm'; G.auto = { t: 0 }; G.phaseT = 0; AU.storm(true); }
+    }
+    if (G.phase === 'settle') {
+      G.settleT += DT; var falling = W.houses.some(function (h) { return h.state === 'fallen' && h.fall < 1; }), sig = 0;
+      W.houses.forEach(function (h) { sig += h.tipL + h.tipR; });
+      if (Math.abs(sig - G.sig) < 0.004) G.stableT += DT; else G.stableT = 0; G.sig = sig;
+      if (G.settleT > 1.2 && !falling && (G.stableT > 0.7 || G.settleT > 6)) result();
+    }
+    if (sc === 'fin' && G.phase === 'trace' && !G.traceDone && G.phaseT > 14) traceDone();
+  }
+  function totalWaterLand(T) { var t = 0; for (var i = 0; i < NCOL; i++) if (!T.drain[i]) t += T.water[i]; return t; }
+
+  var last = 0, acc = 0;
+  function frame(ts) {
+    var dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; acc += dt; var n = 0;
+    while (acc >= DT && n < 4) { tick(); acc -= DT; n++; } if (n === 4) acc = 0;
+    V.t += dt; updateFx(dt); plateTick(dt);
+    ctx.setTransform(V.k, 0, 0, V.k, 0, 0); drawAll(ctx, V);
+    requestAnimationFrame(frame);
+  }
+  makePatterns(ctx); try { $('grain').style.backgroundImage = 'url(' + PAT.paperCv.toDataURL() + ')'; } catch (e) { }
+  layout(); enter('exp'); requestAnimationFrame(frame);
+  /* ためす ための まど口(あそびには かんけい ありません) */
+  window.__game = { G: G, V: V, enter: enter, ticks: function (n) { for (var i = 0; i < n; i++) tick(); }, result: houseResult, scale: function () { return S; } };
+})();
+</script>
+<script src="/feedback.js" data-game="arashi" data-when="end" defer></script>
+</body>
+</html>

@@ -37,6 +37,19 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `kaze/` | 風を縫う | `kaze/README.md` |
 | `hyakunen/` | 背中の上の百年市 | `hyakunen/README.md` |
 | `arano/` | 荒野の四十年 〜土星うさぎのクックと六つの記憶〜(リーダー・中学生から大人向け) | `arano/README.md` |
+| `sagashite/` | ひつじをさがして！ | `sagashite/README.md` |
+| `yane/` | 屋根から、ともだち！ | `yane/README.md` |
+| `arashi/` | あらしのあとに残る家 | `arashi/README.md` |
+| `utsuwa/` | つぎの器、お願い！ | `utsuwa/README.md` |
+| `emmaus/` | エマオまでのふたり旅 | `emmaus/README.md` |
+| `kishibe/` | 276人の岸辺 | `kishibe/README.md` |
+| `kumo/` | 雲の柱、火の柱 〜荒野の旅〜 | `kumo/README.md` |
+| `yohaku/` | 帰り道の余白 〜信仰と、日常と、僕らの選択。〜(大学生・青年向け) | `yohaku/README.md` |
+| `isu/` | 最後の椅子 〜あなたが席を外したあとで〜(奉仕するリーダー向け) | `isu/README.md` |
+| `hitsujikai/` | 羊を飼う人 〜言葉にならない日曜日〜(青年・大人向け) | `hitsujikai/README.md` |
+| `shokutaku/` | ひび割れた食卓 〜土星うさぎのクックと消えた四食〜(青年・大人向け) | `shokutaku/README.md` |
+| `amaoto/` | 雨音の仕立て屋 | `amaoto/README.md` |
+| `shippo/` | まるいしっぽの向こうに、朝が来る | `shippo/README.md` |
 | `hitoyasumi/` | 土星うさぎのクックと喫茶ひとやすみ(シニア向け・試作版) | `hitoyasumi/README.md` |
 | `feedback.js` | テストプレイのアンケート(Googleフォーム)の入口。ゲームでは画面のはしの「アンケート」、サイトでは `data-feedback` の付いたリンク。新しいゲームには `</body>` の前に1行入れ、`NAMES` に1つ足す | `docs/games/feedback.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |

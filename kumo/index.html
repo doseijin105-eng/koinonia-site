@@ -1,0 +1,312 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>雲の柱、火の柱 ― 荒野の旅</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="コイノニア ゲームひろば">
+<meta property="og:title" content="雲の柱、火の柱 ― 荒野の旅">
+<meta property="og:description" content="昼は雲の柱、夜は火の柱になって、イスラエルの民の列をシナイ山のふもとまで導くゲーム。出エジプト記から。全20の道。無料・登録なし。">
+<meta property="og:url" content="https://koinonia-nagoya.pages.dev/kumo/">
+<meta property="og:image" content="https://koinonia-nagoya.pages.dev/img/games/share/kumo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="昼は雲の柱、夜は火の柱になって、イスラエルの民の列をシナイ山のふもとまで導くゲーム。出エジプト記から。全20の道。無料・登録なし。">
+<script src="/analytics.js" defer></script>
+<link rel="icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#29445b,#0b1626);color:#fff5dc;font-family:"Yu Gothic",sans-serif;display:grid;place-items:center;height:100vh;height:100dvh}
+main{position:relative;width:min(100vw,56.25vh,580px);width:min(100vw,56.25dvh,580px);aspect-ratio:9/16;container-type:inline-size;overflow:hidden;background:#172938;box-shadow:0 0 90px #0006;touch-action:none;user-select:none}
+canvas,section{position:absolute;inset:0;width:100%;height:100%}section{display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center;font-size:4cqw;padding:5cqw;gap:3cqw;background:#09192bb5;overflow:auto;touch-action:pan-y}section:empty{display:none}
+h1,h2,p{margin:0}h1,h2{font-family:"Yu Mincho",serif;letter-spacing:.06em;font-weight:600}h1{font-size:8.9cqw;text-shadow:0 2px 16px #192233}h2{font-size:6.4cqw}p{line-height:1.85}small{font-size:3.45cqw;color:#ffd790;letter-spacing:.12em}button{cursor:pointer;font:inherit;color:inherit;background:#13283fe8;border:1px solid #f3d59a88;border-radius:2cqw;padding:2.7cqw 4cqw;min-height:11cqw;letter-spacing:.06em}button:hover,button:focus-visible{border-color:white;filter:brightness(1.22)}button:disabled{opacity:.43;cursor:default}.gold{color:#302336;background:linear-gradient(#ffe7ab,#eeb463);font-weight:bold;width:72cqw;border:1px solid #fff0bd;box-shadow:0 4px 15px #0003}.home{background:none;justify-content:flex-start;padding-top:13cqw}.home p{letter-spacing:.36em}.home div{margin-top:auto}.sheet{background:#112637f5;border:1px solid #dfb97580;padding:6cqw 5cqw;border-radius:3cqw;width:100%;display:grid;justify-items:center;gap:4cqw;margin:auto}.sheet p{text-align:left}.map{display:grid;grid-template-columns:repeat(5,1fr);width:100%;gap:1.6cqw}.map button{padding:2cqw 0}.map .won{background:#246062}.map .now{border-color:#ffd477;color:#ffe192}nav{position:absolute;top:2cqw;right:2cqw;display:flex;gap:1.5cqw}nav button{font-size:3.4cqw;min-height:9.8cqw;padding:1cqw 2.2cqw}ruby rt{font-size:.55em}
+</style>
+<main><canvas width=720 height=1280></canvas><section></section><nav></nav></main>
+<script>
+
+'use strict';
+const titles=["ラメセスを出て","スコテの朝","荒野への道","エタムの夕べ","荒野のはし","海辺へ向きを変えて","迫る戦車","雲が後ろへ","海の中の道","向こう岸の歌","シュルの荒野","マラの水","エリムの泉","シンの荒野","岩からの水","レフィディムを出て","砂の尾根","星の峠","シナイの荒野","山のふもとへ"],sin=Math.sin,cos=Math.cos,cl=(x,a=0,b=1)=>Math.max(a,Math.min(x,b)),mix=(a,b,t)=>a+(b-a)*t
+const widths=[86,78,70,65,61,57,56,58,80,49,43,40,36,34.8,33.5,29.5,30.25,25.58,24.94,23.3]
+function game(n,easy=false){
+let D=30+n+ (n==9?6:0),w=widths[n-1],speed=(easy?.74:1),k=.59+n*.034
+let stops=[[],[[1.55,81],[5,278],[9,95]],[[2,262],[6.4,86],[11,271],[15,103]],[[2,0],[8,0],[14,0]]][n]||[]
+if(n<=3){D=[0,12,18,18][n];w=[0,56,51,42][n]}
+function road(t){
+if(n<=3){
+ if(n===3){
+ let phase=cl((t-2)/6,0,2),q=phase%1
+ let bend=sin(q*Math.PI)**2
+ let b=84*(1-bend)*cl((t+.6)/2)*cl((D-1-t)/2)
+ return [180+70*bend*(phase<1?1:-1),b]}
+ let last=[0,180]
+ for(let p of [...stops,[D,180]]){
+ if(t<=p[0]){let q=cl((t-last[0])/(p[0]-last[0]));return [mix(last[1],p[1],q*q*(3-2*q)),0]}
+ last=p}
+ return [180,0]}
+
+t=cl(t-1,0,D-3)
+let a=cl(t/3)*cl((D-3-t)/3),x=180+a*(n===9?32:60+n*1.5)*(sin(t*k)*.78+.34*sin(t*k*1.73+n))
+let f=(n==13||n>=16&&n!=17)?cl((sin(t*.56)-.42)*2)*a:0
+return [x*(1-f)+180*f,62*f]}
+let s={stops,count:0,age:0,flash:0,hit:0,flow:0,best:0,side:0,n,D,w,t:0,x:180,h:1,easy,road,history:new Float32Array(240),frame:0,step(dt,u){
+if(s.done)return
+s.age+=dt;s.flash=Math.max(0,s.flash-dt)
+let gate=stops[s.count],d=dt*speed
+s.gust=n===2&&gate&&(gate[0]-s.t<.65)&&Math.sin(s.age*1.72)>.36
+if(s.gust)d*=.34
+s.t=Math.min(s.t+d,gate?gate[0]:D)
+s.x+=cl(cl(u,12,348)-s.x,-300*dt,300*dt)
+if(gate&&s.t>=gate[0]){
+let target=gate[1]||(s.x<180?96:264)
+if(Math.abs(s.x-target)<(easy?44:32)&&!s.gust){
+ s.hit=target;s.count++;s.flash=1.45;s.side=target<180?-1:1;s.h=cl(s.h+.35)
+}}
+let [x,b]=road(s.t),err=Math.abs(Math.abs(s.x-x)-b)/(w*(easy?1.55:1))
+if(n<=3){s.h=cl(s.h+d*(err>1?-.36:.26),.23,1)}
+else s.h=cl(s.h+d*(err>1?-Math.min(2,err)*(n==7?.85:.62):.18))
+if(n>3){s.flow=err<.52?s.flow+d:0;s.best=Math.max(s.best,s.flow)}
+s.history[s.frame++%240]=s.x
+if(!s.h)s.done=-1;else if(s.t>=D)s.done=1
+}};return s}
+
+
+
+// CORE END
+const canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),panel=document.querySelector('section'),nav=document.querySelector('nav')
+g.scale(2,2)
+let clock=0,s=null,mode='home',u=180,keys=0,quiet=false,easy=false,level=1,storage=true
+try{level=cl(+localStorage.pillarJourney1||1,1,21)}catch{storage=false}
+function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function oval(x,y,w,h,c,r=0){g.beginPath();g.ellipse(x,y,w,h,r,0,7);g.fillStyle=c;g.fill()}
+function poly(c,...a){g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.closePath();g.fillStyle=c;g.fill()}
+function line(c,w,...a){g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function grad(y,h,...colors){let z=g.createLinearGradient(0,y,0,y+h);colors.forEach((c,i)=>z.addColorStop(i/(colors.length-1),c));return z}
+function glow(x,y,r,c){let z=g.createRadialGradient(x,y,0,x,y,r);z.addColorStop(0,c);z.addColorStop(1,c.slice(0,7)+'00');oval(x,y,r,r,z)}
+function label(str,x,y,size=13,c='#fff4d4',align='center'){g.fillStyle=c;g.textAlign=align;g.font='bold '+size+'px sans-serif';g.fillText(str,x,y)}
+function stars(h){for(let i=0;i<78;i++){let x=i*137%360,y=(i*i*13.71)%h,r=.75+.4*sin(i+clock*2);oval(x,y,r,r,'#fff3d5bc');if(i%11==0)line('#fff6ccaa',.65,x,y-4,x,y+4)}}
+function mountains(y,k,c){poly(c,-5,y+10,0,y-29*k,48,y-53*k,75,y-36*k,106,y-38*k,135,y-66*k,148,y-63*k,182,y-102*k,199,y-95*k,228,y-51*k,244,y-60*k,288,y-26*k,327,y-50*k,365,y-39*k,365,y+10);poly('#ffce8c55',182,y-102*k,165,y-48*k,179,y-57*k,156,y-19*k,135,y-18*k,148,y-63*k)}
+function person(x,y,k,i,moving=true){
+g.save();g.translate(x,y);g.scale(k,k);let a=moving?sin(clock*8+i)*2:0
+oval(1,2,6,2,'#34213950');for(let j of [-1,1])line('#432c2a',1.9,j,-4,j*2,a*j+1)
+poly(['#894338','#25475a','#467374','#ad6633','#55354a'][i%5],-3,-12,3,-12,5+a*.4,-1,-5,-1)
+line('#ffd497',1,-4, -4,4,-4);oval(0,-13,3.8,4.3,'#5c362b');oval(-.6,-14,4.2,3.6,i%3?'#fff0c7':'#f9b864');poly('#dfac70',-4,-14,-1,-12,-3,-7,-5,-8)
+if(i%4===0)line('#663d28',1.3,6,-14,5,1);g.restore()}
+function pillar(x,y,night,k=1){
+g.save();g.translate(x,y);g.scale(k,k)
+g.globalAlpha=1-night;glow(0,-37,74,'#fff6cf94')
+for(let i=0;i<31;i++){let t=i/30,r=5+t*t*19;oval(sin(i*4+clock)*r*.67,-8-t*64,r,r*.77,i%3?'#e6eff0dd':'#fff8e9dd')}
+for(let i=0;i<7;i++)oval((i-3)*11,-71-13*sin(i*.58)+3*sin(clock+i),15,13,'#fffbeded')
+g.globalAlpha=night;glow(0,-35,85,'#ff8923dd')
+for(let i=0;i<18;i++){let t=(clock*.66+i*.073)%1;oval(11*sin(9*t+i)*(1-t),-10-79*t,13*(1-t)+.2,26*(1-t)+1,i%2?'#ff862baa':'#ffdc579c',.23*cos(i+clock))}
+oval(0,-19,7,22,'#fff6ac');for(let i=1;i<16;i++)oval(22*sin(i*11+clock),-110*((i*.318+clock*.4)%1),1,2,'#ffdf8d')
+g.restore()}
+function cover(){
+box(0,0,360,640,grad(0,640,'#101e3a','#365476','#e78e64','#ffe5a0','#a95837','#17243a'));stars(290)
+glow(108,329,119,'#fff3aaaf');oval(108,329,40,40,'#ffe5a1')
+mountains(383,.67,'#af6660');mountains(412,.52,'#764251')
+for(let i=0;i<5;i++){let y=378+i*38;g.beginPath();g.moveTo(0,650);g.lineTo(0,y);g.bezierCurveTo(120,y+90*(i%2?1:-1),259,y-35,360,y+18);g.lineTo(360,650);g.fillStyle=['#e99658','#b55537','#844037','#492d39','#12263b'][i];g.fill()}
+pillar(235,365,.52+.48*sin(clock*.32),1.55)
+for(let i=0;i<17;i++)person(222-i*12,393+i*4+9*sin(i*.37),.52+i*.052,i)
+box(0,452,360,188,grad(452,174,'#10233a00','#10233af0','#10233a'));line('#ffdc95',1,138,161,222,161);poly('#ffe6ad',175,161,180,155,185,161,180,167)}
+
+function dark(n,t){
+if(n==9)return 1-.6*cl((t-33)/11);if(n==10)return .4*cl(1-t/8);if([5,8,18].includes(n))return 1
+if([4,14,20].includes(n))return cl((t-9)/6)*cl(((n==4?60:n==14?32:42)-t)/7)
+return n==10?cl(1-t/9):0}
+function sea(open,t){
+for(let side of [-1,1]){
+g.save();g.translate(180,0);g.scale(side,1)
+let edge=y=>open*(137+14*sin(y*.016+clock)+12*cos(y*.03+t*.9))-2
+let water=g.createLinearGradient(0,0,180,0);['#175584','#2886a0','#55cfce','#15648b','#082949'].forEach((c,i)=>water.addColorStop(i*.25,c))
+for(let y=0;y<640;y+=3){let x=edge(y);box(x,y,190-x,3.2,water);box(x,y,8+4*sin(y*.12+t),3.3,'#bfffffa8')}
+for(let i=0;i<220;i++){let y=(i*53+clock*(25+i%27))%640,x=edge(y);oval(x+(185-x)*((i*79%221)/221)**2,y,i%3+1,i%6+1,i%4?'#dafefe67':'#77dbe885',.35*sin(i))}
+g.restore()}}
+function encounters(){
+let {n,age,t,stops,count,flash,hit,x,gust}=s
+if(n>3)return
+if(gust){
+ box(0,100,360,460,'#ffe3ac50')
+ for(let i=0;i<62;i++){let xx=(i*77+age*460)%500-90,yy=110+i*113%425;line('#fff9d6bb',1+i%3,xx,yy,xx+50,yy-6)}
+}
+let gate=stops[count]
+if(gate&&gate[0]-t<2.75){
+ let y=323-(gate[0]-t)*80
+ for(let X of gate[1]?[gate[1]]:[96,264]){
+ let c=n==2?'#167b88':n==3?'#594684':'#9c492c'
+ glow(X,y,42,'#fffbc1ee')
+ g.beginPath();g.ellipse(X,y,28+3*sin(age*6),12,0,0,7);g.lineWidth=3;g.strokeStyle=c;g.stroke()
+ if(n==1){
+ person(X-10,y,1.45,3,false);person(X+9,y-3-Math.abs(sin(age*5))*5,1,1,false)
+ line('#693e27',2,X+12,y-12,X+18,y-21+4*sin(age*10))
+ }else{
+ line('#583828',3,X,y,X,y-41);poly(c,X,y-41,X+22,y-34+sin(age*9)*3,X,y-26)
+ }
+ if(y>213){box(X-37,y-70,74,23,c);label(n==1?'ここだよ！':n==2?'風よけ':X<180?'左の道':'右の道',X,y-54,12)}
+ }}
+if(flash){
+ let q=1-flash/1.45
+ g.save();g.globalAlpha=1-q
+ glow(hit,323,64+q*45,'#9dffff')
+ for(let j=0;j<14;j++){let r=24+q*65;oval(hit+r*cos(j*2.4),323+r*sin(j*2.4),2,5,'#fffaca',j*2.4)}
+ g.restore()
+}}
+function field(){
+let {t,n,w,D,x,h,history,frame}=s,z=dark(n,t),p=t/D,v=80,Y=323,W=w*(easy?1.55:1),back=n==8||n==9
+box(0,0,360,640,grad(0,640,'#c07b4c','#f5c584','#db975c'))
+for(let i=0;i<64;i++){
+let y=(i*97+t*v)%700-30,X=i*113%370
+oval(X,y,9+i%5*6,2,'#a658302b',.24*sin(i));oval(X-5,y-3,8,1,'#fff4b14a')}
+for(let y=95;y<641;y+=3){
+let [a,b]=s.road(t+(Y-y)/v)
+for(let side of [-1,1]){let X=a+side*b
+box(X-W,y,2*W,3.15,'#f9d698')
+box(X+side*W-1,y,2,3.2,'#fff7cf')
+if(b>W)box(X-side*W-1,y,2,3.2,'#fff7cf')
+}}
+if(n!==9)for(let i=0;i<16;i++){
+let y=(i*47+t*v)%752-50,[a,b]=s.road(t+(Y-y)/v)
+for(let side of [-1,1]){
+let X=a+side*(b+W+16+i%3*6)
+oval(X,y+5,14,5,'#5e352744');poly('#8f503c',X-12,y+4,X-8,y-6,X+3,y-11,X+11,y-2,X+10,y+5);poly('#cd8255',X-12,y+3,X-8,y-6,X+3,y-11,X,y-2)
+if(n==13&&i%3===1){oval(X,y,29,15,'#5ba89c');line('#704438',4,X,y,X+5,y-32);for(let j=-2;j<3;j++)oval(X+4+j*7,y-30+Math.abs(j)*3,4,13,'#41765c',j*.7)}
+}}
+g.globalAlpha=z*.8;box(0,0,360,640,'#091933');g.globalAlpha=1
+for(let i=0;i<23;i++){
+let y=(i*30+t*v)%660,[a,b]=s.road(t+(Y-y)/v)
+for(let X of b?[a-b,a+b]:[a])oval(X+(i%2?2:-2),y,2,3.6,z>.6?'#ffe6a6a6':'#b566398c',.3*sin(i))}
+if(n==9&&!reveal)sea(1,t)
+if(n==8||n==6||n==7)box(0,90,360,32,grad(90,32,'#205575','#68c2bf','#def7d3'))
+if(n==7){for(let i=-1;i<=1;i++){let X=180+i*81,y=587-62*(1-h)-20*p+sin(clock*9+i)*2;oval(X,y+10,33,10,'#93604366');box(X-19,y-10,38,18,'#81412b');for(let j of [-1,1]){oval(X+j*21,y,4,12,'#452e2b');oval(X+j*8,y-20,5,12,'#6b3829');oval(X+j*9,y-31,4,6,'#452924')}person(X,y,1,1,false)}}
+if(n==11||n==17||n>=19){g.globalAlpha=cl(.4+.6*sin(t*.9));for(let i=0;i<56;i++){let X=(i*83+clock*195)%530-145,y=i*79%640;line('#ffe7b559',1+i%3,X,y,X+117,y-15)}g.globalAlpha=1}
+let tail=history[(frame-121+480)%240]||180
+let py=back?525:Y,px=back?tail:x
+if(reveal){
+let k=cl((4.7-reveal)/4.25),shore=284+370*k**3
+g.save();g.beginPath();g.rect(0,0,360,shore);g.clip();sea(k*k*(3-2*k),5-reveal);g.restore()
+if(shore<600)for(let j=0;j<2;j++)for(let i=0;i<180-137*k;i+=3)oval(j?360-i:i,shore+3*sin(i*.14+clock*3),2,2,'#d9ffffad')
+}
+g.globalAlpha=1-z;g.beginPath()
+for(let i=0;i<126;i+=3){let X=history[(frame-1-i+480)%240]||180;g.lineTo(X,Y+i*4/3)}
+g.lineCap='round';g.lineJoin='round';g.lineWidth=68;g.strokeStyle='#42315054';g.stroke();g.lineCap='butt';g.globalAlpha=z;glow(px,py,174,'#ffae4fc9');glow(x,382,150,'#ffcc6859');g.globalAlpha=1
+encounters()
+for(let i=0;i<(n==1?6+s.count*4:18);i++){let j=11+Math.floor(i/2)*12+(i%2)*5,X=history[(frame-1-j+480)%240]||180;let q=n==1&&i>=6+(s.count-1)*4&&s.count?cl((1.45-s.flash)*1.35):1
+let jump=s.flash?Math.max(0,sin((1.45-s.flash)*9-i*.37))*s.flash*4:0
+person(mix(s.hit,X,q)+(i%2?9:-9),Y+(j*4/3+8)*q-jump,.87+i%3*.1,i)}
+if(!back)pillar(x,Y-3,z,.72)
+else if(n==8)pillar(px,py+18,.12,.55)
+else glow(x,Y,30,'#fff0a8bb')
+oval(x,Y,12,5,'#fff1ae');oval(x,Y,8,3,h<.35?'#d84625':'#af632b')
+
+box(0,0,360,100,grad(0,100,'#6eb6cc','#ffdb9d'))
+g.globalAlpha=sin(z*Math.PI);box(0,0,360,100,grad(0,100,'#704978','#ff9262'));g.globalAlpha=z;box(0,0,360,100,grad(0,100,'#091637','#375475'));stars(96);g.globalAlpha=1
+oval(268,70+24*z,15,15,'#fff4be');if(z>.5)oval(274,66+24*z,14,14,'#314972')
+mountains(100,n==20?.45+.47*p:.39,z>.55?'#212d48':'#a15f48')
+box(0,0,360,47,grad(0,47,'#102137f5','#11263c00'));label(n+'   '+titles[n-1],13,26,14,'#fff4df','left')
+box(0,97,360,4,'#172741');box(0,97,360*p,4,'#ffde81')
+box(0,570,360,70,grad(570,70,'#0b1c3100','#0b1c31ee','#0b1c31'));label('列のまとまり',16,620,12,'#fff1cc','left');box(103,612,236,7,'#ffffff44');box(103,612,236*h,7,h<.4?'#ff8e63':'#ffe3a0')
+let msg=h<.48?'足あとに もどろう':reveal?'強い東風が吹き、海が分かれます':t<5?(back?'道のしるしを 左右に動かそう':n==7?'戦車が近いよ。道をたどろう':n==13||n==16||n==18||n==20?'分かれ道は どちらでも大丈夫':'指を左右に動かして 足あとへ'):''
+if(n<=3){
+ let gate=s.stops[s.count],dir=gate&&gate[1]<180?'← 左':'右 →'
+ box(12,110,336,29,'#16283de8')
+ label([null,'スコテへ　家族を迎えよう','風よけをたどって エタムへ','荒野をこえて　道を選ぼう'][n]+'　'+s.count+' / '+s.stops.length,180,130,14)
+ msg=!gate?'もうすぐ到着！':n==1?dir+' の家族に 雲を動かそう':n==2?s.gust?'強い風！ 旗のそばで待とう':dir+' の旗へ！':gate[0]-t>2.75?'足あとにそって カーブ！':'左右どちらかの旗へ！'
+ if(s.flash>.12){
+ let line1=n==1?['','すずしい！　あっちにもいるよ →','← あそこにも！','みんな そろった！'][s.count]:n==2?'風よけに着いた！':s.side<0?'左へ！ みんな続いて！':'右へ！ みんな続いて！'
+ box(56,498,248,33,'#165654');label(line1,180,520,13)
+ }}
+else if(s.flow>=2){box(12,112,139,26,'#16364edd');label('ぴったり  '+Math.floor(s.flow)+' 秒',81,130)}
+if(msg){box(43,544,274,32,'#14263bd9');label(msg,180,565)}
+}
+
+const chapters=['エジプト出発','紅海を渡る','荒野の恵み','シナイ山へ']
+const refs=['出エジプト記 12章37節、13章17〜22節','出エジプト記 14章1〜31節、15章1〜21節','出エジプト記 15章22〜27節、16章1〜36節、17章1〜7節','出エジプト記 19章1〜2節、民数記 33章14〜15節']
+const notes=['イスラエルの人々はエジプトを出て、スコテからエタムへ進みました。神さまは昼は雲の柱、夜は火の柱で、みんなの先を歩んでくださいました。','海の前で、雲の柱はみんなの後ろに移りました。神さまが海に道を開いてくださり、人々はかわいた地面を渡りました。向こう岸で、みんなは神さまをほめ歌いました。','マラで苦い水が飲めるようになり、エリムには泉がありました。荒野では夕方にうずら、朝にマナが与えられました。水がないときには、岩から水が出ました。','エジプトを出て三か月目、人々はレフィディムからシナイの荒野に着きました。みんなは山の前に天幕を張りました。ここまで、どんな助けがあったかな。']
+// SHINKAIYAKU_2017_INSERT 章末の本文を順に入力。空欄なら要約だけを表示
+const verses=['','','','']
+const stories=[
+'ラメセスを出た人々がスコテを目指します。雲のかげに３組の家族を迎えよう。',
+'スコテを出ると、砂を運ぶ風が！ 旗に雲を重ね、風がやむのを待とう。','神さまは人々を荒野の道へ導かれました。二つの旗が見えたら、好きな道を選ぼう。','日がしずむと、火の柱が道を照らします。','人々は荒野のはし、エタムで天幕を張りました。',
+'人々は向きを変え、海辺で天幕を張りました。','エジプトの戦車が追ってきました。道を外れると、列が迷いやすくなります。','雲の柱が後ろに移り、二つの陣の間に立ちました。ここからは道のしるしを動かします。','モーセが海の上に手を伸ばすと、神さまは一晩中、強い東風で海を押し戻されました。海が開いたら道のしるしを動かそう。','全員が渡ったあと、海の水はもとに戻りました。モーセと人々は神さまに歌いました。',
+'海からシュルの荒野へ。三日歩いても、水が見つかりません。','マラの水は苦くて飲めません。神さまが示された木をモーセが水に投げ入れると、水は甘くなりました。','十二の泉と七十本のなつめやしがあるエリムに到着。水のそばで休みました。','シンの荒野では、夕方にうずらが来て、朝にはマナと呼ばれる食べ物がありました。','レフィディムには飲み水がありません。モーセが神さまの言われたとおりにホレブの岩を打つと、水が出ました。',
+'レフィディムでの出来事を経て、みんなはシナイの荒野へ出発します。','ここからの砂嵐は、旅の大変さを表すゲームの仕掛けです。','星空の下、火の光をたよりに、左右どちらかの道をたどろう。','シナイの荒野へ。遠くの曲がり角も見ながら、少しずつ動かそう。','山の前まで、もうひと歩き。道が二つに分かれたら、好きな方を選ぼう。']
+let ac,bus,beat=0,nextNote=0
+function sound(){
+if(!window.AudioContext)return
+if(!ac){ac=new AudioContext();bus=ac.createGain();bus.connect(ac.destination);bus.gain.value=quiet?0:.54}
+if(ac.state==='suspended')ac.resume()}
+function note(f,d=.8,a=.12,delay=0,soft=false){
+if(!ac||quiet)return
+let t=ac.currentTime+delay
+for(let i of [1,2,3]){let o=ac.createOscillator(),v=ac.createGain()
+o.frequency.value=f*i;o.connect(v);v.connect(bus);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(a/(soft?i*i:i**1.35),t+(soft?.17:.009));v.gain.exponentialRampToValueAtTime(.0001,t+d/i+.12);o.start(t);o.stop(t+d+.15)}}
+function music(){
+if(!ac||quiet||mode!='run')return
+let t=ac.currentTime
+if(t>=nextNote){let i=beat++%16,f=[293.66,0,440,392,349.23,329.63,0,293.66,220,0,311.13,349.23,440,392,0,293.66][i]
+if(i%4==2)note(659.26,.55,.038,.4);if(f)note(f,1.46,.105,0,i%4==3)
+if(i%4==0){note(i==8?110:146.83,3.3,.135,0,true);note(220,2,.065,.08,true)}
+if(s&&s.n===1&&s.count){
+ for(let j=0;j<2;j++)note(88+j*22,.08,.055,j*.3)
+ if(s.count>=2)note(880,.31,.032,.3)
+ if(s.count>=3)note(1174,.28,.03,.45)}
+nextNote=t+(s&&s.n==1?.65:.81)}}
+function wind(){if(!ac||quiet)return
+let b=ac.createBuffer(1,ac.sampleRate*5,ac.sampleRate),a=b.getChannelData(0)
+for(let i=0;i<a.length;i++)a[i]=(Math.random()-.5)*.49*sin(Math.PI*i/a.length)
+let src=ac.createBufferSource(),f=ac.createBiquadFilter();src.buffer=b;f.frequency.value=190;f.frequency.linearRampToValueAtTime(1650,ac.currentTime+3.6);src.connect(f).connect(bus);src.start()
+;[146.83,220,293.66,440,587.33].forEach((x,i)=>note(x,3,.18,i*.82,true))}
+function btn(txt,fn,gold=false){return '<button '+(gold?'class=gold ':'')+'onclick="'+fn+'">'+txt+'</button>'}
+function screen(m,html){mode=m;keys=0;panel.className=m=='home'?'home':'';panel.innerHTML=html;nav.innerHTML=(m=='run'?btn('休む','pause()'):'')+btn(quiet?'音なし':'音あり','mute(this)')}
+function mute(el){quiet=!quiet;sound();if(bus)bus.gain.setTargetAtTime(quiet?0:.54,ac.currentTime,.02);el.textContent=quiet?'音なし':'音あり';if(!quiet)note(440)}
+function card(m,h){screen(m,'<div class=sheet>'+h+'</div>')}
+function home(){s=null;screen('home','<small>出エジプト記　✦　民数記</small><h1>雲の柱、火の柱</h1><p>荒野の旅</p><div>'+btn(level==1?'旅をはじめる':level==21?'旅をふりかえる':'つづきから　・　'+level,level==21?'map()':level===1?'start(1)':'intro(level)',true)+'</div><span>'+btn('面をえらぶ','map()')+' '+btn('遊び方','help()')+'</span><small>'+(storage?'全 4 章　／　20 の道':'保存できません。この画面で遊べます')+'</small>')}
+function help(){card('help','<h2>列を導こう</h2><p>画面の下のほうを指でなぞると、柱が左右に動きます。パソコンではマウスのドラッグか ← → キーも使えます。前には自動で進みます。</p><p>昼は雲のかげ、夜は火の光をたよりに、足あとの道を進もう。道を外れても、もどれば列はまたまとまります。指をはなすと、そのまま前に進みます。</p><small>家族の会話や旗、道、砂嵐、昼夜の長さはゲームの演出です。</small>'+btn('もどる','home()',true))}
+function map(){s=null;let html='<h2>旅の道のり</h2>'
+chapters.forEach((c,i)=>{html+='<small>第'+(i+1)+'章　'+c+'</small><div class=map>';for(let n=i*5+1;n<=i*5+5;n++)html+='<button class="'+(n<level?'won':'now')+'" '+(n>level?'disabled':'')+' onclick="intro('+n+')">'+n+'</button>';html+='</div>'})
+card('map',html+btn('タイトル','home()'))}
+function intro(n){sound();s=null;card('intro','<small>第'+Math.ceil(n/5)+'章　'+chapters[Math.ceil(n/5)-1]+'</small><h2>'+n+'　'+titles[n-1]+'</h2>'+([12,13,14,15].includes(n)?scene(n):'')+'<p>'+stories[n-1]+'</p><p>'+(n==1?'指を左右に動かし、柱を道の中へ。列がばらけても、道にもどると回復します。':'')+'</p>'+btn('出発する','start('+n+')',true)+btn(easy?'速さ　ゆっくり・広い道':'速さ　ふつう','easy=!easy;intro('+n+')')+btn('面をえらぶ','map()'))}
+let reveal=0
+function start(n){window.kTrack&&kTrack('game/kumo/start');sound();beat=0;nextNote=0;u=180;s=game(n,easy);reveal=n==9?5:0;screen('run','');if(reveal)wind();else note(293.66)}
+function pause(){if(mode!='run')return;card('pause','<h2>ひと休み</h2>'+btn('旅をつづける',"screen('run','')",true)+btn(easy?'ふつうで再出発':'ゆっくりで再出発','easy=!easy;start(s.n)')+btn('もう一度','intro(s.n)')+btn('面をえらぶ','map()'))}
+function end(){let n=s.n
+if(s.done<0){note(220,1);card('lost','<h2>列が迷ってしまった</h2><p>だいじょうぶ。足あとを見ながら、もう一度ゆっくり進もう。</p>'+btn('もう一度','start(s.n)',true)+btn('ゆっくりで挑戦','easy=true;start(s.n)')+btn('面をえらぶ','map()'));return}
+level=Math.max(level,n+1);try{localStorage.pillarJourney1=level}catch{storage=false}
+;[293.66,440,587.33].forEach((f,i)=>note(f,1.6,.16,i*.21))
+let i=n/5-1
+card('won',n%5?'<small>'+n+' / 20</small><h2>みんなで到着！</h2>'+(n<=3?'<p>'+['','３組の家族とスコテへ。<br>次は、風がやむ瞬間をねらおう。','風をしのいで、次は荒野の分かれ道へ。','日がしずみ、火の柱が道を照らします。'][n]+'</p>':'<p>道の中心をたどった最長時間　'+s.best.toFixed(1)+' 秒</p>')+btn('次の道へ','intro(s.n+1)',true)+btn('面をえらぶ','map()'):'<small>第'+(i+1)+'章　旅のふりかえり</small><h2>'+chapters[i]+'</h2><p>'+notes[i]+'</p><small>'+refs[i]+'</small>'+(verses[i]?'<p>'+verses[i]+'</p><small>聖書 新改訳2017©2017新日本聖書刊行会</small>':'')+btn(n==20?'旅のおわりへ':'次の章へ',n==20?'finish()':'intro(s.n+1)',true)+btn('面をえらぶ','map()'))}
+function finish(){window.kTrack&&kTrack('game/kumo/end');s=null;card('finish','<small>✦　20 / 20　✦</small><h2>シナイ山のふもとで</h2>'+scene(20)+'<p>みんなの天幕が並びました。昼の雲、夜の火、海の中の道。あなたはどの場面を、だれと話してみたいですか。</p><p>その後も、雲が上がると人々は出発し、雲がとどまると宿営しました。</p><small>民数記 9章15〜23節</small>'+btn('タイトルへ','home()',true))}
+function point(e){if(mode!='run'||reveal)return;let r=canvas.getBoundingClientRect();u=(e.clientX-r.left)*360/r.width}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);point(e)}
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)||e.pointerType=='mouse'&&e.buttons)point(e)}
+onkeydown=e=>{if(e.key=='Escape')pause();if(e.key=='ArrowLeft'||e.key=='ArrowRight')keys=e.key=='ArrowLeft'?-1:1}
+onkeyup=()=>{if(keys&&s)u=s.x;keys=0};document.onvisibilitychange=()=>{if(document.hidden)pause()}
+function update(){clock+=1/60;if(mode!='run')return
+if(reveal>0){reveal=Math.max(0,reveal-1/60);return}
+if(keys)u=cl(s.x+keys*3.6,12,348)
+let h=s.h,last=s.count,flow=s.flow;s.step(1/60,u)
+if(last<s.count)[1,1.25,1.5,2].forEach((v,i)=>note(v*(294+last*49),.59,.086,i*.085))
+if(Math.floor(s.flow/3)>Math.floor(flow/3))note(587,.55,.05)
+if(h>=.48&&s.h<.48)note(196,.5,.13)
+if(s.done)end()}
+let prev=0,acc=0
+function draw(){if(s)field();else cover();if(mode=='intro'||mode=='finish')illustrate()}
+function illustrate(){
+let c=document.querySelector('#art');if(!c)return
+let a=c.getContext('2d'),n=+c.dataset.n
+a.save();a.scale(2,2)
+function dot(x,y,w,h,color,r=0){a.fillStyle=color;a.beginPath();a.ellipse(x,y,w,h,r,0,7);a.fill()}
+function shape(color,...points){a.beginPath();for(let i=0;i<points.length;i+=2)a.lineTo(points[i],points[i+1]);a.closePath();a.fillStyle=color;a.fill()}
+let z=a.createLinearGradient(0,0,0,85);z.addColorStop(0,'#2d5776');z.addColorStop(1,'#ffcc87');a.fillStyle=z;a.fillRect(0,0,260,85)
+dot(190,30,19,19,'#ffe5a1')
+shape('#865058',0,58,47,26,99,52,131,6,145,10,177,49,224,35,260,48,260,85,0,85)
+shape('#d18761',131,6,117,43,128,32,110,56,99,52)
+dot(115,99,240,48,'#d99a60')
+if(n==20){for(let i=0;i<8;i++){let x=17+i*32,y=61+i%3*10;shape('#f9dca5',x-17,y,x,y-18,x+17,y);shape('#70392f',x-7,y,x,y-18,x+5,y)}}
+else if(n==14){for(let j=0;j<45;j++)dot(17+j*97%226,58+j*31%26,2,1.4,'#fff9d6');for(let j=0;j<6;j++){let x=30+35*j,y=16+j*37%28;dot(x,y,8,4,'#412634');dot(x+7,y-3,3.4,3.4,'#482832');dot(x-4,y-5,9,3,'#764540',sin(clock*6+j))}}
+else{dot(126,71,88,11,'#2995a5');for(let j=0;j<9;j++)dot(74+j*14,69+5*sin(j+clock),6,1,'#faedbd')
+if(n==12)dot(130,68,28,3,'#824632',-.18)
+if(n==13)for(let x of [44,68,211]){dot(x,44,3,24,'#673726',.12);for(let j=-2;j<3;j++)dot(x+3+j*8,22+Math.abs(j)*4,5,14,'#245448',j*.74)}
+if(n==15){shape('#633942',81,63,93,29,129,17,157,26,177,66);shape('#9b5546',81,63,93,29,129,17,120,42);for(let j=0;j<26;j++)dot(128+4*sin(j*.18),38+(j+clock*28)%31,4,3,'#a2e9e3')}
+}a.restore()}
+function scene(n){return '<canvas id=art width=520 height=170 data-n='+n+' style="position:static;width:100%;height:auto;border-radius:8px"></canvas>'}
+function loop(ms){acc+=Math.min(.15,(ms-prev)/1000);prev=ms;while(acc>=1/60){update();acc-=1/60}music();draw();requestAnimationFrame(loop)}
+home();requestAnimationFrame(loop)
+</script></html>
+
+<script src="/feedback.js" data-game="kumo" defer></script>
