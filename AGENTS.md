@@ -45,6 +45,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `finale.js` | ぜんぶクリアの おいわい演出(花火・ファンファーレ)。`typing/`・`bible-quiz/` で使う | `docs/games/finale.md` |
 | `analytics.js` | 訪問者分析(GoatCounter。Cookieなし)。全ページの `<head>` で読み込む | `docs/訪問者分析.md` |
 | `tools/share-cards/make.py` | ゲームの紹介画像(LINEやSNSで送ったときに出る、題名入りの絵。`img/games/share/<id>.jpg`)を作り、各ゲームの `<head>` に入れる道具。題名・聖書箇所は `games/index.html` の `GAMES` から取る | このファイルの 1 の最後 |
+| `rokuon/` | 新井さん個人用の道具「録音の文字起こし」の案内と個人情報の扱い。Googleの許可の画面がこの2つのURLを使うので、消さない・場所を変えない。サイトのメニューには載せない(検索にも出さない)。訪問者分析は入れない | ― |
 | `docs/` | 運用ガイド、ゲームの仕様メモ、企画メモのひな形(`docs/games/_template.md`) | ― |
 | `.github/` | プルリクエストのひな形(確認項目) | ― |
 
