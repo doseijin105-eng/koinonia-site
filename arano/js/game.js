@@ -3,7 +3,7 @@
    物語・聖書の参照先・分岐は 10_〜19_ のデータファイルにあり、ここには表示の仕組みだけを置く。 */
 (function(){
 'use strict';
-const K = window.K40 = { VER:'1.1.5', stages:{}, data:{} };
+const K = window.K40 = { VER:'1.1.6', stages:{}, data:{} };
 
 /* ---------- 小さな道具 ---------- */
 const esc = K.esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -138,7 +138,7 @@ K.audio = (function(){
     pluck(){ tone(440+Math.random()*220,0,.35,'triangle',.06); }
   });
   function tag(name){ if (!tags[name]){ const a = new Audio(); a.src = K.A(name); a.loop = true; a.preload = 'auto'; a.volume = 0; tags[name] = a; } return tags[name]; }
-  function fade(a, to, ms, then){ const from = a.volume, t0 = performance.now(); (function step(){ const p = clamp((performance.now()-t0)/ms,0,1); a.volume = from + (to-from)*p; if (p<1) setTimeout(step, 40); else then && then(); })(); }
+  function fade(a, to, ms, then){ const from = a.volume, t0 = performance.now(), my = a._f = (a._f||0)+1;  /* 同じ曲に新しい指示が来たら、前の消し終わりは取りやめる */ (function step(){ if (a._f!==my) return; const p = clamp((performance.now()-t0)/ms,0,1); a.volume = from + (to-from)*p; if (p<1) setTimeout(step, 40); else then && then(); })(); }
   function play(){
     if (!unlocked) return;
     const on = K.S.set.snd && want;
