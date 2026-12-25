@@ -280,7 +280,7 @@ function levelCardHTML(){
     <div><div class="lvname rl">${R(lvRank(lv.lv))}</div>
     <div class="lvsub rl">${R(`つぎの レベルまで あと ${lv.need - lv.cur} XP`)}</div></div>
     <div class="meter" style="grid-column:2"><span style="width:${Math.round(lv.cur/lv.need*100)}%"></span></div>
-    <div class="lvstats"><span class="pill rl">${R(r ? `${ART["rank_" + r.id] ? `<img class="rkimg" src="assets/${ART["rank_" + r.id]}" alt="">` : r.ico} ${r.name}` : "🌱 {称号|しょうごう}は これから")}</span><span class="pill rl">📕 ${R(`スタンプ ${core.stamps()} / 66`)}</span><span class="pill rl">✅ ${R(`{累計|るいけい} ${progress.totalCorrect}{問|もん}`)}</span>${next ? `<span class="pill rl">${R(`「${next.name}」まで あと${next.n - progress.totalCorrect}{問|もん}`)}</span>` : ""}</div>`;
+    <div class="lvstats"><span class="pill rl">${r ? `${ART["rank_" + r.id] ? `<img class="rkimg" src="assets/${ART["rank_" + r.id]}" alt="">` : r.ico} <span>${R(r.name)}</span>` : `🌱 <span>${R("{称号|しょうごう}は これから")}</span>`}</span><span class="pill rl">📕 <span>${R(`スタンプ ${core.stamps()} / 66`)}</span></span><span class="pill rl">✅ <span>${R(`{累計|るいけい} ${progress.totalCorrect}{問|もん}`)}</span></span>${next ? `<span class="pill rl"><span>${R(`「${next.name}」まで あと${next.n - progress.totalCorrect}{問|もん}`)}</span></span>` : ""}</div>`;
 }
 function todayKey(){ return Core.dateKey(new Date()); }
 function goHome(){
