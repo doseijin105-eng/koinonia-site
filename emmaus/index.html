@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>エマオまでのふたり旅</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="コイノニア ゲームひろば">
+<meta property="og:title" content="エマオまでのふたり旅">
+<meta property="og:description" content="道を指でなぞって歩き、道ばたのからくり絵を解く絵本のようなゲーム。ルカの福音書24章から。小学生から。無料・登録なし。">
+<meta property="og:url" content="https://koinonia-nagoya.pages.dev/emmaus/">
+<meta property="og:image" content="https://koinonia-nagoya.pages.dev/img/games/share/emmaus.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="道を指でなぞって歩き、道ばたのからくり絵を解く絵本のようなゲーム。ルカの福音書24章から。小学生から。無料・登録なし。">
+<script src="/analytics.js" defer></script>
+<link rel="icon" href="/favicon.ico">
+<meta name="claude:search" content="ルカの福音書24章のエマオの道をもとにした、子ども向けの絵本ふうブラウザゲーム。道を指でなぞって二人の弟子を歩かせ、道ばたのからくり絵(切り絵の重ね合わせ・二層の絵の見くらべ・巻物の切れ目合わせ)を解いて、食卓の場面と夜の帰り道へ進む。手描き風の絵とオリジナルの曲・効果音つき。">
+<style>
+:root{--paper:#f7eeda;--ink:#4b3626;--gold:#e2a92e;--edge:#7a5332;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#3a2b21;color:var(--ink);overscroll-behavior:none;
+ font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif}
+body{display:flex;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#app{position:relative;width:100%;max-width:1100px;height:100vh;height:100dvh;display:grid;
+ grid-template-rows:auto minmax(0,1fr) auto;background:var(--paper);overflow:hidden}
+header{display:flex;align-items:center;gap:8px;padding:4px 8px;background:#6b4a33;color:#fff3dc;z-index:5}
+header .ttl{flex:1;font-weight:700;font-size:15px;line-height:1.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{min-width:52px;min-height:44px;border:2px solid #e9d3a6;border-radius:12px;background:#84603f;color:#fff3dc;
+ font:inherit;font-size:13px;font-weight:700;padding:2px 10px;line-height:1.7}
+ruby{ruby-align:center}
+rt{font-size:.5em;font-weight:400;letter-spacing:0}
+#stage{position:relative;overflow:hidden;background:#cfe3ea;touch-action:none}
+#stage>.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+ background:
+ linear-gradient(90deg,rgba(70,45,20,.22),rgba(70,45,20,0) 3.5%,rgba(70,45,20,0) 46.5%,rgba(70,45,20,.17) 50%,rgba(70,45,20,0) 53.5%,rgba(70,45,20,0) 96.5%,rgba(70,45,20,.22)),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+#panel{position:relative;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--paper);
+ border-top:3px solid #caa873;height:238px;display:flex;flex-direction:column;gap:4px;z-index:5}
+#who{font-size:13px;font-weight:700;color:#8a5a2b;min-height:22px;line-height:1.7}
+#text{flex:1;min-height:0;overflow:auto;font-size:17px;line-height:2.05}
+#text .q{display:block;margin-top:2px;padding:4px 8px;border-left:4px solid var(--gold);background:#fbf5e3;font-size:15px}
+#text small{font-size:12px;color:#7a6652}
+#acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:54px;align-items:center}
+.btn{min-height:48px;min-width:48px;padding:4px 16px;border-radius:14px;border:2px solid var(--edge);background:#f3c969;
+ color:#3d2a1b;font:inherit;font-size:16px;font-weight:700;line-height:1.8;box-shadow:0 3px 0 var(--edge);touch-action:manipulation}
+.btn:active,.btn.on{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.btn.sub{background:#efe2c4;font-size:14px}
+.hintline{font-size:13px;color:#7a6652;text-align:center;line-height:1.9}
+#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:92%;background:rgba(75,54,38,.92);color:#fff3dc;
+ padding:4px 14px;border-radius:14px;font-size:14px;line-height:1.9;z-index:6;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
+#toast.on{opacity:1}
+#fade{position:absolute;inset:0;background:#2a1d14;opacity:0;pointer-events:none;transition:opacity .45s;z-index:30}
+#fade.on{opacity:1;pointer-events:auto}
+/* からくり絵(紙のポップアップ) */
+#ov{position:absolute;inset:0;background:rgba(50,34,20,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:6px}
+#ov.on{display:flex}
+.sheet{width:min(100%,560px);max-height:100%;overflow:auto;background:var(--paper);border-radius:16px;border:3px solid var(--edge);
+ padding:8px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.4);transform-origin:50% 100%;animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{0%{transform:perspective(700px) rotateX(70deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.sheet h2{margin:0 0 4px;font-size:17px;line-height:1.9;text-align:center;color:#6b4a33}
+.sheet svg.pz{display:block;width:100%;height:auto;border-radius:10px;touch-action:none;background:#efe3c6}
+.ptext{font-size:15.5px;line-height:2;min-height:64px;margin-top:6px}
+.ptext b{color:#8a5a2b;font-size:13px;margin-right:4px}
+.pacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px;position:sticky;bottom:-10px;background:linear-gradient(rgba(247,238,218,0),var(--paper) 14px);padding:12px 0 8px;z-index:2}
+.stamps{display:flex;gap:6px;margin-top:6px}
+.stamp{flex:1;border:2px dashed #b89a6a;border-radius:10px;padding:2px 4px;font-size:12px;line-height:1.8;text-align:center;position:relative;min-height:50px;background:#fbf5e3}
+.stamps{margin-right:6px}
+.stamp.done{border-style:solid;border-color:#c8553a;background:#fff}
+.stamp.done::after{content:"✓";position:absolute;right:-7px;top:-9px;width:22px;height:22px;font-size:13px;font-weight:700;color:#fff;background:#c8553a;border-radius:50%;line-height:22px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chip{flex:1;min-width:130px;border-radius:10px;padding:2px 8px;font-size:13px;line-height:1.9;background:#e6f0d6;border:2px solid #7f9459}
+.chip.no{background:#f6e3d6;border-color:#c8734a}
+/* タイトル・おわり */
+#title,#endc{position:absolute;inset:0;z-index:25;background:var(--paper);display:none;flex-direction:column;align-items:center;overflow:auto}
+#title.on,#endc.on{display:flex}
+#title svg{width:100%;flex:1;min-height:150px;display:block}
+#title .box,#endc .box{width:100%;max-width:560px;padding:8px 14px 14px;text-align:center}
+#title h1{margin:2px 0;font-size:26px;line-height:1.9;color:#6b4a33}
+#title p{margin:2px 0 8px;font-size:15px;line-height:2}
+#title .row,#endc .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+#endc{background:#1e2a4e;color:#fff3dc;justify-content:flex-start}
+#endc .box{margin:auto}
+#endc h2{font-size:21px;line-height:2;margin:6px 0;color:#ffe9a8}
+#endc p{font-size:15px;line-height:2;margin:6px 0}
+#endc .note{font-size:12.5px;line-height:1.95;text-align:left;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;margin-top:8px}
+/* 食卓 */
+#sup{position:absolute;inset:0;background:#5e4330;overflow:hidden}
+#sup svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sup .half{position:absolute;inset:0;will-change:transform}
+#sup .half.l{clip-path:inset(0 50% 0 0)}
+#sup .half.r{clip-path:inset(0 0 0 50%)}
+#sup.anim .half{transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+#sup .inner{position:absolute;inset:0;background:#f3d9a0}
+#sup .eye{transform-box:fill-box;transform-origin:center;transition:transform .5s}
+#sup.eyes .eye{transform:scale(1.4)}
+#sup .brow{transition:transform .5s;transform-box:fill-box;transform-origin:center}
+#sup.eyes .brow{transform:translateY(-3px)}
+#sup .mouth-o{opacity:0;transition:opacity .4s}
+#sup.eyes .mouth-o{opacity:1}
+#sup.eyes .mouth-n{opacity:0}
+#sup .trav,#sup .glow,#sup .after,#sup .up,#sup .down{transition:opacity 1.4s}
+#sup .glow{opacity:0}
+#sup.eyes .glow{opacity:.55}
+#sup.gone .trav{opacity:0}
+#sup.gone .glow{opacity:0}
+#sup .after{opacity:0}
+#sup.broke .after{opacity:1}
+#sup.broke .up,#sup.broke .down{opacity:0}
+#sup .up{opacity:0}
+#sup.bless .up{opacity:1}
+#sup.bless .down{opacity:0}
+#sup .flame{animation:flick 1.3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{0%{transform:scale(1,1)}100%{transform:scale(.9,1.12)}}
+.pullhint{position:absolute;top:44%;font-size:30px;color:#fff3dc;text-shadow:0 2px 6px #000;z-index:3;pointer-events:none;animation:pullL 1.2s ease-in-out infinite alternate}
+.pullhint.l{left:calc(50% - 64px)}
+.pullhint.r{left:calc(50% + 34px);animation-name:pullR}
+@keyframes pullL{to{transform:translateX(-22px)}}
+@keyframes pullR{to{transform:translateX(22px)}}
+/* 帰り道 */
+#stage>#ret{position:absolute;inset:0;background:#141c3d;display:flex;align-items:center;justify-content:center}
+#ret .cards{position:relative;display:flex;perspective:1200px}
+#ret .card{flex:1;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.3,1)}
+#ret .card.flip{transform:rotateY(-180deg)}
+#ret .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+#ret .front{background:var(--paper);border:2px solid var(--edge);border-radius:6px}
+#ret .back{transform:rotateY(180deg)}
+#ret .face svg{width:100%;height:100%;display:block}
+#ret .over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:translateZ(1px)}
+#ret .card.next .front{box-shadow:inset 0 0 0 3px var(--gold);animation:glowc 1s infinite alternate}
+@keyframes glowc{to{box-shadow:inset 0 0 0 6px #ffe9a8}}
+.pulse{animation:pulse 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.25);opacity:.35}}
+.puff{animation:puff .6s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes puff{0%{transform:scale(.4);opacity:.75}100%{transform:scale(1.7) translateY(-3px);opacity:0}}
+.twk{animation:twk 1.6s ease-in-out infinite alternate}
+@keyframes twk{to{opacity:.25}}
+.wig{animation:wig .35s}
+@keyframes wig{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.handhint{animation:hh 1.4s ease-in-out infinite}
+@keyframes hh{0%{transform:translateX(-30px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(46px);opacity:0}}
+@media (max-width:380px){#text{font-size:16px;line-height:1.95}}
+@media (orientation:landscape) and (max-height:540px){
+ #app{grid-template-columns:minmax(0,1fr) 41%;grid-template-rows:auto minmax(0,1fr)}
+ header{grid-column:1/3;padding:2px 8px}
+ header .ttl{font-size:13px}
+ #panel{height:auto;min-height:0;border-top:0;border-left:3px solid #caa873;padding:6px 10px}
+ #text{font-size:15px;line-height:1.95}
+ .btn{font-size:14px;padding:2px 12px}
+ .sheet{width:100%;max-width:none;display:grid;grid-template-columns:54% 1fr;gap:8px;padding:6px 8px}
+ .sheet h2{font-size:14px;line-height:1.7}
+ .sheet svg.pz{max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px)}
+ .ptext{font-size:13.5px;line-height:1.9;margin-top:0}
+ #title{flex-direction:row}
+ #title svg{height:100%;flex:1}
+ #title .box{flex:1}
+ #title h1{font-size:21px}
+}
+@media (min-width:700px) and (min-height:541px){
+ #panel{height:210px}
+ #text{font-size:19px}
+ header .ttl{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header><span class="ttl" id="httl"></span><button class="hbtn" id="bMute" type="button"></button><button class="hbtn" id="bHome" type="button"></button></header>
+ <main id="stage"><div id="toast"></div></main>
+ <section id="panel"><div id="who"></div><div id="text"></div><div id="acts"></div></section>
+ <div id="ov"></div>
+ <div id="title"></div>
+ <div id="endc"></div>
+ <div id="fade"></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gdefs"></defs></svg>
+<script>
+"use strict";
+/* ===== 共通 ===== */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const QS=new URLSearchParams(location.search);
+const SPEED=Math.max(1,parseFloat(QS.get('speed'))||1);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms/SPEED));
+/* {漢字|よみ} → ふりがな */
+function R(s){return s.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')}
+function plainLen(s){return s.replace(/\{([^|}]+)\|[^}]+\}/g,'$1').replace(/<[^>]+>/g,'').length}
+function rng(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>((s=s*16807%2147483647)-1)/2147483646}
+
+/* ===== 保存 ===== */
+const KEY='emmaus7_v1';
+const S={scene:'title',p:0,solved:[0,0,0],cleared:0,mute:0,found:0};
+let memSave=null;
+function save(){const j=JSON.stringify(S);memSave=j;try{localStorage.setItem(KEY,j)}catch(e){}}
+function load(){let j=null;try{j=localStorage.getItem(KEY)}catch(e){}j=j||memSave;if(!j)return;
+ try{const o=JSON.parse(j);if(o&&typeof o.p==='number'&&Array.isArray(o.solved)){Object.assign(S,o);S.p=clamp(S.p,0,1)}}catch(e){}}
+
+/* ===== 音 ===== */
+const AU={ctx:null,master:null,mus:null,sfx:null,nz:null,theme:null,step:0,next:0,timer:null,log:[]};
+function auInit(){
+ if(QS.has('noaudio'))return;
+ if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();return}
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  const c=AU.ctx=new C();
+  AU.master=c.createGain();AU.master.gain.value=S.mute?0:0.9;AU.master.connect(c.destination);
+  AU.mus=c.createGain();AU.mus.gain.value=0.34;AU.mus.connect(AU.master);
+  AU.sfx=c.createGain();AU.sfx.gain.value=0.9;AU.sfx.connect(AU.master);
+  const b=c.createBuffer(1,c.sampleRate*1,c.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.nz=b;
+  AU.timer=setInterval(musTick,80);
+ }catch(e){AU.ctx=null}
+}
+function auMute(m){S.mute=m?1:0;save();if(AU.ctx)AU.master.gain.setTargetAtTime(m?0:0.9,AU.ctx.currentTime,0.03);drawMute()}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function tone(midi,t,dur,vol,type,dest,pan){
+ const c=AU.ctx;if(!c)return;t=t||c.currentTime;
+ const o=c.createOscillator(),g=c.createGain();o.type=type||'triangle';o.frequency.value=mtof(midi);
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g);let out=g;
+ if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);out=p}
+ out.connect(dest||AU.sfx);o.start(t);o.stop(t+dur+0.05);
+}
+function noise(t,dur,vol,freq,q,type,pan,sweep){
+ const c=AU.ctx;if(!c)return;t=t||c.currentTime;
+ const s=c.createBufferSource();s.buffer=AU.nz;s.loop=true;
+ const f=c.createBiquadFilter();f.type=type||'bandpass';f.frequency.setValueAtTime(freq,t);f.Q.value=q||1;
+ if(sweep)f.frequency.exponentialRampToValueAtTime(sweep,t+dur);
+ const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ s.connect(f);f.connect(g);let out=g;
+ if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);out=p}
+ out.connect(AU.sfx);s.start(t,Math.random()*0.8);s.stop(t+dur+0.05);
+}
+/* 効果音 */
+const SFX={
+ step(k,vol,pan){AU.log.push('step'+k);if(AU.log.length>60)AU.log.shift();if(!AU.ctx)return;
+  const f=[900,680,330][k],th=[52,49,40][k];
+  noise(0,k===2?0.11:0.07,(k===2?0.5:0.36)*vol,f,k===2?0.9:1.4,'bandpass',pan);
+  tone(th,0,k===2?0.13:0.08,(k===2?0.32:0.16)*vol,'sine',AU.sfx,pan)},
+ paper(){noise(0,0.22,0.3,900,0.7,'highpass',0,3800)},
+ tick(){tone(81,0,0.07,0.16,'triangle')},
+ slide(){noise(0,0.12,0.16,1400,0.8,'bandpass',0,700)},
+ no(){tone(55,0,0.12,0.14,'sine');tone(52,AU.ctx?AU.ctx.currentTime+0.09:0,0.14,0.12,'sine')},
+ found(){const t=AU.ctx?AU.ctx.currentTime:0;[76,81,88].forEach((m,i)=>tone(m,t+i*0.07,0.5,0.16,'sine'))},
+ solved(){const t=AU.ctx?AU.ctx.currentTime:0;[62,66,69,74,78,81].forEach((m,i)=>{tone(m,t+i*0.09,0.9,0.17,'triangle');tone(m+12,t+i*0.09,0.7,0.05,'sine')})},
+ flip(){noise(0,0.3,0.26,500,0.6,'bandpass',0,2600);tone(50,0,0.18,0.1,'sine')},
+ spark(){const t=AU.ctx?AU.ctx.currentTime:0;[88,93,91,96,100].forEach((m,i)=>tone(m,t+i*0.06,0.6,0.1,'sine'))},
+ open(){const t=AU.ctx?AU.ctx.currentTime:0;[50,57,62,66,69,74,78].forEach((m,i)=>{tone(m,t+i*0.13,2.6,0.12,'sine');tone(m,t+i*0.13,1.6,0.05,'triangle')})},
+ bread(){noise(0,0.16,0.22,1900,1.2,'bandpass',0,900);tone(64,0,0.1,0.08,'triangle')}
+};
+/* 曲(すべてこのゲームのためのオリジナル) */
+const _=null;
+const THEMES={
+ road:{bpm:84,wave:'triangle',vol:0.2,
+  mel:[62,_,65,_,67,_,69,_, 67,65,64,_,62,_,_,_, 65,_,67,_,69,_,72,_, 71,69,67,_,69,_,_,_,
+       62,_,65,_,67,_,69,_, 72,_,71,69,67,_,_,_, 65,_,64,_,62,_,60,_, 62,_,_,_,_,_,_,_],
+  bass:[38,38,41,45,38,36,43,38]},
+ supper:{bpm:60,wave:'sine',vol:0.2,pad:1,
+  mel:[67,_,_,71,74,_,_,_, 72,_,71,_,69,_,_,_, 67,_,_,69,71,_,_,_, 69,_,66,_,67,_,_,_,
+       71,_,_,74,76,_,_,_, 74,_,72,_,71,_,_,_, 72,_,71,69,67,_,_,71, 69,_,_,_,67,_,_,_],
+  bass:[43,43,36,38,40,43,36,43]},
+ ret:{bpm:116,wave:'triangle',vol:0.2,
+  mel:[62,66,69,_,74,_,73,74, 76,_,74,_,69,_,_,_, 67,71,74,_,79,_,78,76, 74,_,73,_,74,_,_,_,
+       62,66,69,_,74,_,76,78, 79,_,78,_,76,_,74,_, 71,_,73,74,76,_,73,_, 74,_,_,_,_,_,_,_],
+  bass:[38,45,43,38,38,43,45,38]},
+ room:{bpm:92,wave:'triangle',vol:0.2,pad:1,
+  mel:[74,_,73,74,76,_,74,_, 78,_,76,_,74,_,_,_, 79,_,78,76,74,_,71,_, 73,_,74,_,76,_,_,_,
+       74,_,73,74,76,_,78,_, 81,_,79,_,78,_,76,_, 74,_,71,_,73,_,76,_, 74,_,_,_,_,_,_,_],
+  bass:[38,43,40,45,38,43,45,38]}
+};
+function music(name){if(AU.theme===name)return;AU.theme=name;AU.step=0;if(AU.ctx)AU.next=AU.ctx.currentTime+0.25}
+function musTick(){
+ const c=AU.ctx;if(!c||!AU.theme||c.state!=='running')return;
+ const th=THEMES[AU.theme],sd=60/th.bpm/2;
+ if(AU.next<c.currentTime)AU.next=c.currentTime+0.05;
+ while(AU.next<c.currentTime+0.3){
+  const i=AU.step%th.mel.length,m=th.mel[i],t=AU.next;
+  if(m!=null){tone(m,t,sd*2.6,th.vol,th.wave,AU.mus);tone(m+12,t,sd*1.2,th.vol*0.25,'sine',AU.mus)}
+  if(i%4===0){const r=th.bass[(i/8)|0];tone(i%8===0?r:r+7,t,sd*3.6,th.vol*0.9,'sine',AU.mus);
+   if(th.pad&&i%8===0){tone(r+12,t,sd*8,th.vol*0.3,'sine',AU.mus);tone(r+19,t,sd*8,th.vol*0.22,'sine',AU.mus)}}
+  AU.next+=sd;AU.step++;
+ }
+}
+
+/* ===== 文字パネル ===== */
+function say(who,html,actsHtml){
+ $('#who').innerHTML=who?R(who):'';$('#text').innerHTML=R(html);$('#text').scrollTop=0;
+ if(actsHtml!==undefined)$('#acts').innerHTML=R(actsHtml);
+}
+function acts(html){$('#acts').innerHTML=R(html)}
+let toastT=0;
+function toast(html){const t=$('#toast');t.innerHTML=R(html);t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+async function fadeTo(fn){const f=$('#fade');f.classList.add('on');await wait(460);fn();await wait(80);f.classList.remove('on')}
+function drawMute(){$('#bMute').innerHTML=R(S.mute?'{音|おと}:なし':'{音|おと}:あり');$('#bMute').setAttribute('aria-pressed',S.mute?'true':'false')}
+function clearStage(){$$('#stage>.scene').forEach(e=>e.remove())}
+
+/* ===== 絵の部品 ===== */
+const INK='#4b3626';
+/* 手描きふうの、ゆらぐ丘 */
+function hillPath(x0,x1,base,amp,step,r,bottom){
+ let d=`M${x0},${bottom} L${x0},${base}`,x=x0;
+ while(x<x1){const w=step*(0.7+0.6*r()),h=amp*(0.35+0.65*r());d+=` Q${(x+w/2).toFixed(1)},${(base-h).toFixed(1)} ${(x+w).toFixed(1)},${(base-amp*0.15*r()).toFixed(1)}`;x+=w}
+ return d+` L${x},${bottom}Z`;
+}
+function olive(x,y,s,r){
+ const g=['#7f9459','#8ea368','#6f8650'];let o=`<g transform="translate(${x},${y}) scale(${s})">`;
+ o+=`<path d="M-3,0 Q-5,-14 -1,-26 M2,0 Q5,-12 1,-24" stroke="#6b4a33" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ for(let i=0;i<5;i++){const a=r()*6.28,d=r()*10;o+=`<ellipse cx="${(Math.cos(a)*d).toFixed(1)}" cy="${(-34+Math.sin(a)*d*0.6).toFixed(1)}" rx="${(12+r()*5).toFixed(1)}" ry="${(9+r()*4).toFixed(1)}" fill="${g[i%3]}" stroke="${INK}" stroke-width=".7" stroke-opacity=".5"/>`}
+ return o+'</g>';
+}
+function cypress(x,y,s){return `<g transform="translate(${x},${y}) scale(${s})"><path d="M0,0 L0,-8" stroke="#6b4a33" stroke-width="3"/><path d="M0,-58 Q9,-34 6,-10 Q0,-5 -6,-10 Q-9,-34 0,-58Z" fill="#5f7a4c" stroke="${INK}" stroke-width=".8" stroke-opacity=".6"/></g>`}
+function house(x,y,w,h,lit){
+ return `<g transform="translate(${x},${y})"><rect x="0" y="${-h}" width="${w}" height="${h}" rx="2" fill="#ead9b4" stroke="${INK}" stroke-width="1.1"/>
+ <path d="M-3,${-h} Q${w/2},${-h-9} ${w+3},${-h}" fill="#c98f5e" stroke="${INK}" stroke-width="1.1"/>
+ <rect x="${w*0.38}" y="${-h*0.55}" width="${w*0.24}" height="${h*0.55}" rx="${w*0.12}" fill="${lit?'#ffd879':'#7a5a3f'}" stroke="${INK}" stroke-width=".9"/>
+ <rect x="${w*0.12}" y="${-h*0.75}" width="${w*0.14}" height="${h*0.2}" fill="${lit?'#ffd879':'#8a6a4a'}"/></g>`;
+}
+/* 歩く人(紙人形)。back=true は うしろすがた(旅人) */
+function figure(id,o){
+ const face=o.back?'':
+  `<circle class="eye" cx="5.2" cy="-52.5" r="1.15" fill="${INK}"/><circle class="eye" cx="0.2" cy="-52.8" r="1.05" fill="${INK}"/>
+   <path id="${id}brow" d="M-1.5,-55.2 L1.5,-56.2 M4,-56.2 L7,-55.4" stroke="${INK}" stroke-width=".9" fill="none" stroke-linecap="round"/>
+   <path id="${id}mouth" d="M1.5,-47.6 Q3.5,-48.6 5.5,-47.6" stroke="${INK}" stroke-width=".9" fill="none" stroke-linecap="round"/>`;
+ const head=o.back?
+  `<path d="M-9,-46 Q-11,-62 0,-63 Q11,-62 9,-46 Q10,-40 13,-36 L-13,-36 Q-10,-40 -9,-46Z" fill="${o.cloth}" stroke="${INK}" stroke-width="1.1"/>
+   <path d="M7.5,-58 Q10.5,-52 9.5,-46 Q10.5,-40 13,-36.5" stroke="#ffe08a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+   <path d="M-9.4,-51.5 Q0,-48.5 9.4,-51.5" stroke="#7a5332" stroke-width="2.2" fill="none"/>
+   <path d="M-11.3,-40.3 L11.3,-40.3 M-12.4,-37.8 L12.4,-37.8" stroke="#8fa3c4" stroke-width="1.2" fill="none"/>`:
+  `<circle cx="1.5" cy="-52" r="7.6" fill="${o.skin}" stroke="${INK}" stroke-width="1"/>
+   <path d="M-6.5,-51 Q-8,-62 2,-61.5 Q10,-61 9.5,-54 Q5,-58.5 -1.5,-57 Q-4.5,-52 -5,-44 Q-9,-45 -6.5,-51Z" fill="${o.cloth}" stroke="${INK}" stroke-width="1"/>${face}`;
+ return `<g id="${id}"><ellipse cx="0" cy="1" rx="14" ry="3.6" fill="rgba(70,45,20,.2)"/>
+ <ellipse id="${id}fa" cx="-4" cy="-1.5" rx="5" ry="2.5" fill="#6b4a33"/><ellipse id="${id}fb" cx="4" cy="-1.5" rx="5" ry="2.5" fill="#5a3d2a"/>
+ <g id="${id}b"><path d="M-9.5,-5 Q-12,-28 -7,-44 L7,-44 Q12,-28 10.5,-5 Q0,-1 -9.5,-5Z" fill="${o.robe}" stroke="${INK}" stroke-width="1.1"/>
+ <path d="M-8.5,-25 Q0,-21 9.5,-25" stroke="${o.sash}" stroke-width="2.6" fill="none"/>
+ ${o.back?`<path d="M9,-42 Q13,-28 11,-6" stroke="#ffe08a" stroke-width="1.5" fill="none" stroke-linecap="round"/>`:''}
+ <g id="${id}arm"><path d="M${o.back?6:1},-41 Q${o.back?11:6},-31 ${o.back?9:4},-23" stroke="${o.sleeve}" stroke-width="5.2" fill="none" stroke-linecap="round"/><circle cx="${o.back?9:4}" cy="-22" r="2.4" fill="${o.skin}"/></g>
+ <g id="${id}h">${head}</g></g></g>`;
+}
+function poseFig(id,ph,bow){
+ const fa=$('#'+id+'fa'),fb=$('#'+id+'fb');if(!fa)return;
+ const sn=Math.sin(ph),cs=Math.cos(ph);
+ fa.setAttribute('cx',(-1+sn*7).toFixed(1));fa.setAttribute('cy',(-1.5-Math.max(0,cs)*2.6).toFixed(1));
+ fb.setAttribute('cx',(1-sn*7).toFixed(1));fb.setAttribute('cy',(-1.5-Math.max(0,-cs)*2.6).toFixed(1));
+ $('#'+id+'b').setAttribute('transform',`translate(0,${(-Math.abs(sn)*1.3).toFixed(2)})`);
+ $('#'+id+'arm').setAttribute('transform',`rotate(${(sn*14).toFixed(1)} 2 -41)`);
+ $('#'+id+'h').setAttribute('transform',`rotate(${bow||0} 0 -44)`);
+}
+const C_KLE={robe:'#b9d0c8',sash:'#c8734a',sleeve:'#a3beb6',cloth:'#c8734a',skin:'#e8b98f'};
+const C_TOM={robe:'#e3c88f',sash:'#6f8650',sleeve:'#d3b77c',cloth:'#6c7fa6',skin:'#d9a67c'};
+const C_TRV={robe:'#ead9b3',sash:'#b98f5a',sleeve:'#e2cfa3',cloth:'#f6f0e2',skin:'#e0b08a',back:1};
+
+const ACT={};
+/* 正面むきの小さな人 */
+function person(x,y,s,o){
+ const m=o.m==='o'?`<ellipse class="mouth-n" cx="0" cy="-43.2" rx="1.7" ry="2.1" fill="${INK}"/>`:
+  `<path class="mouth-n" d="${o.m==='s'?'M-3,-44 Q0,-41 3,-44':'M-2.6,-43 Q0,-44.4 2.6,-43'}" stroke="${INK}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+ return `<g transform="translate(${x},${y}) scale(${s})${o.rot?` rotate(${o.rot})`:''}"${o.attr||''}>
+ <path d="M-10,0 Q-12.5,-26 -7.5,-40 L7.5,-40 Q12.5,-26 10,0Z" fill="${o.robe}" stroke="${INK}" stroke-width="1.1"/>
+ ${o.sash?`<path d="M-9.6,-21 Q0,-17 9.6,-21" stroke="${o.sash}" stroke-width="2.4" fill="none"/>`:''}
+ ${o.pre||''}
+ <circle cx="0" cy="-48" r="8.2" fill="${o.skin||'#e8b98f'}" stroke="${INK}" stroke-width="1"/>
+ <path d="M-8.8,-46.5 Q-10,-58.5 0,-58.5 Q10,-58.5 8.8,-46.5 Q6,-54 0,-54 Q-6,-54 -8.8,-46.5Z" fill="${o.cloth}" stroke="${INK}" stroke-width="1"/>
+ ${o.veil?`<path d="M-8.6,-47 Q-11.5,-38 -9.5,-31 M8.6,-47 Q11.5,-38 9.5,-31" stroke="${o.cloth}" stroke-width="4.2" fill="none" stroke-linecap="round"/>`:''}
+ <circle class="eye" cx="-3" cy="-48" r="1.15" fill="${INK}"/><circle class="eye" cx="3" cy="-48" r="1.15" fill="${INK}"/>
+ <path class="brow" d="${o.sad?'M-5.2,-50.6 L-1.6,-52 M1.6,-52 L5.2,-50.6':'M-5.2,-51.8 L-1.6,-52.1 M1.6,-52.1 L5.2,-51.8'}" stroke="${INK}" stroke-width=".9" fill="none" stroke-linecap="round"/>
+ ${m}${o.both?`<path class="mouth-o" d="M-3.4,-44.2 Q0,-38.6 3.4,-44.2Z" fill="#8a3b3b" stroke="${INK}" stroke-width=".8" stroke-linejoin="round"/>`:''}
+ ${o.extra||''}</g>`;
+}
+/* ===== 行きの道 ===== */
+const L=2700,GY=238,P3=0.16,PJOIN=0.25,PG=[0.31,0.52,0.74];
+const RD={vbW:360,vbH:300,WX:120,upp:1,evi:0,lastShow:-1e9,readMs:0,hold:false,raf:0,lastT:0,steps:[0,0,0],active:false,drag:null,hinted:false,atEnd:false};
+const EV=[
+ {p:0,who:'',t:'{十字架|じゅうじか}の {日|ひ}から {三日目|みっかめ}の {午後|ごご}。ふたりの {弟子|でし}が、エルサレムから エマオの {村|むら}へ {歩|ある}いていました。'},
+ {p:.05,who:'クレオパ',t:'……あんなことに なるなんて。'},
+ {p:.10,who:'ともだち',t:'{今朝|けさ}の {話|はなし}も、どう {考|かんが}えたら いいのか……。'},
+ {p:.235,who:'',t:'ふと {気|き}がつくと、ひとりの {旅人|たびびと}が いっしょに {歩|ある}いていました。'},
+ {p:.268,who:'{旅人|たびびと}',t:'{歩|ある}きながら、{何|なに}を {話|はな}し{合|あ}って いるのですか。'},
+ {p:.292,who:'クレオパ',t:'エルサレムで {起|お}きた あのことを、あなただけ {知|し}らないのですか。'},
+ {p:.31,who:'{旅人|たびびと}',t:'どんなことですか。',gate:0},
+ {p:.345,who:'ともだち',t:'それに、あれから もう {三日目|みっかめ}に なるんです。'},
+ {p:.42,who:'クレオパ',t:'ところが {今朝|けさ}、{仲間|なかま}の {女|おんな}の {人|ひと}たちが、びっくりする {知|し}らせを {持|も}ってきました。'},
+ {p:.52,who:'ともだち',t:'{夜明|よあ}けに お{墓|はか}へ {行|い}ったら……。',gate:1},
+ {p:.56,who:'{旅人|たびびと}',t:'ああ、{預言者|よげんしゃ}たちが {語|かた}ったことを、{心|こころ}が にぶくて {信|しん}じられないのですね。'},
+ {p:.65,who:'{旅人|たびびと}',t:'キリスト（{救|すく}い{主|ぬし}）は、{苦|くる}しみを {受|う}けて、それから {栄光|えいこう}に {入|はい}るはず だったでしょう。'},
+ {p:.74,who:'',t:'{旅人|たびびと}は、{歩|ある}きながら {聖書|せいしょ}の {話|はなし}を {始|はじ}めました。',gate:2},
+ {p:.80,who:'ともだち',t:'（ふしぎだ。この {人|ひと}の {話|はなし}を {聞|き}いていると、{胸|むね}が あつくなる……）'},
+ {p:.90,who:'',t:'{日|ひ}が かたむいて、エマオの {村|むら}が {見|み}えてきました。'},
+ {p:.975,who:'',t:'{旅人|たびびと}は、まだ {先|さき}へ {行|い}きそうな ようすです。'},
+ {p:1,who:'',t:'「いっしょに お{泊|と}まりください。もう {夕方|ゆうがた}です」——ふたりは {旅人|たびびと}を {引|ひ}き{止|と}めようと しました。',end:1}
+];
+const firstUnsolved=()=>S.solved.findIndex(v=>!v);
+function emblem(i){
+ if(i===0)return `<path d="M-16,-30 Q-8,-38 0,-33 Q8,-41 16,-31 L16,-21 L-16,-21Z" fill="#a9b579"/><rect x="-13" y="-37" width="10" height="13" fill="#d9b98a" stroke="${INK}" stroke-width=".6"/><path d="M-10,-24 v-6 a2,2 0 0 1 4,0 v6Z" fill="#5a4030"/><path d="M8,-44 v9 M5.2,-41.3 h5.6" stroke="${INK}" stroke-width="1.1"/>`;
+ if(i===1)return `<circle cx="-8" cy="-39" r="6" fill="#ffd879"/><path d="M-3,-21 Q-1,-37 8,-37 Q16,-37 16,-21Z" fill="#c9c2a0" stroke="${INK}" stroke-width=".6"/><path d="M4,-21 v-6 a3.5,3.5 0 0 1 7,0 v6Z" fill="#3f3229"/>`;
+ return `<rect x="-11" y="-43" width="22" height="17" fill="#f4e6bd" stroke="${INK}" stroke-width=".7"/><rect x="-14.5" y="-45.5" width="4" height="22" rx="2" fill="#a8763e"/><rect x="10.5" y="-45.5" width="4" height="22" rx="2" fill="#a8763e"/><path d="M-9,-30 Q-3,-35 1,-33 T9,-40" stroke="#e2a92e" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
+}
+function markerSvg(i,x){
+ return `<g class="mk" data-mk="${i}" id="mk${i}" transform="translate(${x},214)" style="cursor:pointer">
+ <rect x="-32" y="-70" width="64" height="84" fill="rgba(0,0,0,0)"/>
+ <circle class="ring" cx="0" cy="-35" r="27" fill="none" stroke="#e2a92e" stroke-width="3.5" opacity="0"/>
+ <path d="M-9,4 L-4,-18 M9,4 L4,-18 M0,6 L0,-18" stroke="#6b4a33" stroke-width="3" stroke-linecap="round"/>
+ <g transform="rotate(-3)"><rect x="-19" y="-52" width="38" height="34" rx="3" fill="#fbf5e3" stroke="${INK}" stroke-width="1.6"/>${emblem(i)}</g>
+ <g class="done" opacity="0"><circle cx="16" cy="-51" r="7.5" fill="#7f9459" stroke="#fff" stroke-width="1.5"/><path d="M12.2,-51 l2.8,3 l4.8,-5.8" stroke="#fff" stroke-width="2" fill="none"/></g></g>`;
+}
+function buildRoad(){
+ clearStage();
+ const r=rng(11),XA=-700,XB=L+1300;
+ let far='',mid='',gnd='',fg='';
+ far+=`<path d="${hillPath(-300,L*0.15+1300,170,48,150,r,340)}" fill="#c6d2b4"/>`;
+ far+=`<path d="${hillPath(-300,L*0.15+1300,184,24,90,r,340)}" fill="#b6c7a0"/>`;
+ mid+=`<path d="${hillPath(-400,L*0.4+1300,204,30,170,r,340)}" fill="#a9bd84"/>`;
+ for(let x=-300;x<L*0.4+1200;x+=70+r()*90){mid+=r()<0.3?cypress(x,204,0.55+r()*0.2):olive(x,205,0.5+r()*0.2,r)}
+ gnd+=`<path d="${hillPath(XA,XB,216,5,70,r,340)}" fill="#e3d09d"/>`;
+ gnd+=`<path d="M${XA},229 L${XB},229 L${XB},266 L${XA},266Z" fill="#f4e7c4"/>`;
+ gnd+=`<path d="M${XA},229 L${XB},229" stroke="#cdb382" stroke-width="1.6" stroke-dasharray="17 9 6 11" stroke-linecap="round"/><path d="M${XA},266 L${XB},266" stroke="#cdb382" stroke-width="1.8" stroke-dasharray="9 12 20 8" stroke-linecap="round"/>`;
+ const mx=PG.map(p=>p*L+84);
+ for(let x=XA;x<XB;x+=26+r()*40){ /* 小石と草 */
+  gnd+=`<ellipse cx="${x.toFixed(0)}" cy="${(234+r()*28).toFixed(0)}" rx="${(1.5+r()*2.5).toFixed(1)}" ry="${(1+r()*1.2).toFixed(1)}" fill="#d6bf8f"/>`;
+  const gx=x+10,gy=217+r()*8,c=r()<0.5?'#7f9459':'#93a86c';
+  gnd+=`<path d="M${gx.toFixed(0)},${gy.toFixed(0)} l-3,-7 M${gx.toFixed(0)},${gy.toFixed(0)} l0,-9 M${gx.toFixed(0)},${gy.toFixed(0)} l3,-6" stroke="${c}" stroke-width="1.4" stroke-linecap="round"/>`;
+  if(r()<0.3)gnd+=`<circle cx="${(gx+5).toFixed(0)}" cy="${(gy-8).toFixed(0)}" r="2" fill="${r()<0.5?'#d8584a':'#f0c24b'}"/>`;
+ }
+ for(let x=-560;x<L+60;x+=210+r()*150){ if(mx.some(m=>Math.abs(m-x)<80))continue; gnd+=r()<0.25?cypress(x,217,1.05):olive(x,218,0.95+r()*0.3,r)}
+ gnd+=`<path d="M${XA},270 L${XB},270 L${XB},340 L${XA},340Z" fill="#dcc891"/>`;
+ /* 再読のしかけ：足あと */
+ if(S.cleared){
+  let pr='';
+  for(let x=-560,i=0;x<L+30;x+=17,i++)pr+=`<ellipse cx="${x}" cy="${i%2?243:246}" rx="3.2" ry="1.6"/>`;
+  for(let x=-552,i=0;x<L+50;x+=19,i++)pr+=`<ellipse cx="${x}" cy="${i%2?250:253}" rx="3.2" ry="1.6"/>`;
+  for(let x=P3*L,i=0;x<L+90;x+=23,i++)pr+=`<ellipse cx="${x.toFixed(0)}" cy="${i%2?258:261.5}" rx="3.9" ry="1.9"/>`;
+  gnd+=`<g fill="#b3925f" opacity=".8">${pr}</g>`;
+  gnd+=`<g data-spot="1" id="spot" transform="translate(${P3*L-6},259)" style="cursor:pointer"><circle r="27" fill="rgba(0,0,0,0)"/><path class="twk" d="M0,-9 L2.4,-2.4 L9,0 L2.4,2.4 L0,9 L-2.4,2.4 L-9,0 L-2.4,-2.4Z" fill="#ffe08a" stroke="#e2a92e" stroke-width="1"/></g>`;
+ }
+ PG.forEach((p,i)=>{gnd+=markerSvg(i,mx[i])});
+ /* エマオの村 */
+ gnd+=house(L+128,218,46,40,false)+house(L+186,216,56,50,true)+house(L+262,218,40,36,false)+cypress(L+112,218,1)+olive(L+330,218,1.1,r);
+ gnd+=`<circle cx="${L+214}" cy="196" r="26" fill="#ffd879" opacity=".25"/>`;
+ for(let x=-900;x<(L+1300)*1.35;x+=22+r()*34){const h=8+r()*10;
+  fg+=`<path d="M${x.toFixed(0)},303 q-3,-${h.toFixed(0)} -6,-${(h+3).toFixed(0)} M${x.toFixed(0)},303 q1,-${(h+2).toFixed(0)} 2,-${(h+6).toFixed(0)} M${x.toFixed(0)},303 q4,-${h.toFixed(0)} 8,-${(h+1).toFixed(0)}" stroke="${r()<0.5?'#6f8650':'#5f7a4c'}" stroke-width="2" fill="none" stroke-linecap="round"/>`}
+ const svg=`<svg class="scene" id="rd" viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+ <rect x="-50" y="-900" width="1100" height="1240" fill="url(#gSkyD)"/>
+ <rect id="skyE" x="-50" y="-900" width="1100" height="1240" fill="url(#gSkyE)" opacity="0"/>
+ <g id="sun"><circle r="40" fill="#fff1b8" opacity=".35"/><circle r="22" fill="#ffe9a0"/></g>
+ <g id="gFar">${far}</g><g id="gMid">${mid}</g><g id="gGnd">${gnd}</g>
+ <g id="walk"><g id="puffs"></g><g id="wK">${figure('fk',C_KLE)}</g><g id="wT">${figure('ft',C_TOM)}</g><g id="wV" style="display:none">${figure('fv',C_TRV)}</g>
+ <g id="talk" style="display:none"><path d="M-13,-12 h26 a6,6 0 0 1 6,6 v7 a6,6 0 0 1 -6,6 h-15 l-7,7 l1,-7 h-5 a6,6 0 0 1 -6,-6 v-7 a6,6 0 0 1 6,-6z" fill="#fffdf4" stroke="${INK}" stroke-width="1.3"/><circle class="twk" cx="-7" cy="-2.5" r="2.1" fill="${INK}"/><circle class="twk" cx="0" cy="-2.5" r="2.1" fill="${INK}" style="animation-delay:.3s"/><circle class="twk" cx="7" cy="-2.5" r="2.1" fill="${INK}" style="animation-delay:.6s"/></g></g>
+ <g id="gFg">${fg}</g>
+ <rect id="tint" x="-50" y="-900" width="1100" height="1240" fill="#f08a3c" opacity="0" style="mix-blend-mode:multiply;pointer-events:none"/>
+ <g id="hh" style="pointer-events:none"><g class="handhint"><circle r="10" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M16,0 h24 m-8,-7 l8,7 l-8,7" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+ </svg>`;
+ $('#stage').insertAdjacentHTML('afterbegin',svg);
+ RD.active=true;RD.atEnd=false;RD.hold=false;RD.hinted=false;
+ RD.evi=EV.filter(e=>e.p<=S.p+1e-9&&e.p<1).length;
+ RD.lastShow=-1e9;RD.readMs=0;
+ const s=S.p*L;RD.steps=[Math.floor(s/18),Math.floor((s+9)/20),Math.floor(s/24)];
+ if(S.p>=1)RD.evi=EV.length-1;else if(RD.evi>0)RD.evi--;
+ layoutRoad();
+ S.solved.forEach((v,i)=>{if(v)markDone(i)});
+ rdActs();rdAdvance(0);
+ if(S.p>0.005)hideHint();else toast('{道|みち}を {指|ゆび}で {右|みぎ}へ なぞると、ふたりが {歩|ある}くよ');
+}
+function layoutRoad(){
+ const svg=$('#rd');if(!svg)return;
+ const b=$('#stage').getBoundingClientRect(),asp=b.width/Math.max(1,b.height);
+ let vw,vh;
+ const BH=232;
+ if(asp>=250/BH){vh=BH;vw=Math.min(BH*asp,900)}else{vw=250;vh=250/asp}
+ RD.vbW=vw;RD.vbH=vh;RD.WX=vw*0.34;RD.upp=vw/Math.max(1,b.width);
+ svg.setAttribute('viewBox',`0 ${(300-vh).toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+ $('#wK').setAttribute('transform',`translate(${RD.WX-17},${GY})`);
+ $('#wT').setAttribute('transform',`translate(${RD.WX+13},${GY+5})`);
+ $('#hh').setAttribute('transform',`translate(${RD.WX-10},284)`);
+ rdUpdate(false);
+}
+function rdUpdate(moving){
+ if(!$('#rd'))return;
+ const s=S.p*L,WX=RD.WX,p=S.p;
+ $('#gFar').setAttribute('transform',`translate(${(-s*0.15).toFixed(1)},0)`);
+ $('#gMid').setAttribute('transform',`translate(${(-s*0.4).toFixed(1)},0)`);
+ $('#gGnd').setAttribute('transform',`translate(${(WX-s).toFixed(1)},0)`);
+ $('#gFg').setAttribute('transform',`translate(${(WX-s*1.35).toFixed(1)},0)`);
+ const d=ease((p-0.5)/0.5);
+ $('#skyE').setAttribute('opacity',d.toFixed(2));$('#tint').setAttribute('opacity',(d*0.2).toFixed(2));
+ $('#sun').setAttribute('transform',`translate(${(RD.vbW*0.8).toFixed(0)},${(300-RD.vbH*0.8+p*RD.vbH*0.42).toFixed(1)})`);
+ const sad=!S.solved[2],bow=p<0.268?13:(sad?6:0);
+ poseFig('fk',s/18*Math.PI,bow);poseFig('ft',(s+9)/20*Math.PI,bow*0.8);
+ ['fk','ft'].forEach(id=>{
+  $('#'+id+'brow').setAttribute('d',sad?'M-1.5,-55 L1.5,-56.5 M4,-56.5 L7,-55':'M-1.5,-56.2 L1.5,-56.5 M4,-56.5 L7,-56.2');
+  $('#'+id+'mouth').setAttribute('d',sad?'M1.5,-47 Q3.5,-48.5 5.5,-47':'M1.5,-48 Q3.5,-46.4 5.5,-48')});
+ const v=$('#wV');let tx=62,e=1;
+ if(p<P3){v.style.display='none'}else{
+  v.style.display='';e=ease((p-P3)/(PJOIN-P3));tx=lerp(-(WX+60),62,e);
+  v.setAttribute('transform',`translate(${(WX+tx).toFixed(1)},${GY+19}) scale(1.2)`);
+  poseFig('fv',(s+tx)/24*Math.PI,0);
+  if(p>=0.268&&p<0.30||p>=0.56&&p<0.70)$('#fvarm').setAttribute('transform','rotate(-58 6 -41)');
+ }
+ if(moving){
+  const n=[Math.floor(s/18),Math.floor((s+9)/20),Math.floor((s+tx)/24)];
+  if(n[0]>RD.steps[0]){SFX.step(0,1,-0.15);puff(WX-17,GY)}
+  if(n[1]>RD.steps[1]){SFX.step(1,1,0.15);puff(WX+13,GY+5)}
+  if(p>=P3&&n[2]>RD.steps[2]){SFX.step(2,lerp(0.5,1,e),lerp(-0.75,0.1,e));puff(WX+tx,GY+19)}
+  RD.steps=n;
+ }
+}
+function puff(x,y){
+ const g=$('#puffs');if(!g||g.childNodes.length>14)return;
+ g.insertAdjacentHTML('beforeend',`<ellipse class="puff" cx="${x.toFixed(0)}" cy="${y}" rx="7" ry="3" fill="#cdb382"/>`);
+ const el=g.lastChild;setTimeout(()=>el.remove(),650);
+}
+function hideHint(){if(RD.hinted)return;RD.hinted=true;const h=$('#hh');if(h)h.style.display='none'}
+function rdAdvance(du){
+ if(!RD.active)return;
+ const now=performance.now();let lim=1;const g=firstUnsolved();
+ if(g>=0)lim=PG[g];
+ if(RD.evi<EV.length&&now-RD.lastShow<RD.readMs)lim=Math.min(lim,EV[RD.evi].p+0.012);
+ const np=Math.max(S.p,Math.min(S.p+du/L,lim)),moved=np>S.p+1e-9;
+ S.p=np;
+ if(RD.evi<EV.length&&S.p>=EV[RD.evi].p-1e-9&&now-RD.lastShow>=RD.readMs)showEv(RD.evi++);
+ if(moved){if(S.p>0.004)hideHint();rdUpdate(true)}
+}
+function showEv(i){
+ const e=EV[i];let t=e.t;
+ if(e.gate!=null&&!S.solved[e.gate])t+='<span class="q">▶ {道|みち}ばたの {小|ちい}さな {絵|え}を タップしよう。</span>';
+ say(e.who,t);
+ RD.readMs=Math.min(3000,650+plainLen(e.t)*60)/SPEED;RD.lastShow=performance.now();
+ if(e.gate!=null&&!S.solved[e.gate]){const m=$('#mk'+e.gate+' .ring');if(m){m.setAttribute('opacity','1');m.classList.add('pulse')}SFX.tick();RD.hold=false}
+ if(e.end){RD.atEnd=true;RD.hold=false}
+ talkBubble(e.who,RD.readMs);
+ rdActs();save();
+}
+let talkT=0;
+function talkBubble(who,ms){
+ const t=$('#talk');if(!t)return;clearTimeout(talkT);
+ const k=who==='クレオパ'?0:who==='ともだち'?1:who?2:-1;
+ if(k<0||(k===2&&S.p<PJOIN)){t.style.display='none';return}
+ const pos=[[RD.WX-17,GY-76],[RD.WX+13,GY-71],[RD.WX+46,GY-84]][k];
+ t.setAttribute('transform',`translate(${pos[0]+8},${pos[1]})`);t.style.display='';
+ talkT=setTimeout(()=>{t.style.display='none'},Math.max(900,ms));
+}
+function rdActs(){
+ const g=firstUnsolved();
+ if(RD.atEnd){acts('<button class="btn" id="bStay" type="button">「いっしょに お{泊|と}まりください」</button>');return}
+ if(g>=0&&S.p>=PG[g]-1e-6&&RD.evi>EV.findIndex(e=>e.gate===g)){
+  acts('<button class="btn" id="bOpen" type="button">{絵|え}を ひらく</button>');return}
+ acts('<button class="btn sub" id="bWalk" type="button">▶ {歩|ある}く（おしたまま）</button>');
+}
+function markDone(i){const m=$('#mk'+i);if(!m)return;const r=$('.ring',m);r.setAttribute('opacity','0');r.classList.remove('pulse');$('.done',m).setAttribute('opacity','1')}
+function tapMarker(i){
+ if(S.solved[i]){openPuzzle(i);return}
+ if(i!==firstUnsolved()||S.p<PG[i]-0.045){SFX.no();toast('もう{少|すこ}し {歩|ある}いてから ひらこう');return}
+ openPuzzle(i);
+}
+function tapSpot(){
+ SFX.spark();S.found=1;save();
+ say('','ここだ！ ここから {足|あし}あとが {三人分|さんにんぶん}。イエスさまは、ふたりが {気|き}づく {前|まえ}から いっしょに {歩|ある}いて いたんだね。');
+ RD.readMs=2600/SPEED;RD.lastShow=performance.now();
+ const sp=$('#spot path');if(sp){sp.setAttribute('transform','scale(1.8)');sp.classList.remove('twk')}
+}
+function rdLoop(t){
+ RD.raf=0;if(!RD.active)return;
+ const dt=Math.min(0.05,(t-RD.lastT)/1000||0.016);RD.lastT=t;
+ if(RD.hold){rdAdvance(115*dt*Math.min(SPEED,6));RD.raf=requestAnimationFrame(rdLoop)}
+}
+function holdWalk(on){
+ if(on&&!RD.hold){RD.hold=true;RD.lastT=performance.now();if(!RD.raf)RD.raf=requestAnimationFrame(rdLoop)}
+ else if(!on)RD.hold=false;
+ const b=$('#bWalk');if(b)b.classList.toggle('on',!!on&&RD.hold);
+}
+/* 道の入力 */
+function rdDown(e){if(!RD.active)return;RD.drag={id:e.pointerId,x:e.clientX,sx:e.clientX,sy:e.clientY,mv:0}}
+function rdMove(e){
+ const d=RD.drag;if(!RD.active||!d||d.id!==e.pointerId)return;
+ const dx=e.clientX-d.x;d.x=e.clientX;d.mv=Math.max(d.mv,Math.abs(e.clientX-d.sx)+Math.abs(e.clientY-d.sy));
+ if(dx>0&&d.mv>6)rdAdvance(dx*RD.upp*1.1);
+}
+function rdUp(e){
+ const d=RD.drag;if(!d||d.id!==e.pointerId)return;RD.drag=null;
+ if(!RD.active||d.mv>9)return;
+ const el=document.elementFromPoint(e.clientX,e.clientY);if(!el||!el.closest)return;
+ const m=el.closest('[data-mk]');if(m){tapMarker(+m.dataset.mk);return}
+ if(el.closest('[data-spot]'))tapSpot();
+}
+function leaveRoad(){RD.active=false;RD.hold=false;RD.drag=null}
+/* ===== 三つのからくり絵 ===== */
+const PZ={i:-1,hint:''};
+const PZ_T=['あの{日|ひ}のこと','{朝|あさ}の {知|し}らせ','{道|みち}で {聞|き}いたこと'];
+function openPuzzle(i){
+ holdWalk(false);RD.active=false;SFX.paper();
+ const ov=$('#ov');
+ ov.innerHTML=`<div class="sheet"><div><h2>${R('からくり{絵|え} '+'①②③'[i]+'「'+PZ_T[i]+'」')}</h2><div id="pzbox"></div></div>
+ <div><div class="ptext" id="ptext"></div><div id="pextra"></div><div class="pacts" id="pacts"></div></div></div>`;
+ ov.classList.add('on');PZ.i=i;
+ [pz1,pz2,pz3][i](!!S.solved[i]);
+}
+function closePuzzle(){
+ $('#ov').classList.remove('on');$('#ov').innerHTML='';PZ.i=-1;
+ if(S.scene==='road'){RD.active=true;rdUpdate(false);rdActs();
+  const e=EV[RD.evi-1];if(e&&e.gate!=null&&S.solved[e.gate])say(e.who,e.t)}
+}
+function ptext(h){$('#ptext').innerHTML=R(h)}
+function pacts(h){$('#pacts').innerHTML=R(h)}
+function pzSolved(i,html){
+ if(!S.solved[i]){S.solved[i]=1;save();SFX.solved()}
+ markDone(i);ptext(html);const sh=$('#ov .sheet');if(sh)setTimeout(()=>{sh.scrollTop=0;const t=$('#ptext');if(t&&t.scrollIntoView)t.scrollIntoView({block:'nearest'})},60);
+ pacts('<button class="btn" data-act="pzClose" type="button">{道|みち}に もどる</button>');
+}
+ACT.pzClose=()=>{SFX.paper();closePuzzle()};
+ACT.pzHint=()=>{SFX.tick();const p=$('#ptext');if(!$('.q',p))p.insertAdjacentHTML('beforeend','<span class="q">'+R(PZ.hint)+'</span>')};
+const BTN_HINT='<button class="btn sub" data-act="pzHint" type="button">ヒント</button>';
+const BTN_CLOSE='<button class="btn sub" data-act="pzClose" type="button">とじる</button>';
+function svgScale(svg,vbH){const b=svg.getBoundingClientRect();return vbH/Math.max(1,b.height)}
+function roadStroke(d){return `<path d="${d}" stroke="#c9ae7c" stroke-width="17" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#f6e9c6" stroke-width="13.5" fill="none" stroke-linecap="round"/>`}
+
+/* ① あの日のこと：三枚の切り絵を前後に重ねる */
+function pz1(done){
+ const slotY=[52,102,152];
+ let order=done?['T','H','G']:['G','T','H'],sel=null,drag=null,fin=done;
+ const ridge={
+  G:'M-10,300 L-10,36 Q80,26 160,30 Q250,34 330,30 L330,300Z',
+  H:'M-10,300 L-10,40 Q60,34 120,28 Q190,14 240,6 Q290,10 330,32 L330,300Z',
+  T:'M-10,300 L-10,38 Q50,30 110,34 Q200,38 330,30 L330,300Z'};
+ const art={
+  G:`<path class="base" d="${ridge.G}" fill="#dcc08f" stroke="${INK}" stroke-width="1.5"/>
+   <path d="M146,6 a11,11 0 0 1 22,0Z M60,6 h14 v-8 h-14Z M172,6 h12 v-6 h-12Z" fill="#c98f5e" stroke="${INK}" stroke-width="1"/>
+   <path d="M38,32 L38,5 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v27 Z M138,32 v-27 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v5 l0,26Z" fill="#ead7ae" stroke="${INK}" stroke-width="1.3"/>
+   <rect x="84" y="-10" width="17" height="42" fill="#e3cd9f" stroke="${INK}" stroke-width="1.3"/><rect x="121" y="-10" width="17" height="42" fill="#e3cd9f" stroke="${INK}" stroke-width="1.3"/>
+   <path d="M82,-10 h21 M119,-10 h21" stroke="${INK}" stroke-width="2.4"/><rect x="100" y="2" width="22" height="30" fill="#ead7ae" stroke="${INK}" stroke-width="1.3"/>
+   <path d="M103,32 L103,18 A8,8 0 0 1 119,18 L119,32Z" fill="#5a4030" stroke="${INK}" stroke-width="1"/>
+   ${roadStroke('M111,34 C111,50 150,58 164,80 C170,90 170,102 170,124')}
+   <path d="M111,31 v3" stroke="#f6e9c6" stroke-width="12"/>`,
+  H:`<path class="base" d="${ridge.H}" fill="#b3be82" stroke="${INK}" stroke-width="1.5"/>
+   <path d="M238,6 v-21 M231.5,-9 h13 M222,10 v-15 M217,-1 h10 M254,9 v-15 M249,-2 h10" stroke="#5a4030" stroke-width="2.4" stroke-linecap="round"/>
+   ${roadStroke('M111,110 C111,86 109,68 113,54 C118,36 182,46 206,15')}
+   <path d="M30,44 l-3,-7 M30,44 l2,-8 M60,48 l-3,-7 M60,48 l3,-6 M280,34 l-3,-7 M280,34 l3,-6 M160,36 l-2,-7 M160,36 l3,-6" stroke="#7f9459" stroke-width="1.5" stroke-linecap="round"/>`,
+  T:`<path class="base" d="${ridge.T}" fill="#c2cf9a" stroke="${INK}" stroke-width="1.5"/>
+   <path d="M156,37 L171,8 Q214,-11 259,6 L276,36Z" fill="#cfc8b0" stroke="${INK}" stroke-width="1.5"/>
+   <path d="M203,37 L203,21 A11,11 0 0 1 225,21 L225,37Z" fill="#3f3229" stroke="${INK}" stroke-width="1"/>
+   <circle cx="245" cy="24" r="13" fill="#b9b3a3" stroke="${INK}" stroke-width="1.4"/><path d="M238,20 q6,-5 12,0 M240,28 q5,3 10,0" stroke="${INK}" stroke-opacity=".35" fill="none"/>
+   ${roadStroke('M206,112 C206,84 215,62 214,40')}
+   ${cypress(54,35,0.5)}${cypress(80,36,0.42)}${cypress(300,33,0.46)}
+   <circle cx="120" cy="40" r="2" fill="#d8584a"/><circle cx="134" cy="44" r="2" fill="#f0c24b"/><circle cx="290" cy="42" r="2" fill="#d8584a"/>`};
+ const piece=k=>`<g class="pc" data-pc="${k}" style="transition:transform .28s;cursor:grab">${art[k]}<path class="veil" d="${ridge[k]}" fill="#fff" opacity="0" pointer-events="none"/><path class="hl" d="${ridge[k]}" fill="none" stroke="#e2a92e" stroke-width="4" opacity="0" pointer-events="none"/></g>`;
+ $('#pzbox').innerHTML=`<svg class="pz" id="pz1" viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="250" fill="url(#gDawn)"/>
+  <g id="p1sun" style="transition:transform 1.8s ease-out;transform:translateY(${done?0:70}px)"><circle cx="252" cy="34" r="44" fill="url(#gShine)"/><circle cx="252" cy="34" r="15" fill="#ffe9a0"/></g>
+  <g id="p1pcs">${piece('G')}${piece('H')}${piece('T')}</g>
+  <path d="M157,251 L160,240 Q170,234 180,240 L183,251Z" fill="#f6e9c6" stroke="#c9ae7c" stroke-width="1.6" pointer-events="none"/>
+  <g pointer-events="none" font-size="9.5" font-weight="700" fill="${INK}"><g opacity=".85"><rect x="3" y="58" width="24" height="14" rx="4" fill="#fbf5e3"/><text x="15" y="68.5" text-anchor="middle">おく</text>
+   <rect x="3" y="108" width="40" height="14" rx="4" fill="#fbf5e3"/><text x="23" y="118.5" text-anchor="middle">まんなか</text>
+   <rect x="3" y="160" width="30" height="14" rx="4" fill="#fbf5e3"/><text x="18" y="170.5" text-anchor="middle">てまえ</text></g></g>
+ </svg>`;
+ const svg=$('#pz1'),box=$('#p1pcs');
+ function render(){
+  order.forEach((k,idx)=>{const el=$(`[data-pc="${k}"]`,box);el.style.transform=`translate(0px,${slotY[idx]}px)`;box.appendChild(el);
+   $('.veil',el).setAttribute('opacity',[0.34,0.16,0][idx]);$('.hl',el).setAttribute('opacity',sel===k&&!fin?1:0)});
+ }
+ function check(){
+  if(fin||order.join('')!=='THG')return;
+  fin=true;sel=null;render();$('#p1sun').style.transform='translateY(0px)';
+  pzSolved(0,`<b>クレオパ</b>ナザレの イエスさまは、{行|おこな}いにも ことばにも {力|ちから}の ある {預言者|よげんしゃ}でした。<br><b>ともだち</b>この {方|かた}こそ イスラエルを {自由|じゆう}に してくださると、{望|のぞ}みを かけていたんです。<br><b>クレオパ</b>それなのに、{十字架|じゅうじか}に つけられてしまった……。`);
+ }
+ function moveSel(d){
+  if(fin)return;if(!sel){toast('さきに {切|き}り{絵|え}を 1{枚|まい} えらんでね');return}
+  const a=order.indexOf(sel),b=a+d;if(b<0||b>2){SFX.no();return}
+  order[a]=order[b];order[b]=sel;SFX.slide();render();check();
+ }
+ svg.addEventListener('pointerdown',e=>{if(fin)return;const g=e.target.closest('[data-pc]');if(!g)return;
+  sel=g.dataset.pc;drag={y:e.clientY,id:e.pointerId};try{svg.setPointerCapture(e.pointerId)}catch(_e){}SFX.tick();render()});
+ svg.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||fin)return;const dy=e.clientY-drag.y,thr=30/svgScale(svg,250)*0.8;
+  if(dy<-thr){drag.y=e.clientY;moveSel(-1)}else if(dy>thr){drag.y=e.clientY;moveSel(1)}});
+ const end=()=>{drag=null};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+ ACT.p1back=()=>moveSel(-1);ACT.p1front=()=>moveSel(1);
+ PZ.hint='{道|みち}の はしが どこに あるか {見|み}くらべよう。{町|まち}の {門|もん}を {出|で}て、{丘|おか}を こえて、いちばん おくが お{墓|はか}。';
+ render();
+ if(done){
+  ptext(`<b>クレオパ</b>ナザレの イエスさまは、{行|おこな}いにも ことばにも {力|ちから}の ある {預言者|よげんしゃ}でした。<br><b>ともだち</b>この {方|かた}こそ イスラエルを {自由|じゆう}に してくださると、{望|のぞ}みを かけていたんです。<br><b>クレオパ</b>それなのに、{十字架|じゅうじか}に つけられてしまった……。`);pacts(BTN_CLOSE);return}
+ ptext('3{枚|まい}の {切|き}り{絵|え}を、おく・まんなか・てまえに ならべかえよう。いちばん {下|した}から おくまで、{道|みち}が 1{本|ぽん}に つながるように。<br><small>{切|き}り{絵|え}を {上下|じょうげ}に {動|うご}かすか、えらんでから ボタンで。</small>');
+ pacts('<button class="btn" data-act="p1back" type="button">▲ おくへ</button><button class="btn" data-act="p1front" type="button">▼ てまえへ</button>'+BTN_HINT+BTN_CLOSE);
+}
+
+/* ② 朝の知らせ：上下二層をずらして比べる */
+function tombArt(){
+ return `<path d="M0,188 Q160,180 320,188 L320,240 L0,240Z" fill="#c2cf9a" stroke="${INK}" stroke-width="1.3"/>
+ <path d="M146,190 Q146,98 214,84 Q292,80 314,124 L314,190Z" fill="#cfc8b0" stroke="${INK}" stroke-width="1.5"/>
+ <path d="M160,120 q10,-14 26,-18 M250,96 q22,2 36,16" stroke="${INK}" stroke-opacity=".3" fill="none"/>
+ <g data-hit="tomb" style="cursor:pointer"><path d="M180,190 L180,140 A27,27 0 0 1 234,140 L234,190Z" fill="#3f3229" stroke="${INK}" stroke-width="1.3"/>
+ <path d="M188,187 q6,-13 17,-6 q9,-9 20,1 q4,2 4,5Z" fill="#fbf7ea" stroke="#b9ad92" stroke-width="1"/><path d="M195,182 q6,-3 10,0 M212,181 q5,-3 9,1" stroke="#b9ad92" fill="none"/></g>
+ <circle cx="270" cy="160" r="30" fill="#b9b3a3" stroke="${INK}" stroke-width="1.5"/><path d="M252,150 q14,-12 30,-2 M256,172 q12,8 26,0" stroke="${INK}" stroke-opacity=".3" fill="none"/>
+ <path d="M20,196 l-3,-8 M20,196 l3,-7 M130,200 l-3,-8 M130,200 l3,-7 M300,200 l-3,-8 M300,200 l3,-7" stroke="#7f9459" stroke-width="1.6" stroke-linecap="round"/>`;
+}
+function pz2(done){
+ const H=214;let off=0,drag=null,fin=done;const f={a:0,b:0,angel:0,who:0};
+ const jar=`<path d="M7,-22 q-3,6 0,12 h7 q3,-6 0,-12 Z" fill="#c98f5e" stroke="${INK}" stroke-width=".9"/><path d="M7.5,-22 h6" stroke="${INK}" stroke-width="1.6"/>`;
+ const W1={robe:'#d9a7a0',cloth:'#b06a5e',veil:1,m:'o',extra:jar},W2={robe:'#a9c1d9',cloth:'#6c7fa6',veil:1,m:'o',skin:'#d9a67c'},W3={robe:'#d9cf9a',cloth:'#8a9a5b',veil:1,m:'o',extra:jar};
+ const angel=(x,y)=>`<g transform="translate(${x},${y})"><circle cx="0" cy="-30" r="40" fill="url(#gShine)"/>
+  <path d="M-11,0 Q-14,-30 -7,-46 L7,-46 Q14,-30 11,0Z" fill="#fffdf2" stroke="#e2c46a" stroke-width="1.2"/><circle cx="0" cy="-54" r="8" fill="#fff6dd" stroke="#e2c46a" stroke-width="1.1"/>
+  <path d="M-3,-53 q1.5,-1.5 3,0 M1.5,-53 q1.5,-1.5 3,0" stroke="#b89640" stroke-width=".9" fill="none" transform="translate(-0.8,0)"/><path d="M-2.4,-50 Q0,-48 2.4,-50" stroke="#b89640" stroke-width=".9" fill="none"/>
+  <path d="M7,-40 Q16,-48 20,-58" stroke="#fffdf2" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M7,-40 Q16,-48 20,-58" stroke="#e2c46a" stroke-width="1" fill="none" stroke-dasharray="0"/></g>`;
+ const A=`<rect x="0" y="0" width="320" height="226" fill="url(#gDawn)"/><circle cx="46" cy="150" r="30" fill="#fff1b8" opacity=".7"/>
+  ${tombArt()}
+  <g data-hit="angel" style="cursor:pointer">${angel(124,190)}${angel(154,184)}</g>
+  <g><path d="M60,42 h170 a8,8 0 0 1 8,8 v16 a8,8 0 0 1 -8,8 h-84 l-9,13 l-1,-13 h-76 a8,8 0 0 1 -8,-8 v-16 a8,8 0 0 1 8,-8z" fill="#fffdf4" stroke="${INK}" stroke-width="1.3"/>
+  <text x="145" y="64" text-anchor="middle" font-size="14.5" font-weight="700" fill="${INK}">「いきて おられる！」</text></g>
+  ${person(30,196,0.92,W1)}${person(56,200,0.98,W2)}${person(84,196,0.92,W3)}
+  <g pointer-events="none"><rect x="14" y="14" width="172" height="21" rx="7" fill="#fbf5e3" stroke="${INK}" stroke-width="1.2"/><text x="21" y="29" font-size="11.5" font-weight="700" fill="${INK}">① おんなの ひとたちの しらせ</text></g>
+  <g pointer-events="none"><rect x="120" y="205" width="80" height="17" rx="7" fill="#f3c969" stroke="${INK}" stroke-width="1.2"/><text x="160" y="217.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="${INK}">▲ うえへ ずらす</text></g>
+  <rect x="0" y="226" width="320" height="7" fill="rgba(40,25,10,.3)"/>`;
+ const M1={robe:'#b9d0c8',cloth:'#7f9459',m:'n',sad:1,sash:'#6b4a33',rot:14},M2={robe:'#e3c88f',cloth:'#a8763e',m:'n',sad:1,sash:'#6c7fa6',
+  extra:`<path d="M-8,-36 Q-16,-44 -9,-51" stroke="#d3b77c" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-8.5" cy="-51.5" r="2.6" fill="#e8b98f"/>`};
+ const B=`<rect x="0" y="0" width="320" height="240" fill="url(#gMorn)"/><circle cx="270" cy="44" r="34" fill="#fff8d0" opacity=".8"/><circle cx="270" cy="44" r="15" fill="#fff1b0"/>
+  ${tombArt()}
+  ${person(160,194,1,M1)}
+  <g data-hit="who" style="cursor:pointer">${person(84,198,1,M2)}
+  <ellipse cx="70" cy="76" rx="42" ry="34" fill="#fffdf4" stroke="${INK}" stroke-width="1.3"/><circle cx="76" cy="120" r="5" fill="#fffdf4" stroke="${INK}" stroke-width="1.1"/><circle cx="80" cy="132" r="3" fill="#fffdf4" stroke="${INK}" stroke-width="1"/>
+  <g fill="none" stroke="#8a7a66" stroke-width="1.6" stroke-dasharray="3 3"><circle cx="58" cy="60" r="8.5"/><path d="M46,100 Q45,78 51,70 L65,70 Q71,78 70,100Z"/></g>
+  <text x="90" y="88" font-size="30" font-weight="700" fill="#c8734a" text-anchor="middle">？</text></g>
+  <g pointer-events="none"><rect x="14" y="14" width="168" height="21" rx="7" fill="#fbf5e3" stroke="${INK}" stroke-width="1.2"/><text x="21" y="29" font-size="11.5" font-weight="700" fill="${INK}">② なかまが たしかめた こと</text></g>`;
+ $('#pzbox').innerHTML=`<svg class="pz" id="pz2" viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="cp2"><rect x="7" y="7" width="306" height="216" rx="10"/></clipPath></defs>
+  <rect width="320" height="230" fill="#7a5a3f"/>
+  <g clip-path="url(#cp2)"><g data-sheet="B">${B}</g><g data-sheet="A" id="p2A">${A}</g></g>
+  <rect x="7" y="7" width="306" height="216" rx="10" fill="none" stroke="${INK}" stroke-width="2" pointer-events="none"/></svg>`;
+ $('#pextra').innerHTML=R(`<div class="stamps"><div class="stamp" id="st0">2{枚|まい}とも おなじ ところ</div><div class="stamp" id="st1">①の {絵|え}に だけ いる {人|ひと}</div><div class="stamp" id="st2">②の {絵|え}で さがされて いる {人|ひと}</div></div>`);
+ const svg=$('#pz2'),sheetA=$('#p2A');
+ const setOff=(v,anim)=>{off=clamp(v,0,H+14);sheetA.style.transition=anim?'transform .5s':'';sheetA.style.transform=`translate(0px,${-off}px)`};
+ const stamps=()=>{$('#st0').classList.toggle('done',!!(f.a&&f.b));$('#st1').classList.toggle('done',!!f.angel);$('#st2').classList.toggle('done',!!f.who)};
+ const FIN=`<b>ともだち</b>{女|おんな}の {人|ひと}たちは、お{墓|はか}に イエスさまの からだが なくて、み{使|つか}いが「{生|い}きておられる」と {告|つ}げたと {言|い}うんです。<br><b>クレオパ</b>{仲間|なかま}が {行|い}ってみると、お{墓|はか}は {本当|ほんとう}に からっぽでした。でも、イエスさまは {見当|みあ}たりませんでした。
+  <div class="chips"><div class="chip">たしかめた：お{墓|はか}は からっぽ</div><div class="chip no">まだ：だれも イエスさまを {見|み}ていない</div></div>`;
+ function check(){if(fin||!(f.a&&f.b&&f.angel&&f.who))return;fin=true;setTimeout(()=>pzSolved(1,FIN),900/SPEED)}
+ function hit(kind,sheet){
+  if(fin)return;
+  if(kind==='tomb'){
+   if(sheet==='A'){f.a=1;ptext('<b>①</b>{女|おんな}の {人|ひと}たちの {知|し}らせ：お{墓|はか}は からっぽ。{布|ぬの}だけが のこっている。'+(f.b?'':'<span class="q">もう1{枚|まい}の {絵|え}では どうかな？ {絵|え}を ずらしてみよう。</span>'))}
+   else{f.b=1;ptext('<b>②</b>{仲間|なかま}が {行|い}って たしかめた：お{墓|はか}は {本当|ほんとう}に からっぽ！'+(f.a?'':'<span class="q">①の {絵|え}の お{墓|はか}も たしかめよう。</span>'))}
+   if(f.a&&f.b)SFX.found();else SFX.tick();
+  }else if(kind==='angel'){f.angel=1;SFX.found();ptext('<b>①</b>かがやく {人|ひと}たち（み{使|つか}い）が「イエスさまは {生|い}きておられる」と {告|つ}げた——{女|おんな}の {人|ひと}たちは そう {知|し}らせました。②の {絵|え}には いません。')}
+  else if(kind==='who'){f.who=1;SFX.found();ptext('<b>②</b>{仲間|なかま}は イエスさまを さがしました。でも {見当|みあ}たりません。このとき、{仲間|なかま}は まだ だれも イエスさまを {見|み}ていませんでした。')}
+  else{SFX.tick();ptext('そこも よく {見|み}たね。{下|した}の 3つを さがして、{絵|え}の {中|なか}を タップしよう。')}
+  stamps();check();
+ }
+ svg.addEventListener('pointerdown',e=>{drag={y:e.clientY,x:e.clientX,o:off,id:e.pointerId,mv:0};try{svg.setPointerCapture(e.pointerId)}catch(_e){}});
+ svg.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dy=e.clientY-drag.y;drag.mv=Math.max(drag.mv,Math.abs(dy)+Math.abs(e.clientX-drag.x));
+  if(drag.mv>8){setOff(drag.o-dy*svgScale(svg,230));}});
+ const up=e=>{if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;
+  if(d.mv>8){if(off<24)setOff(0,true);else if(off>H-24)setOff(H+14,true);SFX.slide();return}
+  const el=document.elementFromPoint(e.clientX,e.clientY);if(!el||!el.closest||!el.closest('#pz2'))return;
+  const h=el.closest('[data-hit]'),s=el.closest('[data-sheet]');hit(h?h.dataset.hit:'none',s?s.dataset.sheet:'');};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',()=>{drag=null});
+ ACT.p2slide=()=>{SFX.slide();setOff(off>H/2?0:H+14,true)};
+ ACT.p2dbg=(k,s)=>hit(k,s);
+ PZ.hint='お{墓|はか}の {中|なか}は 2{枚|まい}とも {同|おな}じ。①に だけ いるのは かがやく {人|ひと}たち。②では「？」の ふきだしを {見|み}てみよう。';
+ if(done){f.a=f.b=f.angel=f.who=1;stamps();ptext(FIN);pacts('<button class="btn sub" data-act="p2slide" type="button">{絵|え}を ずらす／もどす</button>'+BTN_CLOSE);return}
+ ptext('2{枚|まい}の {絵|え}が {重|かさ}なっているよ。{上|うえ}の {絵|え}を {指|ゆび}で {上|うえ}へ ずらして、{下|した}の {絵|え}と {見|み}くらべよう。{見|み}つけたら {絵|え}の {中|なか}を タップ。');
+ pacts('<button class="btn" data-act="p2slide" type="button">{絵|え}を ずらす／もどす</button>'+BTN_HINT+BTN_CLOSE);
+}
+
+/* ③ 道で聞いたこと：巻物を広げ、切れ目の形で金色の線を合わせる */
+function pz3(done){
+ const TABS=['L70,160 L82,170 L70,180','L70,158 A12,12 0 0 1 70,182','L70,160 L81,160 L81,180 L70,180'];
+ const NOTCH=['L0,180 L12,170 L0,160','L0,182 A12,12 0 0 0 0,158','L0,180 L11,180 L11,160 L0,160'];
+ const pcPath=i=>'M0,34 L70,34 '+(i<3?TABS[i]+' ':'')+'L70,186 L0,186 '+(i>0?NOTCH[i-1]+' ':'')+'Z';
+ const LINE=['M0,128 C22,146 46,134 70,118','M0,118 C20,104 46,108 70,90','M0,90 C24,74 44,82 70,64','M0,64 C24,48 44,56 58,49'];
+ const TINT=['#8f8597','#b7a591','#e3d19f','#f9e9b2'];
+ const PIC=[
+  `<ellipse cx="34" cy="52" rx="24" ry="9" fill="#6b6276"/><ellipse cx="50" cy="60" rx="16" ry="6" fill="#5f566b"/>
+   <path d="M22,70 q-3.5,6 0,8 q3.5,-2 0,-8Z M38,76 q-3.5,6 0,8 q3.5,-2 0,-8Z M52,72 q-3.5,6 0,8 q3.5,-2 0,-8Z" fill="#5d6f9a"/>
+   <path d="M6,184 Q22,160 15,146 M15,160 l9,-6 M13,170 l-8,-5 M19,152 l-7,-6 M40,186 Q46,168 58,160 M50,168 l9,1 M45,176 l-7,-5" stroke="#4b3b44" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+   <text x="35" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f6f0e2">くるしみ</text>`,
+  `<ellipse cx="30" cy="54" rx="20" ry="7" fill="#9a8c8f"/>
+   <path d="M2,186 L10,160 L24,168 L30,150 L44,166 L52,158 L62,186Z" fill="#8d8478" stroke="${INK}" stroke-width="1"/>
+   <path d="M30,146 q-8,2 -9,6 q8,4 18,0 q0,-4 -9,-6Z" fill="#c98f5e" stroke="${INK}" stroke-width="1"/><path d="M40,146 q-2,-7 3,-12 q4,6 -3,12Z" fill="#ffd24a" stroke="#e2892e" stroke-width=".8"/>`,
+  `<ellipse cx="22" cy="50" rx="16" ry="6" fill="#fff" opacity=".7"/><ellipse cx="52" cy="58" rx="14" ry="5" fill="#fff" opacity=".7"/>
+   <path d="M30,186 Q32,160 30,140" stroke="#5f7a4c" stroke-width="2.6" fill="none"/><path d="M30,166 q-12,-2 -14,-12 q12,0 14,12Z M30,154 q12,-2 14,-12 q-12,0 -14,12Z M30,142 q-8,-6 -6,-14 q8,4 6,14Z" fill="#7f9459" stroke="#5f7a4c" stroke-width="1"/>
+   <path d="M44,104 q4,-5 8,0 q4,-5 8,0 M12,112 q3,-4 6,0 q3,-4 6,0" stroke="${INK}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
+  `<g stroke="#f2b233" stroke-width="2.4" stroke-linecap="round"><path d="M58,26 v-9 M40,31 l-6,-7 M76,31 l6,-7 M34,49 h-9 M40,66 l-6,6"/></g><circle cx="58" cy="49" r="14" fill="#ffd24a" stroke="#e2892e" stroke-width="1.2"/>
+   <path d="M4,186 q14,-14 30,-10 q16,-10 34,-4 l0,14Z" fill="#cfd89a" stroke="#7f9459" stroke-width="1"/>
+   <text x="34" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a5a2b">えいこう</text>`];
+ const piece=i=>`<g class="p3" data-p="${i}" style="cursor:grab"><clipPath id="c3_${i}"><path d="${pcPath(i)}"/></clipPath>
+  <g clip-path="url(#c3_${i})"><rect x="-2" y="30" width="90" height="160" fill="${TINT[i]}"/>${PIC[i]}
+  <path d="${LINE[i]}" stroke="#a9791a" stroke-width="5.6" fill="none" stroke-linecap="round"/><path d="${LINE[i]}" stroke="#f4c63a" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>
+  <path class="ol" d="${pcPath(i)}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/></g>`;
+ const roller=`<rect x="-6" y="20" width="12" height="180" rx="5" fill="#a8763e" stroke="${INK}" stroke-width="1.4"/><circle cx="0" cy="18" r="6" fill="#8a5a2b" stroke="${INK}" stroke-width="1.2"/><circle cx="0" cy="202" r="6" fill="#8a5a2b" stroke="${INK}" stroke-width="1.2"/>`;
+ $('#pzbox').innerHTML=`<svg class="pz" id="pz3" viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="340" height="220" fill="#7a5a3f"/><path d="M0,60 h340 M0,130 h340 M0,196 h340" stroke="#6b4a33" stroke-width="2"/>
+  <defs><clipPath id="c3w"><rect id="c3wr" x="30" y="10" width="0" height="200"/></clipPath></defs>
+  <g clip-path="url(#c3w)"><rect x="26" y="29" width="290" height="162" fill="#5a4030"/><g id="p3pcs">${[0,1,2,3].map(piece).join('')}</g>
+  <path id="p3glow" d="M30,128 C52,146 76,134 100,118 C120,104 146,108 170,90 C194,74 214,82 240,64 C264,48 284,56 298,49" stroke="#fffbe0" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="330" stroke-dashoffset="330" style="transition:stroke-dashoffset 2s ease-in-out" pointer-events="none"/></g>
+  <g transform="translate(22,0)">${roller}</g><g id="p3rr">${roller}</g></svg>`;
+ const svg=$('#pz3'),box=$('#p3pcs');
+ let w=done?280:14,phase=done?'done':'roll',slots=done?[0,1,2,3]:[2,0,3,1],sel=null,drag=null;
+ const setW=v=>{w=clamp(v,14,280);$('#c3wr').setAttribute('width',w+2);$('#p3rr').setAttribute('transform',`translate(${36+w},0)`)};
+ function render(anim){
+  slots.forEach((pi,si)=>{const el=$(`[data-p="${pi}"]`,box);el.style.transition=anim===false?'':'transform .25s';
+   el.style.transform=`translate(${30+si*70}px,${sel===pi?-7:0}px)`;$('.ol',el).setAttribute('stroke',sel===pi?'#e2a92e':INK);$('.ol',el).setAttribute('stroke-width',sel===pi?3:1.5)});
+  [...slots].reverse().forEach(pi=>box.appendChild($(`[data-p="${pi}"]`,box)));
+  if(sel!=null)box.appendChild($(`[data-p="${sel}"]`,box));
+ }
+ const FIN='{旅人|たびびと}は、モーセと すべての {預言者|よげんしゃ}たちから {始|はじ}めて、{聖書|せいしょ}{全体|ぜんたい}に {書|か}いてある ご{自分|じぶん}の ことを、ふたりに {説|と}き{明|あ}かして くださいました。<br>{苦|くる}しみから {栄光|えいこう}へ——。1{本|ぽん}の {線|せん}のように つながって いたのです。';
+ function toMatch(){
+  phase='match';setW(280);SFX.paper();
+  ptext('{紙|かみ}が ばらばらだ。{切|き}れ{目|め}の {形|かたち}が ぴったり {合|あ}うように ならべて、{金色|きんいろ}の {線|せん}を 1{本|ぽん}に つなごう。<br><small>{紙|かみ}を 2{枚|まい} タップすると {入|い}れかわるよ（{動|うご}かしても OK）。</small>');
+  pacts(BTN_HINT+BTN_CLOSE);
+ }
+ function swap(a,b){if(a===b)return;const t=slots[a];slots[a]=slots[b];slots[b]=t;SFX.slide();sel=null;render();
+  if(slots.join('')==='0123'){phase='done';$('#p3glow').style.strokeDashoffset='0';pzSolved(2,FIN)}}
+ svg.addEventListener('pointerdown',e=>{try{svg.setPointerCapture(e.pointerId)}catch(_e){}
+  const g=e.target.closest('[data-p]');drag={x:e.clientX,id:e.pointerId,mv:0,p:g&&phase==='match'?+g.dataset.p:null,w0:w}});
+ svg.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=(e.clientX-drag.x)*svgScale(svg,220);drag.mv=Math.max(drag.mv,Math.abs(e.clientX-drag.x));
+  if(phase==='roll'){setW(drag.w0+dx);if(w>=274)toMatch()}
+  else if(phase==='match'&&drag.p!=null&&drag.mv>8){const el=$(`[data-p="${drag.p}"]`,box),si=slots.indexOf(drag.p);box.appendChild(el);el.style.transition='';el.style.transform=`translate(${30+si*70+dx}px,-7px)`;drag.dx=dx}});
+ const up=e=>{if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;
+  if(phase!=='match'||d.p==null){if(phase==='roll'&&w<274&&d.mv>4)SFX.slide();return}
+  const si=slots.indexOf(d.p);
+  if(d.mv>8){const t=clamp(Math.round((si*70+(d.dx||0))/70),0,3);if(t===si)render();else swap(si,t);return}
+  if(sel==null){sel=d.p;SFX.tick();render()}else if(sel===d.p){sel=null;render()}else swap(slots.indexOf(sel),si);};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',()=>{drag=null;render()});
+ ACT.p3open=()=>{if(phase!=='roll')return;const t0=performance.now(),w0=w;(function an(t){const k=clamp((t-t0)/600*SPEED,0,1);setW(lerp(w0,280,ease(k)));if(k<1&&phase==='roll')requestAnimationFrame(an);else if(phase==='roll')toMatch()})(t0)};
+ ACT.p3dbg=(a,b)=>swap(a,b);
+ PZ.hint='はしが まっすぐな {紙|かみ}は、いちばん {左|ひだり}か いちばん {右|みぎ}。{線|せん}は {左下|ひだりした}の「くるしみ」から {右上|みぎうえ}の「えいこう」へ のぼって いくよ。';
+ setW(w);render(false);
+ if(done){$('#p3glow').style.strokeDashoffset='0';ptext(FIN);pacts(BTN_CLOSE);return}
+ ptext('{旅人|たびびと}が {聖書|せいしょ}の {話|はなし}を {始|はじ}めたよ。{巻物|まきもの}を {右|みぎ}へ ひっぱって ひろげよう。');
+ pacts('<button class="btn" data-act="p3open" type="button">{巻物|まきもの}を ひろげる</button>'+BTN_CLOSE);
+}
+/* ===== 食卓 ===== */
+const SUP={step:0,gap:0,ptr:{},opening:false};
+function supperArt(){
+ const K={robe:'#b9d0c8',cloth:'#c8734a',skin:'#e8b98f',sash:'#c8734a',m:'n',both:1};
+ const T={robe:'#e3c88f',cloth:'#6c7fa6',skin:'#d9a67c',sash:'#6f8650',m:'n',both:1};
+ return `<rect x="-700" y="-500" width="1760" height="1300" fill="#8a6748"/>
+ <path d="M-700,40 h1760 M-700,120 h1760" stroke="#7d5c40" stroke-width="2"/>
+ <rect x="-700" y="236" width="1760" height="600" fill="#5e4330"/>
+ <rect x="34" y="50" width="62" height="78" rx="30" fill="url(#gSkyE)" stroke="${INK}" stroke-width="2.4"/><circle cx="54" cy="72" r="1.8" fill="#fff"/><circle cx="76" cy="64" r="1.3" fill="#fff"/><path d="M28,130 h74" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="180" cy="80" r="170" fill="url(#gLamp)"/>
+ <path d="M180,-500 V46" stroke="${INK}" stroke-width="1.6"/><path d="M166,58 q14,12 28,0 l-4,-8 h-20Z" fill="#c98f5e" stroke="${INK}" stroke-width="1.4"/><path class="flame" d="M180,50 q-7,-9 0,-20 q7,11 0,20Z" fill="#ffd24a" stroke="#e2892e" stroke-width="1"/>
+ ${person(100,206,2.35,K)}${person(260,206,2.35,T)}
+ <path d="M26,192 L334,192 L356,236 L4,236Z" fill="#b07f47" stroke="${INK}" stroke-width="2"/><rect x="4" y="236" width="352" height="16" fill="#8a5a2b" stroke="${INK}" stroke-width="2"/>
+ <path d="M70,204 q0,12 16,12 q16,0 16,-12Z" fill="#c98f5e" stroke="${INK}" stroke-width="1.4"/><ellipse cx="86" cy="204" rx="16" ry="4" fill="#7f9459" stroke="${INK}" stroke-width="1.2"/>
+ <path d="M268,198 v12 q8,6 16,0 v-12Z" fill="#d9c7a0" stroke="${INK}" stroke-width="1.4"/><ellipse cx="276" cy="198" rx="8" ry="2.6" fill="#8a3b4a" stroke="${INK}" stroke-width="1"/>
+ <g class="down"><ellipse cx="226" cy="210" rx="22" ry="9" fill="#d9a25a" stroke="${INK}" stroke-width="1.5"/><path d="M214,207 q4,-3 8,0 M226,206 q4,-3 8,0" stroke="#a8763e" stroke-width="1.4" fill="none"/></g>
+ <g class="after"><path d="M150,214 q2,-12 18,-11 l3,13 q-12,6 -21,-2Z" fill="#d9a25a" stroke="${INK}" stroke-width="1.4"/><path d="M194,203 q16,-2 20,10 q-8,8 -22,4Z" fill="#d9a25a" stroke="${INK}" stroke-width="1.4"/><path d="M168,203 l3,13 l-3,-2 l1,-4 l-3,-2 l2,-3Z M194,203 l-2,14 l3,-3 l-1,-4 l3,-2 l-2,-3Z" fill="#fbeecb"/><circle cx="180" cy="216" r="1.3" fill="#d9a25a"/><circle cx="186" cy="212" r="1" fill="#d9a25a"/><circle cx="176" cy="220" r="1" fill="#d9a25a"/></g>
+ <circle class="glow" cx="180" cy="210" r="150" fill="url(#gShine)"/>
+ <g class="trav">
+  <g class="up"><path d="M140,244 Q128,190 160,160" stroke="${INK}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M220,244 Q232,190 200,160" stroke="${INK}" stroke-width="16" fill="none" stroke-linecap="round"/>
+   <path d="M140,244 Q128,190 160,160" stroke="#e2cfa3" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M220,244 Q232,190 200,160" stroke="#e2cfa3" stroke-width="13" fill="none" stroke-linecap="round"/>
+   <ellipse cx="180" cy="146" rx="26" ry="11" fill="#d9a25a" stroke="${INK}" stroke-width="1.6"/><path d="M166,143 q5,-4 10,0 M182,142 q5,-4 10,0" stroke="#a8763e" stroke-width="1.5" fill="none"/>
+   <circle cx="160" cy="153" r="6.5" fill="#e0b08a" stroke="${INK}" stroke-width="1.2"/><circle cx="200" cy="153" r="6.5" fill="#e0b08a" stroke="${INK}" stroke-width="1.2"/></g>
+  <path d="M108,302 Q108,240 150,228 L210,228 Q252,240 252,302Z" fill="#ead9b3" stroke="${INK}" stroke-width="1.8"/><rect x="108" y="300" width="144" height="500" fill="#ead9b3"/>
+  <path d="M152,230 Q145,170 180,166 Q215,170 208,230 Q230,236 242,250 L118,250 Q130,236 152,230Z" fill="#f6f0e2" stroke="${INK}" stroke-width="1.8"/>
+  <path d="M150.5,199 Q180,207 209.5,199" stroke="#7a5332" stroke-width="4.4" fill="none"/>
+  <path d="M123,242 L237,242 M119.5,247 L240.5,247" stroke="#8fa3c4" stroke-width="2.2"/>
+  <path d="M206,178 Q214,202 208,230 Q230,236 242,250" stroke="#ffe08a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+ </g>`;
+}
+function supperInner(){
+ const side=(robe,skin)=>`<path d="M-700,96 L40,112 Q84,126 104,150 q8,9 -3,15 Q40,170 -700,176Z" fill="${robe}" stroke="${INK}" stroke-width="1.8"/>
+  <path d="M30,118 Q84,124 106,150 q8,9 -3,15 Q70,172 34,170 Q22,144 30,118Z" fill="${skin}" stroke="${INK}" stroke-width="1.8"/><path d="M58,140 q20,2 34,12 M60,152 q18,0 30,6" stroke="${INK}" stroke-opacity=".3" fill="none"/>`;
+ const hand=`<path d="M84,700 L92,300 Q100,236 138,196 L172,214 Q150,256 150,300 L150,700Z" fill="#ead9b3" stroke="${INK}" stroke-width="1.8"/>
+  <path d="M136,200 q-12,-20 2,-34 q12,-10 28,-3 l10,22 q-2,20 -22,25Z" fill="#e0b08a" stroke="${INK}" stroke-width="1.8"/>
+  <path d="M130,152 q6,-28 42,-26 l7,36 q-30,11 -49,-10Z" fill="#d9a25a" stroke="${INK}" stroke-width="1.8"/><path d="M172,126 l7,36 l-6,-4 l2,-8 l-6,-5 l4,-7 l-5,-6Z" fill="#fbeecb"/>
+  <path d="M142,146 q6,-5 12,0" stroke="#a8763e" stroke-width="1.6" fill="none"/>
+  <path d="M142,170 q10,4 18,-2 M140,180 q10,5 20,0" stroke="${INK}" stroke-opacity=".3" fill="none"/>`;
+ return `<rect x="-700" y="-500" width="1760" height="1300" fill="#f3d9a0"/><circle cx="180" cy="140" r="260" fill="url(#gShine)" opacity=".85"/>
+ <rect x="-700" y="226" width="1760" height="600" fill="#b07f47"/><path d="M-700,226 h1760" stroke="${INK}" stroke-width="2"/>
+ ${side('#b9d0c8','#e8b98f')}<g transform="translate(360,0) scale(-1,1)">${side('#e3c88f','#d9a67c')}</g>
+ <g transform="rotate(-5 150 200)">${hand}</g><g transform="translate(360,0) scale(-1,1) rotate(-5 150 200)">${hand}</g>
+ <circle cx="180" cy="176" r="2" fill="#d9a25a"/><circle cx="174" cy="188" r="1.5" fill="#d9a25a"/><circle cx="187" cy="194" r="1.6" fill="#d9a25a"/><circle cx="181" cy="206" r="1.3" fill="#d9a25a"/>`;
+}
+function buildSupper(){
+ clearStage();music('supper');
+ const m=supperArt(),sv=a=>`<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${a}</svg>`;
+ $('#stage').insertAdjacentHTML('afterbegin',`<div class="scene" id="sup"><div class="inner">${sv(supperInner())}</div><div class="half l">${sv(m)}</div><div class="half r">${sv(m)}</div></div>`);
+ SUP.step=-1;SUP.gap=0;SUP.ptr={};SUP.opening=false;supStep(0);
+}
+const BTN_NEXT='<button class="btn" data-act="supNext" type="button">つぎへ</button>';
+function supSetGap(g,anim){
+ SUP.gap=g;const el=$('#sup');if(!el)return;el.classList.toggle('anim',!!anim);
+ $('.half.l',el).style.transform=`translateX(${-g}px)`;$('.half.r',el).style.transform=`translateX(${g}px)`;
+}
+function supStep(n){
+ const el=$('#sup');if(!el)return;SUP.step=n;
+ if(n===0)say('','{旅人|たびびと}は ふたりの {家|いえ}に {入|はい}り、いっしょに {食卓|しょくたく}に つきました。',BTN_NEXT);
+ else if(n===1){el.classList.add('bless');SFX.tick();
+  el.insertAdjacentHTML('beforeend','<div class="pullhint l">◀</div><div class="pullhint r">▶</div>');
+  say('','{旅人|たびびと}は パンを {取|と}って、{神|かみ}さまを ほめたたえました。<span class="q">▶ {画面|がめん}を {左右|さゆう}に {引|ひ}きはなそう。</span>','<button class="btn" data-act="supOpen" type="button">ひらく</button>')}
+ else if(n===2){$$('.pullhint',el).forEach(e=>e.remove());SFX.bread();
+  say('','パンを {裂|さ}いて、ふたりに {渡|わた}す {手|て}——。',BTN_NEXT)}
+ else if(n===3){el.classList.remove('bless');el.classList.add('broke');supSetGap(0,true);
+  setTimeout(()=>{el.classList.add('eyes');SFX.open()},500/SPEED);
+  say('','そのとき、ふたりの {目|め}が {開|ひら}かれました。<br>——イエスさまだ！',BTN_NEXT)}
+ else if(n===4){el.classList.add('gone');
+  say('','すると、イエスさまの {姿|すがた}は {見|み}えなくなりました。',BTN_NEXT)}
+ else if(n===5)say('クレオパ','{道|みち}で {話|はな}してくださったとき、{胸|むね}が あつく なったじゃないか！',BTN_NEXT);
+ else if(n===6){say('ふたり','「{聖書|せいしょ}を{説|と}き{明|あ}かしてくださる{間|あいだ}、{私|わたし}たちの{心|こころ}は{内|うち}で{燃|も}えていたではないか。」<br><small>（ルカ24{章|しょう}32{節|せつ}より・{新改訳|しんかいやく}2017）</small>',
+  '<button class="btn" data-act="supGo" type="button">すぐに エルサレムへ！</button>')}
+}
+function supOpened(){
+ if(SUP.step!==1||SUP.opening)return;SUP.opening=true;SUP.ptr={};
+ const w=$('#stage').getBoundingClientRect().width;supSetGap(w*0.5+12,true);
+ setTimeout(()=>{SUP.opening=false;supStep(2)},650/SPEED);
+}
+ACT.supNext=()=>{if(SUP.opening)return;SFX.tick();supStep(SUP.step+1)};
+ACT.supOpen=()=>supOpened();
+ACT.supGo=()=>{SFX.tick();go('ret')};
+function supDown(e){if(SUP.step!==1||SUP.opening)return;const b=$('#stage').getBoundingClientRect();
+ SUP.ptr[e.pointerId]={x0:e.clientX,x:e.clientX,side:e.clientX<b.left+b.width/2?-1:1}}
+function supMove(e){
+ const p=SUP.ptr[e.pointerId];if(!p||SUP.step!==1||SUP.opening)return;p.x=e.clientX;
+ let g=0;for(const k in SUP.ptr){const q=SUP.ptr[k];g=Math.max(g,(q.x-q.x0)*q.side)}
+ const w=$('#stage').getBoundingClientRect().width;supSetGap(clamp(g,0,w*0.5),false);
+ if(g>Math.min(w*0.26,150))supOpened();
+}
+function supUp(e){delete SUP.ptr[e.pointerId];if(SUP.step===1&&!SUP.opening&&!Object.keys(SUP.ptr).length)supSetGap(0,true)}
+
+/* ===== 帰り道：三枚の絵の裏がつながる ===== */
+const PANO_ROAD='M352,238 C300,224 270,198 228,202 C190,206 170,214 140,198 C120,188 104,178 97,162';
+function panoDefs(){
+ const r=rng(23);let st='';
+ for(let i=0;i<80;i++)st+=`<circle cx="${(r()*360).toFixed(1)}" cy="${(r()*135).toFixed(1)}" r="${(0.5+r()*1.1).toFixed(1)}" fill="#fff" opacity="${(0.45+r()*0.55).toFixed(2)}"/>`;
+ let win='';for(let i=0;i<16;i++){const x=6+r()*104,y=108+r()*32;win+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="3" height="4" fill="#ffd879"/>`}
+ const tree=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-2,0 Q-4,-12 0,-22 M2,0 Q4,-10 1,-20" stroke="#0f1736" stroke-width="3.5" fill="none"/><ellipse cx="-6" cy="-30" rx="13" ry="9" fill="#172250"/><ellipse cx="7" cy="-33" rx="12" ry="9" fill="#1b2a5e"/><ellipse cx="1" cy="-25" rx="12" ry="8" fill="#141d47"/></g>`;
+ return `<g id="pano"><rect x="0" y="0" width="360" height="240" fill="url(#gNight)"/>${st}
+ <circle cx="204" cy="44" r="34" fill="#fff8d0" opacity=".16"/><circle cx="204" cy="44" r="15" fill="#fff6cf"/><circle cx="199" cy="40" r="3" fill="#ece2b0" opacity=".6"/><circle cx="209" cy="49" r="2" fill="#ece2b0" opacity=".6"/>
+ <path d="${hillPath(-10,372,150,26,80,r,250)}" fill="#26356f"/><path d="${hillPath(-10,372,170,14,70,r,250)}" fill="#1f2c60"/>
+ <path d="M-10,250 L-10,150 Q40,132 110,150 Q136,158 156,186 L170,250Z" fill="#2a3468"/>
+ <path d="M10,106 h20 v-10 a10,10 0 0 1 20,0 v10 h24 v-8 h14 v8 h26 v44 h-104Z" fill="#323d78" stroke="#111a3a" stroke-width="1"/>${win}
+ <path d="M-6,162 V124 h7 v-5 h7 v5 h7 v-5 h7 v5 h7 v-5 h7 v5 h7 v-5 h7 v5 h7 v-5 h7 v5 h7 v-5 h7 v5 h7 v-5 h7 v5 h7 v-5 h7 v5 h7 V166 Q60,150 -6,162Z" fill="#3d4988" stroke="#111a3a" stroke-width="1.2"/>
+ <rect x="78" y="112" width="13" height="50" fill="#465394" stroke="#111a3a" stroke-width="1.2"/><rect x="103" y="112" width="13" height="52" fill="#465394" stroke="#111a3a" stroke-width="1.2"/><path d="M76,112 h17 M101,112 h17" stroke="#111a3a" stroke-width="2.4"/>
+ <circle cx="97" cy="152" r="26" fill="url(#gLamp)"/><path d="M90,164 V148 a7,7 0 0 1 14,0 V164Z" fill="#ffd879" stroke="#111a3a" stroke-width="1"/>
+ <path d="${PANO_ROAD}" stroke="#7f82b4" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85"/><path d="${PANO_ROAD}" stroke="#a9acd6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+ ${tree(296,206,1)}${tree(332,198,0.8)}${tree(250,186,0.6)}${tree(186,196,0.55)}${tree(34,214,0.9)}
+ <path d="M0,232 q8,-10 14,0 M330,236 q8,-12 16,0 M200,236 q6,-8 12,0" stroke="#111a3a" stroke-width="2" fill="none"/></g>`;
+}
+const RT={n:0,busy:false,ptr:null,fin:false};
+function buildReturn(){
+ clearStage();music('ret');RT.n=0;RT.busy=false;RT.ptr=null;RT.fin=false;
+ const names=['あのひの こと','あさの しらせ','みちで きいたこと'];
+ const front=k=>`<svg viewBox="0 0 120 240" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="240" fill="#f7eeda"/>
+  <rect x="8" y="8" width="104" height="224" rx="6" fill="none" stroke="#caa873" stroke-width="2" stroke-dasharray="6 5"/>
+  <g transform="translate(60,196) scale(2.5)">${emblem(k)}</g>
+  <text x="60" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}">${names[k]}</text>
+  <text x="60" y="206" text-anchor="middle" font-size="26" font-weight="700" fill="#c8734a">${'①②③'[k]}</text></svg>`;
+ const back=k=>`<svg viewBox="${k*120} 0 120 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><use href="#pano"/></svg>`;
+ $('#stage').insertAdjacentHTML('afterbegin',`<div class="scene" id="ret"><div class="cards" id="cards">${[0,1,2].map(k=>`<div class="card" data-k="${k}"><div class="face front">${front(k)}</div><div class="face back">${back(k)}</div></div>`).join('')}
+  <svg class="over" viewBox="0 0 360 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path id="rtGold" d="${PANO_ROAD}" stroke="#ffd24a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400" opacity=".95"/>
+  <g id="rtRun" style="display:none"><circle cx="0" cy="-3" r="9" fill="url(#gLamp)"/><path d="M-3,0 l1.5,-7 l2,0 l1,7Z" fill="#b9d0c8"/><circle cx="-0.6" cy="-8.4" r="1.9" fill="#e8b98f"/><path d="M3,1 l1.5,-7 l2,0 l1,7Z" fill="#e3c88f"/><circle cx="5.4" cy="-7.4" r="1.9" fill="#d9a67c"/></g></svg></div></div>`);
+ layoutRet();markNext();
+ say('','ふたりは すぐに {立|た}ち{上|あ}がり、{夜|よる}の {道|みち}を エルサレムへ {引|ひ}き{返|かえ}しました。<span class="q">▶ こんどは {左|ひだり}へ なぞって めくろう。</span>',
+  '<button class="btn" data-act="retFlip" type="button">◀ ページを めくる</button>');
+}
+function layoutRet(){
+ const c=$('#cards');if(!c)return;const b=$('#stage').getBoundingClientRect();
+ const w=Math.min(b.width*0.97,b.height*0.95*1.5);c.style.width=w+'px';c.style.height=(w/1.5)+'px';
+}
+function markNext(){$$('#ret .card').forEach(c=>c.classList.toggle('next',+c.dataset.k===2-RT.n))}
+const RT_TXT=[
+ '{道|みち}で {聞|き}いた {聖書|せいしょ}の ことばが、{胸|むね}の {中|なか}で {金色|きんいろ}に ひかっている。',
+ '「{生|い}きておられる」——{朝|あさ}の {知|し}らせは、{本当|ほんとう}だった！',
+ '{悲|かな}しみで {出|で}た {町|まち}へ、よろこびを {持|も}って {帰|かえ}る。3{枚|まい}の {絵|え}の うらが、{夜|よる}の エルサレムに なった！'];
+function retFlip(){
+ if(RT.busy||RT.n>=3||!$('#ret'))return;RT.busy=true;
+ const k=2-RT.n;$(`#ret .card[data-k="${k}"]`).classList.add('flip');SFX.flip();
+ say('',RT_TXT[RT.n]);RT.n++;markNext();
+ setTimeout(()=>{RT.busy=false;if(RT.n>=3)retDone()},950/SPEED);
+}
+ACT.retFlip=retFlip;
+function retDone(){
+ if(RT.fin)return;RT.fin=true;acts('');
+ const g=$('#rtGold'),run=$('#rtRun');if(!g)return;
+ const len=g.getTotalLength(),t0=performance.now(),dur=3400/SPEED;
+ g.setAttribute('stroke-dasharray',len);g.setAttribute('stroke-dashoffset',len);run.style.display='';
+ (function an(t){
+  if(!$('#rtGold'))return;const k=clamp((t-t0)/dur,0,1),pt=g.getPointAtLength(len*k);
+  g.setAttribute('stroke-dashoffset',(len*(1-k)).toFixed(1));
+  run.setAttribute('transform',`translate(${pt.x.toFixed(1)},${(pt.y-Math.abs(Math.sin(k*40))*1.6).toFixed(1)}) scale(${(1.5-k*0.6).toFixed(2)})`);
+  if(k<1)requestAnimationFrame(an);else{run.style.display='none';SFX.spark();acts('<button class="btn" data-act="retGo" type="button">{仲間|なかま}の ところへ</button>')}
+ })(t0);
+}
+ACT.retGo=()=>{SFX.tick();go('room')};
+function retDown(e){RT.ptr={x:e.clientX,id:e.pointerId,warn:false}}
+function retMove(e){const p=RT.ptr;if(!p||p.id!==e.pointerId)return;const dx=e.clientX-p.x;
+ if(dx<-42){RT.ptr=null;retFlip()}else if(dx>60&&!p.warn&&RT.n<3){p.warn=true;toast('こんどは {左|ひだり}へ！ {帰|かえ}り{道|みち}は {反対|はんたい}むき')}}
+function retUp(){RT.ptr=null}
+
+/* ===== 仲間のところ ===== */
+const ROOM={step:0};
+function buildRoom(){
+ clearStage();music('room');
+ const r=rng(8),robes=['#d9a7a0','#a9c1d9','#d9cf9a','#b9d0c8','#c9b3d6','#e3c88f','#bcd3a6','#e0b9a0','#aebfd0'],cloths=['#b06a5e','#6c7fa6','#8a9a5b','#a8763e','#7a6a9a','#c8734a','#5f7a4c','#8a5a2b','#59708f'];
+ const up=`<path d="M-8,-36 Q-17,-46 -15,-58 M8,-36 Q17,-46 15,-58" stroke="#e6d6b4" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-59" r="2.6" fill="#e8b98f"/><circle cx="15" cy="-59" r="2.6" fill="#e8b98f"/>`;
+ let ppl='';const pos=[[40,196,1.5],[84,190,1.45],[128,194,1.5],[172,190,1.45],[62,236,1.75],[112,240,1.8],[162,238,1.75],[20,244,1.7],[206,222,1.6]];
+ pos.forEach((p,i)=>{ppl+=person(p[0],p[1],p[2],{robe:robes[i],cloth:cloths[i],m:'s',veil:i===1||i===5,skin:i%3?'#e8b98f':'#d9a67c',extra:i%2?up:''})});
+ const K={robe:'#b9d0c8',cloth:'#c8734a',skin:'#e8b98f',sash:'#c8734a',m:'s',extra:up},T={robe:'#e3c88f',cloth:'#6c7fa6',skin:'#d9a67c',sash:'#6f8650',m:'s',extra:up};
+ $('#stage').insertAdjacentHTML('afterbegin',`<svg class="scene" id="room" viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" style="overflow:visible;background:#7d5c40" xmlns="http://www.w3.org/2000/svg">
+ <rect x="-700" y="-500" width="1760" height="1300" fill="#8a6748"/><rect x="-700" y="204" width="1760" height="600" fill="#6b4a33"/>
+ <path d="M-700,60 h1760" stroke="#7d5c40" stroke-width="2"/>
+ <path d="M268,206 V96 a36,36 0 0 1 72,0 V206Z" fill="url(#gNight)" stroke="${INK}" stroke-width="2.4"/><circle cx="290" cy="96" r="1.5" fill="#fff"/><circle cx="316" cy="84" r="1.2" fill="#fff"/><circle cx="322" cy="120" r="1.3" fill="#fff"/><circle cx="300" cy="128" r="1" fill="#fff"/>
+ <circle cx="60" cy="70" r="110" fill="url(#gLamp)"/><circle cx="190" cy="64" r="110" fill="url(#gLamp)"/>
+ <path d="M48,84 q12,10 24,0 l-3,-7 h-18Z M178,78 q12,10 24,0 l-3,-7 h-18Z" fill="#c98f5e" stroke="${INK}" stroke-width="1.3"/>
+ <path class="flame" d="M60,77 q-6,-8 0,-18 q6,10 0,18Z" fill="#ffd24a" stroke="#e2892e"/><path class="flame" d="M190,71 q-6,-8 0,-18 q6,10 0,18Z" fill="#ffd24a" stroke="#e2892e"/>
+ ${ppl}${person(262,238,1.8,K)}${person(312,244,1.85,T)}</svg>`);
+ ROOM.step=-1;roomStep(0);
+}
+function roomStep(n){
+ ROOM.step=n;const nx='<button class="btn" data-act="roomNext" type="button">つぎへ</button>';
+ if(n===0)say('','エルサレムに {着|つ}くと、{十一人|じゅういちにん}の {弟子|でし}と {仲間|なかま}たちが {集|あつ}まっていました。',nx);
+ else if(n===1)say('{仲間|なかま}たち','{本当|ほんとう}に {主|しゅ}は よみがえって、シモンに {姿|すがた}を {現|あらわ}されたんだ！',nx);
+ else if(n===2)say('クレオパと ともだち','わたしたちも {道|みち}で お{会|あ}いしました！ パンを {裂|さ}いてくださったとき、イエスさまだと わかったんです！',nx);
+ else endCard();
+}
+ACT.roomNext=()=>{SFX.tick();roomStep(ROOM.step+1)};
+function endCard(){window.kTrack&&kTrack('game/emmaus/end');
+ S.cleared=1;S.scene='end';save();SFX.solved();
+ $('#endc').innerHTML=R(`<div class="box"><h2>いっしょに {歩|ある}いて いたのは——<br>よみがえられた イエスさまでした。</h2>
+ <p>ふたりが {気|き}づく {前|まえ}から、ずっと いっしょに。</p>
+ <p style="color:#ffe9a8">★ もういちど {読|よ}むと、{道|みち}に {足|あし}あとが {見|み}えるよ。<br>{三人目|さんにんめ}の {足|あし}あとが {始|はじ}まる {場所|ばしょ}を さがしてみよう。</p>
+ <div class="row"><button class="btn" data-act="again" type="button">もういちど {読|よ}む</button><button class="btn sub" data-act="home" type="button">タイトルへ</button></div>
+ <div class="note"><b>もとに した {聖書|せいしょ}</b>：ルカの{福音書|ふくいんしょ} 24{章|しょう}13〜35{節|せつ}<br>
+ <b>{聖書|せいしょ}の ことば そのまま</b>：{食卓|しょくたく}の あとの「{聖書|せいしょ}を{説|と}き{明|あ}かしてくださる{間|あいだ}……」（24{章|しょう}32{節|せつ}の {後半|こうはん}。{聖書|せいしょ} {新改訳|しんかいやく}2017 ©2017 {新日本聖書刊行会|しんにほんせいしょかんこうかい}）だけ です。ほかの せりふと {説明|せつめい}は、{聖書|せいしょ}の {内容|ないよう}を やさしく {言|い}いかえた ものです。<br>
+ <b>ゲームの ために {作|つく}った ところ</b>：{足音|あしおと}と {足|あし}あとの しかけ、3つの からくり{絵|え}と その {絵|え}がら（{巻物|まきもの}の {絵|え}は とくていの {聖書|せいしょ}の {箇所|かしょ}を しめす ものでは ありません）、{絵|え}の うらの {夜|よる}の エルサレム、{道|みち}や {家|いえ}の ようす、ふたりの こまかい せりふ・しぐさ・{心|こころ}の {声|こえ}。もうひとりの {弟子|でし}は {聖書|せいしょ}に {名前|なまえ}が ないので「ともだち」と よびました。</div></div>`);
+ $('#endc').classList.add('on');
+}
+ACT.again=()=>startGame(false);
+ACT.home=()=>titleScreen();
+/* ===== 進行 ===== */
+function gdefs(){
+ $('#gdefs').innerHTML=`
+ <linearGradient id="gSkyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fcfe6"/><stop offset=".72" stop-color="#cfe6e6"/><stop offset=".9" stop-color="#f8ecc8"/></linearGradient>
+ <linearGradient id="gSkyE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5489"/><stop offset=".7" stop-color="#8f6f9a"/><stop offset=".83" stop-color="#f0995a"/><stop offset=".92" stop-color="#fbd58a"/></linearGradient>
+ <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a3c"/><stop offset=".65" stop-color="#27397a"/><stop offset="1" stop-color="#4a4a8a"/></linearGradient>
+ <radialGradient id="gLamp"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd070" stop-opacity=".35"/><stop offset="1" stop-color="#ffd070" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gShine"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".6" stop-color="#fff3b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b7a8"/><stop offset=".6" stop-color="#fbe0a8"/><stop offset="1" stop-color="#fff3cf"/></linearGradient>
+ <linearGradient id="gMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d6ea"/><stop offset="1" stop-color="#f4f0cf"/></linearGradient>
+ <filter id="fRough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
+ ${typeof panoDefs==='function'?panoDefs():''}`;
+}
+function inProgress(){return S.scene!=='title'&&S.scene!=='end'&&(S.p>0.01||S.scene!=='road')}
+function titleScreen(){
+ leaveRoad();$('#ov').classList.remove('on');$('#endc').classList.remove('on');music(null);AU.theme=null;
+ const r=rng(5);
+ const art=`<svg viewBox="0 0 360 230" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+ <rect x="-200" y="-300" width="760" height="560" fill="url(#gSkyE)"/>
+ <circle cx="262" cy="150" r="46" fill="#fff1b8" opacity=".35"/><circle cx="262" cy="150" r="25" fill="#ffe9a0"/>
+ <path d="${hillPath(-200,560,166,34,120,r,260)}" fill="#b9a6b3"/><path d="${hillPath(-200,560,182,22,90,r,260)}" fill="#a9b488"/>
+ <path d="M-200,196 L560,196 L560,260 L-200,260Z" fill="#e3c98f"/>
+ <path d="M-200,236 C20,232 120,214 190,196 C230,186 250,176 262,168 L276,168 C270,180 250,196 210,214 C160,236 60,262 -200,270Z" fill="#f6e6bb"/>
+ ${olive(52,200,1,r)}${cypress(318,198,1.1)}${olive(338,204,0.8,r)}
+ <g transform="translate(150,222) scale(.8)">${figure('tk',C_KLE)}</g><g transform="translate(176,216) scale(.74)">${figure('tt',C_TOM)}</g>
+ <g fill="#b3925f" opacity=".85"><ellipse cx="96" cy="238" rx="3" ry="1.5"/><ellipse cx="110" cy="234" rx="3" ry="1.5"/><ellipse cx="80" cy="243" rx="3" ry="1.5"/><ellipse cx="104" cy="244" rx="3" ry="1.5"/><ellipse cx="88" cy="249" rx="3" ry="1.5"/><ellipse cx="68" cy="253" rx="3.4" ry="1.7"/><ellipse cx="86" cy="258" rx="3.4" ry="1.7"/></g>
+ </svg>`;
+ const prog=inProgress();
+ const btns=prog?'<button class="btn" id="bCont" type="button">つづきから</button><button class="btn sub" id="bNew" type="button">はじめから</button>'
+  :`<button class="btn" id="bNew" type="button">${S.cleared?'もういちど {読|よ}む':'はじめる'}</button>`;
+ $('#title').innerHTML=art+R(`<div class="box"><h1>エマオまでの ふたり{旅|たび}</h1><p>いっしょに {歩|ある}いて いるのは、だれ？</p>
+ <div class="row">${btns}</div>
+ <p style="font-size:12.5px;color:#7a6652;margin-top:10px">{音|おと}が {出|で}ます（{右上|みぎうえ}の ボタンで {消|け}せます）。<br>ルカの{福音書|ふくいんしょ} 24{章|しょう}より${S.cleared?'<br>★ {道|みち}の {足|あし}あとを よく {見|み}てみよう':''}</p></div>`);
+ $('#title').classList.add('on');
+}
+function startGame(resume){window.kTrack&&kTrack('game/emmaus/start');
+ auInit();
+ if(!resume){S.p=0;S.solved=[0,0,0];S.found=0;S.scene='road'}
+ $('#title').classList.remove('on');
+ go(S.scene==='title'||S.scene==='end'?'road':S.scene,true);
+}
+function go(scene,quick){
+ const run=()=>{
+  leaveRoad();$('#ov').classList.remove('on');$('#endc').classList.remove('on');
+  S.scene=scene;save();
+  if(scene==='road'){buildRoad();music('road')}
+  else if(scene==='supper'){buildSupper()}
+  else if(scene==='ret'){buildReturn()}
+  else if(scene==='room'){buildRoom()}
+ };
+ if(quick)run();else fadeTo(run);
+}
+function boot(){
+ load();gdefs();
+ $('#httl').innerHTML=R('エマオまでの ふたり{旅|たび}');$('#bHome').innerHTML='タイトル';drawMute();
+ const st=$('#stage');
+ st.addEventListener('pointerdown',e=>{auInit();if(e.target.closest&&e.target.closest('button'))return;
+  try{st.setPointerCapture(e.pointerId)}catch(_e){}
+  if(S.scene==='road')rdDown(e);else if(S.scene==='supper')supDown(e);else if(S.scene==='ret')retDown(e)});
+ st.addEventListener('pointermove',e=>{if(S.scene==='road')rdMove(e);else if(S.scene==='supper')supMove(e);else if(S.scene==='ret')retMove(e)});
+ const up=e=>{if(S.scene==='road')rdUp(e);else if(S.scene==='supper')supUp(e);else if(S.scene==='ret')retUp(e)};
+ st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+ const app=$('#app');
+ app.addEventListener('pointerdown',e=>{auInit();const b=e.target.closest&&e.target.closest('#bWalk');if(b){e.preventDefault();holdWalk(true)}});
+ window.addEventListener('pointerup',()=>holdWalk(false));window.addEventListener('pointercancel',()=>holdWalk(false));
+ app.addEventListener('contextmenu',e=>e.preventDefault());
+ const FIRED={b:null,t:-1e9};let downBtn=null;
+ const btnAct=b=>{auInit();const id=b.id;
+  if(id==='bWalk')return;
+  if(id==='bMute'){auMute(!S.mute)}
+  else if(id==='bHome'){save();titleScreen()}
+  else if(id==='bNew'){startGame(false)}
+  else if(id==='bCont'){startGame(true)}
+  else if(id==='bOpen'){const g=firstUnsolved();if(g>=0)openPuzzle(g)}
+  else if(id==='bStay'){SFX.tick();go('supper')}
+  else if(b.dataset.act&&typeof ACT[b.dataset.act]==='function'){ACT[b.dataset.act](b)}};
+ app.addEventListener('pointerdown',e=>{downBtn=e.target.closest&&e.target.closest('button')},true);
+ app.addEventListener('pointerup',e=>{const b=e.target.closest&&e.target.closest('button');
+  if(b&&b===downBtn&&e.pointerType!=='mouse'){FIRED.b=b;FIRED.t=performance.now();btnAct(b)}downBtn=null},true);
+ app.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('button');if(!b)return;
+  if(performance.now()-FIRED.t<700)return;
+  btnAct(b);
+ });
+ window.addEventListener('keydown',e=>{
+  if(e.repeat&&(e.code==='ArrowRight'||e.code==='KeyD'))return;
+  const ov=$('#ov').classList.contains('on')||$('#title').classList.contains('on')||$('#endc').classList.contains('on');
+  if((e.code==='ArrowRight'||e.code==='KeyD')&&S.scene==='road'&&!ov&&RD.active){auInit();holdWalk(true);e.preventDefault()}
+  else if(e.code==='ArrowLeft'&&S.scene==='ret'&&!ov){retFlip();e.preventDefault()}
+ });
+ window.addEventListener('keyup',e=>{if(e.code==='ArrowRight'||e.code==='KeyD')holdWalk(false)});
+ let rz=0;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layoutRoad();if(typeof layoutRet==='function')layoutRet()},60)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){holdWalk(false);save();if(AU.ctx&&AU.ctx.state==='running')AU.ctx.suspend()}else if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume()});
+ window.__E={S,RD,AU,EV,PG,L,rdAdvance,go,startGame,titleScreen,save,load};
+ titleScreen();
+}
+boot();
+</script><script src="/feedback.js" data-game="emmaus" defer></script>
+</body></html>

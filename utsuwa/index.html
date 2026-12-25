@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#3a2718">
+<title>つぎの器、お願い！</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="コイノニア ゲームひろば">
+<meta property="og:title" content="つぎの器、お願い！">
+<meta property="og:description" content="お母さんが油を注いだ器を、兄弟で棚にならべるパズル。列王記第二4章から。ひとりでも、ふたりでも。約3分。無料・登録なし。">
+<meta property="og:url" content="https://koinonia-nagoya.pages.dev/utsuwa/">
+<meta property="og:image" content="https://koinonia-nagoya.pages.dev/img/games/share/utsuwa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="お母さんが油を注いだ器を、兄弟で棚にならべるパズル。列王記第二4章から。ひとりでも、ふたりでも。約3分。無料・登録なし。">
+<script src="/analytics.js" defer></script>
+<link rel="icon" href="/favicon.ico">
+<meta name="claude:search" content="小学生向けの協力ブラウザゲーム。お母さんが油を注いだ器を、ひとりやふたりで棚に並べていくパズルです。手描きの絵本のような絵と、陶器の音、やさしい曲で遊びます。聖書の油のつぼの物語をもとにした、約3分のゲームです。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#3a2718;overscroll-behavior:none}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#4b3425;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#cv{position:fixed;left:0;top:0;touch-action:none;display:block}
+#paper{position:fixed;inset:0;pointer-events:none;z-index:1;background-size:256px 256px}
+ruby{ruby-position:over}
+rt{font-size:.5em;font-weight:normal;letter-spacing:0}
+.hide{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.btn{white-space:nowrap;min-height:48px;min-width:48px;padding:4px 18px;border:2.5px solid #4b3425;border-radius:16px;background:#fff6df;box-shadow:0 3px 0 #4b3425;font-weight:bold;font-size:17px;line-height:2}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #4b3425}
+.btn.main{background:#f6c54a}
+.btn.sub{background:#f1e4c8;font-size:15px}
+#hud{position:fixed;top:calc(6px + env(safe-area-inset-top));left:calc(6px + env(safe-area-inset-left));right:calc(6px + env(safe-area-inset-right));display:flex;align-items:center;gap:6px;pointer-events:none;z-index:5}
+#hud button{pointer-events:auto;width:46px;height:46px;min-width:46px;padding:0;border:2.5px solid #4b3425;border-radius:14px;background:#fff6df;box-shadow:0 2px 0 #4b3425;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:22px}
+#hud button:active{transform:translateY(2px);box-shadow:none}
+#hud #bMode{width:auto;padding:0 10px 0 6px;gap:2px;font-size:14px}
+#stageLbl{flex:1;text-align:center;font-weight:bold;letter-spacing:.25em;color:#8a6238;font-size:15px}
+#hud svg{width:28px;height:28px;display:block}
+#bSnd .x{display:none}
+#bSnd.off .x{display:block}
+#bSnd.off .w{display:none}
+#bMode .p2{display:none}
+#bMode.two .p2{display:block}
+#bubble{position:fixed;transform:translate(-50%,-100%);margin-top:-12px;white-space:nowrap;background:#fff;border:2.5px solid #4b3425;border-radius:18px;padding:0 12px;font-weight:bold;line-height:2.1;pointer-events:none;z-index:3;animation:pop .25s}
+#bubble::after{content:"";position:absolute;right:20%;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2.5px solid #4b3425;border-bottom:2.5px solid #4b3425;transform:rotate(45deg)}
+@keyframes pop{from{transform:translate(-50%,-100%) scale(.6);opacity:0}}
+#hint{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:94vw;width:max-content;background:rgba(255,246,223,.95);border:2px solid #4b3425;border-radius:14px;padding:0 12px;font-size:15px;line-height:2.05;font-weight:bold;text-align:center;pointer-events:none;z-index:4}
+#cap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(94vw,680px);background:#fff6df;border:2.5px solid #4b3425;border-radius:18px;padding:6px 14px 10px;z-index:6;box-shadow:0 4px 0 rgba(75,52,37,.35)}
+#capText{font-size:16px;line-height:2.1;font-weight:bold}
+#capBtns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+#modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(58,39,24,.5);display:flex;align-items:center;justify-content:center;z-index:10;padding:10px}
+#modalBox{background:#fff6df;border:3px solid #4b3425;border-radius:22px;padding:12px 18px 12px;width:min(94vw,560px);max-height:94vh;max-height:94dvh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(75,52,37,.4)}
+.mc{overflow:auto;min-height:0;flex:1 1 auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#modal.wide #modalBox{width:min(96vw,880px)}
+.btns{flex:none}
+.rules{display:grid;grid-template-columns:1fr;gap:0 14px;margin:2px 0}
+.cols{display:grid;grid-template-columns:1fr;gap:0 22px}
+@media (min-width:620px){.rules{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr 1fr}}
+#modalBox h1{margin:0;font-size:clamp(25px,7.4vw,40px);line-height:1.9;text-align:center;letter-spacing:.02em}
+#modalBox h2{margin:2px 0 4px;font-size:20px;line-height:2;text-align:center}
+#modalBox h3{margin:8px 0 0;font-size:16px;line-height:2}
+#modalBox p,#modalBox li{font-size:15.5px;line-height:2.05;margin:2px 0}
+#modalBox ul{margin:0;padding-left:1.3em}
+#modalBox .small{font-size:13px;line-height:1.95;color:#7a5a3c;text-align:center}
+.rule{display:flex;align-items:center;gap:10px;margin:2px 0;font-size:15.5px;line-height:2;font-weight:bold}
+.rule canvas{flex:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+#modal.title{background:none;align-items:flex-end}
+#modal.title #modalBox{background:rgba(255,246,223,.94)}
+@media (max-height:430px){
+ #cap{display:flex;align-items:center;gap:10px;padding:2px 10px 6px;width:min(97vw,860px);bottom:calc(4px + env(safe-area-inset-bottom))}
+ #capText{font-size:14.5px;line-height:1.95;flex:1}
+ #capBtns{margin:0;display:grid;grid-template-columns:auto auto;gap:6px;flex:none}
+ #capBtns .btn{min-height:44px;line-height:1.5;padding:2px 12px;font-size:14px}
+ #capBtns .btn.main{grid-column:1/-1;font-size:16px}
+ .rule canvas{width:40px!important;height:40px!important}
+ #modalBox h3{margin:2px 0 0;font-size:15px}
+ #modal.title #modalBox{padding:0 14px 8px}
+ #modal.title .btns .btn{min-height:46px;line-height:1.6;font-size:15px;padding:2px 14px}
+ .btns .btn{min-height:46px;line-height:1.6}
+ #modalBox{padding:6px 16px 10px;width:min(96vw,640px)}
+ #modalBox h1{font-size:26px;line-height:1.8}
+ #modalBox h2{font-size:17px;line-height:1.9;margin:0}
+ #modalBox p,#modalBox li,.rule{font-size:14px;line-height:1.9}
+ .btns{margin-top:6px}
+ #hint{font-size:14px}
+}
+.scr-title #bHome,.scr-title #bHelp,.scr-title #bMode,.scr-story #bHelp,.scr-story #bMode,.scr-finale #bHelp,.scr-finale #bMode,.scr-ending #bHelp{display:none!important}
+#modal.title #modalBox{padding-top:4px}
+.btns .btn{flex:0 1 auto}
+@media (max-width:420px){
+ #capText{font-size:15px}
+ #capBtns{gap:6px}
+ #capBtns .btn{padding:2px 12px;font-size:15px}
+ .btns{gap:8px}
+}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="paper"></div>
+<div id="hud" class="hide">
+  <button id="bHome" aria-label="タイトルへ もどる"><svg viewBox="0 0 28 28" fill="none" stroke="#4b3425" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 13 14 4l10 9"/><path d="M7 12v11h14V12"/><path d="M12 23v-6h4v6"/></svg></button>
+  <button id="bHelp" aria-label="あそびかた">？</button>
+  <div id="stageLbl"></div>
+  <button id="bMode" aria-label="にんずうを きりかえる"><svg viewBox="0 0 34 28" fill="#f6c54a" stroke="#4b3425" stroke-width="2.2" stroke-linejoin="round"><g class="p2"><circle cx="24" cy="9" r="4.5"/><path d="M16 25c0-6 3.5-9 8-9s8 3 8 9z"/></g><circle cx="12" cy="9" r="5"/><path d="M3 25c0-6.5 4-10 9-10s9 3.5 9 10z"/></svg><span id="modeLbl">ふたり</span></button>
+  <button id="bSnd" aria-label="おとを けす・つける"><svg viewBox="0 0 28 28" fill="#f6c54a" stroke="#4b3425" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11h5l6-5v16l-6-5H4z"/><path class="w" fill="none" d="M19 10c1.6 1.2 1.6 6.800 0 8M22 7c3.500 3 3.500 11 0 14"/><path class="x" fill="none" d="M19 10l6 8M25 10l-6 8"/></svg></button>
+</div>
+<div id="bubble" class="hide"></div>
+<div id="hint" class="hide" aria-live="polite"></div>
+<div id="cap" class="hide"><div id="capText"></div><div id="capBtns"></div></div>
+<div id="modal" class="hide"><div id="modalBox"></div></div>
+<script>
+'use strict';
+/* ---- 棚パズルのきまり（絵や音に依存しない部分） ---- */
+var Logic = (function () {
+  // w: 必要な枠の数 / rows: 置ける段（U=上段, L=下段）
+  var TYPES = {
+    p: { w: 1, rows: 'UL' }, // ふつうのつぼ
+    s: { w: 1, rows: 'UL' }, // 小びん
+    t: { w: 1, rows: 'U' },  // 背の高い壺
+    b: { w: 2, rows: 'L' }   // 幅広の鉢
+  };
+  function cellsOf(v, row, col) {
+    var a = [];
+    for (var i = 0; i < TYPES[v.type].w; i++) a.push(row + (col + i));
+    return a;
+  }
+  function occupied(st, exceptId) {
+    var m = {};
+    st.vessels.forEach(function (v) {
+      if (v.loc === 'shelf' && v.id !== exceptId) cellsOf(v, v.row, v.col).forEach(function (c) { m[c] = v.id; });
+    });
+    return m;
+  }
+  function ruleOk(st, v, row, col) {
+    var T = TYPES[v.type];
+    if (T.rows.indexOf(row) < 0) return false;
+    var n = row === 'U' ? st.shelf.U : st.shelf.L;
+    return col >= 0 && col + T.w <= n;
+  }
+  function canPlace(st, v, row, col) {
+    if (!ruleOk(st, v, row, col)) return false;
+    var m = occupied(st, v.id);
+    return cellsOf(v, row, col).every(function (c) { return !(c in m); });
+  }
+  // タップ・ドロップされた枠から、実際に置く位置を決める（鉢は左右どちらの枠を指してもよい）
+  function resolve(st, v, row, col) {
+    if (canPlace(st, v, row, col)) return { row: row, col: col };
+    if (TYPES[v.type].w === 2 && canPlace(st, v, row, col - 1)) return { row: row, col: col - 1 };
+    return null;
+  }
+  function targets(st, v) {
+    var out = [];
+    ['U', 'L'].forEach(function (row) {
+      var n = row === 'U' ? st.shelf.U : st.shelf.L;
+      for (var c = 0; c < n; c++) if (canPlace(st, v, row, c)) out.push({ row: row, col: c });
+    });
+    return out;
+  }
+  function standFree(st, exceptId) {
+    return !!st.stand && !st.vessels.some(function (v) { return v.loc === 'stand' && v.id !== exceptId; });
+  }
+  function pourBusy(st) {
+    return st.vessels.some(function (v) { return v.loc === 'pour' || v.loc === 'center'; });
+  }
+  function complete(st) {
+    return st.vessels.length > 0 && st.vessels.every(function (v) { return v.loc === 'shelf'; });
+  }
+  function whyNot(st, v, row) {
+    if (TYPES[v.type].rows.indexOf(row) < 0) return v.type === 't' ? 'tallUp' : 'bowlDown';
+    return 'full';
+  }
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  // 「必ず収まる配置」から逆算して器の組み合わせを作る（上段3・下段4）
+  function gen(rand) {
+    for (;;) {
+      var up = [], i;
+      for (i = 0; i < 3; i++) up.push(rand() < 0.6 ? 't' : (rand() < 0.5 ? 's' : 'p'));
+      var pats = [['b', 'b'], ['b', 'x', 'x'], ['x', 'b', 'x'], ['x', 'x', 'b']];
+      var low = pats[Math.floor(rand() * pats.length)].map(function (x) { return x === 'x' ? (rand() < 0.5 ? 's' : 'p') : x; });
+      var all = up.concat(low);
+      var nt = all.filter(function (x) { return x === 't'; }).length;
+      var nb = all.filter(function (x) { return x === 'b'; }).length;
+      var ns = all.length - nt - nb;
+      if (nt < 1) continue;
+      if (nt === 2 && nb === 2 && ns === 1) continue; // 本編と同じ組み合わせは出さない
+      for (i = all.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)); var tmp = all[i]; all[i] = all[j]; all[j] = tmp; }
+      return { types: all, solution: { U: up, L: low } };
+    }
+  }
+  return { TYPES: TYPES, cellsOf: cellsOf, canPlace: canPlace, resolve: resolve, targets: targets, standFree: standFree, pourBusy: pourBusy, complete: complete, whyNot: whyNot, rng: rng, gen: gen };
+})();
+if (typeof module !== 'undefined') module.exports = Logic;
+
+/* ---- 音（Web Audio）。操作のあとで開始。消音でも遊べる ---- */
+var Snd = (function () {
+  var ac = null, master = null, mus = null, sfx = null, an = null, muted = false, noiseBuf = null;
+  var pourN = null, seq = null, want = null;
+  var BASE = { p: 392, s: 659.26, t: 261.63, b: 196 };
+  var STEPS = [0, 2, 4, 7, 9, 12, 14];
+  function semi(n) { return Math.pow(2, n / 12); }
+  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function ensure() {
+    if (ac) return true;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try { ac = new AC(); } catch (e) { ac = null; return false; }
+    master = ac.createGain(); master.gain.value = muted ? 0 : 1;
+    var comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+    an = ac.createAnalyser(); an.fftSize = 2048;
+    master.connect(comp); comp.connect(an); an.connect(ac.destination);
+    mus = ac.createGain(); mus.gain.value = 0.55; mus.connect(master);
+    sfx = ac.createGain(); sfx.gain.value = 0.9; sfx.connect(master);
+    var n = (ac.sampleRate * 1.5) | 0; noiseBuf = ac.createBuffer(1, n, ac.sampleRate);
+    var d = noiseBuf.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return true;
+  }
+  function unlock() {
+    if (!ensure()) return;
+    if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+    if (want) { var w = want; want = null; music(w); }
+  }
+  function ok() { return !!ac && !muted; }
+  function now() { return ac.currentTime; }
+  function env(gn, t, a, peak, d) {
+    gn.gain.setValueAtTime(0.0001, t);
+    gn.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + a);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+  }
+  function osc(type, f, t, a, peak, d, dest, f2) {
+    var o = ac.createOscillator(), gn = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + d * 0.6);
+    env(gn, t, a, peak, d); o.connect(gn); gn.connect(dest); o.start(t); o.stop(t + a + d + 0.05);
+  }
+  function noise(t, dur, ftype, f1, f2, q, peak, dest) {
+    var s = ac.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+    var fl = ac.createBiquadFilter(); fl.type = ftype; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f1, t); fl.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    var gn = ac.createGain();
+    gn.gain.setValueAtTime(0.0001, t);
+    gn.gain.exponentialRampToValueAtTime(peak, t + Math.min(0.03, dur * 0.3));
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(fl); fl.connect(gn); gn.connect(dest); s.start(t, Math.random()); s.stop(t + dur + 0.05);
+  }
+  // 陶器の響き：少しずれた倍音を重ねる
+  function ceramic(f, t, vol, ring) {
+    [[1, 1], [2.32, 0.45], [4.19, 0.22], [6.7, 0.08]].forEach(function (p, i) {
+      osc('sine', f * p[0], t, 0.003, vol * p[1], ring / (1 + i * 0.7), sfx);
+    });
+    noise(t, 0.025, 'highpass', 2500, 4000, 0.7, vol * 0.5, sfx);
+  }
+  function pluck(f, t, vol, dest, dec) {
+    osc('triangle', f, t, 0.006, vol, dec || 0.9, dest);
+    osc('sine', f * 2, t, 0.004, vol * 0.25, (dec || 0.9) * 0.5, dest);
+  }
+  var S = {
+    band: function (type, i) { if (!ok()) return; ceramic(BASE[type] * 2 * semi(STEPS[i % STEPS.length]), now(), 0.15, 0.55); },
+    koton: function (type) {
+      if (!ok()) return; var t = now();
+      osc('sine', 170, t, 0.004, 0.5, 0.09, sfx, 90);              // コ
+      noise(t, 0.03, 'lowpass', 900, 300, 0.7, 0.3, sfx);
+      ceramic(BASE[type] * 2, t + 0.085, 0.32, 1.0);                // トン
+      osc('sine', BASE[type] * 4, t + 0.085, 0.004, 0.07, 0.5, sfx);
+    },
+    place: function (type) { if (!ok()) return; var t = now(); osc('sine', 130, t, 0.004, 0.4, 0.1, sfx, 70); ceramic(BASE[type], t + 0.01, 0.14, 0.3); },
+    knock: function () { if (!ok()) return; var t = now(); osc('triangle', 220, t, 0.003, 0.3, 0.08, sfx, 140); osc('sine', 110, t, 0.003, 0.25, 0.1, sfx, 80); },
+    pick: function (type) { if (!ok()) return; ceramic(BASE[type] * 2, now(), 0.07, 0.18); },
+    slide: function () { if (!ok()) return; noise(now(), 0.42, 'bandpass', 1400, 350, 1.2, 0.16, sfx); },
+    back: function () { if (!ok()) return; osc('sine', 240, now(), 0.005, 0.18, 0.12, sfx, 150); },
+    ask: function () { if (!ok()) return; var t = now(); pluck(440, t, 0.22, sfx); pluck(587.33, t + 0.16, 0.22, sfx); },
+    clear: function () {
+      if (!ok()) return; var t = now();
+      [62, 66, 69, 74, 78].forEach(function (m, i) { pluck(mtof(m), t + i * 0.1, 0.2, sfx, 1.2); });
+      ceramic(1568, t + 0.5, 0.08, 0.9);
+    },
+    drip: function () { if (!ok()) return; osc('sine', 1100, now(), 0.004, 0.2, 0.09, sfx, 480); },
+    tap: function () { if (!ok()) return; osc('triangle', 660, now(), 0.003, 0.12, 0.05, sfx); },
+    door: function () { if (!ok()) return; var t = now(); osc('sine', 120, t, 0.004, 0.5, 0.16, sfx, 60); noise(t, 0.06, 'lowpass', 700, 200, 0.7, 0.3, sfx); }
+  };
+  // 油を注ぐ音：器が満ちるほど響きが高くなる
+  function pourStart(type, dur) {
+    pourStop();
+    if (!ok()) return;
+    var R = { t: [240, 880], b: [190, 520], p: [300, 820], s: [560, 1500] }[type] || [300, 800];
+    var t = now();
+    var s1 = ac.createBufferSource(); s1.buffer = noiseBuf; s1.loop = true;
+    var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 5;
+    bp.frequency.setValueAtTime(R[0], t); bp.frequency.exponentialRampToValueAtTime(R[1], t + Math.max(0.3, dur));
+    var g1 = ac.createGain(); g1.gain.setValueAtTime(0.0001, t); g1.gain.exponentialRampToValueAtTime(0.22, t + 0.25);
+    s1.connect(bp); bp.connect(g1); g1.connect(sfx);
+    var s2 = ac.createBufferSource(); s2.buffer = noiseBuf; s2.loop = true;
+    var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260;
+    var g2 = ac.createGain(); g2.gain.value = 0.12;
+    var lfo = ac.createOscillator(); lfo.frequency.value = 5.3; var lg = ac.createGain(); lg.gain.value = 0.1;
+    lfo.connect(lg); lg.connect(g2.gain);
+    s2.connect(lp); lp.connect(g2); g2.connect(sfx);
+    s1.start(t, 0.1); s2.start(t, 0.6); lfo.start(t);
+    pourN = { src: [s1, s2, lfo], g: [g1, g2] };
+    mus.gain.setTargetAtTime(0.3, t, 0.25); // 注いでいる間は曲を少し下げる
+  }
+  function pourStop() {
+    if (!pourN || !ac) { pourN = null; return; }
+    var p = pourN, t = now(); pourN = null;
+    mus.gain.setTargetAtTime(0.55, t + 0.3, 0.5);
+    p.g.forEach(function (gn) { gn.gain.cancelScheduledValues(t); gn.gain.setTargetAtTime(0.0001, t, 0.07); });
+    p.src.forEach(function (s) { try { s.stop(t + 0.5); } catch (e) {} });
+  }
+  /* ---- 音楽（オリジナル曲。小さな竪琴のような音） ---- */
+  function build(mel, bars, opt) {
+    var ev = [];
+    mel.forEach(function (m) { ev.push([m[0], m[1], m[2], 0]); });
+    bars.forEach(function (b, i) {
+      var t0 = i * 4;
+      if (opt.pad) { ev.push([t0, b[0], 4, 4]); ev.push([t0, b[1], 4, 4]); }
+      else {
+        ev.push([t0, b[0], 2, 1]); ev.push([t0 + 2, b[0] + 7, 2, 1]);
+        ev.push([t0 + 1, b[1] + 12, 1, 2]); ev.push([t0 + 3, b[2] + 12, 1, 2]);
+        ev.push([t0, 0, 0, 3]); ev.push([t0 + 2.5, 0, 0, 3]);
+      }
+    });
+    ev.sort(function (a, b) { return a[0] - b[0]; });
+    return ev;
+  }
+  var TR = {
+    play: { bpm: 100, len: 32, ev: build([
+      [0, 69, 1], [1, 71, .5], [1.5, 69, .5], [2, 66, 1], [3, 62, 1],
+      [4, 64, 1], [5, 66, .5], [5.5, 69, .5], [6, 71, 2],
+      [8, 74, 1], [9, 71, .5], [9.5, 69, .5], [10, 66, 1], [11, 69, 1],
+      [12, 64, 1.5], [13.5, 62, .5], [14, 64, 2],
+      [16, 69, 1], [17, 71, .5], [17.5, 69, .5], [18, 66, 1], [19, 62, 1],
+      [20, 64, 1], [21, 66, .5], [21.5, 69, .5], [22, 74, 2],
+      [24, 76, 1], [25, 74, .5], [25.5, 71, .5], [26, 69, 1], [27, 66, 1],
+      [28, 64, 1], [29, 66, 1], [30, 62, 2]],
+      [[50, 54, 57], [50, 57, 54], [47, 54, 50], [45, 52, 49], [50, 54, 57], [50, 57, 54], [43, 50, 47], [45, 52, 49]], {}) },
+    story: { bpm: 72, len: 32, ev: build([
+      [0, 66, 2], [2, 64, 1], [3, 62, 1], [4, 59, 3], [7, 62, 1], [8, 64, 2], [10, 66, 1], [11, 69, 1], [12, 66, 4],
+      [16, 71, 2], [18, 69, 1], [19, 66, 1], [20, 64, 3], [23, 62, 1], [24, 64, 2], [26, 62, 1], [27, 59, 1], [28, 59, 4]],
+      [[47, 54], [47, 54], [52, 59], [47, 54], [43, 50], [45, 52], [52, 55], [47, 54]], { pad: 1 }) },
+    end: { bpm: 66, len: 32, ev: build([
+      [0, 62, 2], [2, 66, 2], [4, 69, 3], [7, 66, 1], [8, 71, 2], [10, 69, 2], [12, 74, 4],
+      [16, 71, 2], [18, 69, 1], [19, 66, 1], [20, 64, 2], [22, 66, 2], [24, 69, 2], [26, 64, 2], [28, 62, 4]],
+      [[50, 57], [50, 57], [55, 62], [50, 57], [55, 59], [57, 64], [57, 61], [50, 57]], { pad: 1 }) }
+  };
+  function playEv(s, ev, t, spb) {
+    var d = s.g, v = ev[3];
+    if (v === 0) pluck(mtof(ev[1]), t, 0.17, d, Math.max(0.7, ev[2] * spb * 1.3));
+    else if (v === 1) osc('triangle', mtof(ev[1]), t, 0.02, 0.12, ev[2] * spb * 0.9, d);
+    else if (v === 2) pluck(mtof(ev[1]), t, 0.05, d, 0.5);
+    else if (v === 3) osc('sine', 115, t, 0.004, 0.13, 0.12, d, 70);
+    else if (v === 4) osc('sine', mtof(ev[1]), t, ev[2] * spb * 0.35, 0.055, ev[2] * spb * 0.75, d);
+  }
+  function tick() {
+    var s = seq; if (!s || !ac) return;
+    var spb = 60 / s.tr.bpm, horizon = now() + 0.4, guard = 0;
+    while (guard++ < 64) {
+      var ev = s.tr.ev[s.next], tt = s.t0 + (s.loop * s.tr.len + ev[0]) * spb;
+      if (tt > horizon) break;
+      if (tt < now() - 0.25) { s.t0 += now() - tt + 0.05; continue; } // 画面を離れていた分は飛ばす
+      if (!muted) playEv(s, ev, Math.max(tt, now()), spb);
+      s.next++; if (s.next >= s.tr.ev.length) { s.next = 0; s.loop++; }
+    }
+  }
+  function music(name) {
+    if (!ac) { want = name; return; }
+    if (seq && seq.name === name) return;
+    stopMusic(0.7);
+    if (!name) return;
+    var g0 = ac.createGain(); g0.gain.setValueAtTime(0.0001, now()); g0.gain.exponentialRampToValueAtTime(1, now() + 0.8); g0.connect(mus);
+    seq = { name: name, tr: TR[name], g: g0, t0: now() + 0.15, next: 0, loop: 0, timer: setInterval(tick, 90) };
+    tick();
+  }
+  function stopMusic(fade) {
+    want = null;
+    if (!seq) return;
+    var s = seq; seq = null; clearInterval(s.timer);
+    var t = now(), f = fade || 0.7;
+    s.g.gain.cancelScheduledValues(t); s.g.gain.setTargetAtTime(0.0001, t, f / 4);
+    setTimeout(function () { try { s.g.disconnect(); } catch (e) {} }, (f + 0.5) * 1000);
+  }
+  function setMuted(m) {
+    muted = !!m;
+    if (master) master.gain.setTargetAtTime(muted ? 0 : 1, now(), 0.03);
+    if (muted) pourStop();
+  }
+  function level() { // 試験用：いま鳴っている音の大きさ
+    if (!an) return 0; var b = new Float32Array(an.fftSize); an.getFloatTimeDomainData(b);
+    var p = 0; for (var i = 0; i < b.length; i++) p = Math.max(p, Math.abs(b[i])); return p;
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!ac) return;
+    try { if (document.hidden) ac.suspend(); else ac.resume(); } catch (e) {}
+  });
+  S.unlock = unlock; S.pourStart = pourStart; S.pourStop = pourStop; S.music = music; S.stopMusic = stopMusic;
+  S.setMuted = setMuted; S.level = level;
+  S.state = function () { return ac ? ac.state : 'none'; };
+  S.track = function () { return seq ? seq.name : (want || ''); };
+  return S;
+})();
+
+/* ---- 絵（すべてCanvasで描く。絵本のような手描き風） ---- */
+var Art = (function () {
+  var INK = '#4b3425', DPR = 1, BL = 1, sprites = {};
+  var PI = Math.PI, TAU = PI * 2;
+  function setBlur(k) { BL = k; }
+  function setDPR(d) { if (d !== DPR) { DPR = d; sprites = {}; } }
+  function clearSprites() { sprites = {}; }
+  function rnd(seed) { return Logic.rng(seed); }
+  function shade(hex, f) {
+    var n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, gg = (n >> 8) & 255, b = n & 255;
+    function c(v) { return Math.max(0, Math.min(255, Math.round(v * f))); }
+    return 'rgb(' + c(r) + ',' + c(gg) + ',' + c(b) + ')';
+  }
+  // 色を少しずらして塗り、こげ茶の線でふちどる（版画・絵本風）
+  function ink(g, p, fill, lw, noOff) {
+    if (fill) {
+      g.save(); if (!noOff) g.translate(lw * 0.8, lw * 0.5);
+      g.fillStyle = fill; g.fill(p); g.restore();
+    }
+    if (lw > 0) { g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = lw; g.stroke(p); }
+  }
+  function ell(x, y, rx, ry) { var p = new Path2D(); p.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); return p; }
+  function rrect(x, y, w, h, r) {
+    var p = new Path2D(); r = Math.min(r, w / 2, h / 2);
+    p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r);
+    p.lineTo(x + w, y + h - r); p.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    p.lineTo(x + r, y + h); p.quadraticCurveTo(x, y + h, x, y + h - r);
+    p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y); p.closePath(); return p;
+  }
+
+  /* ---------- 器 ---------- */
+  var VT = {
+    p: { w: .74, h: .82, col: ['#dc8e60', '#b9643c'], prof: [[0, .50], [.07, .57], [.17, .44], [.52, 1], [.86, .74], [1, .5]], bands: [.40, .56, .72], pat: [0, 1, 2], dur: 2.3 },
+    s: { w: .5, h: .6, col: ['#93bdb3', '#5f8f8c'], prof: [[0, .5], [.09, .58], [.27, .36], [.63, 1], [.9, .8], [1, .56]], bands: [.52, .76], pat: [1, 0], dur: 1.5 },
+    t: { w: .62, h: 1.35, col: ['#e6bd78', '#c08f47'], prof: [[0, .6], [.04, .7], [.13, .4], [.33, .97], [.55, .9], [.88, .52], [1, .45]], bands: [.28, .41, .54, .67, .80], pat: [2, 0, 1, 3, 0], dur: 3.2 },
+    b: { w: 1.7, h: .62, col: ['#cf7252', '#9c452f'], prof: [[0, 1], [.12, .98], [.5, .82], [.86, .46], [1, .38]], bands: [.3, .55, .78], pat: [0, 2, 1], dur: 2.9 }
+  };
+  function hwAt(prof, yf) {
+    var i = 0; while (i < prof.length - 2 && yf > prof[i + 1][0]) i++;
+    var p0 = prof[Math.max(0, i - 1)], p1 = prof[i], p2 = prof[i + 1], p3 = prof[Math.min(prof.length - 1, i + 2)];
+    var t = (yf - p1[0]) / (p2[0] - p1[0]), t2 = t * t, t3 = t2 * t;
+    var v = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+    return Math.max(0.2, Math.min(1.03, v));
+  }
+  function bandArt(g, T, w, h, yf, kind, lit, c) {
+    var y = -h * (1 - yf), hw = hwAt(T.prof, yf) * w / 2 * 0.88, sag = Math.min(hw * 0.14, c * 0.05), bh = Math.max(1.6, c * 0.034), i, u, q;
+    function f(u) { return [u * hw, y + sag * (1 - u * u)]; }
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    if (lit) { g.strokeStyle = '#fff3b0'; g.fillStyle = '#fff3b0'; g.shadowColor = '#ffae00'; g.shadowBlur = c * 0.13 * DPR * BL; g.lineWidth = Math.max(1.6, c * 0.032); }
+    else { g.strokeStyle = 'rgba(74,45,28,.5)'; g.fillStyle = 'rgba(74,45,28,.5)'; g.lineWidth = Math.max(1.1, c * 0.022); }
+    g.beginPath();
+    if (kind === 0) {
+      var n = Math.max(4, Math.round(hw * 2 / (bh * 2.4)));
+      for (i = 0; i <= n; i++) { u = -1 + 2 * i / n; q = f(u); var yy = q[1] + (i % 2 ? -bh : bh); if (i) g.lineTo(q[0], yy); else g.moveTo(q[0], yy); }
+      g.stroke();
+    } else if (kind === 1) {
+      var m = Math.max(3, Math.round(hw * 2 / (bh * 3.2)));
+      for (i = 0; i <= m; i++) { u = -0.9 + 1.8 * i / m; q = f(u); g.moveTo(q[0] + bh * .62, q[1]); g.arc(q[0], q[1], bh * .62, 0, TAU); }
+      g.fill();
+    } else if (kind === 2) {
+      var k = Math.max(2, Math.round(hw / (bh * 3)));
+      for (i = 0; i <= 28; i++) { u = -1 + 2 * i / 28; q = f(u); var y2 = q[1] + Math.sin(i / 28 * TAU * k) * bh; if (i) g.lineTo(q[0], y2); else g.moveTo(q[0], y2); }
+      g.stroke();
+    } else {
+      [-bh * .8, bh * .8].forEach(function (d) { for (i = 0; i <= 12; i++) { u = -1 + 2 * i / 12; q = f(u); if (i) g.lineTo(q[0], q[1] + d); else g.moveTo(q[0], q[1] + d); } });
+      g.stroke();
+    }
+    g.restore();
+  }
+  function handle(g, x1, y1, x2, y2, out, lw, col) {
+    var p = new Path2D(); p.moveTo(x1, y1); p.bezierCurveTo(x1 + out, y1 - Math.abs(out) * 0.2, x2 + out, y2, x2, y2);
+    g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = lw * 3.6; g.stroke(p);
+    g.strokeStyle = col; g.lineWidth = lw * 1.7; g.stroke(p);
+  }
+  // 原点＝底の中心。上に向かって描く
+  function vesselArt(g, type, c, lit) {
+    var T = VT[type], w = T.w * c, h = T.h * c, lw = Math.max(1.4, c * 0.028), R = rnd(type.charCodeAt(0) * 77 + 3), N = 28, pts = [], i;
+    for (i = 0; i <= N; i++) { var yf = i / N; pts.push([hwAt(T.prof, yf) * w / 2 * (1 + (R() - .5) * .025), -h * (1 - yf)]); }
+    function X(yf) { return hwAt(T.prof, yf) * w / 2; }
+    if (type === 'p') { [-1, 1].forEach(function (d) { handle(g, d * X(.2), -h * .8, d * X(.44), -h * .56, d * c * .17, lw, T.col[d < 0 ? 0 : 1]); }); }
+    if (type === 't') { [-1, 1].forEach(function (d) { handle(g, d * X(.08), -h * .92, d * X(.3), -h * .7, d * c * .2, lw, T.col[d < 0 ? 0 : 1]); }); }
+    var p = new Path2D(); p.moveTo(-pts[0][0], pts[0][1]);
+    for (i = 1; i <= N; i++) p.lineTo(-pts[i][0], pts[i][1]);
+    p.quadraticCurveTo(0, c * 0.035, pts[N][0], pts[N][1]);
+    for (i = N - 1; i >= 0; i--) p.lineTo(pts[i][0], pts[i][1]);
+    p.closePath();
+    var gr = g.createLinearGradient(-w / 2, 0, w / 2, 0);
+    gr.addColorStop(0, T.col[0]); gr.addColorStop(.5, T.col[0]); gr.addColorStop(1, T.col[1]);
+    ink(g, p, gr, lw);
+    g.save(); g.clip(p);
+    if (lit) { g.fillStyle = 'rgba(255,205,90,.3)'; g.fillRect(-w, -h * 1.2, w * 2, h * 1.4); }
+    g.fillStyle = 'rgba(255,255,255,.24)'; g.beginPath(); g.ellipse(-X(.5) * .55, -h * .5, Math.max(1.5, w * .05), h * .26, 0.12, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(70,40,20,.16)';
+    for (i = 0; i < 16; i++) { g.beginPath(); g.arc((R() - .5) * w, -R() * h, Math.max(.6, c * .008 + R() * c * .01), 0, TAU); g.fill(); }
+    var sh = g.createLinearGradient(0, -h * .25, 0, 0); sh.addColorStop(0, 'rgba(60,30,15,0)'); sh.addColorStop(1, 'rgba(60,30,15,.22)');
+    g.fillStyle = sh; g.fillRect(-w, -h * .25, w * 2, h * .3);
+    g.restore();
+    T.bands.forEach(function (yf, k) { bandArt(g, T, w, h, yf, T.pat[k], lit, c); });
+    var mw = pts[0][0], ry = Math.max(1.8, Math.min(mw * 0.22, c * 0.09));
+    ink(g, ell(0, -h, mw, ry), T.col[0], lw);
+    g.save();
+    if (lit) { g.shadowColor = '#ffb800'; g.shadowBlur = c * .1 * DPR * BL; }
+    g.fillStyle = lit ? '#f7c648' : '#55362a'; g.fill(ell(0, -h + ry * .1, mw * .8, ry * .62));
+    g.restore();
+    if (lit) { g.fillStyle = 'rgba(255,250,215,.85)'; g.fill(ell(-mw * .25, -h, mw * .3, ry * .2)); }
+  }
+  function sprite(type, c, lit) {
+    var key = type + (lit ? 'L' : 'B') + Math.round(c * DPR * 4);
+    if (sprites[key]) return sprites[key];
+    var T = VT[type], pad = c * 0.26, Wd = T.w * c + pad * 2, Hd = T.h * c + pad * 2;
+    var cv = document.createElement('canvas'); cv.width = Math.ceil(Wd * DPR); cv.height = Math.ceil(Hd * DPR);
+    var g = cv.getContext('2d'); g.scale(DPR, DPR); g.translate(Wd / 2, pad + T.h * c);
+    vesselArt(g, type, c, lit);
+    return (sprites[key] = { cv: cv, W: Wd, H: Hd, pad: pad });
+  }
+  function drawVessel(g, type, c, x, y, fill) {
+    var b = sprite(type, c, false), T = VT[type], dx = x - b.W / 2, dy = y - b.pad - T.h * c;
+    g.drawImage(b.cv, dx, dy, b.W, b.H);
+    if (fill > 0) {
+      var l = sprite(type, c, true), sy = fill >= 1 ? 0 : b.pad + T.h * c * (1 - fill), sh = b.H - sy;
+      if (sh > 0.5) g.drawImage(l.cv, 0, sy * DPR, l.cv.width, Math.max(1, l.cv.height - sy * DPR), dx, dy + sy, b.W, sh);
+    }
+  }
+
+  /* ---------- 人物 ---------- */
+  function person(g, x, y, s, o) {
+    o = o || {};
+    var kid = !!o.kid, sit = !!o.sit, lw = Math.max(1.3, s * 0.014);
+    var hr = s * (kid ? 0.165 : 0.125), bodyH = s * (sit ? 0.46 : (kid ? 0.6 : 0.7)), shY = y - bodyH;
+    var wT = s * (kid ? 0.15 : 0.16), wB = s * (sit ? 0.27 : (kid ? 0.2 : 0.22));
+    var lean = (o.lean || 0) * s * 0.04, hx = x + lean, hy = shY - hr * 0.8 + (o.bow || 0) * hr * 0.45;
+    var robe = o.robe || '#b8644c', skin = o.skin || '#e8b58e', d, p;
+    if (!sit) { [-1, 1].forEach(function (d) { ink(g, ell(x + d * wB * 0.5, y, s * 0.05, s * 0.022), '#8a5a3a', lw); }); }
+    p = new Path2D(); p.moveTo(x - wT + lean, shY); p.quadraticCurveTo(x - wB * 1.1, y - bodyH * 0.45, x - wB, y);
+    if (sit) p.quadraticCurveTo(x, y + s * 0.035, x + wB, y); else p.lineTo(x + wB, y);
+    p.quadraticCurveTo(x + wB * 1.1, y - bodyH * 0.45, x + wT + lean, shY); p.quadraticCurveTo(hx, shY - s * 0.04, x - wT + lean, shY);
+    ink(g, p, robe, lw);
+    if (o.sash) { var sy = shY + bodyH * 0.45; g.strokeStyle = o.sash; g.lineWidth = s * 0.032; g.beginPath(); g.moveTo(x - wB * 0.74, sy); g.quadraticCurveTo(x, sy + s * 0.025, x + wB * 0.74, sy); g.stroke(); }
+    function arms() {
+      var sleeve = o.sleeve || robe;
+      [[-1, o.aL], [1, o.aR]].forEach(function (a) {
+        var d = a[0], sx = x + d * wT * 0.9 + lean, sy = shY + s * 0.045;
+        var tx = a[1] ? a[1][0] : x + d * wB * 0.92, ty = a[1] ? a[1][1] : shY + bodyH * 0.58;
+        var q = new Path2D(); q.moveTo(sx, sy); q.quadraticCurveTo((sx + tx) / 2 + d * s * 0.035, (sy + ty) / 2 + s * 0.06, tx, ty);
+        g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = s * 0.082; g.stroke(q);
+        g.strokeStyle = sleeve; g.lineWidth = s * 0.082 - lw * 2; g.stroke(q);
+        ink(g, ell(tx, ty, s * 0.036, s * 0.036), skin, lw, true);
+      });
+    }
+    if (o.armsBack) arms();
+    if (o.veil) {
+      p = new Path2D(); p.moveTo(hx - hr * 1.15, hy - hr * 0.2); p.quadraticCurveTo(hx - hr * 1.22, hy - hr * 1.38, hx, hy - hr * 1.32);
+      p.quadraticCurveTo(hx + hr * 1.22, hy - hr * 1.38, hx + hr * 1.15, hy - hr * 0.2);
+      p.quadraticCurveTo(hx + hr * 1.5, shY + hr * 0.9, x + wT * 1.28 + lean, shY + bodyH * 0.32);
+      p.lineTo(x - wT * 1.28 + lean, shY + bodyH * 0.32); p.quadraticCurveTo(hx - hr * 1.5, shY + hr * 0.9, hx - hr * 1.15, hy - hr * 0.2);
+      ink(g, p, o.veil, lw);
+    }
+    ink(g, ell(hx, hy, hr, hr), skin, lw);
+    var look = (o.look || 0) * hr * 0.28;
+    if (o.veil) {
+      p = new Path2D(); p.moveTo(hx - hr * 1.03, hy - hr * 0.02); p.quadraticCurveTo(hx - hr * 1.02, hy - hr * 1.13, hx, hy - hr * 1.09);
+      p.quadraticCurveTo(hx + hr * 1.02, hy - hr * 1.13, hx + hr * 1.03, hy - hr * 0.02); p.quadraticCurveTo(hx + look * 0.5, hy - hr * 0.78, hx - hr * 1.03, hy - hr * 0.02);
+      ink(g, p, o.veil, lw, true);
+    } else if (o.hair) {
+      p = new Path2D(); p.moveTo(hx - hr * 1.03, hy + hr * 0.05); p.quadraticCurveTo(hx - hr * 1.08, hy - hr * 1.18, hx, hy - hr * 1.12);
+      p.quadraticCurveTo(hx + hr * 1.08, hy - hr * 1.18, hx + hr * 1.03, hy + hr * 0.05); p.quadraticCurveTo(hx + look * 0.6, hy - hr * 0.6, hx - hr * 1.03, hy + hr * 0.05);
+      ink(g, p, o.hair, lw, true);
+    }
+    if (o.band) { g.strokeStyle = o.band; g.lineWidth = hr * 0.22; g.beginPath(); g.arc(hx, hy, hr * 0.98, PI * 1.12, PI * 1.88); g.stroke(); }
+    if (o.beard) {
+      p = new Path2D(); p.moveTo(hx - hr * 0.97, hy + hr * 0.1); p.quadraticCurveTo(hx + look, hy + hr * 2.2, hx + hr * 0.97, hy + hr * 0.1);
+      p.quadraticCurveTo(hx + look, hy + hr * 0.7, hx - hr * 0.97, hy + hr * 0.1); ink(g, p, o.beard, lw, true);
+    }
+    var ey = hy + hr * 0.08, ex = hr * 0.36;
+    g.fillStyle = INK; g.strokeStyle = INK; g.lineWidth = lw; g.lineCap = 'round';
+    [-1, 1].forEach(function (d) {
+      var px = hx + look + d * ex; g.beginPath();
+      if (o.eyes === 'closed') { g.arc(px, ey - hr * 0.02, hr * 0.13, 0.15 * PI, 0.85 * PI); g.stroke(); }
+      else if (o.eyes === 'happy') { g.arc(px, ey + hr * 0.1, hr * 0.14, 1.15 * PI, 1.85 * PI); g.stroke(); }
+      else { g.arc(px, ey, hr * 0.09, 0, TAU); g.fill(); }
+    });
+    g.fillStyle = 'rgba(235,110,95,.33)';
+    [-1, 1].forEach(function (d) { g.beginPath(); g.arc(hx + look + d * hr * 0.58, hy + hr * 0.4, hr * 0.17, 0, TAU); g.fill(); });
+    var mx = hx + look, my = hy + hr * 0.5; g.beginPath(); g.strokeStyle = INK; g.lineWidth = lw;
+    if (o.mouth === 'o') { g.ellipse(mx, my + hr * 0.05, hr * 0.13, hr * 0.17, 0, 0, TAU); g.fillStyle = '#7a3b2e'; g.fill(); }
+    else if (o.mouth === 'sad') { g.arc(mx, my + hr * 0.22, hr * 0.2, 1.2 * PI, 1.8 * PI); g.stroke(); }
+    else if (o.mouth === 'flat') { g.moveTo(mx - hr * 0.15, my); g.lineTo(mx + hr * 0.15, my); g.stroke(); }
+    else { g.arc(mx, my - hr * 0.12, hr * 0.25, 0.2 * PI, 0.8 * PI); g.stroke(); }
+    if (!o.armsBack) arms();
+    return { hx: hx, hy: hy, hr: hr, shY: shY };
+  }
+
+  /* ---------- 最初の小さな油の壺 ---------- */
+  var JAR_ROT = -1.95;
+  function jarLip(cx, cy, rot, c) {
+    var lx = -0.1 * c, ly = -0.28 * c, cs = Math.cos(rot), sn = Math.sin(rot);
+    return { x: cx + lx * cs - ly * sn, y: cy + lx * sn + ly * cs };
+  }
+  function jar(g, cx, cy, rot, c, glow) {
+    var lw = Math.max(1.3, c * 0.026);
+    g.save(); g.translate(cx, cy); g.rotate(rot);
+    if (glow > 0) { var gr = g.createRadialGradient(0, 0, c * .05, 0, 0, c * .9); gr.addColorStop(0, 'rgba(255,214,110,' + (0.55 * glow) + ')'); gr.addColorStop(1, 'rgba(255,214,110,0)'); g.fillStyle = gr; g.fillRect(-c, -c, c * 2, c * 2); }
+    handle(g, c * .09, -c * .2, c * .19, c * .02, c * .16, lw * .8, '#9a5b38');
+    var p = new Path2D();
+    p.moveTo(-c * .1, -c * .28); p.quadraticCurveTo(-c * .06, -c * .16, -c * .17, -c * .06);
+    p.quadraticCurveTo(-c * .27, c * .14, -c * .12, c * .27); p.quadraticCurveTo(0, c * .31, c * .12, c * .27);
+    p.quadraticCurveTo(c * .27, c * .14, c * .17, -c * .06); p.quadraticCurveTo(c * .06, -c * .16, c * .1, -c * .28); p.closePath();
+    ink(g, p, '#b06a42', lw);
+    g.strokeStyle = 'rgba(74,45,28,.5)'; g.lineWidth = lw * .8; g.beginPath(); g.moveTo(-c * .19, c * .04); g.quadraticCurveTo(0, c * .1, c * .19, c * .04); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.25)'; g.fill(ell(-c * .09, c * .1, c * .03, c * .09));
+    ink(g, ell(0, -c * .28, c * .11, c * .035), '#c9824f', lw);
+    g.fillStyle = '#f3bf45'; g.fill(ell(0, -c * .277, c * .07, c * .02));
+    g.restore();
+  }
+
+  /* ---------- 油の流れ（とろり） ---------- */
+  function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
+  function goldFill(g, y0, y1) { var gr = g.createLinearGradient(0, y0, 0, y1 + 1); gr.addColorStop(0, '#f8cd55'); gr.addColorStop(1, '#e29a1c'); return gr; }
+  function drop(g, x, y, r, st) {
+    var p = new Path2D(); p.moveTo(x, y - r * (1.6 + (st || 0))); p.quadraticCurveTo(x + r * 1.15, y - r * .1, x + r * .8, y + r * .45);
+    p.quadraticCurveTo(x, y + r * 1.3, x - r * .8, y + r * .45); p.quadraticCurveTo(x - r * 1.15, y - r * .1, x, y - r * (1.6 + (st || 0)));
+    g.fillStyle = goldFill(g, y - r * 2, y + r); g.fill(p);
+    g.strokeStyle = 'rgba(150,90,10,.55)'; g.lineWidth = Math.max(.8, r * .14); g.stroke(p);
+    g.fillStyle = 'rgba(255,250,220,.8)'; g.fill(ell(x - r * .3, y, r * .18, r * .3));
+  }
+  // ph: start(のびる)→on→end(細くなって切れる)→drop(最後のしずく)
+  function stream(g, lx, ly, tx, ty, c, ph, pt, time, thin) {
+    var base = c * 0.075 * (thin || 1), s0 = 0, s1 = 1, wm = 1, i, N = 20, Lp = [], Rp = [], last;
+    if (ph === 'drop') {
+      var e0 = Math.min(1, pt / 0.75), hang = Math.min(1, e0 / 0.45), fall = Math.max(0, (e0 - 0.45) / 0.55);
+      drop(g, lx + (tx - lx) * (1 - Math.pow(1 - fall, 2.2)) * 0.9, ly + c * .05 * hang + (ty - ly) * fall * fall, base * (0.75 + .35 * hang), (1 - fall) * hang * .8);
+      return;
+    }
+    if (ph === 'start') s1 = ease(Math.min(1, pt / 0.42));
+    if (ph === 'end') { var e = Math.min(1, pt / 0.62); s0 = e * e; wm = 1 - 0.72 * e; }
+    for (i = 0; i <= N; i++) {
+      var s = s0 + (s1 - s0) * i / N, f = 1 - Math.pow(1 - s, 2.2);
+      var x = lx + (tx - lx) * f + Math.sin(s * 5 + time * 2.1) * c * 0.01, y = ly + (ty - ly) * s;
+      var w = base * wm * (1 - 0.4 * s) * (1 + 0.22 * Math.sin(s * 10 - time * 5.5));
+      Lp.push([x - w, y]); Rp.push([x + w, y]); last = [x, y, w];
+    }
+    var p = new Path2D(); p.moveTo(Lp[0][0], Lp[0][1]);
+    for (i = 1; i <= N; i++) p.lineTo(Lp[i][0], Lp[i][1]);
+    for (i = N; i >= 0; i--) p.lineTo(Rp[i][0], Rp[i][1]);
+    p.closePath();
+    g.fillStyle = goldFill(g, ly, ty); g.fill(p);
+    g.strokeStyle = 'rgba(150,90,10,.5)'; g.lineWidth = Math.max(.8, c * .012); g.lineJoin = 'round'; g.stroke(p);
+    g.strokeStyle = 'rgba(255,250,215,.75)'; g.lineWidth = Math.max(.8, base * .35 * wm); g.lineCap = 'round'; g.beginPath();
+    for (i = 1; i < N; i++) { var hxp = (Lp[i][0] * 0.68 + Rp[i][0] * 0.32); if (i === 1) g.moveTo(hxp, Lp[i][1]); else g.lineTo(hxp, Lp[i][1]); }
+    g.stroke();
+    if (ph === 'start' && s1 < 1) drop(g, last[0], last[1], base * 1.25, 0);
+    if (ph === 'end' && s0 > 0.02) drop(g, Lp[0][0] + base * wm, Lp[0][1], base * wm * 1.1, .2);
+  }
+
+  /* ---------- 棚・台・部屋 ---------- */
+  function shelf(g, S, c, U, Ln, t) {
+    var lw = Math.max(1.5, c * 0.03), wood = '#cfa26d', wood2 = '#a57c4d', dark = '#73523a', i;
+    var x = S.x, w = S.w, ly = S.ly, uy = S.uy, bt = 0.1 * c;
+    [x + 0.1 * c, x + w - 0.24 * c].forEach(function (lx) { ink(g, rrect(lx, ly + bt * .6, 0.14 * c, S.base - ly - bt * .6, c * .02), wood2, lw); });
+    ink(g, rrect(x + 0.05 * c, uy + bt * .5, w - 0.1 * c, ly - uy, c * .03), dark, lw);
+    for (i = 0; i < Ln; i++) { g.fillStyle = 'rgba(255,232,180,.17)'; g.fill(ell(S.lx + (i + .5) * c, ly - 0.07 * c, .36 * c, .07 * c)); }
+    if (U > 0) {
+      ink(g, rrect(S.ux - 0.04 * c, uy - 0.3 * c, U * c + 0.08 * c, 0.3 * c, c * .03), wood2, lw);
+      for (i = 0; i <= U; i++) {
+        var px = S.ux + i * c;
+        ink(g, rrect(px - 0.045 * c, uy - 0.52 * c, 0.09 * c, 0.54 * c, c * .03), wood, lw);
+        ink(g, ell(px, uy - 0.55 * c, 0.07 * c, 0.07 * c), wood, lw);
+      }
+      for (i = 0; i < U; i++) { g.fillStyle = 'rgba(120,80,40,.22)'; g.fill(ell(S.ux + (i + .5) * c, uy - 0.04 * c, .34 * c, .05 * c)); }
+    }
+    ink(g, rrect(x, ly, w, bt, c * .03), wood, lw);
+    ink(g, rrect(x - 0.03 * c, uy, w + 0.06 * c, bt, c * .03), wood, lw);
+    ink(g, rrect(x, uy + bt * .7, 0.12 * c, ly - uy - bt * .6, c * .02), wood, lw);
+    ink(g, rrect(x + w - 0.12 * c, uy + bt * .7, 0.12 * c, ly - uy - bt * .6, c * .02), wood, lw);
+    g.strokeStyle = 'rgba(110,75,40,.35)'; g.lineWidth = Math.max(.8, c * .012); g.beginPath();
+    g.moveTo(x + c * .3, uy + bt * .5); g.lineTo(x + w * .6, uy + bt * .45); g.moveTo(x + c * .5, ly + bt * .5); g.lineTo(x + w * .85, ly + bt * .55); g.stroke();
+  }
+  function stand(g, x, y, c) {
+    var lw = Math.max(1.4, c * 0.028), wood = '#cfa26d', ty = y - 0.5 * c;
+    [-0.36, 0, 0.36].forEach(function (d) {
+      var p = new Path2D(); p.moveTo(x + d * c * .9, ty + c * .04); p.lineTo(x + d * c * 1.15, y + (d === 0 ? c * .06 : 0));
+      g.strokeStyle = INK; g.lineWidth = c * .1; g.lineCap = 'round'; g.stroke(p); g.strokeStyle = '#a57c4d'; g.lineWidth = c * .1 - lw * 2; g.stroke(p);
+    });
+    ink(g, ell(x, ty + c * .03, .56 * c, .13 * c), '#a57c4d', lw);
+    ink(g, ell(x, ty, .56 * c, .12 * c), wood, lw);
+  }
+  function glowRing(g, x, y, rx, ry, a, col) {
+    g.save(); g.globalAlpha = a; g.strokeStyle = col || '#ffd24a'; g.lineWidth = Math.max(2, ry * .5); g.setLineDash([rx * .28, rx * .2]);
+    g.stroke(ell(x, y, rx, ry)); g.setLineDash([]); g.globalAlpha = a * .35; g.fillStyle = col || '#ffd24a'; g.fill(ell(x, y, rx, ry)); g.restore();
+  }
+  function room(g, Lo, W, H, t) {
+    var c = Lo.c, wy = Lo.wallY, R = rnd(11), i;
+    var wg = g.createLinearGradient(0, wy - c * 5, 0, wy); wg.addColorStop(0, '#f7e9ca'); wg.addColorStop(1, '#eed7aa');
+    g.fillStyle = wg; g.fillRect(-W, -H, W * 3, wy + H);
+    var fg = g.createLinearGradient(0, wy, 0, wy + c * 5); fg.addColorStop(0, '#dcbd8e'); fg.addColorStop(1, '#c9a06b');
+    g.fillStyle = fg; g.fillRect(-W, wy, W * 3, H * 2);
+    g.strokeStyle = 'rgba(75,52,37,.16)'; g.lineWidth = Math.max(1, c * .02); g.lineCap = 'round';
+    for (i = 0; i < 26; i++) { var px = -W * .3 + R() * W * 1.6, py = wy - R() * c * 5; g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + c * .2, py - c * .05 + R() * c * .1, px + c * (.3 + R() * .4), py); g.stroke(); }
+    for (i = 0; i < 22; i++) { var qx = -W * .3 + R() * W * 1.6, qy = wy + c * .2 + R() * c * 6; g.beginPath(); g.moveTo(qx, qy); g.lineTo(qx + c * (.3 + R() * .6), qy + (R() - .5) * c * .04); g.stroke(); }
+    g.strokeStyle = 'rgba(75,52,37,.55)'; g.lineWidth = Math.max(1.4, c * .03); g.beginPath(); g.moveTo(-W, wy);
+    for (i = 0; i <= 40; i++) g.lineTo(-W + i * W * 3 / 40, wy + Math.sin(i * 1.7) * c * .012); g.stroke();
+    if (Lo.door) {
+      var D = Lo.door, lw = Math.max(1.5, c * .03);
+      ink(g, rrect(D.x - c * .1, D.y - c * .1, D.w + c * .2, D.h + c * .1, c * .25), '#b98f5e', lw);
+      ink(g, rrect(D.x, D.y, D.w, D.h, c * .2), '#8f6841', lw);
+      g.strokeStyle = 'rgba(60,38,22,.45)'; g.lineWidth = lw * .8; g.beginPath();
+      for (i = 1; i < 4; i++) { g.moveTo(D.x + D.w * i / 4, D.y + c * .08); g.lineTo(D.x + D.w * i / 4, D.y + D.h); } g.stroke();
+      ink(g, rrect(D.x - c * .06, D.y + D.h * .48, D.w + c * .12, c * .13, c * .04), '#6f4e33', lw);
+    }
+    if (Lo.lamp) lamp(g, Lo.lamp, c, t);
+  }
+  function lamp(g, Lp, c, t) {
+      var fl = 1 + Math.sin(t * 9) * .06 + Math.sin(t * 23) * .03;
+      var gl = g.createRadialGradient(Lp.x, Lp.y, c * .05, Lp.x, Lp.y, c * 2.6 * fl); gl.addColorStop(0, 'rgba(255,222,140,.5)'); gl.addColorStop(1, 'rgba(255,222,140,0)');
+      g.fillStyle = gl; g.fillRect(Lp.x - c * 3, Lp.y - c * 3, c * 6, c * 6);
+      var n = new Path2D(); n.moveTo(Lp.x - c * .3, Lp.y + c * .2); n.lineTo(Lp.x - c * .3, Lp.y - c * .12); n.quadraticCurveTo(Lp.x, Lp.y - c * .5, Lp.x + c * .3, Lp.y - c * .12); n.lineTo(Lp.x + c * .3, Lp.y + c * .2); n.closePath();
+      ink(g, n, '#d9bb88', Math.max(1.2, c * .022));
+      ink(g, ell(Lp.x, Lp.y + c * .13, c * .15, c * .06), '#a8683f', Math.max(1.2, c * .022));
+      var f = new Path2D(); f.moveTo(Lp.x + c * .1, Lp.y + c * .1); f.quadraticCurveTo(Lp.x + c * .2 * fl, Lp.y - c * .02, Lp.x + c * .1 + Math.sin(t * 7) * c * .012, Lp.y - c * .16 * fl); f.quadraticCurveTo(Lp.x + c * .02, Lp.y, Lp.x + c * .1, Lp.y + c * .1);
+      g.fillStyle = '#ffb53a'; g.fill(f); g.fillStyle = '#fff1b0'; g.fill(ell(Lp.x + c * .1, Lp.y + c * .04, c * .025, c * .04));
+  }
+  function rug(g, x, y, w, h, c) {
+    var lw = Math.max(1.4, c * .028), p = rrect(x, y, w, h, c * .22), i;
+    ink(g, p, '#c97d5e', lw);
+    g.save(); g.clip(p); g.strokeStyle = 'rgba(245,225,175,.75)'; g.lineWidth = Math.max(1.5, c * .045);
+    var n = Math.max(3, Math.round(w / (c * .55)));
+    for (i = 1; i < n; i++) { g.beginPath(); g.moveTo(x + w * i / n, y); g.lineTo(x + w * i / n - c * .08, y + h); g.stroke(); }
+    g.strokeStyle = 'rgba(110,50,35,.4)'; g.lineWidth = Math.max(1, c * .02); g.strokeRect(x + c * .09, y + c * .07, w - c * .18, h - c * .14);
+    g.restore();
+  }
+  function mat(g, x, y, c) {
+    var lw = Math.max(1.3, c * .026);
+    ink(g, ell(x, y, 1.02 * c, .2 * c), '#ead7a6', lw);
+    g.strokeStyle = 'rgba(150,100,50,.5)'; g.lineWidth = lw; g.setLineDash([c * .12, c * .1]); g.stroke(ell(x, y, .82 * c, .14 * c)); g.setLineDash([]);
+  }
+  function star(g, x, y, r, a) {
+    g.save(); g.globalAlpha = a; g.fillStyle = '#fff3b0'; g.beginPath();
+    for (var i = 0; i < 8; i++) { var rr = i % 2 ? r * .32 : r, an = i * PI / 4 - PI / 2; g.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); }
+    g.closePath(); g.fill(); g.restore();
+  }
+  function makePaper() {
+    var cv = document.createElement('canvas'); cv.width = cv.height = 256; var g = cv.getContext('2d'), R = rnd(5), i;
+    for (i = 0; i < 2600; i++) { g.fillStyle = R() < .5 ? 'rgba(90,60,30,' + (0.02 + R() * .05) + ')' : 'rgba(255,255,255,' + (0.03 + R() * .07) + ')'; g.fillRect(R() * 256, R() * 256, 1 + R() * 1.6, 1 + R() * 1.6); }
+    g.strokeStyle = 'rgba(90,60,30,.05)'; g.lineWidth = 1;
+    for (i = 0; i < 70; i++) { var x = R() * 256, y = R() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R() - .5) * 26, y + (R() - .5) * 8); g.stroke(); }
+    return cv;
+  }
+  return { lamp: lamp, INK: INK, VT: VT, setBlur: setBlur, setDPR: setDPR, clearSprites: clearSprites, ink: ink, ell: ell, rrect: rrect, shade: shade, vesselArt: vesselArt, drawVessel: drawVessel, person: person,
+    jar: jar, jarLip: jarLip, JAR_ROT: JAR_ROT, stream: stream, drop: drop, shelf: shelf, stand: stand, glowRing: glowRing, room: room, rug: rug, mat: mat, star: star, makePaper: makePaper, ease: ease, rnd: rnd };
+})();
+
+/* ---- ゲーム本体：配置・操作・注ぐ・棚 ---- */
+var VT = Art.VT;
+var cv = document.getElementById('cv'), g = cv.getContext('2d');
+function $(id) { return document.getElementById(id); }
+var W = 0, H = 0, DPR = 1, L = null, paperPat = null, lastTs = 0;
+var SAVE_KEY = 'tsugi-no-utsuwa-v1';
+var STAGES = [
+  { U: 0, L: 3, stand: false, types: ['p', 'p', 'p'] },
+  { U: 2, L: 3, stand: true, types: ['t', 'b', 's', 'p'] },
+  { U: 3, L: 4, stand: true, types: ['t', 't', 'b', 'b', 's'] }
+];
+var G = { mode: 2, muted: false, screen: 'boot', stage: 0, shelf: { U: 0, L: 3 }, stand: false, vessels: [], cleared: false, endReady: false, sel: null, story: 0 };
+var A = { t: 0, speed: 1, tilt: 0, tiltTo: 0, stream: null, flashes: [], stars: [], drags: {}, look: -1, lookS: -1, mouthUntil: 0, happyUntil: 0,
+  bubbleUntil: 0, askAt: 0, doneAt: 0, hintKey: '', hintUntil: 0, shown: null, hintTick: 0, cam: 1, camTo: 1, camY: 0, idle: 0, wig: -9, modal: false,
+  sonL: 0, sonR: 0, jarDown: 0, endTilt: 0, lip: { x: 0, y: 0 }, vign: 0 };
+var TXT = {
+  l2: '{左|ひだり}の {人|ひと}：{空|から}の {器|うつわ}を お{母|かあ}さんの {前|まえ}へ すべらせよう',
+  r2: '{右|みぎ}の {人|ひと}：{油|あぶら}で {満|み}ちた {器|うつわ}を {棚|たな}へ {運|はこ}ぼう',
+  l1: '{空|から}の {器|うつわ}を タップしよう',
+  l1b: 'お{母|かあ}さんの {前|まえ}の しきものを タップ',
+  r1: '{油|あぶら}で {満|み}ちた {器|うつわ}を タップしよう',
+  r1b: '{棚|たな}の ひかっている ところを タップ',
+  pouring: '{油|あぶら}が とろりと そそがれて いくよ',
+  busy: 'いま そそいで いるよ。ちょっと まってね',
+  takeFirst: 'さきに、{満|み}ちた {器|うつわ}を {棚|たな}へ {運|はこ}ぼう',
+  tallUp: '{背|せ}の {高|たか}い つぼは、{上|うえ}の {段|だん}に しか {入|はい}らないよ',
+  bowlDown: '{広|ひろ}い {鉢|はち}は、{下|した}の {段|だん}に 2ますぶん',
+  full: 'そこには {入|はい}らないみたい。ならべなおして みよう',
+  standFull: '{仮置|かりお}き{台|だい}に {置|お}けるのは {一|ひと}つだけ',
+  stuck: '{入|はい}る ところが ない！ {棚|たな}の {器|うつわ}を うごかしたり、{仮置|かりお}き{台|だい}を つかって みよう',
+  standLeft: '{仮置|かりお}き{台|だい}の {器|うつわ}も {棚|たな}に おさめよう',
+  final: 'もう{一度|いちど}、{空|から}の {器|うつわ}が あった ところを タップ',
+  modeKept: '{人数|にんずう}を かえたよ。{器|うつわ}は そのまま！',
+  rotate: 'スマホを {横|よこ}に すると、ふたりで あそびやすいよ',
+  bubble: 'つぎの {器|うつわ}、お{願|ねが}い！',
+  yay: 'やったね！ {棚|たな}が いっぱい！',
+  yayFree: 'ぴったり！'
+};
+function rb(s) { return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>'); }
+var Flow = {};
+
+/* ---------- 配置 ---------- */
+function isPortrait() { if (W < H) return true; return G.mode === 1 && H >= 560; }
+function computeLayout() {
+  var top = 58, bot = 48, o = {}, c, U = G.shelf.U, Ln = G.shelf.L, mx = Math.max(U, Ln, 1), avail = H - top - bot;
+  o.port = isPortrait();
+  if (!o.port) {
+    c = Math.min(W / 11.6, avail / 3.2);
+    var x0 = (W - 11.6 * c) / 2 + 0.15 * c, floor = top + (avail - 3.2 * c) / 2 + 2.87 * c;
+    o.c = c; o.floor = floor; o.wallY = floor - 1.25 * c;
+    o.pile = { x: x0, w: 3 * c, front: floor + 0.25 * c, step: 0.72 * c, rows: 3 };
+    o.spot = { x: x0 + 3.8 * c, y: floor }; o.mother = { x: x0 + 5.05 * c, y: floor - 0.12 * c }; o.stand = { x: x0 + 6.3 * c, y: floor + 0.08 * c };
+    o.shelfX = x0 + 7.0 * c; o.shelfBase = floor - 0.15 * c;
+    o.door = { x: x0 + 1.4 * c, w: 1.5 * c, h: 2.3 * c }; o.door.y = o.wallY - o.door.h;
+    if (floor - 3.05 * c > top + 0.2 * c) o.lamp = { x: o.mother.x + 1.4 * c, y: floor - 3.0 * c };
+    o.sonL = { x: x0 + 3.12 * c, y: floor - 1.0 * c }; o.sonR = { x: x0 + 6.5 * c, y: floor - 1.0 * c };
+    o.bub = { x: o.mother.x - 0.75 * c, y: o.mother.y - 2.14 * c, tail: 0.75 * c };
+  } else {
+    var colW = Math.min(W, Math.max(320, H * 0.6)), cx = W / 2;
+    c = Math.min(colW / 4.75, avail / 8.65);
+    var oy = top + (avail - 8.65 * c) / 2, sb = oy + 0.25 * c + 2.68 * c;
+    o.c = c; o.shelfBase = sb; o.wallY = sb - 0.7 * c; o.floor = sb + 0.95 * c + 2.15 * c;
+    o.spot = { x: cx - 0.55 * c, y: o.floor + 0.05 * c }; o.mother = { x: cx + 1.0 * c, y: o.floor - 0.1 * c }; o.stand = { x: cx - 1.85 * c, y: o.floor + 0.02 * c };
+    o.pile = { x: cx - 2.2 * c, w: 4.4 * c, front: o.floor + 2.45 * c, step: 0.75 * c, rows: 2 };
+    o.shelfX = cx - 2.15 * c;
+    o.bub = { x: o.mother.x - 0.9 * c, y: o.mother.y - 2.14 * c, tail: 0.9 * c };
+  }
+  var sw = mx * c + 0.3 * c, sx = o.shelfX + (4 - mx) * c / 2;
+  var S = o.shelf = { x: sx, w: sw, base: o.shelfBase, ly: o.shelfBase - 0.22 * c, lx: sx + 0.15 * c + (mx - Ln) * c / 2, ux: sx + 0.15 * c + (mx - U) * c / 2 };
+  S.uy = S.ly - 0.96 * c; S.top = S.uy - (U > 0 ? 1.5 * c : 0.1 * c);
+  // 空の器おきば：背の高いものを奥、広い鉢を手前に
+  var items = G.vessels.slice().sort(function (a, b) { return a.pi - b.pi; });
+  var rank = { t: 0, p: 1, s: 1, b: 2 };
+  var order = items.slice().sort(function (a, b) { return rank[a.type] - rank[b.type] || a.pi - b.pi; });
+  var rows = [], cur = [], curW = 0, gap = 0.12 * c;
+  order.forEach(function (v) {
+    var w = VT[v.type].w * c;
+    if (cur.length && curW + gap + w > o.pile.w) { rows.push({ it: cur, w: curW }); cur = []; curW = 0; }
+    curW += (cur.length ? gap : 0) + w; cur.push(v);
+  });
+  if (cur.length) rows.push({ it: cur, w: curW });
+  o.slots = {};
+  rows.forEach(function (r, ri) {
+    var y = o.pile.front - (rows.length - 1 - ri) * o.pile.step, x = o.pile.x + (o.pile.w - r.w) / 2;
+    r.it.forEach(function (v) { var w = VT[v.type].w * c; o.slots[v.pi] = { x: x + w / 2, y: y }; x += w + gap; });
+  });
+  var rr = o.pile.rows;
+  o.rug = { x: o.pile.x - 0.14 * c, y: o.pile.front - (rr - 1) * o.pile.step - 0.24 * c, w: o.pile.w + 0.28 * c, h: (rr - 1) * o.pile.step + 0.5 * c };
+  return o;
+}
+function cellAnchor(row, col, type) {
+  var S = L.shelf, c = L.c;
+  return { x: (row === 'U' ? S.ux : S.lx) + (col + (type === 'b' ? 1 : 0.5)) * c, y: row === 'U' ? S.uy : S.ly };
+}
+function target(v) {
+  var c = L.c;
+  if (v.loc === 'pile') return L.slots[v.pi] || { x: L.pile.x, y: L.pile.front };
+  if (v.loc === 'pour' || v.loc === 'center') return { x: L.spot.x, y: L.spot.y };
+  if (v.loc === 'next') return L.port ? { x: L.spot.x + 0.2 * c, y: L.spot.y + 0.95 * c } : { x: L.spot.x - 1.1 * c, y: L.spot.y + 0.15 * c };
+  if (v.loc === 'stand') return { x: L.stand.x, y: L.stand.y - 0.5 * c };
+  return cellAnchor(v.row, v.col, v.type);
+}
+function relayout() {
+  L = computeLayout();
+  document.body.classList.toggle('port', L.port);
+  var b = $('bubble');
+  b.style.left = Math.max(6, Math.min(W - 6, L.bub.x)) + 'px'; b.style.top = L.bub.y + 'px';
+  b.style.fontSize = Math.max(14, Math.min(22, L.c * 0.27)) + 'px';
+  if (Flow.relayout) Flow.relayout();
+}
+function resize() {
+  A.dirty = true;
+  W = window.innerWidth; H = window.innerHeight; DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  Art.setDPR(DPR); Art.clearSprites();
+  if (!paperPat) { paperPat = 1; try { $('paper').style.backgroundImage = 'url(' + Art.makePaper().toDataURL() + ')'; } catch (e) {} }
+  relayout();
+}
+
+/* ---------- 保存と再開 ---------- */
+function save() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 1, mode: G.mode, muted: G.muted, screen: G.prog || 'title', stage: G.stage, cleared: G.cleared, endReady: G.endReady, story: G.story, done: G.done || [],
+      vessels: G.vessels.map(function (v) { return { id: v.id, type: v.type, loc: v.loc, row: v.row, col: v.col, fill: v.fill, pi: v.pi }; }) }));
+  } catch (e) {}
+}
+function load() {
+  try { var s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return s && s.v === 1 ? s : null; } catch (e) { return null; }
+}
+function applyStage(n) {
+  var S = n < 3 ? STAGES[n] : { U: 3, L: 4, stand: true };
+  G.stage = n; G.shelf = { U: S.U, L: S.L }; G.stand = S.stand;
+}
+function resetAnim() {
+  A.tilt = 0; A.tiltTo = 0; A.stream = null; A.flashes = []; A.stars = []; A.drags = {}; A.askAt = 0; A.doneAt = 0; A.bubbleUntil = 0;
+  A.cam = 1; A.camTo = 1; A.camY = 0; A.sonL = 0; A.sonR = 0; A.jarDown = 0; A.endTilt = 0; A.vign = 0; A.idle = 0; A.look = -1;
+  Snd.pourStop(); showBubble(false);
+}
+function setupStage(n, types) {
+  applyStage(n); resetAnim(); G.sel = null; G.endReady = false;
+  var list = n < 3 ? STAGES[n].types : types;
+  G.vessels = list.map(function (t, i) { return { id: i, type: t, loc: 'pile', row: null, col: 0, fill: 0, pi: i, x: 0, y: 0, held: null, arrive: null, pop: 0, k: 0 }; });
+  relayout();
+  G.vessels.forEach(function (v, i) { // 器が運びこまれてくる
+    var p = target(v);
+    if (L.port) { v.x = p.x; v.y = H + L.c * (1.6 + i * 0.5); } else { v.x = -L.c * (1.2 + i * 0.7); v.y = p.y; }
+    v.k = 5;
+  });
+  save();
+}
+function restore(s) {
+  G.mode = s.mode === 1 ? 1 : 2; G.cleared = !!s.cleared; G.story = Math.max(0, Math.min(3, s.story | 0)); G.prog = s.screen; G.done = Array.isArray(s.done) ? s.done : [];
+  applyStage(Math.max(0, Math.min(3, s.stage | 0))); resetAnim(); G.sel = null;
+  G.vessels = (s.vessels || []).map(function (v, i) {
+    return { id: i, type: VT[v.type] ? v.type : 'p', loc: v.loc, row: v.row, col: v.col | 0, fill: Math.max(0, Math.min(1, +v.fill || 0)), pi: v.pi | 0, x: 0, y: 0, held: null, arrive: null, pop: 0, k: 0 };
+  });
+  G.endReady = (!!s.endReady || s.screen === 'ending') && G.stage === 2 && Logic.complete(G);
+  relayout();
+  G.vessels.forEach(function (v) { var p = target(v); v.x = p.x; v.y = p.y; });
+  if (G.endReady) showBubble(true);
+}
+
+/* ---------- 表示の小物 ---------- */
+function setScreen(s) { G.screen = s; if (s !== 'title') G.prog = s; }
+function showBubble(on) { $('bubble').classList.toggle('hide', !on); }
+function setHint(key, sec) { A.hintKey = key; A.hintUntil = A.t + (sec || 3.4); A.hintTick = 0; }
+function guideKey() {
+  if (G.screen !== 'play' || A.modal || A.doneAt) return '';
+  if (G.endReady) return 'final';
+  var two = G.mode === 2 && !L.port, tut = G.stage === 0 || A.idle > 12;
+  var sel = G.sel != null ? G.vessels[G.sel] : null;
+  var filled = G.vessels.filter(function (v) { return v.loc === 'center'; })[0];
+  var pouring = G.vessels.filter(function (v) { return v.loc === 'pour'; })[0];
+  if (sel && (sel.loc === 'pile' || sel.loc === 'next') && !two) return 'l1b';
+  if (sel && sel.loc !== 'pile' && !two) return 'r1b';
+  if (filled) {
+    if (!Logic.targets(G, filled).length) return 'stuck';
+    return tut ? (two ? 'r2' : 'r1') : '';
+  }
+  if (pouring) return G.stage === 0 ? 'pouring' : '';
+  if (G.vessels.some(function (v) { return v.loc === 'pile'; })) return tut ? (two ? 'l2' : 'l1') : '';
+  if (G.vessels.some(function (v) { return v.loc === 'stand'; })) return A.idle > 4 ? 'standLeft' : '';
+  return '';
+}
+function refreshHint() {
+  var key = A.t < A.hintUntil ? A.hintKey : guideKey();
+  if (key === A.shown) return;
+  A.shown = key; var el = $('hint');
+  if (key && TXT[key]) { el.innerHTML = rb(TXT[key]); el.classList.remove('hide'); } else el.classList.add('hide');
+}
+function acted() { A.idle = 0; }
+
+/* ---------- 進行：送る・注ぐ・置く ---------- */
+function pourV() { for (var i = 0; i < G.vessels.length; i++) if (G.vessels[i].loc === 'pour') return G.vessels[i]; return null; }
+function trySend(v) {
+  if (Logic.pourBusy(G)) {
+    var cen = G.vessels.filter(function (x) { return x.loc === 'center'; })[0];
+    if (v.loc === 'next') return false;
+    if (cen && cen.held != null && !G.vessels.some(function (x) { return x.loc === 'pour' || x.loc === 'next'; })) {
+      v.loc = 'next'; v.k = 9; v.arrive = null; G.sel = null; Snd.slide(); acted(); save(); return true; // 右の子が運んでいる間は、となりで順番待ち
+    }
+    setHint(G.vessels.some(function (x) { return x.loc === 'center'; }) ? 'takeFirst' : 'busy', 2.6); Snd.back(); return false;
+  }
+  v.loc = 'pour'; v.k = 8; v.arrive = function () {}; A.sonL = A.t; G.sel = null; A.look = -1; showBubble(false); A.bubbleUntil = 0; A.askAt = 0;
+  Snd.slide(); acted(); save(); return true;
+}
+function fullNow(v) {
+  v.fill = 1; v.loc = 'center'; v.pop = A.t; A.tiltTo = 0;
+  if (A.stream) { A.stream.ph = 'end'; A.stream.t = 0; }
+  Snd.pourStop(); Snd.koton(v.type);
+  var T = VT[v.type], c = L.c;
+  for (var i = 0; i < 7; i++) A.stars.push({ x: v.x + (Math.random() - .5) * T.w * c * 1.2, y: v.y - T.h * c * (0.3 + Math.random() * .8), vy: -c * (0.3 + Math.random() * .5), t0: A.t + i * 0.04, r: c * (0.07 + Math.random() * .07) });
+  A.look = 1; A.happyUntil = A.t + 1.3; acted(); save();
+}
+function leaveCenter() {
+  if (G.vessels.some(function (x) { return x.loc === 'pile'; })) A.askAt = A.t + 0.45;
+}
+function checkComplete() { if (Logic.complete(G) && !A.doneAt && !G.endReady) A.doneAt = A.t + 0.8; }
+function placeOnShelf(v, row, col) {
+  var from = v.loc; v.loc = 'shelf'; v.row = row; v.col = col; v.k = 13; G.sel = null; A.sonR = A.t;
+  v.arrive = function (x) { Snd.place(x.type); x.pop = A.t; checkComplete(); };
+  if (from === 'center') leaveCenter();
+  acted(); save();
+}
+function placeOnStand(v) {
+  var from = v.loc; v.loc = 'stand'; v.row = null; v.k = 13; G.sel = null;
+  v.arrive = function (x) { Snd.knock(); x.pop = A.t; };
+  if (from === 'center') leaveCenter();
+  acted(); save();
+}
+function zoneAt(x, y) {
+  var c = L.c, S = L.shelf;
+  if (x >= S.x - 0.3 * c && x <= S.x + S.w + 0.3 * c && y >= S.top - 0.4 * c && y <= S.base + 0.35 * c) {
+    var row = (G.shelf.U > 0 && y < S.ly - 0.9 * c) ? 'U' : 'L', rx = row === 'U' ? S.ux : S.lx, n = row === 'U' ? G.shelf.U : G.shelf.L;
+    return { kind: 'cell', row: row, col: Math.max(0, Math.min(n - 1, Math.floor((x - rx) / c))), rx: rx, n: n };
+  }
+  if (G.stand && Math.abs(x - L.stand.x) < 0.95 * c && y > L.stand.y - 1.7 * c && y < L.stand.y + 0.35 * c) return { kind: 'stand' };
+  if (Math.abs(x - L.spot.x) < 1.25 * c && y > L.spot.y - 1.7 * c && y < L.spot.y + 0.5 * c) return { kind: 'spot' };
+  if (Math.abs(x - L.mother.x) < 0.9 * c && y > L.mother.y - 2.2 * c && y < L.mother.y + 0.3 * c) return { kind: 'spot' };
+  var R = L.rug;
+  if (x >= R.x - 0.3 * c && x <= R.x + R.w + 0.3 * c && y >= R.y - 1.5 * c && y <= R.y + R.h + 0.5 * c) return { kind: 'pile' };
+  return null;
+}
+function tryPlaceAt(v, x, y, fromDrag) {
+  var z = zoneAt(x, y), c = L.c;
+  if (z && z.kind === 'cell') {
+    var col = z.col;
+    if (v.type === 'b' && fromDrag) col = Math.max(0, Math.min(z.n - 2, Math.round((x - z.rx) / c) - 1));
+    var r = Logic.resolve(G, v, z.row, col) || (v.type === 'b' ? Logic.resolve(G, v, z.row, col + 1) : null);
+    if (r) { if (!(v.loc === 'shelf' && v.row === r.row && v.col === r.col)) placeOnShelf(v, r.row, r.col); return true; }
+    if (v.loc === 'shelf' && v.row === z.row) return false; // 自分の場所に戻しただけ
+    setHint(Logic.whyNot(G, v, z.row), 3.2); Snd.back(); return false;
+  }
+  if (z && z.kind === 'stand') {
+    if (v.loc === 'stand') return true;
+    if (Logic.standFree(G, v.id)) { placeOnStand(v); return true; }
+    setHint('standFull', 2.6); Snd.back(); return false;
+  }
+  if (fromDrag) Snd.back();
+  return false;
+}
+
+/* ---------- 入力：指ごとに別々の器を追う ---------- */
+function interactive() { return G.screen === 'play' && !A.modal && !A.doneAt; }
+function pt(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+function pick(x, y) {
+  var best = null, bd = 1e9, c = L.c;
+  G.vessels.forEach(function (v) {
+    if (v.loc === 'pour' || v.held != null || v.arrive) return;
+    var T = VT[v.type], w = Math.max(T.w * c, 44) + 8, h = Math.max(T.h * c, 44) + 8, cy = v.y - T.h * c / 2;
+    var dx = (x - v.x) / (w / 2), dy = (y - cy) / (h / 2);
+    if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) { var d = dx * dx + dy * dy - (v.y / 4000); if (d < bd) { bd = d; best = v; } }
+  });
+  return best;
+}
+function onDown(e) {
+  if (e.button != null && e.button > 0) return;
+  Snd.unlock();
+  if (A.drags[e.pointerId]) return;
+  var p = pt(e);
+  if (!interactive()) { A.drags[e.pointerId] = { v: null, sx: p.x, sy: p.y, moved: false }; return; }
+  var v = G.endReady ? null : pick(p.x, p.y);
+  if (v) {
+    v.held = e.pointerId;
+    A.drags[e.pointerId] = { v: v, sx: p.x, sy: p.y, ox: v.x - p.x, oy: v.y - p.y, moved: false, x0: v.x, y0: v.y, lx: p.x, ly: p.y, lt: performance.now(), vx: 0, vy: 0 };
+    Snd.pick(v.type);
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  } else A.drags[e.pointerId] = { v: null, sx: p.x, sy: p.y, moved: false };
+  e.preventDefault();
+}
+function onMove(e) {
+  var d = A.drags[e.pointerId]; if (!d) return;
+  var p = pt(e);
+  if (!d.moved && Math.hypot(p.x - d.sx, p.y - d.sy) > 10) { d.moved = true; if (d.v && G.sel === d.v.id) G.sel = null; }
+  if (d.v && d.moved) {
+    var now = performance.now(), dtm = Math.max(1, now - d.lt);
+    d.vx = d.vx * 0.6 + (p.x - d.lx) / dtm * 400; d.vy = d.vy * 0.6 + (p.y - d.ly) / dtm * 400; d.lx = p.x; d.ly = p.y; d.lt = now;
+    d.v.x = Math.max(8, Math.min(W - 8, p.x + d.ox)); d.v.y = Math.max(40, Math.min(H - 4, p.y + d.oy));
+    acted();
+  }
+}
+function onUp(e) {
+  var d = A.drags[e.pointerId]; if (!d) return;
+  delete A.drags[e.pointerId];
+  var p = pt(e);
+  if (d.v) {
+    var v = d.v; v.held = null; v.k = 13;
+    if (!interactive()) return;
+    if (d.moved) dropV(v, d); else tapVessel(v);
+  } else if (!d.moved) tapAt(p);
+}
+function onCancel(e) { var d = A.drags[e.pointerId]; if (!d) return; delete A.drags[e.pointerId]; if (d.v) { d.v.held = null; d.v.k = 13; } }
+function dropV(v, d) {
+  var c = L.c, T = VT[v.type];
+  if (v.loc === 'pile' || v.loc === 'next') {
+    var sp = L.spot, d0 = Math.hypot(d.x0 - sp.x, d.y0 - sp.y) || 1, d1 = Math.hypot(v.x - sp.x, v.y - sp.y);
+    var toward = ((sp.x - d.x0) * d.vx + (sp.y - d.y0) * d.vy) / d0;
+    var z = zoneAt(v.x, v.y - T.h * c / 2);
+    var aim = (z && z.kind === 'spot') || d1 < d0 * 0.6 || (toward > 450 && d1 < d0 * 0.9);
+    if (v.loc === 'next') { if (!aim) { v.loc = 'pile'; Snd.back(); save(); } }
+    else if (aim) trySend(v); else Snd.back();
+  } else tryPlaceAt(v, v.x, v.y - T.h * c / 2, true);
+}
+function tapVessel(v) {
+  if (G.sel === v.id) G.sel = null; else G.sel = v.id;
+  acted(); A.hintUntil = 0;
+}
+function tapAt(p) {
+  if (G.screen === 'play' && G.endReady && !A.modal) {
+    var zz = zoneAt(p.x, p.y);
+    var leftSide = L.port ? p.y > L.floor + 0.3 * L.c : p.x < L.spot.x - 1.0 * L.c;
+    if ((zz && zz.kind === 'pile') || leftSide) { if (Flow.finalTap) Flow.finalTap(); }
+    return;
+  }
+  if (!interactive() || G.sel == null) return;
+  var s = G.vessels[G.sel], z = zoneAt(p.x, p.y);
+  if (!s) { G.sel = null; return; }
+  if (s.loc === 'pile' || s.loc === 'next') { if (z && z.kind === 'spot') trySend(s); else if (s.loc === 'next') { s.loc = 'pile'; G.sel = null; save(); } }
+  else if (z && (z.kind === 'cell' || z.kind === 'stand')) tryPlaceAt(s, p.x, p.y, false);
+  acted();
+}
+cv.addEventListener('pointerdown', onDown);
+cv.addEventListener('pointermove', onMove);
+cv.addEventListener('pointerup', onUp);
+cv.addEventListener('pointercancel', onCancel);
+cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+function setMode(m, quiet) {
+  if (G.mode === m) return;
+  G.mode = m;
+  Object.keys(A.drags).forEach(function (k) { var d = A.drags[k]; if (d.v) { d.v.held = null; d.v.k = 9; } }); A.drags = {};
+  G.vessels.forEach(function (v) { v.k = 9; });
+  relayout(); save(); updateHud();
+  if (!quiet && G.screen === 'play') setHint(m === 2 && L.port ? 'rotate' : 'modeKept', 3);
+}
+function setMuted(m) { G.muted = !!m; Snd.setMuted(G.muted); updateHud(); save(); }
+function updateHud() {
+  $('bMode').classList.toggle('two', G.mode === 2); $('modeLbl').textContent = G.mode === 2 ? 'ふたり' : 'ひとり';
+  $('bSnd').classList.toggle('off', G.muted); $('bSnd').setAttribute('aria-pressed', G.muted ? 'true' : 'false');
+  var lbl = '';
+  if (G.screen === 'play' || G.screen === 'ending') lbl = G.stage < 3 ? ['●○○', '●●○', '●●●'][G.stage] : 'じゆうに';
+  $('stageLbl').textContent = lbl;
+  $('hud').classList.remove('hide');
+  document.body.className = 'scr-' + G.screen + (L && L.port ? ' port' : '');
+}
+
+/* ---------- 毎フレームの更新 ---------- */
+function update(dt) {
+  var c = L.c, i, v;
+  A.idle += dt;
+  for (i = 0; i < G.vessels.length; i++) {
+    v = G.vessels[i]; if (v.held != null) continue;
+    var p = target(v), f = 1 - Math.exp(-dt * (v.k || 13));
+    v.x += (p.x - v.x) * f; v.y += (p.y - v.y) * f;
+    if (v.arrive && Math.hypot(p.x - v.x, p.y - v.y) < 2) { var fn = v.arrive; v.arrive = null; v.x = p.x; v.y = p.y; fn(v); }
+  }
+  if (G.screen === 'play' && !Logic.pourBusy(G)) {
+    for (i = 0; i < G.vessels.length; i++) { v = G.vessels[i];
+      if (v.loc === 'next' && v.held == null) { v.loc = 'pour'; v.k = 8; v.arrive = function () {}; A.sonL = A.t; showBubble(false); A.bubbleUntil = 0; A.askAt = 0; save(); break; } }
+  }
+  var pv = pourV();
+  if (G.screen === 'play') {
+    if (pv && !pv.arrive && pv.held == null) {
+      A.tiltTo = 1;
+      if (A.tilt > 0.97) {
+        if (!A.stream || A.stream.ph === 'end' || A.stream.ph === 'drop') { A.stream = { ph: 'start', t: 0 }; Snd.pourStart(pv.type, VT[pv.type].dur * (1 - pv.fill)); }
+        if (A.stream.ph === 'on') {
+          var T = VT[pv.type], before = pv.fill; pv.fill = Math.min(1, pv.fill + dt / T.dur);
+          T.bands.forEach(function (yf, k) {
+            var thr = 1 - yf + 0.03;
+            if (before < thr && pv.fill >= thr) { A.flashes.push({ v: pv, yf: yf, t0: A.t }); Snd.band(pv.type, T.bands.length - 1 - k); }
+          });
+          if (pv.fill >= 1) fullNow(pv);
+        }
+      }
+    } else if (!pv) A.tiltTo = 0;
+  }
+  var tt = Math.max(A.tiltTo, A.endTilt), dv = dt / 0.42;
+  A.tilt += Math.max(-dv, Math.min(dv, tt - A.tilt));
+  if (A.stream) {
+    A.stream.t += dt;
+    if (A.stream.ph === 'start' && A.stream.t > 0.42) { A.stream.ph = 'on'; A.stream.t = 0; }
+    else if (A.stream.ph === 'end' && A.stream.t > 0.62) { A.stream.ph = 'drop'; A.stream.t = 0; }
+    else if (A.stream.ph === 'drop' && A.stream.t > 0.75) A.stream = null;
+  }
+  if (A.askAt && A.t >= A.askAt) {
+    A.askAt = 0;
+    if (G.screen === 'play' && !Logic.pourBusy(G) && !G.vessels.some(function (x) { return x.loc === 'next'; }) && G.vessels.some(function (x) { return x.loc === 'pile'; })) {
+      showBubble(true); A.bubbleUntil = A.t + 3; A.look = -1; A.mouthUntil = A.t + 0.9; A.wig = A.t; Snd.ask();
+    }
+  }
+  if (A.bubbleUntil && A.t > A.bubbleUntil) { A.bubbleUntil = 0; if (!G.endReady) showBubble(false); }
+  if (A.doneAt && A.t >= A.doneAt) { A.doneAt = 0; if (Flow.stageComplete) Flow.stageComplete(G.stage); }
+  A.lookS += (A.look - A.lookS) * (1 - Math.exp(-dt * 7));
+  A.cam += (A.camTo - A.cam) * (1 - Math.exp(-dt * 1.3));
+  A.flashes = A.flashes.filter(function (fl) { return A.t - fl.t0 < 0.5; });
+  A.stars = A.stars.filter(function (s) { return A.t - s.t0 < 0.9; });
+  A.hintTick -= dt; if (A.hintTick <= 0) { A.hintTick = 0.2; refreshHint(); }
+  if (Flow.update) Flow.update(dt);
+}
+
+/* ---------- 描画 ---------- */
+function activeVessels() {
+  var a = []; if (G.sel != null && G.vessels[G.sel]) a.push(G.vessels[G.sel]);
+  Object.keys(A.drags).forEach(function (k) { var d = A.drags[k]; if (d.v && d.moved && a.indexOf(d.v) < 0) a.push(d.v); });
+  return a;
+}
+function drawHighlights() {
+  var c = L.c, pulse = 0.55 + 0.3 * Math.sin(A.t * 5);
+  activeVessels().forEach(function (v) {
+    if (v.loc === 'pile' || v.loc === 'next') { if (!Logic.pourBusy(G)) Art.glowRing(g, L.spot.x, L.spot.y + 0.02 * c, 0.95 * c, 0.2 * c, pulse); return; }
+    Logic.targets(G, v).forEach(function (t) {
+      if (v.loc === 'shelf' && v.row === t.row && v.col === t.col) return;
+      var a = cellAnchor(t.row, t.col, v.type); Art.glowRing(g, a.x, a.y - 0.05 * c, (v.type === 'b' ? 0.9 : 0.4) * c, 0.1 * c, pulse);
+    });
+    if (G.stand && v.loc !== 'stand' && Logic.standFree(G, v.id)) Art.glowRing(g, L.stand.x, L.stand.y - 0.5 * c, 0.5 * c, 0.11 * c, pulse);
+  });
+  if (G.endReady && G.screen === 'play') Art.glowRing(g, L.rug.x + L.rug.w / 2, L.rug.y + L.rug.h / 2, L.rug.w * 0.42, L.rug.h * 0.4, 0.5 + 0.35 * Math.sin(A.t * 4), '#fff3b0');
+}
+function arrow(x1, y1, x2, y2, bend) {
+  var mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - bend, c = L.c;
+  g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = Math.max(3, c * .07);
+  g.setLineDash([c * .16, c * .2]); g.lineDashOffset = -A.t * c * 0.9;
+  g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(mx, my, x2, y2); g.stroke(); g.setLineDash([]);
+  var an = Math.atan2(y2 - my, x2 - mx); g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = 'rgba(75,52,37,.5)'; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(x2 + Math.cos(an) * c * .12, y2 + Math.sin(an) * c * .12);
+  g.lineTo(x2 + Math.cos(an + 2.5) * c * .26, y2 + Math.sin(an + 2.5) * c * .26); g.lineTo(x2 + Math.cos(an - 2.5) * c * .26, y2 + Math.sin(an - 2.5) * c * .26); g.closePath(); g.fill(); g.stroke();
+  g.restore();
+}
+function drawGuideArrow() {
+  if (G.screen !== 'play' || A.modal || A.idle < 1.5 || Object.keys(A.drags).length) return;
+  var key = A.shown, c = L.c, v;
+  if (key === 'l2' || key === 'l1') {
+    v = G.vessels.filter(function (x) { return x.loc === 'pile'; })[0]; if (!v) return;
+    arrow(v.x, v.y - VT[v.type].h * c * 1.05, L.spot.x, L.spot.y - 0.35 * c, c * 0.8);
+  } else if (key === 'r2' || key === 'r1') {
+    v = G.vessels.filter(function (x) { return x.loc === 'center'; })[0]; if (!v) return;
+    var t = Logic.targets(G, v)[0]; if (!t) return; var a = cellAnchor(t.row, t.col, v.type);
+    arrow(v.x, v.y - VT[v.type].h * c * 1.1, a.x, a.y - 0.45 * c, c * 0.7);
+  }
+}
+function drawV(v) {
+  var c = L.c, T = VT[v.type], x = v.x, y = v.y, lift = 0, held = v.held != null;
+  if (held) lift = c * 0.08;
+  if (G.sel === v.id) lift = c * 0.08 + Math.sin(A.t * 5) * c * 0.025;
+  var pop = A.t - v.pop; if (v.pop && pop < 0.3) lift += Math.sin(pop / 0.3 * Math.PI) * c * 0.07;
+  if (v.loc === 'pile' && !held && A.t - A.wig < 0.8) x += Math.sin((A.t - A.wig) * 24 + v.pi) * c * 0.022;
+  g.fillStyle = 'rgba(60,35,20,' + (lift > 0 ? .12 : .2) + ')'; g.fill(Art.ell(x, y + c * .02, T.w * c * .52, c * .07));
+  if (G.sel === v.id) Art.glowRing(g, x, y + c * .01, T.w * c * .62, c * .11, .95, '#fff3b0');
+  if (v.loc === 'center' && !held) {
+    var a = 0.35 + 0.25 * Math.sin(A.t * 4);
+    var gr = g.createRadialGradient(x, y - T.h * c * .5, c * .1, x, y - T.h * c * .5, Math.max(T.w, T.h) * c * .95);
+    gr.addColorStop(0, 'rgba(255,225,130,' + a + ')'); gr.addColorStop(1, 'rgba(255,225,130,0)'); g.fillStyle = gr;
+    g.fillRect(x - c * 2, y - c * 2.4, c * 4, c * 2.8);
+  }
+  Art.drawVessel(g, v.type, c, x, y - lift, v.fill);
+}
+function drawMother() {
+  var c = L.c, m = L.mother, e = Art.ease(A.tilt), br = Math.sin(A.t * 1.6) * c * 0.008;
+  var rest = { x: m.x - 0.66 * c, y: m.y - 0.82 * c };
+  if (A.jarDown > 0) { var jd = Art.ease(A.jarDown); rest.x += (L.spot.x - rest.x) * jd; rest.y += (L.spot.y - 0.3 * c - rest.y) * jd; }
+  var lipT = { x: L.spot.x + 0.3 * c, y: L.spot.y - 1.95 * c }, off = Art.jarLip(0, 0, Art.JAR_ROT, c);
+  var pc = { x: lipT.x - off.x, y: lipT.y - off.y }, rot = Art.JAR_ROT * e;
+  var jx = rest.x + (pc.x - rest.x) * e, jy = rest.y + (pc.y - rest.y) * e - Math.sin(e * Math.PI) * 0.12 * c;
+  A.lip = Art.jarLip(jx, jy, rot, c);
+  var cs = Math.cos(rot), sn = Math.sin(rot);
+  function R(dx, dy) { return [jx + dx * cs - dy * sn, jy + dx * sn + dy * cs]; }
+  var h1 = R(0.2 * c, 0.03 * c), h2 = R(-0.02 * c, 0.27 * c), freeHands = A.jarDown > 0.6;
+  var eyes = A.t < A.happyUntil ? 'happy' : ((A.t % 3.7) < 0.12 ? 'closed' : 'open');
+  Art.person(g, m.x, m.y + br, 2.9 * c, { sit: true, robe: '#b8644c', veil: '#f3e6cb', sash: '#e2b250', look: A.lookS, eyes: eyes,
+    mouth: A.t < A.mouthUntil ? 'o' : 'smile', aL: freeHands ? null : h2, aR: freeHands ? null : h1, bow: e * 0.5, lean: -e * 0.55, armsBack: e > 0.35 });
+  Art.jar(g, jx, jy, rot, c, A.jarDown > 0.9 ? 0.6 + 0.3 * Math.sin(A.t * 2) : (e > 0.5 ? 0.25 : 0));
+  if (!freeHands) { [h1, h2].forEach(function (h) { Art.ink(g, Art.ell(h[0], h[1], 0.1 * c, 0.1 * c), '#e8b58e', Math.max(1.2, c * 0.03), true); }); }
+}
+var SONS = [{ robe: '#5f8fa3', hair: '#3b2a20', sash: '#efe0b4' }, { robe: '#c9a24e', hair: '#4a3324', sash: '#7d5b3c' }];
+function drawSon(i) {
+  var c = L.c, p = i ? L.sonR : L.sonL, s = 1.5 * c, x = p.x, y = p.y, o = { kid: true, robe: SONS[i].robe, hair: SONS[i].hair, sash: SONS[i].sash };
+  var bob = Math.sin(A.t * 2.2 + i * 2) * c * 0.012, blink = ((A.t + i * 1.3) % 4.1) < 0.12;
+  o.eyes = blink ? 'closed' : 'open'; o.look = i ? -1 : 1;
+  var since = A.t - (i ? A.sonR : A.sonL), cheer = A.t - (A.cheer || -9) < 1.6;
+  if (G.screen === 'ending' && i === 0 && A.noMore) {
+    o.aL = [x - 0.5 * c, y - 0.78 * c]; o.aR = [x + 0.5 * c, y - 0.78 * c]; o.mouth = 'o'; o.look = 0;
+  } else if (cheer) {
+    o.aL = [x - 0.32 * c, y - 1.45 * c]; o.aR = [x + 0.32 * c, y - 1.45 * c]; o.eyes = 'happy'; o.mouth = 'o'; y -= Math.abs(Math.sin((A.t - A.cheer) * 9)) * c * 0.08;
+  } else if (since < 0.7) {
+    if (i === 0) { o.aR = [x + 0.5 * c, y - 0.55 * c]; o.lean = 1; }
+    else { o.aL = [x - 0.3 * c, y - 1.45 * c]; o.aR = [x + 0.3 * c, y - 1.45 * c]; o.eyes = 'happy'; }
+  } else if (i === 0 && A.bubbleUntil && A.t < A.bubbleUntil) {
+    o.aR = [x + 0.22 * c, y - 1.48 * c]; o.mouth = 'o';
+  } else if (i === 1 && G.vessels.some(function (v) { return v.loc === 'center'; })) {
+    o.aL = [x - 0.45 * c, y - 0.62 * c]; o.lean = -1; o.mouth = 'o';
+  }
+  Art.person(g, x, y + bob, s, o);
+}
+var bgCanvas = null, bgKey = '';
+function drawStatic(gg) { // 動かない背景（部屋・敷物・しきもの・棚・台）
+  var c = L.c;
+  Art.room(gg, { c: c, wallY: L.wallY, door: L.door }, W, H, 0);
+  Art.rug(gg, L.rug.x, L.rug.y, L.rug.w, L.rug.h, c);
+  Art.mat(gg, L.spot.x, L.spot.y + 0.03 * c, c);
+  Art.shelf(gg, L.shelf, c, G.shelf.U, G.shelf.L, 0);
+  if (G.stand) Art.stand(gg, L.stand.x, L.stand.y, c);
+}
+function bgLayer() {
+  var key = [W, H, DPR, G.shelf.U, G.shelf.L, G.stand ? 1 : 0, L.c.toFixed(3), L.spot.x.toFixed(1)].join(',');
+  if (key !== bgKey || !bgCanvas) {
+    bgKey = key; bgCanvas = bgCanvas || document.createElement('canvas');
+    bgCanvas.width = cv.width; bgCanvas.height = cv.height;
+    var b = bgCanvas.getContext('2d'); b.setTransform(DPR, 0, 0, DPR, 0, 0); drawStatic(b);
+  }
+  return bgCanvas;
+}
+function drawScene() {
+  var c = L.c, i;
+  g.save(); g.translate(W / 2, H / 2 + A.camY); g.scale(A.cam, A.cam); g.translate(-W / 2, -H / 2);
+  if (Math.abs(A.cam - 1) < 0.002) g.drawImage(bgLayer(), 0, 0, W, H); else drawStatic(g);
+  if (L.lamp) Art.lamp(g, L.lamp, c, A.t);
+  drawHighlights();
+  var ents = [];
+  G.vessels.forEach(function (v) { if (v.held == null) ents.push({ y: v.y, f: function () { drawV(v); } }); });
+  ents.push({ y: L.mother.y, f: drawMother });
+  if (!L.port) { ents.push({ y: L.sonL.y, f: function () { drawSon(0); } }); ents.push({ y: L.sonR.y, f: function () { drawSon(1); } }); }
+  if (Flow.entities) Flow.entities(ents);
+  ents.sort(function (a, b) { return a.y - b.y; });
+  for (i = 0; i < ents.length; i++) ents[i].f();
+  if (A.stream) {
+    var pv = G.vessels.filter(function (v) { return v.loc === 'pour' || v.loc === 'center'; })[0];
+    var tx = L.spot.x, ty = L.spot.y - 0.05 * c, ok = !!pv && pv.held == null;
+    if (ok) { tx = pv.x; ty = pv.y - VT[pv.type].h * c; }
+    if (!ok && (A.stream.ph === 'end' || A.stream.ph === 'drop')) A.stream = null;
+    else {
+      Art.stream(g, A.lip.x, A.lip.y, tx, ty, c, A.stream.ph, A.stream.t, A.t, A.stream.thin || 1);
+      if (ok && A.stream.ph === 'on') { // 器の口で油がとろりと広がる
+        var T = VT[pv.type], mw = T.prof[0][1] * T.w * c / 2;
+        for (var q = 0; q < 2; q++) {
+          var ph = (A.t * 1.6 + q * 0.5) % 1;
+          g.save(); g.globalAlpha = 0.7 * (1 - ph); g.strokeStyle = '#fff1b0'; g.lineWidth = Math.max(1, c * 0.02);
+          g.stroke(Art.ell(tx, ty + mw * 0.05, mw * (0.25 + 0.5 * ph), mw * (0.25 + 0.5 * ph) * 0.24)); g.restore();
+        }
+      }
+    }
+  }
+  A.flashes.forEach(function (fl) {
+    var T = VT[fl.v.type], k = (A.t - fl.t0) / 0.5, x = fl.v.x, y = fl.v.y - T.h * c * (1 - fl.yf), r = T.w * c * (0.5 + k * 0.5);
+    var gr = g.createRadialGradient(x, y, 1, x, y, r); gr.addColorStop(0, 'rgba(255,245,190,' + (0.85 * (1 - k)) + ')'); gr.addColorStop(1, 'rgba(255,220,120,0)');
+    g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+  });
+  A.stars.forEach(function (s) { var k = (A.t - s.t0) / 0.9; if (k < 0) return; Art.star(g, s.x, s.y + s.vy * k, s.r * (1 - k * 0.4), 1 - k); });
+  Object.keys(A.drags).forEach(function (k) { var d = A.drags[k]; if (d.v && d.v.held != null) drawV(d.v); });
+  drawGuideArrow();
+  if (Flow.drawFront) Flow.drawFront(g);
+  g.restore();
+  if (A.vign > 0.01) {
+    var vg = g.createRadialGradient(W / 2, H * .45, Math.min(W, H) * .25, W / 2, H * .45, Math.max(W, H) * .75);
+    vg.addColorStop(0, 'rgba(40,24,12,0)'); vg.addColorStop(1, 'rgba(40,24,12,' + (0.55 * A.vign) + ')'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  }
+}
+function draw() {
+  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H);
+  if (G.screen === 'play' || G.screen === 'ending') drawScene();
+  else if (Flow.drawScreen) Flow.drawScreen(g);
+}
+function frame(ts) {
+  var dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000)) * A.speed; lastTs = ts; A.t += dt;
+  update(dt);
+  var still = G.screen !== 'play' && G.screen !== 'ending';
+  if (!still || ts - (A.lastDraw || 0) > 38 || A.dirty) { A.lastDraw = ts; A.dirty = false; draw(); }
+  requestAnimationFrame(frame);
+}
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', function () { setTimeout(resize, 150); });
+$('bSnd').addEventListener('click', function () { Snd.unlock(); setMuted(!G.muted); Snd.tap(); });
+$('bMode').addEventListener('click', function () { Snd.unlock(); Snd.tap(); setMode(G.mode === 2 ? 1 : 2); });
+// 試遊テスト用（画面には出さない）
+window.__T = { Flow: Flow, G: G, A: A, L: function () { return L; }, cell: cellAnchor, target: target, Logic: Logic, Snd: Snd, setupStage: setupStage };
+
+/* ---- 流れ：タイトル・おはなし・ステージ・結末・べつの組み合わせ ---- */
+(function () {
+  var F = Flow;
+  var cap = $('cap'), capText = $('capText'), capBtns = $('capBtns'), modal = $('modal'), box = $('modalBox');
+  var pic = null, picT0 = 0, timers = [], fade = 0, fin = null;
+  var FONT = '"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif';
+  var MOM = { robe: '#b8644c', veil: '#f3e6cb', sash: '#e2b250' };
+  var SON = [{ kid: true, robe: '#5f8fa3', hair: '#3b2a20', sash: '#efe0b4' }, { kid: true, robe: '#c9a24e', hair: '#4a3324', sash: '#7d5b3c' }];
+  var ELI = { robe: '#8a6a45', sleeve: '#7a5c3a', hair: '#e8e3d8', beard: '#efeae0', sash: '#5f7a4b' };
+  function mix(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
+  function after(sec, fn) { timers.push({ at: A.t + sec, fn: fn }); }
+  function clearTimers() { timers = []; }
+
+  /* ---------- 字幕・ウィンドウ ---------- */
+  function mkBtn(b) {
+    var e = document.createElement('button'); e.className = 'btn ' + (b.cls || ''); e.innerHTML = rb(b.t);
+    if (b.id) e.id = b.id;
+    e.addEventListener('click', function (ev) { ev.stopPropagation(); Snd.unlock(); Snd.tap(); b.f(); });
+    return e;
+  }
+  function showCap(html, btns) {
+    capText.innerHTML = rb(html); capBtns.innerHTML = '';
+    (btns || []).forEach(function (b) { capBtns.appendChild(mkBtn(b)); });
+    cap.classList.remove('hide'); A.dirty = true;
+  }
+  function hideCap() { cap.classList.add('hide'); A.dirty = true; }
+  function showModal(html, btns, cls) {
+    box.innerHTML = '<div class="mc">' + rb(html) + '</div>';
+    var w = document.createElement('div'); w.className = 'btns';
+    (btns || []).forEach(function (b) { w.appendChild(mkBtn(b)); });
+    box.appendChild(w);
+    box.querySelectorAll('canvas[data-icon]').forEach(drawIcon);
+    modal.className = cls || ''; A.modal = true; box.firstChild.scrollTop = 0;
+  }
+  function hideModal() { modal.className = 'hide'; A.modal = false; }
+  function drawIcon(cvs) {
+    var kind = cvs.getAttribute('data-icon'), sz = +cvs.getAttribute('data-size') || 54, d = Math.min(3, window.devicePixelRatio || 1);
+    cvs.width = sz * d; cvs.height = sz * d; cvs.style.width = sz + 'px'; cvs.style.height = sz + 'px';
+    var x = cvs.getContext('2d'); x.scale(d, d);
+    if (kind === 'stand') { Art.stand(x, sz / 2, sz * 0.86, sz * 0.62); return; }
+    var T = Art.VT[kind], c = Math.min(sz * 0.86 / T.h, sz * 0.9 / T.w);
+    Art.setBlur(1); x.translate(sz / 2, sz * 0.94); Art.vesselArt(x, kind, c, cvs.hasAttribute('data-lit'));
+  }
+  function icon(kind, sz, lit) { return '<canvas data-icon="' + kind + '" data-size="' + (sz || 54) + '"' + (lit ? ' data-lit' : '') + '></canvas>'; }
+
+  /* ---------- 絵のわく ---------- */
+  function picFrame() {
+    var capH = cap.classList.contains('hide') ? 0 : cap.offsetHeight + 12;
+    var top = (W > H * 1.25) ? 6 : 58, bot = Math.max(capH, 8);
+    if (modal.className === 'title') bot = Math.max(bot, box.offsetHeight + 14);
+    var vy = (pic && pic.view) || [0, 1000], eh = vy[1] - vy[0];
+    var aw = W, ah = Math.max(140, H - top - bot), vw = Math.max(700, Math.min(3400, eh * aw / ah)), s = Math.min(ah / eh, aw / vw);
+    return { vw: vw, vh: 1000, s: s, ox: W / 2 - vw * s / 2, oy: top + (ah - eh * s) / 2 - vy[0] * s };
+  }
+  var bgc = null, bgk = '';
+  function drawPicture(gg) {
+    var f = picFrame(), k = A.t - picT0, cache = pic && (!pic.cacheWhen || pic.cacheWhen(k));
+    if (cache) {
+      var key = [pic.pname, W, H, DPR, f.vw.toFixed(1), f.s.toFixed(5), f.ox.toFixed(1), f.oy.toFixed(1), G.mode].join(',');
+      if (key !== bgk || !bgc) {
+        bgk = key; bgc = bgc || document.createElement('canvas'); bgc.width = cv.width; bgc.height = cv.height;
+        var b = bgc.getContext('2d'); b.setTransform(DPR, 0, 0, DPR, 0, 0); b.fillStyle = '#3a2718'; b.fillRect(0, 0, W, H);
+        b.translate(f.ox, f.oy); b.scale(f.s, f.s); Art.setBlur(f.s); pic(b, f.vw, f.vh, pic.cacheK || 0, f, false, true); Art.setBlur(1);
+      }
+      var cm = pic.cam && pic.cam(f.vw, f.vh, k);
+      if (cm) {
+        gg.save(); gg.translate(f.ox, f.oy); gg.scale(f.s, f.s); gg.translate(f.vw / 2, f.vh / 2); gg.scale(cm.z, cm.z); gg.translate(-cm.x, -cm.y);
+        gg.scale(1 / f.s, 1 / f.s); gg.translate(-f.ox, -f.oy); gg.drawImage(bgc, 0, 0, W, H); gg.restore();
+      } else gg.drawImage(bgc, 0, 0, W, H);
+    } else { gg.fillStyle = '#3a2718'; gg.fillRect(0, 0, W, H); }
+    gg.save(); gg.translate(f.ox, f.oy); gg.scale(f.s, f.s); Art.setBlur(f.s);
+    if (pic) pic(gg, f.vw, f.vh, k, f, cache);
+    Art.setBlur(1); gg.restore();
+    if (fade > 0) { gg.fillStyle = 'rgba(30,18,10,' + Math.min(1, fade) + ')'; gg.fillRect(0, 0, W, H); }
+  }
+  F.drawScreen = drawPicture;
+
+  /* ---------- 背景の小物 ---------- */
+  function hills(gg, vw, y, col, seed, amp) {
+    var R = Art.rnd(seed), p = new Path2D(); p.moveTo(-vw, y + 400);
+    for (var x = -vw; x <= vw * 2; x += 70) p.lineTo(x, y - amp * (0.5 + 0.5 * Math.sin(x / 230 + seed)) - R() * amp * 0.25);
+    p.lineTo(vw * 2, y + 400); p.closePath(); Art.ink(gg, p, col, 3, true);
+  }
+  function outdoor(gg, vw, vh, k, hz) {
+    var sky = gg.createLinearGradient(0, -300, 0, hz); sky.addColorStop(0, '#b9d6d9'); sky.addColorStop(1, '#f7e7c3');
+    gg.fillStyle = sky; gg.fillRect(-vw, -vh, vw * 3, hz + vh);
+    var sx = vw * 0.8, sy = 150, sg = gg.createRadialGradient(sx, sy, 10, sx, sy, 280);
+    sg.addColorStop(0, 'rgba(255,244,200,.95)'); sg.addColorStop(0.22, 'rgba(255,238,185,.55)'); sg.addColorStop(1, 'rgba(255,238,185,0)');
+    gg.fillStyle = sg; gg.fillRect(sx - 280, sy - 280, 560, 560);
+    gg.fillStyle = 'rgba(255,255,255,.75)';
+    [[0.18, 120, 1], [0.45, 80, .7], [0.62, 160, .8]].forEach(function (c, i) {
+      var x = ((c[0] * vw + k * 9 * (i + 1)) % (vw + 300)) - 150, y = c[1], r = 46 * c[2];
+      gg.beginPath(); gg.arc(x, y, r, 0, 7); gg.arc(x + r, y - r * .35, r * .9, 0, 7); gg.arc(x + r * 2, y, r * .8, 0, 7); gg.fill();
+    });
+    hills(gg, vw, hz - 50, '#cfc89d', 3, 70); hills(gg, vw, hz - 5, '#bab384', 7, 40);
+    var gr = gg.createLinearGradient(0, hz, 0, 1000); gr.addColorStop(0, '#e3c899'); gr.addColorStop(1, '#cfab76');
+    gg.fillStyle = gr; gg.fillRect(-vw, hz, vw * 3, vh * 2);
+    gg.strokeStyle = 'rgba(110,75,40,.18)'; gg.lineWidth = 3; gg.lineCap = 'round';
+    var R = Art.rnd(21);
+    for (var i = 0; i < 26; i++) { var x0 = R() * vw, y0 = hz + 30 + R() * 420; gg.beginPath(); gg.moveTo(x0, y0); gg.lineTo(x0 + 30 + R() * 50, y0 + (R() - .5) * 6); gg.stroke(); }
+  }
+  function house(gg, x, y, w, h, col, door) {
+    var lw = 4, i;
+    Art.ink(gg, Art.rrect(x, y - h, w, h, 12), col, lw);
+    gg.fillStyle = 'rgba(90,60,30,.12)'; var R = Art.rnd(x | 0);
+    for (i = 0; i < 9; i++) { gg.beginPath(); gg.ellipse(x + 20 + R() * (w - 40), y - h + 30 + R() * (h - 60), 14 + R() * 18, 6, 0, 0, 7); gg.fill(); }
+    Art.ink(gg, Art.rrect(x - 14, y - h - 16, w + 28, 24, 8), Art.shade(col, 0.86), lw);
+    for (i = 0; i < 5; i++) Art.ink(gg, Art.ell(x + 22 + i * (w - 44) / 4, y - h + 16, 8, 8), '#8f6841', 3, true);
+    if (door) {
+      var dw = door.w, dh = door.h, dx = x + door.x, p = new Path2D();
+      p.moveTo(dx, y); p.lineTo(dx, y - dh + dw / 2); p.arc(dx + dw / 2, y - dh + dw / 2, dw / 2, Math.PI, 0); p.lineTo(dx + dw, y); p.closePath();
+      Art.ink(gg, p, door.open ? '#3f2b1d' : '#8f6841', lw, true);
+    }
+    if (w > 250) { Art.ink(gg, Art.rrect(x + w - 110, y - h + 70, 64, 56, 8), '#5a3d28', lw, true); }
+  }
+  function vessel(gg, type, x, y, c, lit) { gg.save(); gg.translate(x, y); Art.vesselArt(gg, type, c, lit); gg.restore(); }
+  function hand(gg, x, y, s) { Art.ink(gg, Art.ell(x, y, s * 0.036, s * 0.036), '#e8b58e', Math.max(1.3, s * 0.014), true); }
+  function shadow(gg, x, y, rx) { gg.fillStyle = 'rgba(60,35,20,.18)'; gg.fill(Art.ell(x, y, rx, rx * 0.16)); }
+  function label(gg, txt, x, y, size, col) {
+    gg.font = 'bold ' + size + 'px ' + FONT; gg.textAlign = 'center'; gg.textBaseline = 'middle';
+    var w = gg.measureText(txt).width + size * 0.9;
+    Art.ink(gg, Art.rrect(x - w / 2, y - size * 0.75, w, size * 1.5, size * 0.6), col || '#fff6df', 4, true);
+    gg.fillStyle = Art.INK; gg.fillText(txt, x, y + size * 0.04);
+  }
+  function arrowV(gg, x1, y1, x2, y2, bend, k) {
+    var mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - bend;
+    gg.save(); gg.lineCap = 'round'; gg.strokeStyle = '#fff'; gg.lineWidth = 14; gg.setLineDash([26, 26]); gg.lineDashOffset = -k * 90;
+    gg.beginPath(); gg.moveTo(x1, y1); gg.quadraticCurveTo(mx, my, x2, y2); gg.stroke(); gg.setLineDash([]);
+    var an = Math.atan2(y2 - my, x2 - mx); gg.fillStyle = '#fff'; gg.strokeStyle = Art.INK; gg.lineWidth = 4;
+    gg.beginPath(); gg.moveTo(x2 + Math.cos(an) * 18, y2 + Math.sin(an) * 18); gg.lineTo(x2 + Math.cos(an + 2.5) * 44, y2 + Math.sin(an + 2.5) * 44); gg.lineTo(x2 + Math.cos(an - 2.5) * 44, y2 + Math.sin(an - 2.5) * 44); gg.closePath(); gg.fill(); gg.stroke();
+    gg.restore();
+  }
+  function lit(gg, x, y, r, a) { var gr = gg.createRadialGradient(x, y, 4, x, y, r); gr.addColorStop(0, 'rgba(255,220,120,' + a + ')'); gr.addColorStop(1, 'rgba(255,220,120,0)'); gg.fillStyle = gr; gg.fillRect(x - r, y - r, r * 2, r * 2); }
+  function mkShelf(x, base, c, U, Ln) {
+    var mx = Math.max(U, Ln, 1), S = { x: x, w: mx * c + 0.3 * c, base: base, ly: base - 0.22 * c, U: U, L: Ln };
+    S.lx = x + 0.15 * c + (mx - Ln) * c / 2; S.ux = x + 0.15 * c + (mx - U) * c / 2; S.uy = S.ly - 0.96 * c; return S;
+  }
+  function shelfItems(gg, S, c, items, k) {
+    Art.shelf(gg, S, c, S.U, S.L, k);
+    items.slice().sort(function (a, b) { return a.row === b.row ? 0 : (a.row === 'U' ? -1 : 1); }).forEach(function (it) {
+      var x = (it.row === 'U' ? S.ux : S.lx) + (it.col + (it.type === 'b' ? 1 : 0.5)) * c, y = it.row === 'U' ? S.uy : S.ly;
+      vessel(gg, it.type, x, y, c, true);
+    });
+  }
+
+  /* ---------- おはなしの絵 ---------- */
+  var PICS = {};
+  PICS.title = function (gg, vw, vh, k, f, nb, ob) {
+    var cx = vw / 2, cw = Math.min(vw - 40, 1500), c = 100;
+    if (!nb) {
+    Art.room(gg, { c: c, wallY: 560, lamp: { x: cx - 0.36 * cw, y: 250 } }, vw, vh, k);
+    Art.rug(gg, cx - 0.46 * cw, 700, 0.3 * cw, 210, c);
+    var S = mkShelf(cx + 0.16 * cw, 600, 0.75 * c, 3, 4);
+    shelfItems(gg, S, 0.75 * c, [{ type: 't', row: 'U', col: 0 }, { type: 's', row: 'U', col: 2 }, { type: 'b', row: 'L', col: 0 }, { type: 'p', row: 'L', col: 3 }], k);
+    Art.mat(gg, cx - 0.04 * cw, 905, c);
+    ['t', 'p', 's'].forEach(function (t, i) { vessel(gg, t, cx - 0.4 * cw + i * 0.09 * cw, 790 + (i % 2) * 60, c * 0.9, false); });
+    }
+    if (ob) return;
+    var vx = cx - 0.04 * cw, vy = 900, e = 1, mom = { x: cx + 0.08 * cw, y: 890 };
+    var lipT = { x: vx + 30, y: vy - 195 }, off = Art.jarLip(0, 0, Art.JAR_ROT, c), jx = lipT.x - off.x, jy = lipT.y - off.y, rot = Art.JAR_ROT;
+    var fill = Math.min(1, ((k * 0.28) % 1.25));
+    vessel(gg, 'p', vx, vy, c, false);
+    gg.save(); var T = Art.VT.p; gg.beginPath(); gg.rect(vx - 100, vy - T.h * c * fill, 200, T.h * c * fill + 20); gg.clip(); vessel(gg, 'p', vx, vy, c, true); gg.restore();
+    var cs = Math.cos(rot), sn = Math.sin(rot);
+    Art.person(gg, mom.x, mom.y, 2.9 * c, mix(MOM, { sit: true, look: -0.8, eyes: (k % 3.3) < 0.12 ? 'closed' : 'open', bow: .5, lean: -.55, armsBack: true,
+      aL: [jx - 0.02 * c * cs - 0.27 * c * sn, jy - 0.02 * c * sn + 0.27 * c * cs], aR: [jx + 0.2 * c * cs - 0.03 * c * sn, jy + 0.2 * c * sn + 0.03 * c * cs] }));
+    Art.jar(gg, jx, jy, rot, c, 0.3);
+    if (fill < 1) Art.stream(gg, lipT.x, lipT.y, vx, vy - T.h * c, c, 'on', 0, k);
+    var kx = cx - 0.3 * cw;
+    Art.person(gg, kx, 930, 2.1 * c, mix(SON[0], { look: 1, aR: [kx + 0.6 * c, 930 - 1.25 * c], eyes: 'happy', mouth: 'o' }));
+    vessel(gg, 's', kx + 0.62 * c, 930 - 1.05 * c, 0.75 * c, false);
+    var k2 = cx + 0.4 * cw;
+    Art.person(gg, k2, 935, 2.1 * c, mix(SON[1], { look: -1, aL: [k2 - 0.5 * c, 935 - 1.35 * c], aR: [k2 + 0.4 * c, 935 - 1.0 * c] }));
+  };
+  PICS.debt = function (gg, vw, vh, k, f, nb, ob) {
+    var cx = vw / 2, cw = Math.min(vw - 40, 1500), c = 100, wy = 560;
+    if (!nb) {
+    Art.room(gg, { c: c, wallY: wy }, vw, vh, k);
+    var dx = cx + 0.25 * cw, dw = 250, dh = 470, dy = wy - dh;
+    Art.ink(gg, Art.rrect(dx - 14, dy - 14, dw + 28, dh + 14, 30), '#b98f5e', 5);
+    var crx = dx + dw * 0.5, cry = wy + 10, dp = Art.rrect(dx, dy, dw, dh, 24);
+    gg.save(); gg.clip(dp);
+    var sky = gg.createLinearGradient(0, dy, 0, wy); sky.addColorStop(0, '#cfe3e2'); sky.addColorStop(1, '#f2deb0');
+    gg.fillStyle = sky; gg.fillRect(dx, dy, dw, dh);
+    hills(gg, vw, wy - 60, '#cfc89d', 3, 40);
+    gg.fillStyle = '#e8cf9e'; gg.fillRect(dx, wy - 30, dw, 60);
+    Art.person(gg, crx, cry, 420, { robe: '#5d4b6b', hair: '#3a2c24', beard: '#5a463a', band: '#a8443a', mouth: 'flat', look: -1,
+      aL: [crx - 200, cry - 270 + Math.sin(k * 3) * 6], aR: [crx + 70, cry - 190] });
+    gg.restore();
+    gg.lineWidth = 5; gg.strokeStyle = Art.INK; gg.stroke(dp);
+    var p = new Path2D(); p.moveTo(dx + dw, dy + 10); p.lineTo(dx + dw + 90, dy + 40); p.lineTo(dx + dw + 90, wy + 30); p.lineTo(dx + dw, wy); p.closePath(); Art.ink(gg, p, '#8f6841', 5);
+    Art.ink(gg, Art.rrect(crx + 40, cry - 230, 70, 90, 10), '#f4e8c8', 4);
+    gg.strokeStyle = 'rgba(75,52,37,.6)'; gg.lineWidth = 3; for (var i = 0; i < 4; i++) { gg.beginPath(); gg.moveTo(crx + 52, cry - 210 + i * 18); gg.lineTo(crx + 98, cry - 210 + i * 18); gg.stroke(); }
+    var light = gg.createLinearGradient(dx, wy, dx - 300, vh); light.addColorStop(0, 'rgba(255,240,200,.35)'); light.addColorStop(1, 'rgba(255,240,200,0)');
+    gg.fillStyle = light; gg.beginPath(); gg.moveTo(dx, wy); gg.lineTo(dx + dw, wy); gg.lineTo(dx - 120, vh); gg.lineTo(dx - 560, vh); gg.closePath(); gg.fill();
+    Art.jar(gg, cx - 0.45 * cw, 640, 0, 120, 0.15);
+    }
+    if (ob) return;
+    var mx = cx - 0.15 * cw, my = 880, sway = Math.sin(k * 1.4) * 0.08;
+    var ka = { x: mx - 140, y: 930 }, kb = { x: mx + 130, y: 945 };
+    Art.person(gg, mx, my, 480, mix(MOM, { eyes: 'closed', mouth: 'sad', bow: .4 + sway, aL: [ka.x + 20, ka.y - 300], aR: [kb.x - 10, kb.y - 300] }));
+    Art.person(gg, ka.x, ka.y, 330, mix(SON[0], { look: 1, mouth: 'o' }));
+    Art.person(gg, kb.x, kb.y, 310, mix(SON[1], { look: 1, mouth: 'sad', eyes: (k % 2.7) < .12 ? 'closed' : 'open' }));
+    hand(gg, ka.x + 20, ka.y - 300, 480); hand(gg, kb.x - 10, kb.y - 300, 480);
+  };
+  PICS.elisha = function (gg, vw, vh, k, f, nb, ob) {
+    var cx = vw / 2, cw = Math.min(vw - 40, 1500), hz = 600;
+    if (!nb) {
+    outdoor(gg, vw, vh, k, hz);
+    house(gg, cx - 0.5 * cw - 60, hz + 20, 420, 330, '#ecd3a5', { x: 150, w: 120, h: 190, open: true });
+    house(gg, cx + 0.33 * cw, hz + 10, 360, 290, '#e7c99a', { x: 60, w: 110, h: 170 });
+    }
+    if (ob) return;
+    var ex = cx + 0.2 * cw, ey = 900, s = 520;
+    gg.save(); gg.lineCap = 'round'; gg.strokeStyle = Art.INK; gg.lineWidth = 26; gg.beginPath(); gg.moveTo(ex + 160, ey - 470); gg.lineTo(ex + 175, ey + 10); gg.stroke();
+    gg.strokeStyle = '#a57c4d'; gg.lineWidth = 16; gg.stroke(); gg.restore();
+    Art.person(gg, ex, ey, s, mix(ELI, { look: -1, eyes: (k % 3.9) < .12 ? 'closed' : 'open', aL: [ex - 190, ey - 330 + Math.sin(k * 2) * 8], aR: [ex + 158, ey - 300] }));
+    hand(gg, ex + 158, ey - 300, s);
+    var mx = cx - 0.17 * cw, my = 905, jx = cx + 0.0 * cw, jy = 805;
+    lit(gg, jx, jy - 20, 240, 0.45 + 0.15 * Math.sin(k * 2.4));
+    Art.person(gg, mx, my, 480, mix(MOM, { sit: true, look: 1, mouth: 'flat', bow: .2, aL: [jx - 70, jy + 30], aR: [jx - 40, jy + 70] }));
+    Art.jar(gg, jx, jy, 0.25, 230, 0.4);
+    hand(gg, jx - 70, jy + 30, 480); hand(gg, jx - 40, jy + 70, 480);
+  };
+  PICS.borrow = function (gg, vw, vh, k, f, nb, ob) {
+    var cx = vw / 2, cw = Math.min(vw - 40, 1500), hz = 560, R = Art.rnd(9);
+    if (!nb) {
+    outdoor(gg, vw, vh, k, hz);
+    var hs = [[-0.5, '#ecd3a5', '#7d8f62', 'p'], [-0.12, '#e5c595', '#b8644c', 'b'], [0.26, '#efd9ae', '#6f7fa8', 't']];
+    hs.forEach(function (h, i) {
+      var x = cx + h[0] * cw, w = Math.min(380, cw * 0.3), base = hz + 40;
+      house(gg, x, base, w, 300, h[1], { x: w * 0.3, w: 115, h: 185, open: true });
+      var nx = x + w * 0.3 + 57, ny = base, wave = Math.sin(k * 2 + i) * 6;
+      Art.person(gg, nx, ny, 260, { robe: h[2], hair: i === 1 ? null : '#3b2a20', veil: i === 1 ? '#f1e0c0' : null, beard: i === 2 ? '#6d5845' : null, look: 0.6, mouth: 'smile', aL: [nx + 30, ny - 170 + wave], aR: [nx + 110, ny - 170 + wave] });
+      vessel(gg, h[3], nx + 70, ny - 150 + wave, 70, false);
+    });
+    var row = ['p', 's', 't', 'p', 'b', 's', 'p', 't'];
+    var span = Math.min(cw * 0.9, 1250), x0 = cx - span / 2;
+    row.forEach(function (t, i) { vessel(gg, t, x0 + span * (i + 0.5) / row.length, 960 - (i % 2) * 24, 78, false); });
+    }
+    if (ob) return;
+    var w1 = Math.sin(k * 6) * 7, w2 = Math.sin(k * 6 + 2) * 7;
+    var ax = cx - 0.27 * cw, ay = 860 + w1;
+    Art.person(gg, ax, ay, 360, mix(SON[0], { look: 1, eyes: 'happy', mouth: 'o' }));
+    vessel(gg, 't', ax + 10, ay - 95, 150, false); hand(gg, ax - 55, ay - 210, 360); hand(gg, ax + 75, ay - 210, 360);
+    var bx = cx + 0.08 * cw, by = 875 + w2;
+    Art.person(gg, bx, by, 360, mix(SON[1], { look: -0.5, aL: [bx - 90, by - 430], aR: [bx + 90, by - 430] }));
+    vessel(gg, 'b', bx, by - 410, 120, false);
+    var mx = cx + 0.4 * cw, my = 890;
+    Art.person(gg, mx, my, 460, mix(MOM, { look: -1, mouth: 'smile', aL: [mx - 170, my - 360], aR: [mx + 90, my - 240] }));
+  };
+  PICS.door = function (gg, vw, vh, k, f, nb, ob) {
+    var cx = vw / 2, cw = Math.min(vw - 40, 1500), c = 100, wy = 560;
+    if (!nb) {
+    Art.room(gg, { c: c, wallY: wy, door: { x: cx - 0.46 * cw, y: wy - 450, w: 230, h: 450 } }, vw, vh, k);
+    Art.rug(gg, cx - 0.36 * cw, 690, 0.3 * cw, 190, c);
+    var tps = ['t', 'p', 'b', 's', 'p', 't', 's', 'p'];
+    tps.forEach(function (t, i) { var col = i % 4, rw = Math.floor(i / 4); vessel(gg, t, cx - 0.33 * cw + (col + 0.5) * 0.08 * cw + rw * 40, 760 + rw * 85, 78, false); });
+    }
+    if (ob) return;
+    Art.lamp(gg, { x: cx + 0.22 * cw, y: 300 }, c, k);
+    var close = Math.min(1, k / 0.9);
+    if (close < 1) { gg.fillStyle = 'rgba(255,240,200,' + (0.5 * (1 - close)) + ')'; gg.fillRect(cx - 0.46 * cw, wy - 450, 230 * (1 - close), 450); }
+    var mx = cx + 0.1 * cw, my = 880, jx = mx - 110, jy = my - 250;
+    lit(gg, jx, jy, 260, 0.35 + 0.12 * Math.sin(k * 2.2));
+    Art.person(gg, mx, my, 480, mix(MOM, { sit: true, look: -0.3, eyes: 'happy', aL: [jx - 40, jy + 50], aR: [jx + 55, jy + 30] }));
+    Art.jar(gg, jx, jy, 0, 200, 0.5);
+    hand(gg, jx - 40, jy + 50, 480); hand(gg, jx + 55, jy + 30, 480);
+    var ax = cx - 0.12 * cw, ay = 940;
+    Art.person(gg, ax, ay, 330, mix(SON[0], { look: 1, eyes: 'happy', aR: [ax + 62, ay - 95], aL: [ax - 62, ay - 95] }));
+    vessel(gg, 'p', ax, ay - 40, 92, false); hand(gg, ax - 62, ay - 95, 330); hand(gg, ax + 62, ay - 95, 330);
+    var bx = cx + 0.36 * cw, by = 940;
+    Art.person(gg, bx, by, 330, mix(SON[1], { look: -1, aL: [bx - 52, by - 92], aR: [bx + 48, by - 92] }));
+    vessel(gg, 's', bx, by - 45, 90, false); hand(gg, bx - 52, by - 92, 330); hand(gg, bx + 48, by - 92, 330);
+  };
+  PICS.roles = function (gg, vw, vh, k, f, nb, ob) {
+    var cx = vw / 2, cw = Math.min(vw - 40, 1400), c = Math.min(100, cw / 10.5), wy = 470, fl = 780;
+    var rx = cx - 0.47 * cw, rw = 0.26 * cw, spx = cx - 0.07 * cw, S = mkShelf(cx + 0.23 * cw, fl - 0.1 * c, c, 0, 3);
+    if (!nb) {
+    Art.room(gg, { c: c, wallY: wy }, vw, vh, k);
+    Art.rug(gg, rx, fl - 0.9 * c, rw, 1.5 * c, c);
+    ['p', 's', 't'].forEach(function (t, i) { vessel(gg, t, rx + rw * (i + 0.5) / 3, fl + 0.3 * c, c * 0.95, false); });
+    Art.mat(gg, spx, fl + 0.05 * c, c);
+    shelfItems(gg, S, c, [{ type: 'p', row: 'L', col: 0 }], k);
+    }
+    if (ob) return;
+    var fr = (k * 0.5) % 1;
+    vessel(gg, 'p', spx, fl, c, false);
+    gg.save(); var T = Art.VT.p; gg.beginPath(); gg.rect(spx - c, fl - T.h * c * fr, 2 * c, T.h * c * fr + 10); gg.clip(); vessel(gg, 'p', spx, fl, c, true); gg.restore();
+    var mx = spx + 1.25 * c, lipT = { x: spx + 0.3 * c, y: fl - 1.95 * c }, off = Art.jarLip(0, 0, Art.JAR_ROT, c), jx = lipT.x - off.x, jy = lipT.y - off.y, rot = Art.JAR_ROT, cs = Math.cos(rot), sn = Math.sin(rot);
+    Art.person(gg, mx, fl - 0.12 * c, 2.9 * c, mix(MOM, { sit: true, look: -0.8, bow: .5, lean: -.55, armsBack: true,
+      aL: [jx - 0.02 * c * cs - 0.27 * c * sn, jy - 0.02 * c * sn + 0.27 * c * cs], aR: [jx + 0.2 * c * cs - 0.03 * c * sn, jy + 0.2 * c * sn + 0.03 * c * cs] }));
+    Art.jar(gg, jx, jy, rot, c, 0.3);
+    Art.stream(gg, lipT.x, lipT.y, spx, fl - T.h * c, c, 'on', 0, k);
+    var ax = rx + rw * 0.5, ay = fl - 1.6 * c;
+    var bx = S.x + S.w / 2, by = fl - 1.55 * c;
+    arrowV(gg, ax + 0.9 * c, fl - 1.0 * c, spx - 0.7 * c, fl - 0.95 * c, 1.0 * c, k);
+    arrowV(gg, spx + 0.2 * c, fl + 0.55 * c, bx - 0.6 * c, fl + 0.45 * c, -0.5 * c, k);
+    var two = G.mode === 2;
+    label(gg, two ? 'ひだりの こ' : '1. タップ', ax - 0.2 * c, ay - 1.95 * c, Math.max(34, c * 0.42), '#d9ecf2');
+    label(gg, two ? 'みぎの こ' : '2. タップ', bx, by - 2.2 * c, Math.max(34, c * 0.42), '#f6e3a8');
+    if (two) {
+      Art.person(gg, ax - 0.2 * c, ay + 0.1 * c, 1.6 * c, mix(SON[0], { look: 1, aR: [ax + 0.4 * c, ay - 0.6 * c], eyes: 'happy' }));
+      Art.person(gg, bx + 0.05 * c, by - 0.05 * c, 1.6 * c, mix(SON[1], { look: -1, aL: [bx - 0.35 * c, by - 1.5 * c], aR: [bx + 0.35 * c, by - 1.5 * c] }));
+    }
+  };
+
+  /* ---------- 結末の絵（引き） ---------- */
+  function defaultDone(n) {
+    if (n === 0) return { U: 0, L: 3, items: [{ type: 'p', row: 'L', col: 0 }, { type: 'p', row: 'L', col: 1 }, { type: 'p', row: 'L', col: 2 }] };
+    return { U: 2, L: 3, items: [{ type: 't', row: 'U', col: 0 }, { type: 's', row: 'U', col: 1 }, { type: 'b', row: 'L', col: 0 }, { type: 'p', row: 'L', col: 2 }] };
+  }
+  function finaleLayout(vw, vh) {
+    var o = {}, d0 = G.done[0] || defaultDone(0), d1 = G.done[1] || defaultDone(1);
+    var d2 = { U: 3, L: 4, items: G.vessels.filter(function (v) { return v.loc === 'shelf'; }).map(function (v) { return { type: v.type, row: v.row, col: v.col }; }) };
+    if (G.stage !== 2 || d2.items.length < 5) d2 = { U: 3, L: 4, items: [{ type: 't', row: 'U', col: 0 }, { type: 't', row: 'U', col: 1 }, { type: 's', row: 'U', col: 2 }, { type: 'b', row: 'L', col: 0 }, { type: 'b', row: 'L', col: 2 }] };
+    var cx = vw / 2;
+    if (vw / vh > 1.15) {
+      var c = Math.min(125, (vw - 60) / 12.0); o.c = c; o.wallY = 600;
+      var tot = 3.3 * c + 3.3 * c + 4.3 * c + 1.0 * c, x = cx - tot / 2;
+      o.sh = [[mkShelf(x, 620, c, d0.U, d0.L), d0.items, c], [mkShelf(x + 3.8 * c, 620, c, d1.U, d1.L), d1.items, c], [mkShelf(x + 7.6 * c, 620, c, 3, 4), d2.items, c]];
+      o.mom = { x: cx + 0.75 * c, y: 925 }; o.jar = { x: cx - 0.5 * c, y: 945 }; o.k1 = { x: cx - 2.7 * c, y: 950 }; o.k2 = { x: cx + 2.75 * c, y: 955 };
+      o.door = { x: x - 2.0 * c, w: 1.6 * c, h: 2.5 * c };
+    } else {
+      var c2 = Math.min(100, (vw - 50) / 7.0), c1 = c2 * 0.86; o.c = c2; o.wallY = 690;
+      var w1 = 3.3 * c1 * 2 + 0.45 * c1, x1 = cx - w1 / 2;
+      o.sh = [[mkShelf(x1, 335, c1, d0.U, d0.L), d0.items, c1], [mkShelf(x1 + 3.75 * c1, 335, c1, d1.U, d1.L), d1.items, c1], [mkShelf(cx - 2.15 * c2, 665, c2, 3, 4), d2.items, c2]];
+      o.mom = { x: cx + 0.75 * c2, y: 915 }; o.jar = { x: cx - 0.5 * c2, y: 935 }; o.k1 = { x: cx - 2.45 * c2, y: 945 }; o.k2 = { x: cx + 2.55 * c2, y: 950 };
+
+    }
+    return o;
+  }
+  PICS.finale = function (gg, vw, vh, k, f, nb, ob) {
+    var o = finaleLayout(vw, vh), c = o.c, e = Art.ease(Math.min(1, k / 5.5));
+    var fx = o.jar.x, fy = o.jar.y - 0.6 * c, z = 1 + 1.6 * (1 - e);
+    if (e < 1) { gg.translate(vw / 2, vh / 2); gg.scale(z, z); gg.translate(-(fx + (vw / 2 - fx) * e), -(fy + (vh / 2 - fy) * e)); }
+    if (!nb) {
+    var Lo = { c: c, wallY: o.wallY };
+    if (o.door) { Lo.door = { x: o.door.x, y: o.wallY - o.door.h, w: o.door.w, h: o.door.h }; }
+    Art.room(gg, Lo, vw, vh, k);
+    o.sh.forEach(function (sh) { shelfItems(gg, sh[0], sh[2], sh[1], k); });
+    }
+    if (ob) return;
+    o.sh.forEach(function (sh) { var S = sh[0]; lit(gg, S.x + S.w / 2, S.ly - sh[2] * 0.6, S.w * 0.65, 0.16 + 0.05 * Math.sin(k * 1.3 + S.x)); });
+    Art.mat(gg, o.jar.x, o.jar.y + 0.03 * c, c);
+    lit(gg, o.jar.x, o.jar.y - 0.25 * c, 1.5 * c, 0.45 + 0.12 * Math.sin(k * 1.8));
+    Art.person(gg, o.mom.x, o.mom.y, 2.9 * c, mix(MOM, { sit: true, look: -0.7, eyes: k > 7 && (k % 4) < 0.14 ? 'closed' : 'happy', bow: 0.25 }));
+    Art.jar(gg, o.jar.x, o.jar.y - 0.38 * c, 0, c * 1.35, 0.55 + 0.2 * Math.sin(k * 1.8));
+    Art.person(gg, o.k1.x, o.k1.y, 2.1 * c, mix(SON[0], { look: 0.8, eyes: (k % 3.6) < .12 ? 'closed' : 'open', aR: [o.k1.x + 0.35 * c, o.k1.y - 0.95 * c], aL: [o.k1.x - 0.05 * c, o.k1.y - 0.85 * c] }));
+    Art.person(gg, o.k2.x, o.k2.y, 2.0 * c, mix(SON[1], { look: -0.8, eyes: ((k + 1.7) % 4.2) < .12 ? 'closed' : 'open' }));
+    var R = Art.rnd(77);
+    for (var i = 0; i < 18; i++) {
+      var px = o.jar.x + (R() - 0.5) * 8 * c + Math.sin(k * 0.3 + i) * 0.3 * c, py = o.jar.y - R() * 4 * c - ((k * 0.08 * c + i * 40) % (3 * c));
+      gg.fillStyle = 'rgba(255,236,170,' + (0.25 + 0.25 * Math.sin(k * 2 + i)) + ')'; gg.beginPath(); gg.arc(px, py, 3 + R() * 3, 0, 7); gg.fill();
+    }
+  };
+
+  PICS.title.view = [400, 990]; PICS.debt.view = [60, 990]; PICS.elisha.view = [240, 985]; PICS.borrow.view = [235, 1000];
+  PICS.door.view = [90, 990]; PICS.roles.view = [330, 960];
+  PICS.finale.view = [240, 1000];
+  PICS.finale.cacheK = 99;
+  PICS.finale.cam = function (vw, vh, k) {
+    var o = finaleLayout(vw, vh), c = o.c, e = Art.ease(Math.min(1, k / 5.5)), fx = o.jar.x, fy = o.jar.y - 0.6 * c;
+    return e >= 1 ? null : { z: 1 + 1.6 * (1 - e), x: fx + (vw / 2 - fx) * e, y: fy + (vh / 2 - fy) * e };
+  };
+  ['title', 'debt', 'elisha', 'borrow', 'door', 'roles', 'finale'].forEach(function (n) { PICS[n].pname = n; });
+  /* ---------- 文章 ---------- */
+  var PAGES = [
+    { pic: 'debt', t: 'あるところに、{夫|おっと}を なくした お{母|かあ}さんと、ふたりの むすこが いました。{借|か}りた お{金|かね}を {返|かえ}せず、お{金|かね}を {貸|か}した {人|ひと}が、むすこたちを {連|つ}れて いこうと して います。' },
+    { pic: 'elisha', t: 'お{母|かあ}さんは、{神|かみ}の {人|ひと} エリシャに {助|たす}けを もとめました。{家|いえ}に {何|なに}が あるのか きかれて、お{母|かあ}さんは こたえました。{油|あぶら}の {小|ちい}さな つぼが ひとつ ある だけです、と。' },
+    { pic: 'borrow', t: 'エリシャは、となりの {人|ひと}たち みんなから {空|から}の {器|うつわ}を {借|か}りて くるように、それも {少|すこ}しでは なく たくさん、と {言|い}いました。むすこたちは {家|いえ}を まわって {器|うつわ}を {集|あつ}めました。' },
+    { pic: 'door', t: '{家|いえ}に {入|はい}ったら {戸|と}を しめ、{器|うつわ}に {油|あぶら}を そそいで、いっぱいに なった ものは わきに {置|お}く。お{母|かあ}さんと むすこたちは、エリシャに {言|い}われた とおりに はじめました。', sfx: 'door' },
+    { pic: 'roles', t2: 'ここからは きみたちが むすこの {役|やく}。{左|ひだり}の {子|こ}は {空|から}の {器|うつわ}を お{母|かあ}さんの {前|まえ}へ すべらせ、{右|みぎ}の {子|こ}は {油|あぶら}で {満|み}ちた {器|うつわ}を {棚|たな}へ。あいことばは「つぎの {器|うつわ}、お{願|ねが}い！」',
+      t1: 'ここからは きみが むすこの {役|やく}。{空|から}の {器|うつわ}を タップして、お{母|かあ}さんの {前|まえ}を タップ。{満|み}ちたら {器|うつわ}を タップして、{棚|たな}を タップ。あいことばは「つぎの {器|うつわ}、お{願|ねが}い！」' }
+  ];
+  var FIN = [
+    'しずかに なった へや。{最初|さいしょ}の {小|ちい}さな {油|あぶら}の つぼと、ふたりで ならべた {器|うつわ}が {見|み}えます。',
+    '{小|ちい}さな つぼ ひとつの {油|あぶら}で、12この {器|うつわ}が ぜんぶ いっぱいに なりました。',
+    'お{母|かあ}さんが {知|し}らせに いくと、エリシャは、この {油|あぶら}を {売|う}って {借|しゃっ}{金|きん}を はらい、のこりで むすこたちと くらして いくように、と {教|おし}えました。'
+  ];
+  var RULES = function () {
+    return '<div class="rules"><div class="rule">' + icon('t') + '<span>{背|せ}の {高|たか}い つぼ … {上|うえ}の {段|だん}だけ</span></div>' +
+      '<div class="rule">' + icon('b') + '<span>{広|ひろ}い {鉢|はち} … {下|した}の {段|だん}に 2ますぶん</span></div>' +
+      '<div class="rule">' + icon('s') + '<span>{小|ちい}さな びん … どこでも OK</span></div>' +
+      '<div class="rule">' + icon('stand') + '<span>{仮置|かりお}き{台|だい} … {満|み}ちた {器|うつわ}を ひとつ {置|お}いて おける</span></div></div>';
+  };
+  var CREDIT = function () {
+    return '<h2>おしまい</h2>' +
+      '<p>この ゲームは、{聖書|せいしょ}の {列王記|れつおうき} {第二|だいに} 4{章|しょう}1〜7{節|せつ}の おはなしを もとに して います。</p>' +
+      '<div class="cols"><div><h3>{聖書|せいしょ}に かいてある こと</h3><ul>' +
+      '<li>{夫|おっと}を なくした お{母|かあ}さんが {借|しゃっ}{金|きん}に こまり、むすこたちが {連|つ}れて いかれそうに なった</li>' +
+      '<li>{神|かみ}の {人|ひと} エリシャに {相談|そうだん}すると、{家|いえ}には {油|あぶら}の {小|ちい}さな つぼが ひとつ だけ あった</li>' +
+      '<li>となりの {人|ひと}たちから {空|から}の {器|うつわ}を たくさん {借|か}り、{戸|と}を しめて、むすこたちと {油|あぶら}を そそいだ</li>' +
+      '<li>もう {器|うつわ}が ない と わかると、{油|あぶら}は {止|と}まった</li>' +
+      '<li>エリシャは、{油|あぶら}を {売|う}って {借|しゃっ}{金|きん}を はらい、のこりで くらすように {教|おし}えた</li></ul></div>' +
+      '<div><h3>ゲームの ために つくった ところ</h3><ul>' +
+      '<li>{棚|たな}に {器|うつわ}を ならべる パズル、{器|うつわ}の かたちと {置|お}く きまり、{仮置|かりお}き{台|だい}</li>' +
+      '<li>{左|ひだり}の {子|こ}・{右|みぎ}の {子|こ}の {役|やく}わけと、あいことば「つぎの {器|うつわ}、お{願|ねが}い！」</li>' +
+      '<li>べつの {組|く}み{合|あ}わせの あそび、{器|うつわ}の {数|かず}（12こ）</li>' +
+      '<li>{人|ひと}の すがたや しぐさ、{絵|え}、{曲|きょく}、{音|おと}</li></ul></div></div>' +
+      '<p class="small">{聖書|せいしょ}の ことばは そのまま {引用|いんよう}せず、おはなしを みじかく まとめて います。くわしくは {聖書|せいしょ}で {読|よ}んで みてね。</p>';
+  };
+
+  /* ---------- 画面の切りかえ ---------- */
+  function setPic(name) { pic = PICS[name]; picT0 = A.t; A.dirty = true; }
+  function goTitle() {
+    clearTimers(); hideCap(); fade = 0; setScreen('title'); setPic('title'); showBubble(false); Snd.pourStop();
+    var prog = G.prog || 'title', can = prog === 'story' || prog === 'play' || prog === 'ending' || prog === 'finale';
+    var btns = [{ t: 'ふたりで はじめる', cls: 'main', id: 'bStart2', f: function () { newGame(2); } }, { t: 'ひとりで はじめる', cls: 'main', id: 'bStart1', f: function () { newGame(1); } }];
+    if (can) btns.push({ t: 'つづきから', id: 'bCont', f: continueGame });
+    if (G.cleared) btns.push({ t: 'べつの {組|く}み{合|あ}わせ', id: 'bFree', f: freePlay });
+    btns.push({ t: 'おはなしの もと', cls: 'sub', id: 'bInfo', f: function () { showModal(CREDIT().replace('<h2>おしまい</h2>', '<h2>おはなしの もと</h2>'), [{ t: 'もどる', id: 'bBack', f: goTitle }], 'wide'); } });
+    showModal('<h1>つぎの {器|うつわ}、お{願|ねが}い！</h1><h2>{油|あぶら}の つぼと たくさんの {器|うつわ}</h2><p class="small">{列王記|れつおうき} {第二|だいに} 4{章|しょう}より ・ ひとりでも ふたりでも ・ やく3{分|ぷん}</p>', btns, 'title');
+    Snd.music('story'); updateHud(); save();
+  }
+  function newGame(mode) {
+    window.kTrack&&kTrack('game/utsuwa/start');
+    hideModal(); setMode(mode, true); G.done = []; G.endReady = false; startStory(0);
+  }
+  function startStory(i) {
+    clearTimers(); hideModal(); setScreen('story'); G.story = i; var P = PAGES[i]; setPic(P.pic);
+    var last = i === PAGES.length - 1, btns = [];
+    if (i > 0) btns.push({ t: '◀ もどる', cls: 'sub', id: 'bPrev', f: function () { startStory(i - 1); } });
+    if (!last) btns.push({ t: 'とばす', cls: 'sub', id: 'bSkip', f: function () { startStory(PAGES.length - 1); } });
+    btns.push({ t: last ? 'はじめる' : 'つぎへ ▶', cls: 'main', id: 'bNext', f: function () { if (last) startStage(0); else startStory(i + 1); } });
+    showCap(P.t || (G.mode === 2 ? P.t2 : P.t1), btns);
+    if (P.sfx === 'door') after(0.6, function () { Snd.door(); });
+    Snd.music('story'); updateHud(); save();
+  }
+  function startStage(n, types) {
+    clearTimers(); hideCap(); hideModal(); fade = 0; setScreen('play'); setupStage(n, types); Snd.music('play'); updateHud();
+    if (G.mode === 2 && L.port && W < 700) setHint('rotate', 4.5);
+  }
+  function continueGame() {
+    hideModal(); var prog = G.prog;
+    if (prog === 'story') return startStory(G.story || 0);
+    if (prog === 'finale') return startFinale();
+    setScreen('play'); hideCap(); Snd.music('play'); relayout(); updateHud();
+    if (G.endReady) { showBubble(true); A.look = -1; return; }
+    if (Logic.complete(G)) F.stageComplete(G.stage, true);
+  }
+  function interlude(n) {
+    var h = n === 1
+      ? '<h2>まだまだ {器|うつわ}が あるよ！</h2><p>むすこたちが もっと {器|うつわ}を {借|か}りて きました。こんどは かたちが いろいろ。あたらしい {棚|たな}に ならべよう。</p>' + RULES() +
+        '<p>{棚|たな}に {置|お}いた {器|うつわ}も、ひっぱって ならべなおせるよ。</p>' + (G.mode === 2 ? '<p>{右|みぎ}の {子|こ}は {棚|たな}を {見|み}て「つぎは {大|おお}きいの！」と たのんで みよう。</p>' : '')
+      : '<h2>さいごの {器|うつわ}</h2><p>{上|うえ}の {段|だん}は 3つ、{下|した}の {段|だん}は 4つ。{器|うつわ}は 5こ。ぜんぶ ぴったり おさまる ならべかたが あるよ。</p>' + RULES() +
+        '<p>どの {器|うつわ}から たのむ？ ' + (G.mode === 2 ? 'ふたりで {相談|そうだん}してね。' : 'よく {見|み}て えらぼう。') + '</p>';
+    showModal(h, [{ t: 'はじめる', cls: 'main', id: 'bGo', f: function () { startStage(n); } }], 'wide');
+  }
+  F.stageComplete = function (n, quiet) {
+    if (!Logic.complete(G)) return;
+    G.sel = null;
+    if (!quiet) { Snd.clear(); A.cheer = A.t; burst(); }
+    if (n < 2) {
+      G.done[n] = { U: G.shelf.U, L: G.shelf.L, items: G.vessels.map(function (v) { return { type: v.type, row: v.row, col: v.col }; }) };
+      save(); setHint('yay', 2);
+      after(quiet ? 0 : 1.9, function () { interlude(n + 1); });
+    } else if (n === 2) {
+      G.endReady = true; save();
+      after(quiet ? 0 : 1.2, function () { if (G.endReady && G.screen === 'play') { showBubble(true); A.look = -1; A.mouthUntil = A.t + 0.9; A.wig = A.t; Snd.ask(); } });
+    } else {
+      G.cleared = true; save(); setHint('yayFree', 2);
+      after(quiet ? 0 : 1.6, function () {
+        showModal('<h2>ぴったり！</h2><p>この {組|く}み{合|あ}わせも、ぜんぶ {棚|たな}に おさまったね。</p>', [
+          { t: 'つぎの {組|く}み{合|あ}わせ', cls: 'main', id: 'bFreeNext', f: freePlay }, { t: 'タイトルへ', cls: 'sub', f: goTitle }]);
+      });
+    }
+  };
+  function burst() {
+    var c = L.c, S = L.shelf;
+    for (var i = 0; i < 26; i++) A.stars.push({ x: S.x + Math.random() * S.w, y: S.ly - Math.random() * (S.ly - S.top), vy: -c * (0.3 + Math.random() * 0.8), t0: A.t + Math.random() * 0.5, r: c * (0.06 + Math.random() * 0.1) });
+  }
+  F.finalTap = function () {
+    if (!G.endReady) return;
+    G.endReady = false; setScreen('ending'); showBubble(false); A.hintUntil = 0; Snd.tap(); save();
+    A.noMore = true; A.look = -1; A.wig = A.t; A.endTilt = 1;
+    showCap('むすこは こたえました。もう {空|から}の {器|うつわ}は ひとつも ありません。');
+    fin = { t0: A.t, drop: 0 };
+    after(1.0, function () { fin.drop = A.t; Snd.drip(); });
+    after(2.3, function () { A.endTilt = 0; A.mouthUntil = A.t + 2.2; Snd.stopMusic(2.4); A.camTo = 0.9; });
+    after(3.6, function () {
+      showCap('{油|あぶら}は、そこで {止|と}まりました。', [{ t: 'つぎへ ▶', cls: 'main', id: 'bNext', f: startFinale }]);
+    });
+  };
+  function startFinale() {
+    clearTimers(); hideModal(); A.noMore = false; A.endTilt = 0; fin = null; Snd.stopMusic(1.5);
+    setScreen('finale'); setPic('finale'); fade = 1; updateHud(); save();
+    var i = 0;
+    function step() {
+      if (i < FIN.length) {
+        var j = i++; showCap(FIN[j], [{ t: 'つぎへ ▶', cls: 'main', id: 'bNext', f: step }]);
+        if (j === 1) Snd.music('end');
+      } else { hideCap(); G.cleared = true; save(); finalCard(); }
+    }
+    hideCap(); after(2.2, step);
+  }
+  function finalCard() {
+    window.kTrack&&kTrack('game/utsuwa/end');
+    showModal(CREDIT(), [
+      { t: 'べつの {組|く}み{合|あ}わせで あそぶ', cls: 'main', id: 'bFree', f: freePlay },
+      { t: 'もういちど はじめから', id: 'bAgain', f: function () { newGame(G.mode); } },
+      { t: 'タイトルへ', cls: 'sub', id: 'bTitle', f: goTitle }], 'wide');
+  }
+  function freePlay() {
+    var seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0, gn = Logic.gen(Logic.rng(seed));
+    G.endReady = false; startStage(3, gn.types);
+  }
+  function help() {
+    if (G.screen !== 'play') return;
+    var two = G.mode === 2;
+    showModal('<h2>あそびかた</h2>' +
+      (two ? '<p>{左|ひだり}の {子|こ}：{空|から}の {器|うつわ}を ゆびで ひっぱって、お{母|かあ}さんの {前|まえ}へ。</p><p>{右|みぎ}の {子|こ}：{油|あぶら}で {満|み}ちた {器|うつわ}を ひっぱって、{棚|たな}へ。</p>'
+        : '<p>{器|うつわ}を タップ → {置|お}く ところを タップ。ひっぱっても OK。</p>') +
+      RULES() + '<p>ゆびを はなしても {器|うつわ}は われないし、{油|あぶら}も こぼれないよ。{時間|じかん}{切|ぎ}れも なし。</p>' +
+      '<p>{人数|にんずう}の ボタンで、ひとりと ふたりを いつでも きりかえられるよ。</p>',
+      [{ t: 'とじる', cls: 'main', id: 'bClose', f: hideModal }], 'wide');
+  }
+  $('bHome').addEventListener('click', function () { Snd.unlock(); Snd.tap(); goTitle(); });
+  $('bHelp').addEventListener('click', function () { Snd.unlock(); Snd.tap(); help(); });
+
+  /* ---------- 毎フレーム ---------- */
+  F.update = function (dt) {
+    for (var i = 0; i < timers.length; i++) if (A.t >= timers[i].at) { var f = timers[i].fn; timers.splice(i--, 1); f(); }
+    if (G.screen === 'finale') fade = Math.max(0, fade - dt / 1.4);
+    A.vign += ((G.screen === 'ending' && A.camTo < 1 ? 1 : 0) - A.vign) * (1 - Math.exp(-dt * 1.2));
+    if (G.screen !== 'ending' && G.screen !== 'play') { A.camTo = 1; A.cam = 1; }
+  };
+  F.drawFront = function (gg) {
+    if (G.screen !== 'ending' || !fin || !fin.drop) return;
+    var k = A.t - fin.drop, c = L.c, r;
+    if (k < 1.3) {
+      r = c * 0.07 * (k < 0.55 ? k / 0.55 : Math.max(0, 1 - (k - 0.55) / 0.75));
+      if (r > 0.5) Art.drop(gg, A.lip.x, A.lip.y + r * 1.2, r, 0.5);
+    }
+    if (A.noMore) { var R = L.rug; Art.glowRing(gg, R.x + R.w / 2, R.y + R.h / 2, R.w * 0.42, R.h * 0.4, 0.25 + 0.15 * Math.sin(A.t * 3), '#fff3b0'); }
+  };
+  F.relayout = function () {};
+
+  /* ---------- 起動 ---------- */
+  (function favicon() {
+    try {
+      var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d');
+      x.fillStyle = '#f7e9ca'; x.beginPath(); x.arc(32, 32, 31, 0, 7); x.fill();
+      x.translate(32, 57); Art.vesselArt(x, 'p', 52, true);
+      var l = document.createElement('link'); l.rel = 'icon'; l.href = c.toDataURL(); document.head.appendChild(l);
+    } catch (e) {}
+  })();
+  $('bubble').innerHTML = rb(TXT.bubble);
+  resize();
+  var s = load();
+  if (s) { restore(s); G.muted = !!s.muted; Snd.setMuted(G.muted); }
+  goTitle();
+  F.goTitle = goTitle; F.freePlay = freePlay; F.startStage = startStage; F.startStory = startStory; F.startFinale = startFinale; F.continueGame = continueGame;
+  requestAnimationFrame(function (ts) { lastTs = ts; requestAnimationFrame(frame); });
+})();
+
+</script>
+<script src="/feedback.js" data-game="utsuwa" defer></script>
+</body>
+</html>
