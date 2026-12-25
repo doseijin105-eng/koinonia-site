@@ -5,9 +5,9 @@ window.QuestContent={
     {
       "theme": "basic",
       "ref": "創世記 1:1",
-      "jp": "初めに、神が天と地を創造された。",
-      "ruby": "<ruby>初<rt>はじ</rt></ruby>めに、<ruby>神<rt>かみ</rt></ruby>が<ruby>天<rt>てん</rt></ruby>と<ruby>地<rt>ち</rt></ruby>を<ruby>創造<rt>そうぞう</rt></ruby>された。",
-      "romaji": "hajimeni,kamigatenntochiwosouzousareta."
+      "jp": "はじめに神が天と地を創造された。",
+      "ruby": "はじめに<ruby>神<rt>かみ</rt></ruby>が<ruby>天<rt>てん</rt></ruby>と<ruby>地<rt>ち</rt></ruby>を<ruby>創造<rt>そうぞう</rt></ruby>された。",
+      "romaji": "hajimenikamigatenntochiwosouzousareta."
     },
     {
       "theme": "encourage",
@@ -42,35 +42,28 @@ window.QuestContent={
       "ref": "ピリピ人への手紙 4:13",
       "jp": "私を強くしてくださる方によって、私はどんなことでもできるのです。",
       "ruby": "<ruby>私<rt>わたし</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>くしてくださる<ruby>方<rt>かた</rt></ruby>によって、<ruby>私<rt>わたし</rt></ruby>はどんなことでもできるのです。",
-      "romaji": "watashiwotsuyokushitekudasarukataniyotte,watashihadonnakotodemodekirunodesu."
+      "romaji": "watashiwotsuyokushitekudasarukataniyotte,watashihadonnnakotodemodekirunodesu."
     },
     {
       "theme": "christmas",
       "ref": "ルカの福音書 2:11",
-      "jp": "今日ダビデの町で、あなたがたのために、救い主がお生まれになりました。",
-      "ruby": "<ruby>今日<rt>きょう</rt></ruby>ダビデの<ruby>町<rt>まち</rt></ruby>で、あなたがたのために、<ruby>救<rt>すく</rt></ruby>い<ruby>主<rt>ぬし</rt></ruby>がお<ruby>生<rt>う</rt></ruby>まれになりました。",
-      "romaji": "kyoudabidenomachide,anatagatanotameni,sukuinushigaoumareninarimashita."
+      "jp": "今日ダビデの町で、あなたがたのために救い主がお生まれになりました。",
+      "ruby": "<ruby>今日<rt>きょう</rt></ruby>ダビデの<ruby>町<rt>まち</rt></ruby>で、あなたがたのために<ruby>救<rt>すく</rt></ruby>い<ruby>主<rt>ぬし</rt></ruby>がお<ruby>生<rt>う</rt></ruby>まれになりました。",
+      "romaji": "kyoudabidenomachide,anatagatanotamenisukuinushigaoumareninarimashita."
     },
     {
       "theme": "easter",
       "ref": "マタイの福音書 28:6",
-      "jp": "あの方は、ここにはおられません。よみがえられたのです。",
-      "ruby": "あの<ruby>方<rt>かた</rt></ruby>は、ここにはおられません。よみがえられたのです。",
-      "romaji": "anokataha,kokonihaoraremasenn.yomigaeraretanodesu."
-    },
-    {
-      "theme": "encourage",
-      "ref": "創世記 1:1",
-      "jp": "初めに神は天と地とを創造された",
-      "ruby": "<ruby>初<rt>はじ</rt></ruby>めに<ruby>神<rt>かみ</rt></ruby>は<ruby>天<rt>てん</rt></ruby>と<ruby>地<rt>ち</rt></ruby>とを<ruby>創造<rt>そうぞう</rt></ruby>された",
-      "romaji": "hajimenikamihatenntochitowosouzousareta"
+      "jp": "ここにはおられません。前から言っておられたとおり、よみがえられたのです。",
+      "ruby": "ここにはおられません。<ruby>前<rt>まえ</rt></ruby>から<ruby>言<rt>い</rt></ruby>っておられたとおり、よみがえられたのです。",
+      "romaji": "kokonihaoraremasenn.maekaraitteoraretatoori,yomigaeraretanodesu."
     },
     {
       "theme": "love",
       "ref": "テサロニケ人への手紙第一 5:18",
-      "jp": "すべての事について、感謝しなさい。",
-      "ruby": "すべての<ruby>事<rt>こと</rt></ruby>について、<ruby>感謝<rt>かんしゃ</rt></ruby>しなさい。",
-      "romaji": "subetenokotonitsuite,kannshashinasai."
+      "jp": "すべてのことにおいて感謝しなさい。",
+      "ruby": "すべてのことにおいて<ruby>感謝<rt>かんしゃ</rt></ruby>しなさい。",
+      "romaji": "subetenokotonioitekannshashinasai."
     },
     {
       "theme": "love",
@@ -89,8 +82,8 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "箴言 3:5",
-      "jp": "心を尽くして主に拠り頼め。自分の悟りにたよるな。",
-      "ruby": "<ruby>心<rt>こころ</rt></ruby>を<ruby>尽<rt>つ</rt></ruby>くして<ruby>主<rt>しゅ</rt></ruby>に<ruby>拠<rt>よ</rt></ruby>り<ruby>頼<rt>たの</rt></ruby>め。<ruby>自分<rt>じぶん</rt></ruby>の<ruby>悟<rt>さと</rt></ruby>りにたよるな。",
+      "jp": "心を尽くして主に拠り頼め。自分の悟りに頼るな。",
+      "ruby": "<ruby>心<rt>こころ</rt></ruby>を<ruby>尽<rt>つ</rt></ruby>くして<ruby>主<rt>しゅ</rt></ruby>に<ruby>拠<rt>よ</rt></ruby>り<ruby>頼<rt>たの</rt></ruby>め。<ruby>自分<rt>じぶん</rt></ruby>の<ruby>悟<rt>さと</rt></ruby>りに<ruby>頼<rt>たよ</rt></ruby>るな。",
       "romaji": "kokorowotsukushiteshuniyoritanome.jibunnnosatorinitayoruna."
     },
     {
@@ -103,16 +96,16 @@ window.QuestContent={
     {
       "theme": "love",
       "ref": "ローマ人への手紙 8:28",
-      "jp": "神を愛する人々、すなわち、神のご計画に従って召された人々のためには、神がすべてのことを働かせて益としてくださる。",
-      "ruby": "<ruby>神<rt>かみ</rt></ruby>を<ruby>愛<rt>あい</rt></ruby>する<ruby>人々<rt>ひとびと</rt></ruby>、すなわち、<ruby>神<rt>かみ</rt></ruby>のご<ruby>計画<rt>けいかく</rt></ruby>に<ruby>従<rt>したが</rt></ruby>って<ruby>召<rt>め</rt></ruby>された<ruby>人々<rt>ひとびと</rt></ruby>のためには、<ruby>神<rt>かみ</rt></ruby>がすべてのことを<ruby>働<rt>はたら</rt></ruby>かせて<ruby>益<rt>えき</rt></ruby>としてくださる。",
-      "romaji": "kamiwoaisuruhitobito,sunawachi,kaminogokeikakunishitagattemesaretahitobitonotameniha,kamigasubetenokotowohatarakaseteekitoshitekudasaru."
+      "jp": "神を愛する人たち、すなわち、神のご計画にしたがって召された人たちのためには、すべてのことがともに働いて益となることを、私たちは知っています。",
+      "ruby": "<ruby>神<rt>かみ</rt></ruby>を<ruby>愛<rt>あい</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>たち、すなわち、<ruby>神<rt>かみ</rt></ruby>のご<ruby>計画<rt>けいかく</rt></ruby>にしたがって<ruby>召<rt>め</rt></ruby>された<ruby>人<rt>ひと</rt></ruby>たちのためには、すべてのことがともに<ruby>働<rt>はたら</rt></ruby>いて<ruby>益<rt>えき</rt></ruby>となることを、<ruby>私<rt>わたし</rt></ruby>たちは<ruby>知<rt>し</rt></ruby>っています。",
+      "romaji": "kamiwoaisuruhitotachi,sunawachi,kaminogokeikakunishitagattemesaretahitotachinotameniha,subetenokotogatomonihataraiteekitonarukotowo,watashitachihashitteimasu."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 23:1",
-      "jp": "主は私の羊飼い。私には乏しいことがありません。",
-      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<ruby>羊飼<rt>ひつじか</rt></ruby>い。<ruby>私<rt>わたし</rt></ruby>には<ruby>乏<rt>とぼ</rt></ruby>しいことがありません。",
-      "romaji": "shuhawatashinohitsujikai.watashinihatoboshiikotogaarimasenn."
+      "jp": "主は私の羊飼い。私は乏しいことがありません。",
+      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<ruby>羊飼<rt>ひつじか</rt></ruby>い。<ruby>私<rt>わたし</rt></ruby>は<ruby>乏<rt>とぼ</rt></ruby>しいことがありません。",
+      "romaji": "shuhawatashinohitsujikai.watashihatoboshiikotogaarimasenn."
     },
     {
       "theme": "love",
@@ -124,23 +117,9 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "イザヤ書 40:31",
-      "jp": "しかし、主を待ち望む者は新しく力を得、鷲のように翼を広げて上ることができる。",
-      "ruby": "しかし、<ruby>主<rt>しゅ</rt></ruby>を<ruby>待<rt>ま</rt></ruby>ち<ruby>望<rt>のぞ</rt></ruby>む<ruby>者<rt>もの</rt></ruby>は<ruby>新<rt>あたら</rt></ruby>しく<ruby>力<rt>ちから</rt></ruby>を<ruby>得<rt>え</rt></ruby>、<ruby>鷲<rt>わし</rt></ruby>のように<ruby>翼<rt>つばさ</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げて<ruby>上<rt>のぼ</rt></ruby>ることができる。",
-      "romaji": "shikashi,shuwomachinozomumonohaatarashikuchikarawoe,washinoyounitsubasawohirogetenoborukotogadekiru."
-    },
-    {
-      "theme": "encourage",
-      "ref": "創世記 1:1",
-      "jp": "初めに神は天と地を創造された。",
-      "ruby": "<ruby>初<rt>はじ</rt></ruby>めに<ruby>神<rt>かみ</rt></ruby>は<ruby>天<rt>てん</rt></ruby>と<ruby>地<rt>ち</rt></ruby>を<ruby>創造<rt>そうぞう</rt></ruby>された。",
-      "romaji": "hajimenikamihatenntochiwosouzousareta."
-    },
-    {
-      "theme": "encourage",
-      "ref": "創世記 1:3",
-      "jp": "神は言われた。「光あれ。」すると光があった。",
-      "ruby": "<ruby>神<rt>かみ</rt></ruby>は<ruby>言<rt>い</rt></ruby>われた。「<ruby>光<rt>ひかり</rt></ruby>あれ。」すると<ruby>光<rt>ひかり</rt></ruby>があった。",
-      "romaji": "kamihaiwareta.hikariare.surutohikarigaatta."
+      "jp": "しかし、主を待ち望む者は新しく力を得、鷲のように、翼を広げて上ることができる。",
+      "ruby": "しかし、<ruby>主<rt>しゅ</rt></ruby>を<ruby>待<rt>ま</rt></ruby>ち<ruby>望<rt>のぞ</rt></ruby>む<ruby>者<rt>もの</rt></ruby>は<ruby>新<rt>あたら</rt></ruby>しく<ruby>力<rt>ちから</rt></ruby>を<ruby>得<rt>え</rt></ruby>、<ruby>鷲<rt>わし</rt></ruby>のように、<ruby>翼<rt>つばさ</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げて<ruby>上<rt>のぼ</rt></ruby>ることができる。",
+      "romaji": "shikashi,shuwomachinozomumonohaatarashikuchikarawoe,washinoyouni,tsubasawohirogetenoborukotogadekiru."
     },
     {
       "theme": "encourage",
@@ -159,23 +138,23 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "出エジプト記 14:21",
-      "jp": "主は強い東風で海を退かせ、海を干潟とされた。水は分かれた。",
-      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>強<rt>つよ</rt></ruby>い<ruby>東風<rt>ひがしかぜ</rt></ruby>で<ruby>海<rt>うみ</rt></ruby>を<ruby>退<rt>しりぞ</rt></ruby>かせ、<ruby>海<rt>うみ</rt></ruby>を<ruby>干潟<rt>ひがた</rt></ruby>とされた。<ruby>水<rt>みず</rt></ruby>は<ruby>分<rt>わ</rt></ruby>かれた。",
-      "romaji": "shuhatsuyoihigashikazedeumiwoshirizokase,umiwohigatatosareta.mizuhawakareta."
+      "jp": "主は一晩中、強い東風で海を押し戻し、海を乾いた地とされた。水は分かれた。",
+      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>一晩中<rt>ひとばんじゅう</rt></ruby>、<ruby>強<rt>つよ</rt></ruby>い<ruby>東風<rt>ひがしかぜ</rt></ruby>で<ruby>海<rt>うみ</rt></ruby>を<ruby>押<rt>お</rt></ruby>し<ruby>戻<rt>もど</rt></ruby>し、<ruby>海<rt>うみ</rt></ruby>を<ruby>乾<rt>かわ</rt></ruby>いた<ruby>地<rt>ち</rt></ruby>とされた。<ruby>水<rt>みず</rt></ruby>は<ruby>分<rt>わ</rt></ruby>かれた。",
+      "romaji": "shuhahitobannjuu,tsuyoihigashikazedeumiwooshimodoshi,umiwokawaitachitosareta.mizuhawakareta."
     },
     {
       "theme": "encourage",
       "ref": "サムエル記第一 17:45",
-      "jp": "おまえは剣と槍と投げ槍を持って向かって来るが、私は万軍の主の御名によって立ち向かう。",
-      "ruby": "おまえは<ruby>剣<rt>つるぎ</rt></ruby>と<ruby>槍<rt>やり</rt></ruby>と<ruby>投<rt>な</rt></ruby>げ<ruby>槍<rt>やり</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>向<rt>む</rt></ruby>かって<ruby>来<rt>く</rt></ruby>るが、<ruby>私<rt>わたし</rt></ruby>は<ruby>万軍<rt>ばんぐん</rt></ruby>の<ruby>主<rt>しゅ</rt></ruby>の<ruby>御名<rt>みな</rt></ruby>によって<ruby>立<rt>た</rt></ruby>ち<ruby>向<rt>む</rt></ruby>かう。",
-      "romaji": "omaehatsurugitoyaritonageyariwomottemukattekuruga,watashihabanngunnnoshunominaniyottetachimukau."
+      "jp": "おまえは、剣と槍と投げ槍を持って私に向かって来るが、私は、おまえがそしったイスラエルの戦陣の神、万軍の主の御名によって、おまえに立ち向かう。",
+      "ruby": "おまえは、<ruby>剣<rt>つるぎ</rt></ruby>と<ruby>槍<rt>やり</rt></ruby>と<ruby>投<rt>な</rt></ruby>げ<ruby>槍<rt>やり</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>私<rt>わたし</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>来<rt>く</rt></ruby>るが、<ruby>私<rt>わたし</rt></ruby>は、おまえがそしったイスラエルの<ruby>戦陣<rt>せんじん</rt></ruby>の<ruby>神<rt>かみ</rt></ruby>、<ruby>万軍<rt>ばんぐん</rt></ruby>の<ruby>主<rt>しゅ</rt></ruby>の<ruby>御名<rt>みな</rt></ruby>によって、おまえに<ruby>立<rt>た</rt></ruby>ち<ruby>向<rt>む</rt></ruby>かう。",
+      "romaji": "omaeha,tsurugitoyaritonageyariwomottewatashinimukattekuruga,watashiha,omaegasoshittaisuraerunosennjinnnokami,banngunnnoshunominaniyotte,omaenitachimukau."
     },
     {
       "theme": "encourage",
       "ref": "サムエル記第一 17:47",
-      "jp": "戦いは主の戦いであり、主がおまえたちを私たちの手に渡されるからだ。",
-      "ruby": "<ruby>戦<rt>たたか</rt></ruby>いは<ruby>主<rt>しゅ</rt></ruby>の<ruby>戦<rt>たたか</rt></ruby>いであり、<ruby>主<rt>しゅ</rt></ruby>がおまえたちを<ruby>私<rt>わたし</rt></ruby>たちの<ruby>手<rt>て</rt></ruby>に<ruby>渡<rt>わた</rt></ruby>されるからだ。",
-      "romaji": "tatakaihashunotatakaideari,shugaomaetachiwowatashitachinoteniwatasarerukarada."
+      "jp": "この戦いは主の戦いだ。主は、おまえたちをわれわれの手に渡される。",
+      "ruby": "この<ruby>戦<rt>たたか</rt></ruby>いは<ruby>主<rt>しゅ</rt></ruby>の<ruby>戦<rt>たたか</rt></ruby>いだ。<ruby>主<rt>しゅ</rt></ruby>は、おまえたちをわれわれの<ruby>手<rt>て</rt></ruby>に<ruby>渡<rt>わた</rt></ruby>される。",
+      "romaji": "konotatakaihashunotatakaida.shuha,omaetachiwowarewarenoteniwatasareru."
     },
     {
       "theme": "encourage",
@@ -193,31 +172,17 @@ window.QuestContent={
     },
     {
       "theme": "encourage",
-      "ref": "マタイの福音書 28:6",
-      "jp": "ここにはおられません。予告しておられたとおり、よみがえられたのです。",
-      "ruby": "ここにはおられません。<ruby>予告<rt>よこく</rt></ruby>しておられたとおり、よみがえられたのです。",
-      "romaji": "kokonihaoraremasenn.yokokushiteoraretatoori,yomigaeraretanodesu."
-    },
-    {
-      "theme": "encourage",
       "ref": "マタイの福音書 28:20",
-      "jp": "見よ。わたしは、世の終わりまで、いつもあなたがたとともにいます。",
-      "ruby": "<ruby>見<rt>み</rt></ruby>よ。わたしは、<ruby>世<rt>よ</rt></ruby>の<ruby>終<rt>お</rt></ruby>わりまで、いつもあなたがたとともにいます。",
-      "romaji": "miyo.watashiha,yonoowarimade,itsumoanatagatatotomoniimasu."
+      "jp": "見よ。わたしは世の終わりまで、いつもあなたがたとともにいます。",
+      "ruby": "<ruby>見<rt>み</rt></ruby>よ。わたしは<ruby>世<rt>よ</rt></ruby>の<ruby>終<rt>お</rt></ruby>わりまで、いつもあなたがたとともにいます。",
+      "romaji": "miyo.watashihayonoowarimade,itsumoanatagatatotomoniimasu."
     },
     {
       "theme": "encourage",
       "ref": "創世記 1:3",
-      "jp": "光あれ",
-      "ruby": "<ruby>光<rt>ひかり</rt></ruby>あれ",
-      "romaji": "hikariare"
-    },
-    {
-      "theme": "encourage",
-      "ref": "マタイの福音書 6:10",
-      "jp": "御心が天で行われるように地でも行われますように",
-      "ruby": "<ruby>御心<rt>みこころ</rt></ruby>が<ruby>天<rt>てん</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>われるように<ruby>地<rt>ち</rt></ruby>でも<ruby>行<rt>おこな</rt></ruby>われますように",
-      "romaji": "mikokorogatenndeokonawareruyounichidemookonawaremasuyouni"
+      "jp": "光、あれ。",
+      "ruby": "<ruby>光<rt>ひかり</rt></ruby>、あれ。",
+      "romaji": "hikari,are."
     },
     {
       "theme": "encourage",
@@ -229,9 +194,9 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "出エジプト記 14:13",
-      "jp": "恐れてはならない。立ち止まって見よ",
-      "ruby": "<ruby>恐<rt>おそ</rt></ruby>れてはならない。<ruby>立<rt>た</rt></ruby>ち<ruby>止<rt>ど</rt></ruby>まって<ruby>見<rt>み</rt></ruby>よ",
-      "romaji": "osoretehanaranai.tachidomattemiyo"
+      "jp": "今日あなたがたのために行われる主の救いを見なさい。",
+      "ruby": "<ruby>今日<rt>きょう</rt></ruby>あなたがたのために<ruby>行<rt>おこな</rt></ruby>われる<ruby>主<rt>しゅ</rt></ruby>の<ruby>救<rt>すく</rt></ruby>いを<ruby>見<rt>み</rt></ruby>なさい。",
+      "romaji": "kyouanatagatanotameniokonawarerushunosukuiwominasai."
     },
     {
       "theme": "encourage",
@@ -243,16 +208,16 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "詩篇 23:1",
-      "jp": "主はわたしの羊飼い",
-      "ruby": "<ruby>主<rt>しゅ</rt></ruby>はわたしの<ruby>羊飼<rt>ひつじか</rt></ruby>い",
+      "jp": "主は私の羊飼い",
+      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<ruby>羊飼<rt>ひつじか</rt></ruby>い",
       "romaji": "shuhawatashinohitsujikai"
     },
     {
       "theme": "encourage",
       "ref": "詩篇 27:1",
-      "jp": "わたしは恐れない",
-      "ruby": "わたしは<ruby>恐<rt>おそ</rt></ruby>れない",
-      "romaji": "watashihaosorenai"
+      "jp": "だれを私は恐れよう。",
+      "ruby": "だれを<ruby>私<rt>わたし</rt></ruby>は<ruby>恐<rt>おそ</rt></ruby>れよう。",
+      "romaji": "darewowatashihaosoreyou."
     },
     {
       "theme": "encourage",
@@ -260,13 +225,6 @@ window.QuestContent={
       "jp": "主を恐れることは知識の初め",
       "ruby": "<ruby>主<rt>しゅ</rt></ruby>を<ruby>恐<rt>おそ</rt></ruby>れることは<ruby>知識<rt>ちしき</rt></ruby>の<ruby>初<rt>はじ</rt></ruby>め",
       "romaji": "shuwoosorerukotohachishikinohajime"
-    },
-    {
-      "theme": "encourage",
-      "ref": "マタイの福音書 7:7",
-      "jp": "求めなさい。与えられます",
-      "ruby": "<ruby>求<rt>もと</rt></ruby>めなさい。<ruby>与<rt>あた</rt></ruby>えられます",
-      "romaji": "motomenasai.ataeraremasu"
     },
     {
       "theme": "encourage",
@@ -299,9 +257,9 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "ネヘミヤ記 8:10",
-      "jp": "あなたがたの力です",
-      "ruby": "あなたがたの<ruby>力<rt>ちから</rt></ruby>です",
-      "romaji": "anatagatanochikaradesu"
+      "jp": "あなたがたの力だからだ。",
+      "ruby": "あなたがたの<ruby>力<rt>ちから</rt></ruby>だからだ。",
+      "romaji": "anatagatanochikaradakarada."
     },
     {
       "theme": "encourage",
@@ -313,9 +271,9 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "ネヘミヤ記 8:10",
-      "jp": "主を喜ぶことは、あなたがたの力です。",
-      "ruby": "<ruby>主<rt>しゅ</rt></ruby>を<ruby>喜<rt>よろこ</rt></ruby>ぶことは、あなたがたの<ruby>力<rt>ちから</rt></ruby>です。",
-      "romaji": "shuwoyorokobukotoha,anatagatanochikaradesu."
+      "jp": "主を喜ぶことは、あなたがたの力だからだ。",
+      "ruby": "<ruby>主<rt>しゅ</rt></ruby>を<ruby>喜<rt>よろこ</rt></ruby>ぶことは、あなたがたの<ruby>力<rt>ちから</rt></ruby>だからだ。",
+      "romaji": "shuwoyorokobukotoha,anatagatanochikaradakarada."
     },
     {
       "theme": "encourage",
@@ -332,25 +290,18 @@ window.QuestContent={
       "romaji": "surutohikarigaatta."
     },
     {
-      "theme": "encourage",
-      "ref": "イザヤ書 41:10",
-      "jp": "恐れるな。わたしがあなたとともにいるからだ。",
-      "ruby": "<ruby>恐<rt>おそ</rt></ruby>れるな。わたしがあなたとともにいるからだ。",
-      "romaji": "osoreruna.watashigaanatatotomoniirukarada."
-    },
-    {
       "theme": "love",
       "ref": "ヨハネの手紙第一 4:7",
-      "jp": "愛する者たち、私たちは互いに愛し合いましょう。",
-      "ruby": "<ruby>愛<rt>あい</rt></ruby>する<ruby>者<rt>もの</rt></ruby>たち、<ruby>私<rt>わたし</rt></ruby>たちは<ruby>互<rt>たが</rt></ruby>いに<ruby>愛<rt>あい</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いましょう。",
-      "romaji": "aisurumonotachi,watashitachihatagainiaishiaimashou."
+      "jp": "愛する者たち。私たちは互いに愛し合いましょう。",
+      "ruby": "<ruby>愛<rt>あい</rt></ruby>する<ruby>者<rt>もの</rt></ruby>たち。<ruby>私<rt>わたし</rt></ruby>たちは<ruby>互<rt>たが</rt></ruby>いに<ruby>愛<rt>あい</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いましょう。",
+      "romaji": "aisurumonotachi.watashitachihatagainiaishiaimashou."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 23:2",
-      "jp": "主は私を緑の牧場に伏させ、",
-      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>を<ruby>緑<rt>みどり</rt></ruby>の<ruby>牧場<rt>まきば</rt></ruby>に<ruby>伏<rt>ふ</rt></ruby>させ、",
-      "romaji": "shuhawatashiwomidorinomakibanifusase,"
+      "jp": "主は私を緑の牧場に伏させ　いこいのみぎわに伴われます。",
+      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>を<ruby>緑<rt>みどり</rt></ruby>の<ruby>牧場<rt>まきば</rt></ruby>に<ruby>伏<rt>ふ</rt></ruby>させ　いこいのみぎわに<ruby>伴<rt>ともな</rt></ruby>われます。",
+      "romaji": "shuhawatashiwomidorinomakibanifusaseikoinomigiwanitomonawaremasu."
     },
     {
       "theme": "encourage",
@@ -411,9 +362,9 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "ヨシュア記 1:9",
-      "jp": "あなたの神、主が、あなたとともにおられるからである。",
-      "ruby": "あなたの<ruby>神<rt>かみ</rt></ruby>、<ruby>主<rt>しゅ</rt></ruby>が、あなたとともにおられるからである。",
-      "romaji": "anatanokami,shuga,anatatotomoniorarerukaradearu."
+      "jp": "あなたの神、主があなたとともにいるのだから。",
+      "ruby": "あなたの<ruby>神<rt>かみ</rt></ruby>、<ruby>主<rt>しゅ</rt></ruby>があなたとともにいるのだから。",
+      "romaji": "anatanokami,shugaanatatotomoniirunodakara."
     },
     {
       "theme": "encourage",
@@ -488,9 +439,9 @@ window.QuestContent={
     {
       "theme": "easter",
       "ref": "ヨハネの福音書 11:25",
-      "jp": "わたしを信じる者は、死んでも生きるのです。",
-      "ruby": "わたしを<ruby>信<rt>しん</rt></ruby>じる<ruby>者<rt>もの</rt></ruby>は、<ruby>死<rt>し</rt></ruby>んでも<ruby>生<rt>い</rt></ruby>きるのです。",
-      "romaji": "watashiwoshinnjirumonoha,shinndemoikirunodesu."
+      "jp": "わたしを信じる者は死んでも生きるのです。",
+      "ruby": "わたしを<ruby>信<rt>しん</rt></ruby>じる<ruby>者<rt>もの</rt></ruby>は<ruby>死<rt>し</rt></ruby>んでも<ruby>生<rt>い</rt></ruby>きるのです。",
+      "romaji": "watashiwoshinnjirumonohashinndemoikirunodesu."
     },
     {
       "theme": "easter",
@@ -502,9 +453,9 @@ window.QuestContent={
     {
       "theme": "easter",
       "ref": "マルコの福音書 16:6",
-      "jp": "ご覧なさい。ここがあの方の納められた所です。",
-      "ruby": "ご<ruby>覧<rt>らん</rt></ruby>なさい。ここがあの<ruby>方<rt>かた</rt></ruby>の<ruby>納<rt>おさ</rt></ruby>められた<ruby>所<rt>ところ</rt></ruby>です。",
-      "romaji": "gorannnasai.kokogaanokatanoosameraretatokorodesu."
+      "jp": "ご覧なさい。ここがあの方の納められていた場所です。",
+      "ruby": "ご<ruby>覧<rt>らん</rt></ruby>なさい。ここがあの<ruby>方<rt>かた</rt></ruby>の<ruby>納<rt>おさ</rt></ruby>められていた<ruby>場所<rt>ばしょ</rt></ruby>です。",
+      "romaji": "gorannnasai.kokogaanokatanoosamerareteitabashodesu."
     },
     {
       "theme": "easter",
@@ -523,9 +474,9 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "詩篇 119:105",
-      "jp": "あなたのみことばは、私の足のともしび、私の道の光です。",
-      "ruby": "あなたのみことばは、<ruby>私<rt>わたし</rt></ruby>の<ruby>足<rt>あし</rt></ruby>のともしび、<ruby>私<rt>わたし</rt></ruby>の<ruby>道<rt>みち</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>です。",
-      "romaji": "anatanomikotobaha,watashinoashinotomoshibi,watashinomichinohikaridesu."
+      "jp": "あなたのみことばは　私の足のともしび　私の道の光です。",
+      "ruby": "あなたのみことばは　<ruby>私<rt>わたし</rt></ruby>の<ruby>足<rt>あし</rt></ruby>のともしび　<ruby>私<rt>わたし</rt></ruby>の<ruby>道<rt>みち</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>です。",
+      "romaji": "anatanomikotobahawatashinoashinotomoshibiwatashinomichinohikaridesu."
     },
     {
       "theme": "encourage",
@@ -544,9 +495,9 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "箴言 4:23",
-      "jp": "力の限り、見張って、あなたの心を見守れ。いのちの泉はこれから湧く。",
-      "ruby": "<ruby>力<rt>ちから</rt></ruby>の<ruby>限<rt>かぎ</rt></ruby>り、<ruby>見張<rt>みは</rt></ruby>って、あなたの<ruby>心<rt>こころ</rt></ruby>を<ruby>見守<rt>みまも</rt></ruby>れ。いのちの<ruby>泉<rt>いずみ</rt></ruby>はこれから<ruby>湧<rt>わ</rt></ruby>く。",
-      "romaji": "chikaranokagiri,mihatte,anatanokokorowomimamore.inochinoizumihakorekarawaku."
+      "jp": "何を見張るよりも、あなたの心を見守れ。いのちの泉はこれから湧く。",
+      "ruby": "<ruby>何<rt>なに</rt></ruby>を<ruby>見張<rt>みは</rt></ruby>るよりも、あなたの<ruby>心<rt>こころ</rt></ruby>を<ruby>見守<rt>みまも</rt></ruby>れ。いのちの<ruby>泉<rt>いずみ</rt></ruby>はこれから<ruby>湧<rt>わ</rt></ruby>く。",
+      "romaji": "naniwomiharuyorimo,anatanokokorowomimamore.inochinoizumihakorekarawaku."
     },
     {
       "theme": "encourage",
@@ -572,13 +523,13 @@ window.QuestContent={
     {
       "theme": "love",
       "ref": "テモテへの手紙第二 1:7",
-      "jp": "神が私たちに与えてくださったものは、臆病の霊ではなく、力と愛と慎み深さの霊です。",
-      "ruby": "<ruby>神<rt>かみ</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>たちに<ruby>与<rt>あた</rt></ruby>えてくださったものは、<ruby>臆病<rt>おくびょう</rt></ruby>の<ruby>霊<rt>れい</rt></ruby>ではなく、<ruby>力<rt>ちから</rt></ruby>と<ruby>愛<rt>あい</rt></ruby>と<ruby>慎<rt>つつし</rt></ruby>み<ruby>深<rt>ぶか</rt></ruby>さの<ruby>霊<rt>れい</rt></ruby>です。",
-      "romaji": "kamigawatashitachiniataetekudasattamonoha,okubyounoreidehanaku,chikaratoaitotsutsushimibukasanoreidesu."
+      "jp": "神は私たちに、臆病の霊ではなく、力と愛と慎みの霊を与えてくださいました。",
+      "ruby": "<ruby>神<rt>かみ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>たちに、<ruby>臆病<rt>おくびょう</rt></ruby>の<ruby>霊<rt>れい</rt></ruby>ではなく、<ruby>力<rt>ちから</rt></ruby>と<ruby>愛<rt>あい</rt></ruby>と<ruby>慎<rt>つつし</rt></ruby>みの<ruby>霊<rt>れい</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えてくださいました。",
+      "romaji": "kamihawatashitachini,okubyounoreidehanaku,chikaratoaitotsutsushiminoreiwoataetekudasaimashita."
     },
     {
       "theme": "encourage",
-      "ref": "ガラテヤ人への手紙 2:20",
+      "ref": "ガラテヤ人への手紙 2:19",
       "jp": "私はキリストとともに十字架につけられました。",
       "ruby": "<ruby>私<rt>わたし</rt></ruby>はキリストとともに<ruby>十字架<rt>じゅうじか</rt></ruby>につけられました。",
       "romaji": "watashihakirisutototomonijuujikanitsukeraremashita."
@@ -593,16 +544,16 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "ヤコブの手紙 1:5",
-      "jp": "あなたがたの中に知恵の欠けている人がいるなら、",
-      "ruby": "あなたがたの<ruby>中<rt>なか</rt></ruby>に<ruby>知恵<rt>ちえ</rt></ruby>の<ruby>欠<rt>か</rt></ruby>けている<ruby>人<rt>ひと</rt></ruby>がいるなら、",
-      "romaji": "anatagatanonakanichienokaketeiruhitogairunara,"
+      "jp": "あなたがたのうちに、知恵に欠けている人がいるなら、",
+      "ruby": "あなたがたのうちに、<ruby>知恵<rt>ちえ</rt></ruby>に<ruby>欠<rt>か</rt></ruby>けている<ruby>人<rt>ひと</rt></ruby>がいるなら、",
+      "romaji": "anatagatanouchini,chienikaketeiruhitogairunara,"
     },
     {
       "theme": "encourage",
       "ref": "ヤコブの手紙 1:5",
-      "jp": "すべての人に惜しみなく、とがめることなく与えてくださる神に求めなさい。",
-      "ruby": "すべての<ruby>人<rt>ひと</rt></ruby>に<ruby>惜<rt>お</rt></ruby>しみなく、とがめることなく<ruby>与<rt>あた</rt></ruby>えてくださる<ruby>神<rt>かみ</rt></ruby>に<ruby>求<rt>もと</rt></ruby>めなさい。",
-      "romaji": "subetenohitonioshiminaku,togamerukotonakuataetekudasarukaminimotomenasai."
+      "jp": "だれにでも惜しみなく、とがめることなく与えてくださる神に求めなさい。",
+      "ruby": "だれにでも<ruby>惜<rt>お</rt></ruby>しみなく、とがめることなく<ruby>与<rt>あた</rt></ruby>えてくださる<ruby>神<rt>かみ</rt></ruby>に<ruby>求<rt>もと</rt></ruby>めなさい。",
+      "romaji": "darenidemooshiminaku,togamerukotonakuataetekudasarukaminimotomenasai."
     },
     {
       "theme": "encourage",
@@ -648,108 +599,101 @@ window.QuestContent={
     },
     {
       "theme": "encourage",
-      "ref": "ネヘミヤ記 8:10",
-      "jp": "主を喜ぶことは、あなたがたの力だからです。",
-      "ruby": "<ruby>主<rt>しゅ</rt></ruby>を<ruby>喜<rt>よろこ</rt></ruby>ぶことは、あなたがたの<ruby>力<rt>ちから</rt></ruby>だからです。",
-      "romaji": "shuwoyorokobukotoha,anatagatanochikaradakaradesu."
-    },
-    {
-      "theme": "encourage",
       "ref": "詩篇 1:1",
-      "jp": "いかに幸いなことか。悪者のはかりごとに歩まず、",
-      "ruby": "いかに<ruby>幸<rt>さいわ</rt></ruby>いなことか。<ruby>悪者<rt>わるもの</rt></ruby>のはかりごとに<ruby>歩<rt>あゆ</rt></ruby>まず、",
-      "romaji": "ikanisaiwainakotoka.warumononohakarigotoniayumazu,"
+      "jp": "幸いなことよ　悪しき者のはかりごとに歩まず　罪人の道に立たず　嘲る者の座に着かない人。",
+      "ruby": "<ruby>幸<rt>さいわ</rt></ruby>いなことよ　<ruby>悪<rt>あ</rt></ruby>しき<ruby>者<rt>もの</rt></ruby>のはかりごとに<ruby>歩<rt>あゆ</rt></ruby>まず　<ruby>罪人<rt>つみびと</rt></ruby>の<ruby>道<rt>みち</rt></ruby>に<ruby>立<rt>た</rt></ruby>たず　<ruby>嘲<rt>あざけ</rt></ruby>る<ruby>者<rt>もの</rt></ruby>の<ruby>座<rt>ざ</rt></ruby>に<ruby>着<rt>つ</rt></ruby>かない<ruby>人<rt>ひと</rt></ruby>。",
+      "romaji": "saiwainakotoyoashikimononohakarigotoniayumazutsumibitonomichinitatazuazakerumononozanitsukanaihito."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 19:14",
-      "jp": "私の口のことばと、私の心の思いが、御前に、好ましいものとなりますように。",
-      "ruby": "<ruby>私<rt>わたし</rt></ruby>の<ruby>口<rt>くち</rt></ruby>のことばと、<ruby>私<rt>わたし</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>の<ruby>思<rt>おも</rt></ruby>いが、<ruby>御前<rt>みまえ</rt></ruby>に、<ruby>好<rt>この</rt></ruby>ましいものとなりますように。",
-      "romaji": "watashinokuchinokotobato,watashinokokoronoomoiga,mimaeni,konomashiimonotonarimasuyouni."
+      "jp": "私の口のことばと　私の心の思いとが　御前に受け入れられますように。",
+      "ruby": "<ruby>私<rt>わたし</rt></ruby>の<ruby>口<rt>くち</rt></ruby>のことばと　<ruby>私<rt>わたし</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>の<ruby>思<rt>おも</rt></ruby>いとが　<ruby>御前<rt>みまえ</rt></ruby>に<ruby>受<rt>う</rt></ruby>け<ruby>入<rt>い</rt></ruby>れられますように。",
+      "romaji": "watashinokuchinokotobatowatashinokokoronoomoitogamimaeniukeireraremasuyouni."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 27:1",
-      "jp": "主は私の光、私の救い。だれを私は恐れよう。",
-      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>の<ruby>救<rt>すく</rt></ruby>い。だれを<ruby>私<rt>わたし</rt></ruby>は<ruby>恐<rt>おそ</rt></ruby>れよう。",
-      "romaji": "shuhawatashinohikari,watashinosukui.darewowatashihaosoreyou."
+      "jp": "主は私の光　私の救い。だれを私は恐れよう。",
+      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>　<ruby>私<rt>わたし</rt></ruby>の<ruby>救<rt>すく</rt></ruby>い。だれを<ruby>私<rt>わたし</rt></ruby>は<ruby>恐<rt>おそ</rt></ruby>れよう。",
+      "romaji": "shuhawatashinohikariwatashinosukui.darewowatashihaosoreyou."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 34:8",
-      "jp": "主のすばらしさを味わい、これを見つめよ。",
-      "ruby": "<ruby>主<rt>しゅ</rt></ruby>のすばらしさを<ruby>味<rt>あじ</rt></ruby>わい、これを<ruby>見<rt>み</rt></ruby>つめよ。",
-      "romaji": "shunosubarashisawoajiwai,korewomitsumeyo."
+      "jp": "味わい　見つめよ。主がいつくしみ深い方であることを。",
+      "ruby": "<ruby>味<rt>あじ</rt></ruby>わい　<ruby>見<rt>み</rt></ruby>つめよ。<ruby>主<rt>しゅ</rt></ruby>がいつくしみ<ruby>深<rt>ふか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>であることを。",
+      "romaji": "ajiwaimitsumeyo.shugaitsukushimifukaikatadearukotowo."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 46:1",
-      "jp": "神は私たちの避け所、また力。苦難のとき、いと近き助け。",
-      "ruby": "<ruby>神<rt>かみ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>たちの<ruby>避<rt>さ</rt></ruby>け<ruby>所<rt>どころ</rt></ruby>、また<ruby>力<rt>ちから</rt></ruby>。<ruby>苦難<rt>くなん</rt></ruby>のとき、いと<ruby>近<rt>ちか</rt></ruby>き<ruby>助<rt>たす</rt></ruby>け。",
-      "romaji": "kamihawatashitachinosakedokoro,matachikara.kunannnotoki,itochikakitasuke."
+      "jp": "神は　われらの避け所　また力。苦しむとき　そこにある強き助け。",
+      "ruby": "<ruby>神<rt>かみ</rt></ruby>は　われらの<ruby>避<rt>さ</rt></ruby>け<ruby>所<rt>どころ</rt></ruby>　また<ruby>力<rt>ちから</rt></ruby>。<ruby>苦<rt>くる</rt></ruby>しむとき　そこにある<ruby>強<rt>つよ</rt></ruby>き<ruby>助<rt>たす</rt></ruby>け。",
+      "romaji": "kamihawareranosakedokoromatachikara.kurushimutokisokoniarutsuyokitasuke."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 51:10",
-      "jp": "神よ。私にきよい心を造り、ゆるがない霊を私のうちに新しくしてください。",
-      "ruby": "<ruby>神<rt>かみ</rt></ruby>よ。<ruby>私<rt>わたし</rt></ruby>にきよい<ruby>心<rt>こころ</rt></ruby>を<ruby>造<rt>つく</rt></ruby>り、ゆるがない<ruby>霊<rt>れい</rt></ruby>を<ruby>私<rt>わたし</rt></ruby>のうちに<ruby>新<rt>あたら</rt></ruby>しくしてください。",
-      "romaji": "kamiyo.watashinikiyoikokorowotsukuri,yuruganaireiwowatashinouchiniatarashikushitekudasai."
+      "jp": "神よ　私にきよい心を造り　揺るがない霊を　私のうちに新しくしてください。",
+      "ruby": "<ruby>神<rt>かみ</rt></ruby>よ　<ruby>私<rt>わたし</rt></ruby>にきよい<ruby>心<rt>こころ</rt></ruby>を<ruby>造<rt>つく</rt></ruby>り　<ruby>揺<rt>ゆ</rt></ruby>るがない<ruby>霊<rt>れい</rt></ruby>を　<ruby>私<rt>わたし</rt></ruby>のうちに<ruby>新<rt>あたら</rt></ruby>しくしてください。",
+      "romaji": "kamiyowatashinikiyoikokorowotsukuriyuruganaireiwowatashinouchiniatarashikushitekudasai."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 103:1",
-      "jp": "わがたましいよ、主をほめたたえよ。私のうちにあるすべてのものよ、聖なる御名をほめたたえよ。",
-      "ruby": "わがたましいよ、<ruby>主<rt>しゅ</rt></ruby>をほめたたえよ。<ruby>私<rt>わたし</rt></ruby>のうちにあるすべてのものよ、<ruby>聖<rt>せい</rt></ruby>なる<ruby>御名<rt>みな</rt></ruby>をほめたたえよ。",
-      "romaji": "wagatamashiiyo,shuwohometataeyo.watashinouchiniarusubetenomonoyo,seinaruminawohometataeyo."
+      "jp": "わがたましいよ　主をほめたたえよ。私のうちにあるすべてのものよ　聖なる御名をほめたたえよ。",
+      "ruby": "わがたましいよ　<ruby>主<rt>しゅ</rt></ruby>をほめたたえよ。<ruby>私<rt>わたし</rt></ruby>のうちにあるすべてのものよ　<ruby>聖<rt>せい</rt></ruby>なる<ruby>御名<rt>みな</rt></ruby>をほめたたえよ。",
+      "romaji": "wagatamashiiyoshuwohometataeyo.watashinouchiniarusubetenomonoyoseinaruminawohometataeyo."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 119:9",
-      "jp": "若者はどのようにして、自分の歩みをきよく保てるでしょうか。",
-      "ruby": "<ruby>若者<rt>わかもの</rt></ruby>はどのようにして、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>みをきよく<ruby>保<rt>たも</rt></ruby>てるでしょうか。",
-      "romaji": "wakamonohadonoyounishite,jibunnnoayumiwokiyokutamoterudeshouka."
+      "jp": "どのようにして若い人は　自分の道を　清く保つことができるでしょうか。",
+      "ruby": "どのようにして<ruby>若<rt>わか</rt></ruby>い<ruby>人<rt>ひと</rt></ruby>は　<ruby>自分<rt>じぶん</rt></ruby>の<ruby>道<rt>みち</rt></ruby>を　<ruby>清<rt>きよ</rt></ruby>く<ruby>保<rt>たも</rt></ruby>つことができるでしょうか。",
+      "romaji": "donoyounishitewakaihitohajibunnnomichiwokiyokutamotsukotogadekirudeshouka."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 121:1",
-      "jp": "私は山に向かって目を上げる。私の助けは、どこから来るのだろうか。",
-      "ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>山<rt>やま</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>目<rt>め</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げる。<ruby>私<rt>わたし</rt></ruby>の<ruby>助<rt>たす</rt></ruby>けは、どこから<ruby>来<rt>く</rt></ruby>るのだろうか。",
-      "romaji": "watashihayamanimukattemewoageru.watashinotasukeha,dokokarakurunodarouka."
+      "jp": "私は山に向かって目を上げる。私の助けは　どこから来るのか。",
+      "ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>山<rt>やま</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>目<rt>め</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げる。<ruby>私<rt>わたし</rt></ruby>の<ruby>助<rt>たす</rt></ruby>けは　どこから<ruby>来<rt>く</rt></ruby>るのか。",
+      "romaji": "watashihayamanimukattemewoageru.watashinotasukehadokokarakurunoka."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 121:2",
-      "jp": "私の助けは、天地を造られた主から来る。",
-      "ruby": "<ruby>私<rt>わたし</rt></ruby>の<ruby>助<rt>たす</rt></ruby>けは、<ruby>天地<rt>てんち</rt></ruby>を<ruby>造<rt>つく</rt></ruby>られた<ruby>主<rt>しゅ</rt></ruby>から<ruby>来<rt>く</rt></ruby>る。",
-      "romaji": "watashinotasukeha,tennchiwotsukuraretashukarakuru."
+      "jp": "私の助けは主から来る。天地を造られたお方から。",
+      "ruby": "<ruby>私<rt>わたし</rt></ruby>の<ruby>助<rt>たす</rt></ruby>けは<ruby>主<rt>しゅ</rt></ruby>から<ruby>来<rt>く</rt></ruby>る。<ruby>天地<rt>てんち</rt></ruby>を<ruby>造<rt>つく</rt></ruby>られたお<ruby>方<rt>かた</rt></ruby>から。",
+      "romaji": "watashinotasukehashukarakuru.tennchiwotsukuraretaokatakara."
     },
     {
       "theme": "love",
       "ref": "詩篇 139:14",
-      "jp": "私はあなたに感謝します。私は恐ろしいほどに、驚くべきものに造り上げられています。",
-      "ruby": "<ruby>私<rt>わたし</rt></ruby>はあなたに<ruby>感謝<rt>かんしゃ</rt></ruby>します。<ruby>私<rt>わたし</rt></ruby>は<ruby>恐<rt>おそ</rt></ruby>ろしいほどに、<ruby>驚<rt>おどろ</rt></ruby>くべきものに<ruby>造<rt>つく</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げられています。",
-      "romaji": "watashihaanatanikannshashimasu.watashihaosoroshiihodoni,odorokubekimononitsukuriagerareteimasu."
+      "jp": "私は感謝します。あなたは私に奇しいことをなさって　恐ろしいほどです。",
+      "ruby": "<ruby>私<rt>わたし</rt></ruby>は<ruby>感謝<rt>かんしゃ</rt></ruby>します。あなたは<ruby>私<rt>わたし</rt></ruby>に<ruby>奇<rt>くす</rt></ruby>しいことをなさって　<ruby>恐<rt>おそ</rt></ruby>ろしいほどです。",
+      "romaji": "watashihakannshashimasu.anatahawatashinikusushiikotowonasatteosoroshiihododesu."
     },
     {
       "theme": "encourage",
       "ref": "箴言 16:3",
-      "jp": "あなたのしようとすることを主にゆだねよ。そうすれば、あなたの計画は揺るがない。",
-      "ruby": "あなたのしようとすることを<ruby>主<rt>しゅ</rt></ruby>にゆだねよ。そうすれば、あなたの<ruby>計画<rt>けいかく</rt></ruby>は<ruby>揺<rt>ゆ</rt></ruby>るがない。",
-      "romaji": "anatanoshiyoutosurukotowoshuniyudaneyo.sousureba,anatanokeikakuhayuruganai."
+      "jp": "あなたのわざを主にゆだねよ。そうすれば、あなたの計画は堅く立つ。",
+      "ruby": "あなたのわざを<ruby>主<rt>しゅ</rt></ruby>にゆだねよ。そうすれば、あなたの<ruby>計画<rt>けいかく</rt></ruby>は<ruby>堅<rt>かた</rt></ruby>く<ruby>立<rt>た</rt></ruby>つ。",
+      "romaji": "anatanowazawoshuniyudaneyo.sousureba,anatanokeikakuhakatakutatsu."
     },
     {
       "theme": "encourage",
       "ref": "箴言 16:9",
-      "jp": "人は心に自分の道を思い巡らす。しかし、主が人の歩みを確かなものにされる。",
-      "ruby": "<ruby>人<rt>ひと</rt></ruby>は<ruby>心<rt>こころ</rt></ruby>に<ruby>自分<rt>じぶん</rt></ruby>の<ruby>道<rt>みち</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>巡<rt>めぐ</rt></ruby>らす。しかし、<ruby>主<rt>しゅ</rt></ruby>が<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>みを<ruby>確<rt>たし</rt></ruby>かなものにされる。",
-      "romaji": "hitohakokoronijibunnnomichiwoomoimegurasu.shikashi,shugahitonoayumiwotashikanamononisareru."
+      "jp": "人は心に自分の道を思い巡らす。しかし、主が人の歩みを確かにされる。",
+      "ruby": "<ruby>人<rt>ひと</rt></ruby>は<ruby>心<rt>こころ</rt></ruby>に<ruby>自分<rt>じぶん</rt></ruby>の<ruby>道<rt>みち</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>巡<rt>めぐ</rt></ruby>らす。しかし、<ruby>主<rt>しゅ</rt></ruby>が<ruby>人<rt>ひと</rt></ruby>の<ruby>歩<rt>あゆ</rt></ruby>みを<ruby>確<rt>たし</rt></ruby>かにされる。",
+      "romaji": "hitohakokoronijibunnnomichiwoomoimegurasu.shikashi,shugahitonoayumiwotashikanisareru."
     },
     {
       "theme": "encourage",
       "ref": "伝道者の書 3:1",
-      "jp": "天の下では、何事にも定まった時期があり、すべての営みには時がある。",
-      "ruby": "<ruby>天<rt>てん</rt></ruby>の<ruby>下<rt>もと</rt></ruby>では、<ruby>何事<rt>なにごと</rt></ruby>にも<ruby>定<rt>さだ</rt></ruby>まった<ruby>時期<rt>じき</rt></ruby>があり、すべての<ruby>営<rt>いとな</rt></ruby>みには<ruby>時<rt>とき</rt></ruby>がある。",
-      "romaji": "tennnomotodeha,nanigotonimosadamattajikigaari,subetenoitonaminihatokigaaru."
+      "jp": "すべてのことには定まった時期があり、天の下のすべての営みに時がある。",
+      "ruby": "すべてのことには<ruby>定<rt>さだ</rt></ruby>まった<ruby>時期<rt>じき</rt></ruby>があり、<ruby>天<rt>てん</rt></ruby>の<ruby>下<rt>した</rt></ruby>のすべての<ruby>営<rt>いとな</rt></ruby>みに<ruby>時<rt>とき</rt></ruby>がある。",
+      "romaji": "subetenokotonihasadamattajikigaari,tennnoshitanosubetenoitonaminitokigaaru."
     },
     {
       "theme": "encourage",
@@ -768,9 +712,9 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "イザヤ書 53:5",
-      "jp": "しかし、彼は私たちの背きのために刺され、私たちの咎のために砕かれた。",
-      "ruby": "しかし、<ruby>彼<rt>かれ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>たちの<ruby>背<rt>そむ</rt></ruby>きのために<ruby>刺<rt>さ</rt></ruby>され、<ruby>私<rt>わたし</rt></ruby>たちの<ruby>咎<rt>とが</rt></ruby>のために<ruby>砕<rt>くだ</rt></ruby>かれた。",
-      "romaji": "shikashi,karehawatashitachinosomukinotamenisasare,watashitachinotoganotamenikudakareta."
+      "jp": "しかし、彼は私たちの背きのために刺され、私たちの咎のために砕かれたのだ。",
+      "ruby": "しかし、<ruby>彼<rt>かれ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>たちの<ruby>背<rt>そむ</rt></ruby>きのために<ruby>刺<rt>さ</rt></ruby>され、<ruby>私<rt>わたし</rt></ruby>たちの<ruby>咎<rt>とが</rt></ruby>のために<ruby>砕<rt>くだ</rt></ruby>かれたのだ。",
+      "romaji": "shikashi,karehawatashitachinosomukinotamenisasare,watashitachinotoganotamenikudakaretanoda."
     },
     {
       "theme": "encourage",
@@ -782,16 +726,16 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "エレミヤ書 33:3",
-      "jp": "わたしを呼べ。そうすれば、わたしはあなたに答え、あなたが知らない、理解を超えた大いなることを、あなたに告げよう。",
-      "ruby": "わたしを<ruby>呼<rt>よ</rt></ruby>べ。そうすれば、わたしはあなたに<ruby>答<rt>こた</rt></ruby>え、あなたが<ruby>知<rt>し</rt></ruby>らない、<ruby>理解<rt>りかい</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えた<ruby>大<rt>おお</rt></ruby>いなることを、あなたに<ruby>告<rt>つ</rt></ruby>げよう。",
-      "romaji": "watashiwoyobe.sousureba,watashihaanatanikotae,anatagashiranai,rikaiwokoetaooinarukotowo,anatanitsugeyou."
+      "jp": "わたしを呼べ。そうすれば、わたしはあなたに答え、あなたが知らない理解を超えた大いなることを、あなたに告げよう。",
+      "ruby": "わたしを<ruby>呼<rt>よ</rt></ruby>べ。そうすれば、わたしはあなたに<ruby>答<rt>こた</rt></ruby>え、あなたが<ruby>知<rt>し</rt></ruby>らない<ruby>理解<rt>りかい</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えた<ruby>大<rt>おお</rt></ruby>いなることを、あなたに<ruby>告<rt>つ</rt></ruby>げよう。",
+      "romaji": "watashiwoyobe.sousureba,watashihaanatanikotae,anatagashiranairikaiwokoetaooinarukotowo,anatanitsugeyou."
     },
     {
       "theme": "encourage",
       "ref": "ゼパニヤ書 3:17",
-      "jp": "あなたの神、主は、あなたのただ中におられる。救いをもたらす勇士だ。",
-      "ruby": "あなたの<ruby>神<rt>かみ</rt></ruby>、<ruby>主<rt>しゅ</rt></ruby>は、あなたのただ<ruby>中<rt>なか</rt></ruby>におられる。<ruby>救<rt>すく</rt></ruby>いをもたらす<ruby>勇士<rt>ゆうし</rt></ruby>だ。",
-      "romaji": "anatanokami,shuha,anatanotadanakaniorareru.sukuiwomotarasuyuushida."
+      "jp": "あなたの神、主は、あなたのただ中にあって救いの勇士だ。",
+      "ruby": "あなたの<ruby>神<rt>かみ</rt></ruby>、<ruby>主<rt>しゅ</rt></ruby>は、あなたのただ<ruby>中<rt>なか</rt></ruby>にあって<ruby>救<rt>すく</rt></ruby>いの<ruby>勇士<rt>ゆうし</rt></ruby>だ。",
+      "romaji": "anatanokami,shuha,anatanotadanakaniattesukuinoyuushida."
     },
     {
       "theme": "encourage",
@@ -817,30 +761,30 @@ window.QuestContent={
     {
       "theme": "love",
       "ref": "マタイの福音書 22:39",
-      "jp": "次に重要な戒めもこれと同じです。『あなたの隣人を自分自身のように愛しなさい。』",
-      "ruby": "<ruby>次<rt>つぎ</rt></ruby>に<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>戒<rt>いまし</rt></ruby>めもこれと<ruby>同<rt>おな</rt></ruby>じです。『あなたの<ruby>隣人<rt>りんじん</rt></ruby>を<ruby>自分自身<rt>じぶんじしん</rt></ruby>のように<ruby>愛<rt>あい</rt></ruby>しなさい。』",
-      "romaji": "tsuginijuuyounaimashimemokoretoonajidesu.anatanorinnjinnwojibunnjishinnnoyouniaishinasai."
+      "jp": "あなたの隣人を自分自身のように愛しなさい。",
+      "ruby": "あなたの<ruby>隣人<rt>りんじん</rt></ruby>を<ruby>自分<rt>じぶん</rt></ruby><ruby>自身<rt>じしん</rt></ruby>のように<ruby>愛<rt>あい</rt></ruby>しなさい。",
+      "romaji": "anatanorinnjinnwojibunnjishinnnoyouniaishinasai."
     },
     {
       "theme": "encourage",
       "ref": "マルコの福音書 10:27",
-      "jp": "人にはできないことですが、神にはできます。神にはどんなことでもできるのです。",
-      "ruby": "<ruby>人<rt>ひと</rt></ruby>にはできないことですが、<ruby>神<rt>かみ</rt></ruby>にはできます。<ruby>神<rt>かみ</rt></ruby>にはどんなことでもできるのです。",
-      "romaji": "hitonihadekinaikotodesuga,kaminihadekimasu.kaminihadonnnakotodemodekirunodesu."
+      "jp": "それは人にはできないことです。しかし、神は違います。神にはどんなことでもできるのです。",
+      "ruby": "それは<ruby>人<rt>ひと</rt></ruby>にはできないことです。しかし、<ruby>神<rt>かみ</rt></ruby>は<ruby>違<rt>ちが</rt></ruby>います。<ruby>神<rt>かみ</rt></ruby>にはどんなことでもできるのです。",
+      "romaji": "sorehahitonihadekinaikotodesu.shikashi,kamihachigaimasu.kaminihadonnnakotodemodekirunodesu."
     },
     {
       "theme": "encourage",
       "ref": "ルカの福音書 1:37",
-      "jp": "神にとって不可能なことは一つもありません。",
-      "ruby": "<ruby>神<rt>かみ</rt></ruby>にとって<ruby>不可能<rt>ふかのう</rt></ruby>なことは<ruby>一<rt>ひと</rt></ruby>つもありません。",
-      "romaji": "kaminitottefukanounakotohahitotsumoarimasenn."
+      "jp": "神にとって不可能なことは何もありません。",
+      "ruby": "<ruby>神<rt>かみ</rt></ruby>にとって<ruby>不<rt>ふ</rt></ruby><ruby>可能<rt>かのう</rt></ruby>なことは<ruby>何<rt>なに</rt></ruby>もありません。",
+      "romaji": "kaminitottefukanounakotohananimoarimasenn."
     },
     {
       "theme": "encourage",
       "ref": "ルカの福音書 6:31",
-      "jp": "自分にしてもらいたいと望むとおり、人にもそのようにしなさい。",
-      "ruby": "<ruby>自分<rt>じぶん</rt></ruby>にしてもらいたいと<ruby>望<rt>のぞ</rt></ruby>むとおり、<ruby>人<rt>ひと</rt></ruby>にもそのようにしなさい。",
-      "romaji": "jibunnnishitemoraitaitonozomutoori,hitonimosonoyounishinasai."
+      "jp": "人からしてもらいたいと望むとおりに、人にしなさい。",
+      "ruby": "<ruby>人<rt>ひと</rt></ruby>からしてもらいたいと<ruby>望<rt>のぞ</rt></ruby>むとおりに、<ruby>人<rt>ひと</rt></ruby>にしなさい。",
+      "romaji": "hitokarashitemoraitaitonozomutoorini,hitonishinasai."
     },
     {
       "theme": "encourage",
@@ -859,9 +803,9 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "ヨハネの福音書 10:11",
-      "jp": "わたしは良い牧者です。良い牧者は羊のためにいのちを捨てます。",
-      "ruby": "わたしは<ruby>良<rt>よ</rt></ruby>い<ruby>牧者<rt>ぼくしゃ</rt></ruby>です。<ruby>良<rt>よ</rt></ruby>い<ruby>牧者<rt>ぼくしゃ</rt></ruby>は<ruby>羊<rt>ひつじ</rt></ruby>のためにいのちを<ruby>捨<rt>す</rt></ruby>てます。",
-      "romaji": "watashihayoibokushadesu.yoibokushahahitsujinotameniinochiwosutemasu."
+      "jp": "わたしは良い牧者です。良い牧者は羊たちのためにいのちを捨てます。",
+      "ruby": "わたしは<ruby>良<rt>よ</rt></ruby>い<ruby>牧者<rt>ぼくしゃ</rt></ruby>です。<ruby>良<rt>よ</rt></ruby>い<ruby>牧者<rt>ぼくしゃ</rt></ruby>は<ruby>羊<rt>ひつじ</rt></ruby>たちのためにいのちを<ruby>捨<rt>す</rt></ruby>てます。",
+      "romaji": "watashihayoibokushadesu.yoibokushahahitsujitachinotameniinochiwosutemasu."
     },
     {
       "theme": "encourage",
@@ -894,23 +838,16 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "ヨハネの福音書 16:33",
-      "jp": "あなたがたには世で患難があります。しかし、勇敢でありなさい。わたしはすでに世に勝ちました。",
-      "ruby": "あなたがたには<ruby>世<rt>よ</rt></ruby>で<ruby>患難<rt>かんなん</rt></ruby>があります。しかし、<ruby>勇敢<rt>ゆうかん</rt></ruby>でありなさい。わたしはすでに<ruby>世<rt>よ</rt></ruby>に<ruby>勝<rt>か</rt></ruby>ちました。",
-      "romaji": "anatagatanihayodekannnanngaarimasu.shikashi,yuukanndearinasai.watashihasudeniyonikachimashita."
-    },
-    {
-      "theme": "love",
-      "ref": "ローマ人への手紙 8:28",
-      "jp": "神を愛する人々、すなわち、神のご計画に従って召された人々のためには、神がすべてのことを働かせて益としてくださることを、私たちは知っています。",
-      "ruby": "<ruby>神<rt>かみ</rt></ruby>を<ruby>愛<rt>あい</rt></ruby>する<ruby>人々<rt>ひとびと</rt></ruby>、すなわち、<ruby>神<rt>かみ</rt></ruby>のご<ruby>計画<rt>けいかく</rt></ruby>に<ruby>従<rt>したが</rt></ruby>って<ruby>召<rt>め</rt></ruby>された<ruby>人々<rt>ひとびと</rt></ruby>のためには、<ruby>神<rt>かみ</rt></ruby>がすべてのことを<ruby>働<rt>はたら</rt></ruby>かせて<ruby>益<rt>えき</rt></ruby>としてくださることを、<ruby>私<rt>わたし</rt></ruby>たちは<ruby>知<rt>し</rt></ruby>っています。",
-      "romaji": "kamiwoaisuruhitobito,sunawachi,kaminogokeikakunishitagattemesaretahitobitonotameniha,kamigasubetenokotowohatarakaseteekitoshitekudasarukotowo,watashitachihashitteimasu."
+      "jp": "世にあっては苦難があります。しかし、勇気を出しなさい。わたしはすでに世に勝ちました。",
+      "ruby": "<ruby>世<rt>よ</rt></ruby>にあっては<ruby>苦難<rt>くなん</rt></ruby>があります。しかし、<ruby>勇気<rt>ゆうき</rt></ruby>を<ruby>出<rt>だ</rt></ruby>しなさい。わたしはすでに<ruby>世<rt>よ</rt></ruby>に<ruby>勝<rt>か</rt></ruby>ちました。",
+      "romaji": "yoniattehakunanngaarimasu.shikashi,yuukiwodashinasai.watashihasudeniyonikachimashita."
     },
     {
       "theme": "love",
       "ref": "コリント人への手紙第一 13:13",
-      "jp": "こうして、いつまでも残るのは信仰と希望と愛、これら三つです。その中で一番すぐれているのは愛です。",
-      "ruby": "こうして、いつまでも<ruby>残<rt>のこ</rt></ruby>るのは<ruby>信仰<rt>しんこう</rt></ruby>と<ruby>希望<rt>きぼう</rt></ruby>と<ruby>愛<rt>あい</rt></ruby>、これら<ruby>三<rt>みっ</rt></ruby>つです。その<ruby>中<rt>なか</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby>すぐれているのは<ruby>愛<rt>あい</rt></ruby>です。",
-      "romaji": "koushite,itsumademonokorunohashinnkoutokiboutoai,koreramittsudesu.sononakadeichibannsugureteirunohaaidesu."
+      "jp": "こういうわけで、いつまでも残るのは信仰と希望と愛、これら三つです。その中で一番すぐれているのは愛です。",
+      "ruby": "こういうわけで、いつまでも<ruby>残<rt>のこ</rt></ruby>るのは<ruby>信仰<rt>しんこう</rt></ruby>と<ruby>希望<rt>きぼう</rt></ruby>と<ruby>愛<rt>あい</rt></ruby>、これら<ruby>三<rt>みっ</rt></ruby>つです。その<ruby>中<rt>なか</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby>すぐれているのは<ruby>愛<rt>あい</rt></ruby>です。",
+      "romaji": "kouiuwakede,itsumademonokorunohashinnkoutokiboutoai,koreramittsudesu.sononakadeichibannsugureteirunohaaidesu."
     },
     {
       "theme": "love",
@@ -922,58 +859,58 @@ window.QuestContent={
     {
       "theme": "love",
       "ref": "コリント人への手紙第一 13:4",
-      "jp": "また、人をねたみません。愛は自慢せず、高慢になりません。",
-      "ruby": "また、<ruby>人<rt>ひと</rt></ruby>をねたみません。<ruby>愛<rt>あい</rt></ruby>は<ruby>自慢<rt>じまん</rt></ruby>せず、<ruby>高慢<rt>こうまん</rt></ruby>になりません。",
-      "romaji": "mata,hitowonetamimasenn.aihajimannsezu,koumannninarimasenn."
+      "jp": "また人をねたみません。愛は自慢せず、高慢になりません。",
+      "ruby": "また<ruby>人<rt>ひと</rt></ruby>をねたみません。<ruby>愛<rt>あい</rt></ruby>は<ruby>自慢<rt>じまん</rt></ruby>せず、<ruby>高慢<rt>こうまん</rt></ruby>になりません。",
+      "romaji": "matahitowonetamimasenn.aihajimannsezu,koumannninarimasenn."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 18:2",
-      "jp": "主は私の巌、私の砦、私の救い主。",
-      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<ruby>巌<rt>いわお</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>の<ruby>砦<rt>とりで</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>の<ruby>救<rt>すく</rt></ruby>い<ruby>主<rt>ぬし</rt></ruby>。",
-      "romaji": "shuhawatashinoiwao,watashinotoride,watashinosukuinushi."
+      "jp": "主はわが巌　わが砦　わが救い主。",
+      "ruby": "<ruby>主<rt>しゅ</rt></ruby>はわが<ruby>巌<rt>いわお</rt></ruby>　わが<ruby>砦<rt>とりで</rt></ruby>　わが<ruby>救<rt>すく</rt></ruby>い<ruby>主<rt>ぬし</rt></ruby>。",
+      "romaji": "shuhawagaiwaowagatoridewagasukuinushi."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 23:3",
-      "jp": "主は私のたましいを生き返らせ、御名のために、私を義の道に導かれます。",
-      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>のたましいを<ruby>生<rt>い</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>らせ、<ruby>御名<rt>みな</rt></ruby>のために、<ruby>私<rt>わたし</rt></ruby>を<ruby>義<rt>ぎ</rt></ruby>の<ruby>道<rt>みち</rt></ruby>に<ruby>導<rt>みちび</rt></ruby>かれます。",
-      "romaji": "shuhawatashinotamashiiwoikikaerase,minanotameni,watashiwoginomichinimichibikaremasu."
+      "jp": "主は私のたましいを生き返らせ　御名のゆえに　私を義の道に導かれます。",
+      "ruby": "<ruby>主<rt>しゅ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>のたましいを<ruby>生<rt>い</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>らせ　<ruby>御名<rt>みな</rt></ruby>のゆえに　<ruby>私<rt>わたし</rt></ruby>を<ruby>義<rt>ぎ</rt></ruby>の<ruby>道<rt>みち</rt></ruby>に<ruby>導<rt>みちび</rt></ruby>かれます。",
+      "romaji": "shuhawatashinotamashiiwoikikaeraseminanoyueniwatashiwoginomichinimichibikaremasu."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 23:4",
-      "jp": "たとい、死の陰の谷を歩くことがあっても、私はわざわいを恐れません。",
-      "ruby": "たとい、<ruby>死<rt>し</rt></ruby>の<ruby>陰<rt>かげ</rt></ruby>の<ruby>谷<rt>たに</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>くことがあっても、<ruby>私<rt>わたし</rt></ruby>はわざわいを<ruby>恐<rt>おそ</rt></ruby>れません。",
-      "romaji": "tatoi,shinokagenotaniwoarukukotogaattemo,watashihawazawaiwoosoremasenn."
+      "jp": "たとえ　死の陰の谷を歩むとしても　私はわざわいを恐れません。",
+      "ruby": "たとえ　<ruby>死<rt>し</rt></ruby>の<ruby>陰<rt>かげ</rt></ruby>の<ruby>谷<rt>たに</rt></ruby>を<ruby>歩<rt>あゆ</rt></ruby>むとしても　<ruby>私<rt>わたし</rt></ruby>はわざわいを<ruby>恐<rt>おそ</rt></ruby>れません。",
+      "romaji": "tatoeshinokagenotaniwoayumutoshitemowatashihawazawaiwoosoremasenn."
     },
     {
       "theme": "love",
       "ref": "詩篇 100:4",
-      "jp": "感謝しつつ主の門に、賛美しつつその大庭に、入れ。",
-      "ruby": "<ruby>感謝<rt>かんしゃ</rt></ruby>しつつ<ruby>主<rt>しゅ</rt></ruby>の<ruby>門<rt>もん</rt></ruby>に、<ruby>賛美<rt>さんび</rt></ruby>しつつその<ruby>大庭<rt>おおば</rt></ruby>に、<ruby>入<rt>はい</rt></ruby>れ。",
-      "romaji": "kannshashitsutsushunomonnni,sannbishitsutsusonooobani,haire."
+      "jp": "感謝しつつ　主の門に　賛美しつつ　その大庭に入れ。",
+      "ruby": "<ruby>感謝<rt>かんしゃ</rt></ruby>しつつ　<ruby>主<rt>しゅ</rt></ruby>の<ruby>門<rt>もん</rt></ruby>に　<ruby>賛美<rt>さんび</rt></ruby>しつつ　その<ruby>大庭<rt>おおにわ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れ。",
+      "romaji": "kannshashitsutsushunomonnnisannbishitsutsusonoooniwaniire."
     },
     {
       "theme": "encourage",
       "ref": "詩篇 119:11",
-      "jp": "あなたに罪を犯さないため、私はあなたのことばを心に納めました。",
-      "ruby": "あなたに<ruby>罪<rt>つみ</rt></ruby>を<ruby>犯<rt>おか</rt></ruby>さないため、<ruby>私<rt>わたし</rt></ruby>はあなたのことばを<ruby>心<rt>こころ</rt></ruby>に<ruby>納<rt>おさ</rt></ruby>めました。",
-      "romaji": "anatanitsumiwookasanaitame,watashihaanatanokotobawokokoroniosamemashita."
+      "jp": "私はあなたのみことばを心に蓄えます。あなたの前に罪ある者とならないために。",
+      "ruby": "<ruby>私<rt>わたし</rt></ruby>はあなたのみことばを<ruby>心<rt>こころ</rt></ruby>に<ruby>蓄<rt>たくわ</rt></ruby>えます。あなたの<ruby>前<rt>まえ</rt></ruby>に<ruby>罪<rt>つみ</rt></ruby>ある<ruby>者<rt>もの</rt></ruby>とならないために。",
+      "romaji": "watashihaanatanomikotobawokokoronitakuwaemasu.anatanomaenitsumiarumonotonaranaitameni."
     },
     {
       "theme": "encourage",
       "ref": "箴言 3:6",
-      "jp": "あなたの行く所どこにおいても、主を認めよ。そうすれば、主はあなたの道をまっすぐにされる。",
-      "ruby": "あなたの<ruby>行<rt>い</rt></ruby>く<ruby>所<rt>ところ</rt></ruby>どこにおいても、<ruby>主<rt>しゅ</rt></ruby>を<ruby>認<rt>みと</rt></ruby>めよ。そうすれば、<ruby>主<rt>しゅ</rt></ruby>はあなたの<ruby>道<rt>みち</rt></ruby>をまっすぐにされる。",
-      "romaji": "anatanoikutokorodokonioitemo,shuwomitomeyo.sousureba,shuhaanatanomichiwomassugunisareru."
+      "jp": "あなたの行く道すべてにおいて、主を知れ。主があなたの進む道をまっすぐにされる。",
+      "ruby": "あなたの<ruby>行<rt>い</rt></ruby>く<ruby>道<rt>みち</rt></ruby>すべてにおいて、<ruby>主<rt>しゅ</rt></ruby>を<ruby>知<rt>し</rt></ruby>れ。<ruby>主<rt>しゅ</rt></ruby>があなたの<ruby>進<rt>すす</rt></ruby>む<ruby>道<rt>みち</rt></ruby>をまっすぐにされる。",
+      "romaji": "anatanoikumichisubetenioite,shuwoshire.shugaanatanosusumumichiwomassugunisareru."
     },
     {
       "theme": "love",
       "ref": "箴言 17:17",
-      "jp": "友はどんなときにも愛するもの。兄弟は苦難のときを分け合うために生まれる。",
-      "ruby": "<ruby>友<rt>とも</rt></ruby>はどんなときにも<ruby>愛<rt>あい</rt></ruby>するもの。<ruby>兄弟<rt>きょうだい</rt></ruby>は<ruby>苦難<rt>くなん</rt></ruby>のときを<ruby>分<rt>わ</rt></ruby>け<ruby>合<rt>あ</rt></ruby>うために<ruby>生<rt>う</rt></ruby>まれる。",
-      "romaji": "tomohadonnnatokinimoaisurumono.kyoudaihakunannnotokiwowakeautameniumareru."
+      "jp": "友はどんなときにも愛するもの。兄弟は苦難を分け合うために生まれる。",
+      "ruby": "<ruby>友<rt>とも</rt></ruby>はどんなときにも<ruby>愛<rt>あい</rt></ruby>するもの。<ruby>兄弟<rt>きょうだい</rt></ruby>は<ruby>苦難<rt>くなん</rt></ruby>を<ruby>分<rt>わ</rt></ruby>け<ruby>合<rt>あ</rt></ruby>うために<ruby>生<rt>う</rt></ruby>まれる。",
+      "romaji": "tomohadonnnatokinimoaisurumono.kyoudaihakunannwowakeautameniumareru."
     },
     {
       "theme": "encourage",
@@ -999,16 +936,16 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "イザヤ書 40:8",
-      "jp": "草は枯れ、花は散る。しかし、私たちの神のことばは永遠に立つ。",
-      "ruby": "<ruby>草<rt>くさ</rt></ruby>は<ruby>枯<rt>か</rt></ruby>れ、<ruby>花<rt>はな</rt></ruby>は<ruby>散<rt>ち</rt></ruby>る。しかし、<ruby>私<rt>わたし</rt></ruby>たちの<ruby>神<rt>かみ</rt></ruby>のことばは<ruby>永遠<rt>えいえん</rt></ruby>に<ruby>立<rt>た</rt></ruby>つ。",
-      "romaji": "kusahakare,hanahachiru.shikashi,watashitachinokaminokotobahaeiennnitatsu."
+      "jp": "草はしおれ、花は散る。しかし、私たちの神のことばは永遠に立つ。",
+      "ruby": "<ruby>草<rt>くさ</rt></ruby>はしおれ、<ruby>花<rt>はな</rt></ruby>は<ruby>散<rt>ち</rt></ruby>る。しかし、<ruby>私<rt>わたし</rt></ruby>たちの<ruby>神<rt>かみ</rt></ruby>のことばは<ruby>永遠<rt>えいえん</rt></ruby>に<ruby>立<rt>た</rt></ruby>つ。",
+      "romaji": "kusahashiore,hanahachiru.shikashi,watashitachinokaminokotobahaeiennnitatsu."
     },
     {
       "theme": "encourage",
       "ref": "イザヤ書 43:2",
-      "jp": "水の中を過ぎるときも、わたしはあなたとともにおり、",
-      "ruby": "<ruby>水<rt>みず</rt></ruby>の<ruby>中<rt>なか</rt></ruby>を<ruby>過<rt>す</rt></ruby>ぎるときも、わたしはあなたとともにおり、",
-      "romaji": "mizunonakawosugirutokimo,watashihaanatatotomoniori,"
+      "jp": "あなたが水の中を過ぎるときも、わたしは、あなたとともにいる。",
+      "ruby": "あなたが<ruby>水<rt>みず</rt></ruby>の<ruby>中<rt>なか</rt></ruby>を<ruby>過<rt>す</rt></ruby>ぎるときも、わたしは、あなたとともにいる。",
+      "romaji": "anatagamizunonakawosugirutokimo,watashiha,anatatotomoniiru."
     },
     {
       "theme": "encourage",
@@ -1020,23 +957,23 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "エレミヤ書 17:7",
-      "jp": "主に信頼する者は幸いである。その人は主を頼みとする。",
-      "ruby": "<ruby>主<rt>しゅ</rt></ruby>に<ruby>信頼<rt>しんらい</rt></ruby>する<ruby>者<rt>もの</rt></ruby>は<ruby>幸<rt>さいわ</rt></ruby>いである。その<ruby>人<rt>ひと</rt></ruby>は<ruby>主<rt>しゅ</rt></ruby>を<ruby>頼<rt>たの</rt></ruby>みとする。",
-      "romaji": "shunishinnraisurumonohasaiwaidearu.sonohitohashuwotanomitosuru."
+      "jp": "主に信頼する者に祝福があるように。その人は主を頼みとする。",
+      "ruby": "<ruby>主<rt>しゅ</rt></ruby>に<ruby>信頼<rt>しんらい</rt></ruby>する<ruby>者<rt>もの</rt></ruby>に<ruby>祝福<rt>しゅくふく</rt></ruby>があるように。その<ruby>人<rt>ひと</rt></ruby>は<ruby>主<rt>しゅ</rt></ruby>を<ruby>頼<rt>たの</rt></ruby>みとする。",
+      "romaji": "shunishinnraisurumononishukufukugaaruyouni.sonohitohashuwotanomitosuru."
     },
     {
       "theme": "encourage",
       "ref": "哀歌 3:22",
-      "jp": "私たちが滅ぼし尽くされなかったのは、主の恵みによる。",
-      "ruby": "<ruby>私<rt>わたし</rt></ruby>たちが<ruby>滅<rt>ほろ</rt></ruby>ぼし<ruby>尽<rt>つ</rt></ruby>くされなかったのは、<ruby>主<rt>しゅ</rt></ruby>の<ruby>恵<rt>めぐ</rt></ruby>みによる。",
-      "romaji": "watashitachigahoroboshitsukusarenakattanoha,shunomeguminiyoru."
+      "jp": "実に、私たちは滅び失せなかった。主のあわれみが尽きないからだ。",
+      "ruby": "<ruby>実<rt>じつ</rt></ruby>に、<ruby>私<rt>わたし</rt></ruby>たちは<ruby>滅<rt>ほろ</rt></ruby>び<ruby>失<rt>う</rt></ruby>せなかった。<ruby>主<rt>しゅ</rt></ruby>のあわれみが<ruby>尽<rt>つ</rt></ruby>きないからだ。",
+      "romaji": "jitsuni,watashitachihahorobiusenakatta.shunoawaremigatsukinaikarada."
     },
     {
       "theme": "encourage",
       "ref": "哀歌 3:23",
-      "jp": "それは朝ごとに新しい。あなたの真実は大きい。",
-      "ruby": "それは<ruby>朝<rt>あさ</rt></ruby>ごとに<ruby>新<rt>あたら</rt></ruby>しい。あなたの<ruby>真実<rt>しんじつ</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きい。",
-      "romaji": "sorehaasagotoniatarashii.anatanoshinnjitsuhaookii."
+      "jp": "それは朝ごとに新しい。あなたの真実は偉大です。",
+      "ruby": "それは<ruby>朝<rt>あさ</rt></ruby>ごとに<ruby>新<rt>あたら</rt></ruby>しい。あなたの<ruby>真実<rt>しんじつ</rt></ruby>は<ruby>偉大<rt>いだい</rt></ruby>です。",
+      "romaji": "sorehaasagotoniatarashii.anatanoshinnjitsuhaidaidesu."
     },
     {
       "theme": "encourage",
@@ -1076,30 +1013,30 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "マタイの福音書 18:20",
-      "jp": "ふたりか三人がわたしの名において集まっているところには、わたしもその中にいるからです。",
-      "ruby": "ふたりか<ruby>三人<rt>さんにん</rt></ruby>がわたしの<ruby>名<rt>な</rt></ruby>において<ruby>集<rt>あつ</rt></ruby>まっているところには、わたしもその<ruby>中<rt>なか</rt></ruby>にいるからです。",
-      "romaji": "futarikasannninngawatashinonanioiteatsumatteirutokoroniha,watashimosononakaniirukaradesu."
+      "jp": "二人か三人がわたしの名において集まっているところには、わたしもその中にいるのです。",
+      "ruby": "<ruby>二人<rt>ふたり</rt></ruby>か<ruby>三人<rt>さんにん</rt></ruby>がわたしの<ruby>名<rt>な</rt></ruby>において<ruby>集<rt>あつ</rt></ruby>まっているところには、わたしもその<ruby>中<rt>なか</rt></ruby>にいるのです。",
+      "romaji": "futarikasannninngawatashinonanioiteatsumatteirutokoroniha,watashimosononakaniirunodesu."
     },
     {
       "theme": "encourage",
       "ref": "マルコの福音書 8:34",
-      "jp": "だれでもわたしについて来たいと思うなら、自分を捨て、自分の十字架を負って、わたしに従って来なさい。",
-      "ruby": "だれでもわたしについて<ruby>来<rt>き</rt></ruby>たいと<ruby>思<rt>おも</rt></ruby>うなら、<ruby>自分<rt>じぶん</rt></ruby>を<ruby>捨<rt>す</rt></ruby>て、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>十字架<rt>じゅうじか</rt></ruby>を<ruby>負<rt>お</rt></ruby>って、わたしに<ruby>従<rt>したが</rt></ruby>って<ruby>来<rt>き</rt></ruby>なさい。",
-      "romaji": "daredemowatashinitsuitekitaitoomounara,jibunnwosute,jibunnnojuujikawootte,watashinishitagattekinasai."
+      "jp": "だれでもわたしに従って来たければ、自分を捨て、自分の十字架を負って、わたしに従って来なさい。",
+      "ruby": "だれでもわたしに<ruby>従<rt>したが</rt></ruby>って<ruby>来<rt>き</rt></ruby>たければ、<ruby>自分<rt>じぶん</rt></ruby>を<ruby>捨<rt>す</rt></ruby>て、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>十字架<rt>じゅうじか</rt></ruby>を<ruby>負<rt>お</rt></ruby>って、わたしに<ruby>従<rt>したが</rt></ruby>って<ruby>来<rt>き</rt></ruby>なさい。",
+      "romaji": "daredemowatashinishitagattekitakereba,jibunnwosute,jibunnnojuujikawootte,watashinishitagattekinasai."
     },
     {
       "theme": "love",
       "ref": "マルコの福音書 11:24",
-      "jp": "ですから、あなたがたに言います。祈って求めるものは何でも、すでに受けたと信じなさい。",
-      "ruby": "ですから、あなたがたに<ruby>言<rt>い</rt></ruby>います。<ruby>祈<rt>いの</rt></ruby>って<ruby>求<rt>もと</rt></ruby>めるものは<ruby>何<rt>なん</rt></ruby>でも、すでに<ruby>受<rt>う</rt></ruby>けたと<ruby>信<rt>しん</rt></ruby>じなさい。",
-      "romaji": "desukara,anatagataniiimasu.inottemotomerumonohananndemo,sudeniuketatoshinnjinasai."
+      "jp": "あなたがたが祈り求めるものは何でも、すでに得たと信じなさい。",
+      "ruby": "あなたがたが<ruby>祈<rt>いの</rt></ruby>り<ruby>求<rt>もと</rt></ruby>めるものは<ruby>何<rt>なん</rt></ruby>でも、すでに<ruby>得<rt>え</rt></ruby>たと<ruby>信<rt>しん</rt></ruby>じなさい。",
+      "romaji": "anatagatagainorimotomerumonohananndemo,sudenietatoshinnjinasai."
     },
     {
       "theme": "encourage",
       "ref": "ルカの福音書 12:32",
-      "jp": "小さな群れよ、恐れることはありません。あなたがたの父は、喜んであなたがたに御国を与えてくださるからです。",
-      "ruby": "<ruby>小<rt>ちい</rt></ruby>さな<ruby>群<rt>む</rt></ruby>れよ、<ruby>恐<rt>おそ</rt></ruby>れることはありません。あなたがたの<ruby>父<rt>ちち</rt></ruby>は、<ruby>喜<rt>よろこ</rt></ruby>んであなたがたに<ruby>御国<rt>みくに</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えてくださるからです。",
-      "romaji": "chiisanamureyo,osorerukotohaarimasenn.anatagatanochichiha,yorokonndeanatagatanimikuniwoataetekudasarukaradesu."
+      "jp": "小さな群れよ、恐れることはありません。あなたがたの父は、喜んであなたがたに御国を与えてくださるのです。",
+      "ruby": "<ruby>小<rt>ちい</rt></ruby>さな<ruby>群<rt>む</rt></ruby>れよ、<ruby>恐<rt>おそ</rt></ruby>れることはありません。あなたがたの<ruby>父<rt>ちち</rt></ruby>は、<ruby>喜<rt>よろこ</rt></ruby>んであなたがたに<ruby>御国<rt>みくに</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えてくださるのです。",
+      "romaji": "chiisanamureyo,osorerukotohaarimasenn.anatagatanochichiha,yorokonndeanatagatanimikuniwoataetekudasarunodesu."
     },
     {
       "theme": "encourage",
@@ -1118,9 +1055,9 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "ヨハネの福音書 10:27",
-      "jp": "わたしの羊はわたしの声を聞き分けます。わたしもその羊たちを知っており、彼らはわたしについて来ます。",
-      "ruby": "わたしの<ruby>羊<rt>ひつじ</rt></ruby>はわたしの<ruby>声<rt>こえ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>き<ruby>分<rt>わ</rt></ruby>けます。わたしもその<ruby>羊<rt>ひつじ</rt></ruby>たちを<ruby>知<rt>し</rt></ruby>っており、<ruby>彼<rt>かれ</rt></ruby>らはわたしについて<ruby>来<rt>き</rt></ruby>ます。",
-      "romaji": "watashinohitsujihawatashinokoewokikiwakemasu.watashimosonohitsujitachiwoshitteori,karerahawatashinitsuitekimasu."
+      "jp": "わたしの羊たちはわたしの声を聞き分けます。わたしもその羊たちを知っており、彼らはわたしについて来ます。",
+      "ruby": "わたしの<ruby>羊<rt>ひつじ</rt></ruby>たちはわたしの<ruby>声<rt>こえ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>き<ruby>分<rt>わ</rt></ruby>けます。わたしもその<ruby>羊<rt>ひつじ</rt></ruby>たちを<ruby>知<rt>し</rt></ruby>っており、<ruby>彼<rt>かれ</rt></ruby>らはわたしについて<ruby>来<rt>き</rt></ruby>ます。",
+      "romaji": "watashinohitsujitachihawatashinokoewokikiwakemasu.watashimosonohitsujitachiwoshitteori,karerahawatashinitsuitekimasu."
     },
     {
       "theme": "love",
@@ -1160,37 +1097,37 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "ローマ人への手紙 5:8",
-      "jp": "しかし、私たちがまだ罪人であったとき、キリストが私たちのために死んでくださったことにより、",
-      "ruby": "しかし、<ruby>私<rt>わたし</rt></ruby>たちがまだ<ruby>罪人<rt>つみびと</rt></ruby>であったとき、キリストが<ruby>私<rt>わたし</rt></ruby>たちのために<ruby>死<rt>し</rt></ruby>んでくださったことにより、",
-      "romaji": "shikashi,watashitachigamadatsumibitodeattatoki,kirisutogawatashitachinotamenishinndekudasattakotoniyori,"
+      "jp": "しかし、私たちがまだ罪人であったとき、キリストが私たちのために死なれたことによって、神は私たちに対するご自分の愛を明らかにしておられます。",
+      "ruby": "しかし、<ruby>私<rt>わたし</rt></ruby>たちがまだ<ruby>罪人<rt>つみびと</rt></ruby>であったとき、キリストが<ruby>私<rt>わたし</rt></ruby>たちのために<ruby>死<rt>し</rt></ruby>なれたことによって、<ruby>神<rt>かみ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>たちに<ruby>対<rt>たい</rt></ruby>するご<ruby>自分<rt>じぶん</rt></ruby>の<ruby>愛<rt>あい</rt></ruby>を<ruby>明<rt>あき</rt></ruby>らかにしておられます。",
+      "romaji": "shikashi,watashitachigamadatsumibitodeattatoki,kirisutogawatashitachinotamenishinaretakotoniyotte,kamihawatashitachinitaisurugojibunnnoaiwoakirakanishiteoraremasu."
     },
     {
       "theme": "encourage",
       "ref": "ローマ人への手紙 6:23",
-      "jp": "罪から来る報酬は死です。しかし、神の賜物は、私たちの主キリスト・イエスにある永遠のいのちです。",
-      "ruby": "<ruby>罪<rt>つみ</rt></ruby>から<ruby>来<rt>く</rt></ruby>る<ruby>報酬<rt>ほうしゅう</rt></ruby>は<ruby>死<rt>し</rt></ruby>です。しかし、<ruby>神<rt>かみ</rt></ruby>の<ruby>賜物<rt>たまもの</rt></ruby>は、<ruby>私<rt>わたし</rt></ruby>たちの<ruby>主<rt>しゅ</rt></ruby>キリスト・イエスにある<ruby>永遠<rt>えいえん</rt></ruby>のいのちです。",
-      "romaji": "tsumikarakuruhoushuuhashidesu.shikashi,kaminotamamonoha,watashitachinoshukirisutoiesuniarueiennnoinochidesu."
+      "jp": "罪の報酬は死です。しかし神の賜物は、私たちの主キリスト・イエスにある永遠のいのちです。",
+      "ruby": "<ruby>罪<rt>つみ</rt></ruby>の<ruby>報酬<rt>ほうしゅう</rt></ruby>は<ruby>死<rt>し</rt></ruby>です。しかし<ruby>神<rt>かみ</rt></ruby>の<ruby>賜物<rt>たまもの</rt></ruby>は、<ruby>私<rt>わたし</rt></ruby>たちの<ruby>主<rt>しゅ</rt></ruby>キリスト・イエスにある<ruby>永遠<rt>えいえん</rt></ruby>のいのちです。",
+      "romaji": "tsuminohoushuuhashidesu.shikashikaminotamamonoha,watashitachinoshukirisutoiesuniarueiennnoinochidesu."
     },
     {
       "theme": "encourage",
       "ref": "ローマ人への手紙 12:2",
-      "jp": "この世と調子を合わせてはいけません。むしろ、心の一新によって自分を変えなさい。",
-      "ruby": "この<ruby>世<rt>よ</rt></ruby>と<ruby>調子<rt>ちょうし</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせてはいけません。むしろ、<ruby>心<rt>こころ</rt></ruby>の<ruby>一新<rt>いっしん</rt></ruby>によって<ruby>自分<rt>じぶん</rt></ruby>を<ruby>変<rt>か</rt></ruby>えなさい。",
-      "romaji": "konoyotochoushiwoawasetehaikemasenn.mushiro,kokoronoisshinnniyottejibunnwokaenasai."
+      "jp": "この世と調子を合わせてはいけません。むしろ、心を新たにすることで、自分を変えていただきなさい。",
+      "ruby": "この<ruby>世<rt>よ</rt></ruby>と<ruby>調子<rt>ちょうし</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせてはいけません。むしろ、<ruby>心<rt>こころ</rt></ruby>を<ruby>新<rt>あら</rt></ruby>たにすることで、<ruby>自分<rt>じぶん</rt></ruby>を<ruby>変<rt>か</rt></ruby>えていただきなさい。",
+      "romaji": "konoyotochoushiwoawasetehaikemasenn.mushiro,kokorowoaratanisurukotode,jibunnwokaeteitadakinasai."
     },
     {
       "theme": "love",
       "ref": "ローマ人への手紙 12:12",
-      "jp": "望みを抱いて喜び、患難に耐え、絶えず祈りに励みなさい。",
-      "ruby": "<ruby>望<rt>のぞ</rt></ruby>みを<ruby>抱<rt>いだ</rt></ruby>いて<ruby>喜<rt>よろこ</rt></ruby>び、<ruby>患難<rt>かんなん</rt></ruby>に<ruby>耐<rt>た</rt></ruby>え、<ruby>絶<rt>た</rt></ruby>えず<ruby>祈<rt>いの</rt></ruby>りに<ruby>励<rt>はげ</rt></ruby>みなさい。",
-      "romaji": "nozomiwoidaiteyorokobi,kannnannnitae,taezuinorinihageminasai."
+      "jp": "望みを抱いて喜び、苦難に耐え、ひたすら祈りなさい。",
+      "ruby": "<ruby>望<rt>のぞ</rt></ruby>みを<ruby>抱<rt>いだ</rt></ruby>いて<ruby>喜<rt>よろこ</rt></ruby>び、<ruby>苦難<rt>くなん</rt></ruby>に<ruby>耐<rt>た</rt></ruby>え、ひたすら<ruby>祈<rt>いの</rt></ruby>りなさい。",
+      "romaji": "nozomiwoidaiteyorokobi,kunannnitae,hitasurainorinasai."
     },
     {
       "theme": "love",
       "ref": "ローマ人への手紙 15:13",
-      "jp": "どうか、望みの神が、信仰から来るすべての喜びと平安で、あなたがたを満たしてくださいますように。",
-      "ruby": "どうか、<ruby>望<rt>のぞ</rt></ruby>みの<ruby>神<rt>かみ</rt></ruby>が、<ruby>信仰<rt>しんこう</rt></ruby>から<ruby>来<rt>く</rt></ruby>るすべての<ruby>喜<rt>よろこ</rt></ruby>びと<ruby>平安<rt>へいあん</rt></ruby>で、あなたがたを<ruby>満<rt>み</rt></ruby>たしてくださいますように。",
-      "romaji": "douka,nozominokamiga,shinnkoukarakurusubetenoyorokobitoheiannde,anatagatawomitashitekudasaimasuyouni."
+      "jp": "どうか、希望の神が、信仰によるすべての喜びと平安であなたがたを満たし、聖霊の力によって希望にあふれさせてくださいますように。",
+      "ruby": "どうか、<ruby>希望<rt>きぼう</rt></ruby>の<ruby>神<rt>かみ</rt></ruby>が、<ruby>信仰<rt>しんこう</rt></ruby>によるすべての<ruby>喜<rt>よろこ</rt></ruby>びと<ruby>平安<rt>へいあん</rt></ruby>であなたがたを<ruby>満<rt>み</rt></ruby>たし、<ruby>聖霊<rt>せいれい</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>によって<ruby>希望<rt>きぼう</rt></ruby>にあふれさせてくださいますように。",
+      "romaji": "douka,kibounokamiga,shinnkouniyorusubetenoyorokobitoheianndeanatagatawomitashi,seireinochikaraniyottekibouniafuresasetekudasaimasuyouni."
     },
     {
       "theme": "encourage",
@@ -1209,9 +1146,9 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "コリント人への手紙第二 12:9",
-      "jp": "わたしの恵みはあなたに十分である。力は弱さの中でこそ完全に現れるのだ。",
-      "ruby": "わたしの<ruby>恵<rt>めぐ</rt></ruby>みはあなたに<ruby>十分<rt>じゅうぶん</rt></ruby>である。<ruby>力<rt>ちから</rt></ruby>は<ruby>弱<rt>よわ</rt></ruby>さの<ruby>中<rt>なか</rt></ruby>でこそ<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>現<rt>あらわ</rt></ruby>れるのだ。",
-      "romaji": "watashinomegumihaanatanijuubunndearu.chikarahayowasanonakadekosokannzennniarawarerunoda."
+      "jp": "わたしの恵みはあなたに十分である。わたしの力は弱さのうちに完全に現れるからである。",
+      "ruby": "わたしの<ruby>恵<rt>めぐ</rt></ruby>みはあなたに<ruby>十分<rt>じゅうぶん</rt></ruby>である。わたしの<ruby>力<rt>ちから</rt></ruby>は<ruby>弱<rt>よわ</rt></ruby>さのうちに<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>現<rt>あらわ</rt></ruby>れるからである。",
+      "romaji": "watashinomegumihaanatanijuubunndearu.watashinochikarahayowasanouchinikannzennniarawarerukaradearu."
     },
     {
       "theme": "encourage",
@@ -1230,9 +1167,9 @@ window.QuestContent={
     {
       "theme": "love",
       "ref": "ピリピ人への手紙 4:6",
-      "jp": "何も思い煩わないで、あらゆるばあいに、感謝をもってささげる祈りと願いによって、",
-      "ruby": "<ruby>何<rt>なに</rt></ruby>も<ruby>思<rt>おも</rt></ruby>い<ruby>煩<rt>わずら</rt></ruby>わないで、あらゆるばあいに、<ruby>感謝<rt>かんしゃ</rt></ruby>をもってささげる<ruby>祈<rt>いの</rt></ruby>りと<ruby>願<rt>ねが</rt></ruby>いによって、",
-      "romaji": "nanimoomoiwazurawanaide,arayurubaaini,kannshawomottesasageruinoritonegainiyotte,"
+      "jp": "何も思い煩わないで、あらゆる場合に、感謝をもってささげる祈りと願いによって、あなたがたの願い事を神に知っていただきなさい。",
+      "ruby": "<ruby>何<rt>なに</rt></ruby>も<ruby>思<rt>おも</rt></ruby>い<ruby>煩<rt>わずら</rt></ruby>わないで、あらゆる<ruby>場合<rt>ばあい</rt></ruby>に、<ruby>感謝<rt>かんしゃ</rt></ruby>をもってささげる<ruby>祈<rt>いの</rt></ruby>りと<ruby>願<rt>ねが</rt></ruby>いによって、あなたがたの<ruby>願<rt>ねが</rt></ruby>い<ruby>事<rt>ごと</rt></ruby>を<ruby>神<rt>かみ</rt></ruby>に<ruby>知<rt>し</rt></ruby>っていただきなさい。",
+      "romaji": "nanimoomoiwazurawanaide,arayurubaaini,kannshawomottesasageruinoritonegainiyotte,anatagatanonegaigotowokaminishitteitadakinasai."
     },
     {
       "theme": "love",
@@ -1244,58 +1181,51 @@ window.QuestContent={
     {
       "theme": "encourage",
       "ref": "テサロニケ人への手紙第一 5:11",
-      "jp": "ですから、あなたがたは、今しているとおり、互いに励まし合い、互いに徳を高め合いなさい。",
-      "ruby": "ですから、あなたがたは、<ruby>今<rt>いま</rt></ruby>しているとおり、<ruby>互<rt>たが</rt></ruby>いに<ruby>励<rt>はげ</rt></ruby>まし<ruby>合<rt>あ</rt></ruby>い、<ruby>互<rt>たが</rt></ruby>いに<ruby>徳<rt>とく</rt></ruby>を<ruby>高<rt>たか</rt></ruby>め<ruby>合<rt>あ</rt></ruby>いなさい。",
-      "romaji": "desukara,anatagataha,imashiteirutoori,tagainihagemashiai,tagainitokuwotakameainasai."
+      "jp": "ですからあなたがたは、現に行っているとおり、互いに励まし合い、互いを高め合いなさい。",
+      "ruby": "ですからあなたがたは、<ruby>現<rt>げん</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>っているとおり、<ruby>互<rt>たが</rt></ruby>いに<ruby>励<rt>はげ</rt></ruby>まし<ruby>合<rt>あ</rt></ruby>い、<ruby>互<rt>たが</rt></ruby>いを<ruby>高<rt>たか</rt></ruby>め<ruby>合<rt>あ</rt></ruby>いなさい。",
+      "romaji": "desukaraanatagataha,gennniokonatteirutoori,tagainihagemashiai,tagaiwotakameainasai."
     },
     {
       "theme": "encourage",
       "ref": "テモテへの手紙第一 6:6",
-      "jp": "満ち足りる心を伴う敬虔こそが、大きな利益を受ける道です。",
-      "ruby": "<ruby>満<rt>み</rt></ruby>ち<ruby>足<rt>た</rt></ruby>りる<ruby>心<rt>こころ</rt></ruby>を<ruby>伴<rt>ともな</rt></ruby>う<ruby>敬虔<rt>けいけん</rt></ruby>こそが、<ruby>大<rt>おお</rt></ruby>きな<ruby>利益<rt>りえき</rt></ruby>を<ruby>受<rt>う</rt></ruby>ける<ruby>道<rt>みち</rt></ruby>です。",
-      "romaji": "michitarirukokorowotomonaukeikennkosoga,ookinariekiwoukerumichidesu."
+      "jp": "満ち足りる心を伴う敬虔こそが、大きな利益を得る道です。",
+      "ruby": "<ruby>満<rt>み</rt></ruby>ち<ruby>足<rt>た</rt></ruby>りる<ruby>心<rt>こころ</rt></ruby>を<ruby>伴<rt>ともな</rt></ruby>う<ruby>敬虔<rt>けいけん</rt></ruby>こそが、<ruby>大<rt>おお</rt></ruby>きな<ruby>利益<rt>りえき</rt></ruby>を<ruby>得<rt>え</rt></ruby>る<ruby>道<rt>みち</rt></ruby>です。",
+      "romaji": "michitarirukokorowotomonaukeikennkosoga,ookinariekiwoerumichidesu."
     },
     {
       "theme": "encourage",
       "ref": "ヘブル人への手紙 13:8",
-      "jp": "イエス・キリストは、きのうも、きょうも、いつまでも同じです。",
-      "ruby": "イエス・キリストは、きのうも、きょうも、いつまでも<ruby>同<rt>おな</rt></ruby>じです。",
-      "romaji": "iesukirisutoha,kinoumo,kyoumo,itsumademoonajidesu."
+      "jp": "イエス・キリストは、昨日も今日も、とこしえに変わることがありません。",
+      "ruby": "イエス・キリストは、<ruby>昨日<rt>きのう</rt></ruby>も<ruby>今日<rt>きょう</rt></ruby>も、とこしえに<ruby>変<rt>か</rt></ruby>わることがありません。",
+      "romaji": "iesukirisutoha,kinoumokyoumo,tokoshienikawarukotogaarimasenn."
     },
     {
       "theme": "encourage",
       "ref": "エペソ人への手紙 6:11",
-      "jp": "悪魔の策略に対して立ち向かうことができるように、神のすべての武具を身に着けなさい。",
-      "ruby": "<ruby>悪魔<rt>あくま</rt></ruby>の<ruby>策略<rt>さくりゃく</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>立<rt>た</rt></ruby>ち<ruby>向<rt>む</rt></ruby>かうことができるように、<ruby>神<rt>かみ</rt></ruby>のすべての<ruby>武具<rt>ぶぐ</rt></ruby>を<ruby>身<rt>み</rt></ruby>に<ruby>着<rt>つ</rt></ruby>けなさい。",
-      "romaji": "akumanosakuryakunitaishitetachimukaukotogadekiruyouni,kaminosubetenobuguwominitsukenasai."
+      "jp": "悪魔の策略に対して堅く立つことができるように、神のすべての武具を身に着けなさい。",
+      "ruby": "<ruby>悪魔<rt>あくま</rt></ruby>の<ruby>策略<rt>さくりゃく</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>堅<rt>かた</rt></ruby>く<ruby>立<rt>た</rt></ruby>つことができるように、<ruby>神<rt>かみ</rt></ruby>のすべての<ruby>武具<rt>ぶぐ</rt></ruby>を<ruby>身<rt>み</rt></ruby>に<ruby>着<rt>つ</rt></ruby>けなさい。",
+      "romaji": "akumanosakuryakunitaishitekatakutatsukotogadekiruyouni,kaminosubetenobuguwominitsukenasai."
     },
     {
       "theme": "christmas",
       "ref": "ルカの福音書 2:11",
-      "jp": "今日ダビデの町で、あなたがたのために、救い主がお生まれになりました。この方こそ主キリストです。",
-      "ruby": "<ruby>今日<rt>きょう</rt></ruby>ダビデの<ruby>町<rt>まち</rt></ruby>で、あなたがたのために、<ruby>救<rt>すく</rt></ruby>い<ruby>主<rt>ぬし</rt></ruby>がお<ruby>生<rt>う</rt></ruby>まれになりました。この<ruby>方<rt>かた</rt></ruby>こそ<ruby>主<rt>しゅ</rt></ruby>キリストです。",
-      "romaji": "kyoudabidenomachide,anatagatanotameni,sukuinushigaoumareninarimashita.konokatakososhukirisutodesu."
+      "jp": "今日ダビデの町で、あなたがたのために救い主がお生まれになりました。この方こそ主キリストです。",
+      "ruby": "<ruby>今日<rt>きょう</rt></ruby>ダビデの<ruby>町<rt>まち</rt></ruby>で、あなたがたのために<ruby>救<rt>すく</rt></ruby>い<ruby>主<rt>ぬし</rt></ruby>がお<ruby>生<rt>う</rt></ruby>まれになりました。この<ruby>方<rt>かた</rt></ruby>こそ<ruby>主<rt>しゅ</rt></ruby>キリストです。",
+      "romaji": "kyoudabidenomachide,anatagatanotamenisukuinushigaoumareninarimashita.konokatakososhukirisutodesu."
     },
     {
       "theme": "christmas",
       "ref": "マタイの福音書 1:23",
-      "jp": "見よ、処女がみごもっている。そして男の子を産む。その名はインマヌエルと呼ばれる。",
-      "ruby": "<ruby>見<rt>み</rt></ruby>よ、<ruby>処女<rt>しょじょ</rt></ruby>がみごもっている。そして<ruby>男<rt>おとこ</rt></ruby>の<ruby>子<rt>こ</rt></ruby>を<ruby>産<rt>う</rt></ruby>む。その<ruby>名<rt>な</rt></ruby>はインマヌエルと<ruby>呼<rt>よ</rt></ruby>ばれる。",
+      "jp": "見よ、処女が身ごもっている。そして男の子を産む。その名はインマヌエルと呼ばれる。",
+      "ruby": "<ruby>見<rt>み</rt></ruby>よ、<ruby>処女<rt>しょじょ</rt></ruby>が<ruby>身<rt>み</rt></ruby>ごもっている。そして<ruby>男<rt>おとこ</rt></ruby>の<ruby>子<rt>こ</rt></ruby>を<ruby>産<rt>う</rt></ruby>む。その<ruby>名<rt>な</rt></ruby>はインマヌエルと<ruby>呼<rt>よ</rt></ruby>ばれる。",
       "romaji": "miyo,shojogamigomotteiru.soshiteotokonokowoumu.sononahainnmanuerutoyobareru."
     },
     {
       "theme": "easter",
-      "ref": "マタイの福音書 28:6",
-      "jp": "あの方は、ここにはおられません。前から言っておられたとおり、よみがえられたのです。",
-      "ruby": "あの<ruby>方<rt>かた</rt></ruby>は、ここにはおられません。<ruby>前<rt>まえ</rt></ruby>から<ruby>言<rt>い</rt></ruby>っておられたとおり、よみがえられたのです。",
-      "romaji": "anokataha,kokonihaoraremasenn.maekaraitteoraretatoori,yomigaeraretanodesu."
-    },
-    {
-      "theme": "easter",
       "ref": "ヨハネの福音書 11:25",
-      "jp": "わたしはよみがえりです。いのちです。わたしを信じる者は、死んでも生きるのです。",
-      "ruby": "わたしはよみがえりです。いのちです。わたしを<ruby>信<rt>しん</rt></ruby>じる<ruby>者<rt>もの</rt></ruby>は、<ruby>死<rt>し</rt></ruby>んでも<ruby>生<rt>い</rt></ruby>きるのです。",
-      "romaji": "watashihayomigaeridesu.inochidesu.watashiwoshinnjirumonoha,shinndemoikirunodesu."
+      "jp": "わたしはよみがえりです。いのちです。わたしを信じる者は死んでも生きるのです。",
+      "ruby": "わたしはよみがえりです。いのちです。わたしを<ruby>信<rt>しん</rt></ruby>じる<ruby>者<rt>もの</rt></ruby>は<ruby>死<rt>し</rt></ruby>んでも<ruby>生<rt>い</rt></ruby>きるのです。",
+      "romaji": "watashihayomigaeridesu.inochidesu.watashiwoshinnjirumonohashinndemoikirunodesu."
     },
     {
       "theme": "encourage",
@@ -1310,13 +1240,6 @@ window.QuestContent={
       "jp": "光は闇の中に輝いている。",
       "ruby": "<ruby>光<rt>ひかり</rt></ruby>は<ruby>闇<rt>やみ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>輝<rt>かがや</rt></ruby>いている。",
       "romaji": "hikarihayaminonakanikagayaiteiru."
-    },
-    {
-      "theme": "love",
-      "ref": "ローマ人への手紙 12:12",
-      "jp": "希望を抱いて喜び、患難に耐え、絶えず祈りに励みなさい。",
-      "ruby": "<ruby>希望<rt>きぼう</rt></ruby>を<ruby>抱<rt>いだ</rt></ruby>いて<ruby>喜<rt>よろこ</rt></ruby>び、<ruby>患難<rt>かんなん</rt></ruby>に<ruby>耐<rt>た</rt></ruby>え、<ruby>絶<rt>た</rt></ruby>えず<ruby>祈<rt>いの</rt></ruby>りに<ruby>励<rt>はげ</rt></ruby>みなさい。",
-      "romaji": "kibouwoidaiteyorokobi,kannnannnitae,taezuinorinihageminasai."
     }
   ],
   "cookTalks": [
@@ -1467,42 +1390,42 @@ window.QuestContent={
     },
     {
       "id": "cook-030",
-      "text": "『いつも喜んでいなさい。』\n(テサロニケ人への手紙第一 5:16)\n今日が笑顔あふれる一日になりますように！🐰✨",
+      "text": "『いつも喜んでいなさい。』\n(テサロニケ人への手紙第一 5:16・新改訳2017)\n今日が笑顔あふれる一日になりますように！🐰✨",
       "category": "scripture"
     },
     {
       "id": "cook-031",
-      "text": "『神は愛です。』\n(ヨハネの手紙第一 4:16)\n君は今日も神様に愛されているよ！💖",
+      "text": "『神は愛です。』\n(ヨハネの手紙第一 4:16・新改訳2017)\n君は今日も神様に愛されているよ！💖",
       "category": "scripture"
     },
     {
       "id": "cook-032",
-      "text": "『強くあれ。雄々しくあれ。』\n(ヨシュア記 1:9)\nどんな試練も、クックと一緒に乗り越えよう！🛡️",
+      "text": "『強くあれ。雄々しくあれ。』\n(ヨシュア記 1:9・新改訳2017)\nどんな試練も、クックと一緒に乗り越えよう！🛡️",
       "category": "scripture"
     },
     {
       "id": "cook-033",
-      "text": "『心を尽くして主に拠り頼め。』\n(箴言 3:5)\n焦らないで大丈夫。自分のペースで進もう☕",
+      "text": "『心を尽くして主に拠り頼め。』\n(箴言 3:5・新改訳2017)\n焦らないで大丈夫。自分のペースで進もう☕",
       "category": "scripture"
     },
     {
       "id": "cook-034",
-      "text": "『恐れるな。わたしはあなたとともにいる。』\n(イザヤ 41:10)\nいつでもクックがそばで応援してるからね！🪐",
+      "text": "『恐れるな。わたしはあなたとともにいる。』\n(イザヤ書 41:10・新改訳2017)\nいつでもクックがそばで応援してるからね！🪐",
       "category": "scripture"
     },
     {
       "id": "cook-035",
-      "text": "『あなたの重荷を主にゆだねよ。』\n(詩篇 55:22)\nひと休みして、肩の力を抜いてリフレッシュしよう🌿",
+      "text": "『あなたの重荷を主にゆだねよ。』\n(詩篇 55:22・新改訳2017)\nひと休みして、肩の力を抜いてリフレッシュしよう🌿",
       "category": "scripture"
     },
     {
       "id": "cook-036",
-      "text": "『光は闇の中に輝いている。』\n(ヨハネの福音書 1:5)\n君の毎日の頑張りは、きっと光り輝くよ！✨",
+      "text": "『光は闇の中に輝いている。』\n(ヨハネの福音書 1:5・新改訳2017)\n君の毎日の頑張りは、きっと光り輝くよ！✨",
       "category": "scripture"
     },
     {
       "id": "cook-037",
-      "text": "『希望を抱いて喜び、患難に耐え、絶えず祈りに励みなさい。』\n(ローマ人への手紙 12:12)\nタイピングも毎日少しずつの積み重ねだね！👍",
+      "text": "『望みを抱いて喜び、苦難に耐え、ひたすら祈りなさい。』\n(ローマ人への手紙 12:12・新改訳2017)\nタイピングも毎日少しずつの積み重ねだね！👍",
       "category": "scripture"
     },
     {
@@ -1632,12 +1555,12 @@ window.QuestContent={
     },
     {
       "id": "cook-063",
-      "text": "『心を尽くして主に拠り頼め。』\n(箴言 3:5)\n祈る時間も大切だね。自分のペースで進もう☕",
+      "text": "『心を尽くして主に拠り頼め。』\n(箴言 3:5・新改訳2017)\n祈る時間も大切だね。自分のペースで進もう☕",
       "category": "scripture"
     },
     {
       "id": "cook-064",
-      "text": "『恐れるな。わたしはあなたとともにいる。』\n(イザヤ 41:10)\nいつでもクックが祈りながら応援してるからね！🪐",
+      "text": "『恐れるな。わたしはあなたとともにいる。』\n(イザヤ書 41:10・新改訳2017)\nいつでもクックが祈りながら応援してるからね！🪐",
       "category": "scripture"
     },
     {
@@ -1667,17 +1590,17 @@ window.QuestContent={
     },
     {
       "id": "cook-070",
-      "text": "『いつも喜んでいなさい。』\n(テサロニケ人への手紙第一 5:16)",
+      "text": "『いつも喜んでいなさい。』\n(テサロニケ人への手紙第一 5:16・新改訳2017)",
       "category": "scripture"
     },
     {
       "id": "cook-071",
-      "text": "『神は愛です。』\n(ヨハネの手紙第一 4:16)",
+      "text": "『神は愛です。』\n(ヨハネの手紙第一 4:16・新改訳2017)",
       "category": "scripture"
     },
     {
       "id": "cook-072",
-      "text": "『強くあれ。雄々しくあれ。』\n(ヨシュア記 1:9)",
+      "text": "『強くあれ。雄々しくあれ。』\n(ヨシュア記 1:9・新改訳2017)",
       "category": "scripture"
     },
     {
@@ -4937,7 +4860,7 @@ window.QuestContent={
   ],
   "counts": {
     "historicalFiles": 34,
-    "verses": 188,
+    "verses": 177,
     "restoredVerses": 180,
     "cookTalks": 75,
     "theologianQuotes": 203,

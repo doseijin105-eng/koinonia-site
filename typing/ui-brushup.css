@@ -264,3 +264,7 @@ body:has(#screen-game.active) #screen-game { background-color: #fffdf6f2 !import
   #result-title { font-size: clamp(15px, 4.6vw, 19px) !important; padding: 26px 13% 24px; min-width: 0; max-width: 100%; }
   .skill-head h2::after { height: 20px; }
 }
+
+/* 聖書の本文の著作権表示 */
+.verse-copy{margin:6px 0 10px;font-size:.78rem;line-height:1.5;text-align:center;color:inherit;opacity:.85}
+.verse-copy[hidden]{display:none}

@@ -237,6 +237,7 @@ window.setVerse=function () {
   if(totalTimeLimit===0)el('progress-text').textContent=currentGameMode==='multi'?`${multiMyProgress} / ${multiGoal} 文字`:`${currentVerseIndex+1} / ${currentVerseList.length} 問目`;
   const verse=currentVerseList[currentVerseIndex];currentRomaji=verse.romaji;typedCount=0;
   el('verse-ref').textContent=verse.theme==='beginner'?'🌱 初めての単語':verse.theme==='thinkers'?`💡 ${verse.ref} · ${verse.kind}`:verse.theme==='anime'?`🎬 ${verse.ref}`:`📖 ${verse.ref}`;
+  el('verse-copy').hidden=!QuestContent.verses.includes(verse); // 聖書の本文のときだけ著作権表示を出す
   const tokens=verse.ruby.match(/<ruby>.*?<\/ruby>|./g)||[];window.currentJpTokens=tokens;
   el('verse-jp').innerHTML=tokens.map((t,i)=>`<span id="jp-token-${i}" style="color:#fff;transition:color .15s">${t}</span>`).join('');
   updateRomajiDisplay();
