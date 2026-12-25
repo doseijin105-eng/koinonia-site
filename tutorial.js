@@ -10,6 +10,8 @@
   var me=document.currentScript,game=me&&me.getAttribute('data-game')||'',auto=!(me&&me.getAttribute('data-auto')==='no');
   if(!game)return;
   var KEY='koinonia.tutorial.v1',D=null,host,root,dlg,tab,at=null,step=-1,clean=[],ask=false,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // 案内が出る前に、もうさわって遊びはじめたか
+  var touched=false;['pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){touched=true},{capture:true,once:true})});
   function mem(){try{var p=JSON.parse(localStorage.getItem(KEY)||'{}');return p&&typeof p==='object'?p:{}}catch(e){return {}}}
   function seen(){var p=mem();p[game]=1;try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){}}
   function played(){try{var p=JSON.parse(localStorage.getItem('koinonia.pass.v1')||'null');return !!(p&&p.games&&p.games[game])}catch(e){return false}}
@@ -252,7 +254,7 @@
     if(tab){tab.onclick=function(){open(false)};setInterval(place,1200);addEventListener('resize',place)}
     document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('[data-tutorial]');if(a){e.preventDefault();open(false)}});
     var want=/[?&]tutorial=1/.test(location.search);
-    if(want||auto&&!mem()[game]&&!played())setTimeout(function(){/* もう遊びはじめていたら、じゃまをしない */if(!want&&window.KEdge&&!KEdge.idle())return place();open(true)},want?100:300);else place();
+    if(want||auto&&!mem()[game]&&!played())setTimeout(function(){/* もう遊びはじめていたら、じゃまをしない */if(!want&&touched)return place();open(true)},want?100:300);else place();
   };
   function boot(){var s=document.createElement('script');s.src='/tutorial/'+game+'.js';s.charset='utf-8';document.head.appendChild(s)}
   if(document.readyState==='complete')boot();else addEventListener('load',boot);
