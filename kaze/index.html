@@ -1086,12 +1086,24 @@ var Gfx = (function () {
   }
   function hexRgb(h) { return parseInt(h.substr(1, 2), 16) + ',' + parseInt(h.substr(3, 2), 16) + ',' + parseInt(h.substr(5, 2), 16); }
 
+  // 空の絵は、そのコースを開いたときに読む。読めるまで・読めないときは、これまでの配色の空
+  var SKY = {};
+  function skyPic(i) {
+    if (!SKY[i]) { var im = SKY[i] = new Image(); im.onload = function () { if (thIdx === i) bg = null; }; im.src = 'assets/sky' + (i + 1) + '.webp'; }
+    return SKY[i].complete && SKY[i].naturalWidth ? SKY[i] : null;
+  }
+
   function buildBg() {
     bg = mk(W * rs, H * rs); var x = bg.getContext('2d'), i, hy = cam.hy, r = rng(77 + thIdx);
     x.setTransform(rs, 0, 0, rs, 0, 0);
     var gr = x.createLinearGradient(0, 0, 0, hy); for (i = 0; i < TH.sky.length; i++) gr.addColorStop(TH.sky[i][0], TH.sky[i][1]);
     x.fillStyle = gr; x.fillRect(0, 0, W, hy + 1);
-    if (TH.stars) {
+    var sk = skyPic(thIdx);
+    if (sk) { // 空の絵(Gemini)。下の端を水平線に合わせ、上の配色のグラデーションに重ねる
+      var sc = Math.max(W / sk.naturalWidth, (hy + 1) / sk.naturalHeight), sw = sk.naturalWidth * sc, sh = sk.naturalHeight * sc;
+      x.save(); x.beginPath(); x.rect(0, 0, W, hy + 1); x.clip(); x.globalAlpha = 0.9; x.drawImage(sk, (W - sw) * 0.5, hy + 1 - sh, sw, sh); x.restore();
+    }
+    if (TH.stars && !sk) {
       for (i = 0; i < 260 * TH.stars; i++) { var sx = r() * W, sy = r() * hy * 0.96, m = r(); x.fillStyle = 'rgba(255,255,255,' + (0.25 + m * 0.75) * (1 - sy / hy * 0.6) + ')'; x.fillRect(sx, sy, m > 0.93 ? 2 : 1.1, m > 0.93 ? 2 : 1.1); }
       if (TH.style === 'stars') { // 天の川
         for (i = 0; i < 900; i++) { var t = r(), ox = (r() + r() + r() - 1.5) * 90; x.fillStyle = 'rgba(190,210,255,' + (0.05 + r() * 0.14) + ')'; x.fillRect(W * 0.12 + t * W * 0.6 + ox, hy * 0.92 - t * hy * 0.95 + ox * 0.4, 1.4, 1.4); }
