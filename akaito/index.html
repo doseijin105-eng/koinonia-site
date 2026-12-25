@@ -300,27 +300,27 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
 
   /* ---- 車両と調べられる場所 ---- */
   D.cars = {
-    c1: { name: '1号車 荷物・車掌室', w: 1500 }, c2: { name: '2号車 寝台車', w: 1700 },
-    c3: { name: '3号車 食堂車', w: 1600 }, c4: { name: '4号車 展望ラウンジ', w: 1500 }
+    c1: { name: '1号車 荷物・車掌室', w: 1400 }, c2: { name: '2号車 寝台車', w: 1400 },
+    c3: { name: '3号車 食堂車', w: 1400 }, c4: { name: '4号車 展望ラウンジ', w: 1400 }
   };
   D.carOrder = ['c1', 'c2', 'c3', 'c4'];
   D.spots = [
-    { id: 's_desk', car: 'c1', x: 460, y: 330, label: '返却票', type: 'final' },
-    { id: 's_box', car: 'c1', x: 742, y: 400, label: '木箱', type: 'box' },
-    { id: 's_map', car: 'c1', x: 980, y: 222, label: '路線図', type: 'look', lines: [['n', '灯ノ浦——月見川橋梁——雲雀野信号場——汐見崎。古い路線図だ。'], ['n', '橋梁の上は一直線。カーブは橋を渡りきった先にしかない。']] },
-    { id: 's_clock', car: 'c1', x: 1140, y: 164, label: '柱時計', type: 'clock' },
-    { id: 's_b5', car: 'c2', x: 440, y: 400, label: '5番下段', type: 'look', lines: [['n', '5番の下段。カーテンの奥は、空の寝台だ。'], ['n', '二十五年前、籐の籠はここに置かれていた。六つの忘れ物に囲まれて。']] },
-    { id: 's_mirror', car: 'c2', x: 1524, y: 250, label: '洗面台の鏡', type: 'look', lines: [['n', '洗面台の鏡。雨で髪が濡れている。'], ['n', '右の耳の後ろに、木の葉の形の痣。生まれつきだ。気にしたこともなかった。']], grant: ['o_mirror'] },
-    { id: 's_kitchen', car: 'c3', x: 270, y: 246, label: '厨房の小窓', type: 'look', lines: [['n', '火の落ちた厨房。小窓から、線路脇の闇が見える。'], ['n', 'あの夜、ここで湯が沸かされた。']] },
-    { id: 's_piano', car: 'c4', x: 400, y: 300, label: '古いピアノ', type: 'look', lines: [['n', '展望車の古いピアノ。ふたに薄く埃。'], ['n', '気がつくと、またあの鼻歌を歌っていた。誰に教わったのか、覚えていない歌だ。']] },
-    { id: 's_rear', car: 'c4', x: 1340, y: 230, label: '最後尾の窓', type: 'look', lines: [['n', '最後尾の窓。遠ざかる線路を、尾灯の赤が雨ごと染めている。'], ['n', '見えるのは赤い光だけだ。尾灯そのものは車体の外側にあって、車内からは見えない。']], grant: ['o_rear'] }
+    { id: 's_desk', car: 'c1', x: 436, y: 345, label: '返却票', type: 'final' },
+    { id: 's_box', car: 'c1', x: 693, y: 440, label: '木箱', type: 'box' },
+    { id: 's_map', car: 'c1', x: 917, y: 228, label: '路線図', type: 'look', lines: [['n', '灯ノ浦——月見川橋梁——雲雀野信号場——汐見崎。古い路線図だ。'], ['n', '橋梁の上は一直線。カーブは橋を渡りきった先にしかない。']] },
+    { id: 's_clock', car: 'c1', x: 1064, y: 236, label: '柱時計', type: 'clock' },
+    { id: 's_b5', car: 'c2', x: 366, y: 385, label: '5番下段', type: 'look', lines: [['n', '5番の下段。カーテンの奥は、空の寝台だ。'], ['n', '二十五年前、籐の籠はここに置かれていた。六つの忘れ物に囲まれて。']] },
+    { id: 's_mirror', car: 'c2', x: 1258, y: 252, label: '洗面台の鏡', type: 'look', lines: [['n', '洗面台の鏡。雨で髪が濡れている。'], ['n', '右の耳の後ろに、木の葉の形の痣。生まれつきだ。気にしたこともなかった。']], grant: ['o_mirror'] },
+    { id: 's_kitchen', car: 'c3', x: 242, y: 270, label: '厨房の小窓', type: 'look', lines: [['n', '火の落ちた厨房。小窓から、線路脇の闇が見える。'], ['n', 'あの夜、ここで湯が沸かされた。']] },
+    { id: 's_piano', car: 'c4', x: 330, y: 330, label: '古いピアノ', type: 'look', lines: [['n', '展望車の古いピアノ。ふたに薄く埃。'], ['n', '気がつくと、またあの鼻歌を歌っていた。誰に教わったのか、覚えていない歌だ。']] },
+    { id: 's_rear', car: 'c4', x: 1236, y: 220, label: '最後尾の窓', type: 'look', lines: [['n', '最後尾の窓。遠ざかる線路を、尾灯の赤が雨ごと染めている。'], ['n', '見えるのは赤い光だけだ。尾灯そのものは車体の外側にあって、車内からは見えない。']], grant: ['o_rear'] }
   ];
 
   /* ---- 六人 ---- */
   const P = D.people = {};
   D.peopleOrder = ['ren', 'sakaki', 'chizuru', 'sunagawa', 'fumiyo', 'onodera'];
   P.ren = {
-    name: '鷹取 蓮', short: '蓮', age: 35, job: 'ピアノ調律師', car: 'c3', x: 1052, pose: 'sit',
+    name: '鷹取 蓮', short: '蓮', age: 35, job: 'ピアノ調律師', car: 'c3', x: 902, pose: 'sit',
     intro: [['n', '食堂車の隅で、男が音叉を耳に当てている。車輪の音を聴いているらしい。'], ['ren', '……ラの音が少し低い。この車両、だいぶ疲れてますね。'], ['ren', '失礼。鷹取蓮といいます。ピアノの調律をしています。']],
     topics: [
       { id: 'night', label: 'あの夜のこと', grant: ['t_ren_berth'], flags: ['f_cross'], lines: [
@@ -349,7 +349,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
     def: [['ren', 'すみません。それは、ぼくには分かりません。']]
   };
   P.sakaki = {
-    name: '榊 宗一郎', short: '榊', age: 72, job: '元・小児科医', car: 'c2', x: 1215, pose: 'sit',
+    name: '榊 宗一郎', short: '榊', age: 72, job: '元・小児科医', car: 'c2', x: 1012, pose: 'sit',
     intro: [['n', '7番の下段。読書灯の下で、老人が自分の右手をじっと見ている。'], ['sakaki', '……係員か。榊だ。医者をしていた。今はただの年寄りだ。']],
     topics: [
       { id: 'night', label: 'あの夜のこと', grant: ['t_sakaki_berth'], lines: [
@@ -377,7 +377,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
     def: [['sakaki', '分からんな。']]
   };
   P.chizuru = {
-    name: '氷見 千鶴', short: '千鶴', age: 58, job: '歌の教師', car: 'c4', x: 571, pose: 'sit',
+    name: '氷見 千鶴', short: '千鶴', age: 58, job: '歌の教師', car: 'c4', x: 534, pose: 'sit',
     intro: [['n', '展望車の古いピアノの前に、女がひとり。鍵盤には触れず、ふたを撫でている。'], ['n', '私は気づかないうちに、いつもの鼻歌を歌っていたらしい。'], ['chizuru', '……その歌。どこで覚えたの。'], ['rei', 'さあ。子どもの頃から知っている歌で。'],
       ['chizuru', 'そんなはず、ないわ。それは私が作った子守歌よ。譜面にもしていない。'], ['chizuru', '人前で歌ったのは一度きり——二十五年前の、この列車。'], ['chizuru', '……氷見千鶴。歌を教えているわ。昔は、歌うほうだったけれど。']],
     introGrant: ['t_chizuru_song'],
@@ -408,7 +408,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
   };
   P.chizuru.present.o_knit_ticket = P.chizuru.present.o_knit_red;
   P.sunagawa = {
-    name: '砂川 誠', short: '砂川', age: 45, job: '写真館主', car: 'c4', x: 1150, pose: 'stand',
+    name: '砂川 誠', short: '砂川', age: 45, job: '写真館主', car: 'c4', x: 1085, pose: 'stand',
     intro: [['n', '最後尾の窓に、男がカメラを向けている。ガラスの外を、尾灯の赤が雨ごと染めている。'], ['sunagawa', '最後の夜だからね、撮れるだけ撮る。'], ['sunagawa', '砂川です。汐見崎で写真館をやってます。客は減る一方だけど。']],
     topics: [
       { id: 'night', label: 'あの夜のこと', grant: ['t_sunagawa_berth'], flags: ['f_photo'], lines: [
@@ -433,7 +433,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
     def: [['sunagawa', 'うーん、それは分からないな。']]
   };
   P.fumiyo = {
-    name: '鴨志田 文代', short: '文代', age: 68, job: '元・食堂車給仕長', car: 'c3', x: 505, pose: 'stand',
+    name: '鴨志田 文代', short: '文代', age: 68, job: '元・食堂車給仕長', car: 'c3', x: 420, pose: 'stand',
     intro: [['n', '白い布巾でテーブルを拭いている婦人がいる。客のはずなのに、手が勝手に動くらしい。'], ['fumiyo', 'あら、係員さん。お茶、いれましょうか。'], ['fumiyo', '鴨志田文代。この食堂車で二十年、給仕をしてたのよ。']],
     topics: [
       { id: 'night', label: 'あの夜のこと', grant: ['t_fumiyo_term'], lines: [
@@ -461,7 +461,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
   P.fumiyo.present.t_onodera_lamp = P.fumiyo.present.o_log_bridge;
   P.fumiyo.present.i_outside = P.fumiyo.present.o_log_bridge;
   P.onodera = {
-    name: '小野寺 徹', short: '小野寺', age: 46, job: '保線員', car: 'c2', x: 655, pose: 'stand',
+    name: '小野寺 徹', short: '小野寺', age: 46, job: '保線員', car: 'c2', x: 560, pose: 'stand',
     intro: [['n', '5番の寝台の前に、作業着の男が立っている。閉じたカーテンに触れかけて、手を下ろした。'], ['onodera', '……係員さん。小野寺です。保線をやっています。この線の線路の守りを、二十五年。'], ['onodera', '今夜で、直す線路もなくなります。']],
     topics: [
       { id: 'night', label: 'あの夜のこと', grant: ['t_onodera_berth', 't_onodera_term'], lines: [
@@ -979,8 +979,60 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
     void F;
   }
 
+  /* ---- 車内と立ち姿の絵(Gemini)。元の絵は 1493×640。世界の座標は px×0.9375(1400×600)。読めないときは下のプログラムの絵 ---- */
+  const U = 0.9375, OLDW = { c1: 1500, c2: 1700, c3: 1600, c4: 1500 };
+  const pic = (n) => { const im = new Image(); im.src = 'img/' + n + '.webp'; return im; }, ok = (im) => im && im.complete && im.naturalWidth > 0;
+  const WALK = {}, FIG = {}, PLAT = pic('platform'), BENCH = pic('bench_umbrella');
+  ['c1', 'c2', 'c3', 'c4'].forEach((k) => { WALK[k] = pic('walk_' + k); });
+  Object.keys(LOOK).forEach((k) => { FIG[k] = pic('fig_' + k); });
+  A.glass = {      // 窓ガラス(絵の中の px:左・上・右・下)
+    c1: [[146, 140, 285, 352], [1221, 140, 1359, 352]], c2: [[128, 140, 236, 352], [558, 140, 628, 352], [1201, 140, 1255, 352]],
+    c3: [[471, 140, 611, 352], [722, 140, 861, 352], [970, 140, 1111, 352], [1221, 140, 1359, 352]], c4: [[656, 140, 836, 352], [918, 140, 1096, 352], [1248, 126, 1390, 400]]
+  };
+  const LAMPS = { c1: [[454, 30], [1038, 30], [458, 130], [566, 318], [996, 130], [1294, 130]], c2: [[454, 30], [1038, 30], [183, 130], [593, 130], [914, 128], [1130, 345], [1226, 130]], c3: [[454, 30], [1038, 30], [541, 354], [791, 354], [1041, 354], [1288, 354]], c4: [[454, 30], [1038, 30], [587, 128], [880, 128], [1152, 128]] };
+  const FIGS = { ren: { k: 0.42, ax: 66, gy: 489 }, sakaki: { k: 0.42, ax: 113, gy: 491 }, chizuru: { k: 0.425, ax: 178, gy: 491 }, sunagawa: { k: 0.5, ax: 100, gy: 508 }, fumiyo: { k: 0.49, ax: 92, gy: 506 }, onodera: { k: 0.5, ax: 95, gy: 508 }, old: { k: 0.5, ax: 88, gy: 508 } };   // 大きさ・足元の軸(絵の px)・床の高さ
+  A.figure = function (c, id, x, gy, s, t) {      // x・gy は画面の座標。戻り値 false なら影絵で描く
+    const im = FIG[id], f = FIGS[id]; if (!ok(im)) return false;
+    const k = f.k * s, w = im.naturalWidth * k, h = im.naturalHeight * k * (1 + Math.sin(t * 1.4 + f.ax) * 0.0035);
+    c.fillStyle = 'rgba(8,2,2,.34)'; c.beginPath(); c.ellipse(x, gy - 4 * s, 58 * s, 9 * s, 0, 0, TAU); c.fill();
+    if (id === 'old') glow(c, x + 66 * s, gy - 72 * s, 120 * s, WARM, 0.32);
+    c.drawImage(im, x - f.ax * k, gy - h, w, h); return true;
+  };
+  function drawWalk(c, id, camX, v, t, env, people) {
+    const s = v.scale, X = (px) => (px * U - camX) * s, Y = (py) => py * U * s, im = WALK[id], G = A.glass[id];
+    env.red = id === 'c4' ? { x: X(1318), y: Y(270) } : null;
+    outside(c, v, t, env, camX);
+    G.forEach((g, i) => rain(c, X(g[0]), Y(g[1]), (g[2] - g[0]) * U * s, (g[3] - g[1]) * U * s, s, t, i + id.charCodeAt(1)));
+    c.save(); c.translate(0, env.sway || 0);
+    c.fillStyle = '#1b110a'; c.fillRect(0, -30, v.w, 32); c.fillStyle = '#3a1314'; c.fillRect(0, v.sceneH - 2, v.w, 40);
+    if (camX < 0) { c.fillRect(0, Y(505), v.w, v.sceneH); c.fillStyle = '#2c1b10'; c.fillRect(0, 0, X(0) + 1, Y(505)); c.fillRect(X(1493) - 1, 0, v.w, Y(505)); }     // 横に広い画面のはし
+    c.imageSmoothingQuality = 'high'; c.drawImage(im, X(0), 0, 1493 * U * s, 640 * U * s);
+    if (id === 'c2') [[290, 201], [668, 137], [932, 57]].forEach((q, i) => { const dx = (1 + Math.sin(t * 2.1 + i * 1.3)) * 1.6; [[111, 176], [304, 198]].forEach((y) => c.drawImage(im, q[0], y[0], q[1], y[1], X(q[0]), Y(y[0]), (q[1] + dx) * U * s, y[1] * U * s)); });     // 寝台のカーテンが揺れに合わせて少し動く
+    if (id === 'c1') {                               // 柱時計:針は物語の時刻、振り子はプログラムで動かす
+      const m = env.clock == null ? 1322 : env.clock, ha = m / 720 * TAU - TAU / 4, ma = (m % 60) / 60 * TAU - TAU / 4, cx = X(1135), cy = Y(176);
+      const hand = (a, l, w) => { c.lineWidth = w * s; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * l * s, cy + Math.sin(a) * l * s); c.stroke(); };
+      c.strokeStyle = '#1d1510'; c.lineCap = 'round'; hand(ha, 12, 3); hand(ma, 18.5, 2);
+      const pa = Math.sin(t * 2.6) * 0.13, px = X(1136), py = Y(232), bx = px + Math.sin(pa) * 60 * s, by = py + Math.cos(pa) * 60 * s;
+      c.strokeStyle = '#a8803f'; c.lineWidth = 1.6 * s; c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
+      c.fillStyle = '#c79a4e'; c.beginPath(); c.arc(bx, by, 8 * s, 0, TAU); c.fill(); c.strokeStyle = '#4a3216'; c.lineWidth = 1.2 * s; c.stroke();
+    }
+    c.globalCompositeOperation = 'lighter'; LAMPS[id].forEach((l, i) => glow(c, X(l[0]), Y(l[1]), 105 * s, WARM, 0.13 + 0.02 * Math.sin(t * 3 + i * 1.7))); c.globalCompositeOperation = 'source-over';
+    (people || []).forEach((p) => {
+      if (!A.figure(c, p.id, (p.x - camX) * s, (FIGS[p.id].gy) * s, s, t)) A.person(c, p.id, (p.x - camX) * s, 480 * s, s, t, p.pose);
+      if (p.id === 'ren') { c.save(); c.beginPath(); [[994, 391], [1088, 389], [1103, 452], [1040, 446], [982, 452]].forEach((q, i) => (i ? c.lineTo(X(q[0]), Y(q[1])) : c.moveTo(X(q[0]), Y(q[1])))); c.clip(); c.drawImage(im, X(0), 0, 1493 * U * s, 640 * U * s); c.restore(); }   // 卓布の手前がわを重ねて、足を食卓の下に入れる
+    });
+    c.restore(); vignette(c, v);
+    const top = Math.min(84, v.sceneH * 0.15), tg = c.createLinearGradient(0, 0, 0, top); tg.addColorStop(0, 'rgba(12,7,4,.82)'); tg.addColorStop(0.45, 'rgba(12,7,4,.62)'); tg.addColorStop(1, 'rgba(12,7,4,0)'); c.fillStyle = tg; c.fillRect(0, 0, v.w, top);     // 時刻と号車名が読めるように上を暗く
+  }
+  function vignette(c, v) { const g = c.createRadialGradient(v.w / 2, v.sceneH * 0.45, v.sceneH * 0.35, v.w / 2, v.sceneH * 0.5, Math.max(v.w, v.sceneH) * 0.85); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.5)'); c.fillStyle = g; c.fillRect(0, 0, v.w, v.sceneH); }
+
   /* ---- 車内を一枚描く ---- */
   A.drawCar = function (c, id, camX, v, t, env, people) {
+    if (ok(WALK[id])) return drawWalk(c, id, camX, v, t, env, people);
+    const f = 1400 / OLDW[id];                       // 絵が読めないとき:前の図形の車内を、同じ幅に縮めて描く
+    c.save(); c.scale(f, 1); drawCarShapes(c, id, camX / f, { w: v.w / f, sceneH: v.sceneH, scale: v.scale }, t, env, (people || []).map((p) => ({ id: p.id, x: p.x / f, pose: p.pose }))); c.restore();
+  };
+  const drawCarShapes = function (c, id, camX, v, t, env, people) {
     const s = v.scale, K = A.cars[id], X = (wx) => (wx - camX) * s, sway = env.sway || 0;
     env.red = K.rear ? { x: X(1340), y: 250 * s } : null;
     outside(c, v, t, env, camX);
@@ -1011,6 +1063,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
 
   /* ---- 冒頭と結末:窓から見た灯ノ浦駅のホーム。k=発車してからの進み(0〜1) ---- */
   A.drawPlatform = function (c, v, t, k, still) {
+    if (ok(PLAT) && ok(BENCH)) return drawStation(c, v, t, k, still);
     const s = v.scale * (v.w / v.sceneH < 0.9 ? 0.86 : 1), W = v.w, H = v.sceneH, shift = still ? 0 : k;
     const X = (wx) => W / 2 + (wx - shift) * s, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#060a12'); g.addColorStop(1, '#101a2a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.fillStyle = '#0c121c'; c.fillRect(0, 150 * s, W, 16 * s);                                                       // 上屋
@@ -1030,6 +1083,21 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
     c.strokeStyle = '#8f6f3a'; c.lineWidth = 3; c.strokeRect(fr, fr, W - fr * 2, H - fr * 2.6);
     const vg = c.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, Math.max(W, H) * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.6)'); c.fillStyle = vg; c.fillRect(0, 0, W, H);
   };
+
+  function drawStation(c, v, t, k, still) {
+    const W = v.w, H = v.sceneH, s = H / 600, shift = still ? 0 : k, X = (wx) => W / 2 + (wx - shift) * s, tw = 1379 * U * s;
+    c.imageSmoothingQuality = 'high';
+    for (let x = ((X(-760) % tw) + tw) % tw - tw; x < W; x += tw) c.drawImage(PLAT, x, 0, tw + 1, H);      // 柱から柱までの絵をつないで流す
+    if (!still && !A.figure(c, 'old', X(-120), 505 * s, s, t)) A.person(c, 'old', X(-120), 505 * s, s, t, 'stand');
+    const bw = 330 * s, bh = bw * BENCH.naturalHeight / BENCH.naturalWidth, bx = (still ? W / 2 : X(1200)) - bw / 2, by = 512 * s - bh;
+    c.fillStyle = 'rgba(4,6,10,.4)'; c.beginPath(); c.ellipse(bx + bw / 2, 505 * s, bw * 0.5, 9 * s, 0, 0, TAU); c.fill();
+    c.drawImage(BENCH, bx, by, bw, bh); glow(c, bx + bw * 0.8, by + bh * 0.55, 110 * s, 'rgba(255,60,50,A)', still ? 0.26 : 0.14);
+    c.lineCap = 'round';
+    for (let i = 0; i < 60; i++) { const per = 0.5 + hash(i) * 0.5, life = ((t + hash(i + 1)) % per) / per, x = hash(i + 2) * (W + 200) - life * 60 * s, y = life * (H + 40) - 20; c.strokeStyle = 'rgba(190,215,255,' + (0.08 + hash(i + 3) * 0.16) + ')'; c.lineWidth = 1.2 * s; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 5 * s, y - 22 * s); c.stroke(); }
+    if (!still) rain(c, 0, 0, W, H, s, t, 7);
+    const fr = Math.max(14, 22 * s); c.fillStyle = '#1b110a'; c.fillRect(0, 0, W, fr); c.fillRect(0, H - fr * 1.4, W, fr * 1.4); c.fillRect(0, 0, fr, H); c.fillRect(W - fr, 0, fr, H);      // 窓枠
+    c.strokeStyle = '#8f6f3a'; c.lineWidth = 3; c.strokeRect(fr, fr, W - fr * 2, H - fr * 2.4); vignette(c, v);
+  }
 
   /* ---- 証拠品(SVG。data-hs が調べどころ) ---- */
   const svg = (inner) => '<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">' + DEFS + inner + '</svg>';
@@ -1164,6 +1232,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
     else {
       if (UI.hold && !UI.busy) { S.camX += UI.hold * 560 * dt; clampCam(); }
       const ph = (t % 1.18) / 1.18;
+      { const q = L.clock(S).split(':'); UI.env.clock = q[0] * 60 + +q[1]; }
       UI.env.stage = t < UI.bridgeUntil ? 1 : (S.events.near ? 2 : 0);
       UI.env.sway = (Math.sin(t * 2.1) * 1.1 + Math.sin(t * 0.63) * 0.9 + (ph < 0.12 ? Math.sin(ph / 0.12 * Math.PI) * 2.2 : 0)) * v.scale;
       A.drawCar(ctx, S.car, S.camX, v, t, UI.env, peopleIn(S.car));
@@ -1178,11 +1247,11 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
     const show = UI.mode === 'explore' && !UI.busy && !UI.talk && !UI.panel; box.style.display = show ? '' : 'none'; app.classList.toggle('cine', UI.mode !== 'explore');
     if (!S || UI.mode !== 'explore') return;
     const add = (x, y, label, cls, fn) => { const b = el('button', 'mk ' + cls, '<i></i><span>' + label + '</span>'); b.addEventListener('click', (e) => { e.stopPropagation(); if (!UI.busy && !UI.talk) fn(); }); box.appendChild(b); UI.marks.push({ b: b, x: x, y: y }); };
-    D.peopleOrder.forEach((p) => { const P = D.people[p]; if (P.car !== S.car) return; const isNew = !S.met[p] || L.topics(S, p).some((t) => t.isNew); add(P.x, P.pose === 'sit' ? 256 : 200, S.met[p] ? P.name : '乗客', isNew ? 'new' : '', () => talk(p)); });
+    D.peopleOrder.forEach((p) => { const P = D.people[p]; if (P.car !== S.car) return; const isNew = !S.met[p] || L.topics(S, p).some((t) => t.isNew); add(P.x, P.pose === 'sit' ? 204 : 168, S.met[p] ? P.name : '乗客', isNew ? 'new' : '', () => talk(p)); });
     D.spots.forEach((sp) => { if (sp.car !== S.car) return; add(sp.x, sp.y, sp.label, S.spots[sp.id] ? '' : 'new', () => spot(sp)); });
-    const i = D.carOrder.indexOf(S.car), dr = A.cars[S.car].doors;
-    if (i > 0) add(dr[0] + 32, 250, '← ' + D.cars[D.carOrder[i - 1]].name.slice(0, 3), 'door', () => goCar(D.carOrder[i - 1], false));
-    if (i < 3) add(dr[dr.length - 1] + 32, 250, D.cars[D.carOrder[i + 1]].name.slice(0, 3) + ' →', 'door', () => goCar(D.carOrder[i + 1], true));
+    const i = D.carOrder.indexOf(S.car);
+    if (i > 0) add(42, 250, '← ' + D.cars[D.carOrder[i - 1]].name.slice(0, 3), 'door', () => goCar(D.carOrder[i - 1], false));
+    if (i < 3) add(1364, 250, D.cars[D.carOrder[i + 1]].name.slice(0, 3) + ' →', 'door', () => goCar(D.carOrder[i + 1], true));
   }
   function updateHud() {
     if (!S) return; $('#clock').textContent = L.clock(S); $('#loc').textContent = D.cars[S.car].name;
