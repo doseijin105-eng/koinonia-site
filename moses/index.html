@@ -125,4 +125,4 @@ const BGM=new Audio('bgm.mp3');BGM.loop=true;BGM.volume=.3;
 function bgmSync(){if(on&&!document.hidden){const q=BGM.play();q&&q.catch&&q.catch(()=>{})}else BGM.pause()}
 document.addEventListener('visibilitychange',bgmSync)
 $('sound').addEventListener('click',bgmSync)
-</script><script src="/analytics.js" defer></script></html>
+</script><script src="/analytics.js" defer></script><script src="/pass.js" defer></script></html>

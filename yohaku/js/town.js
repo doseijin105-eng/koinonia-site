@@ -35,7 +35,7 @@ const EV = K.TOWNEV = [
 const GM = K.GAMES = [
   ['usagi', 'モフ博士のうさぎクイズ', 'usagi-quiz/', ['rq2-', 'exam-progress']], ['hakobune', 'ノアの箱舟パズル', 'noah-ark/', ['arkSave', 'arkUnlocked']], ['hoshi', '星をたどって', 'star-journey/', ['starjourney_save']], ['hitsuji', '羊飼いの旅', 'shepherd/', ['shepherd']], ['hitsuji', '迷子の羊をさがせ', 'play.html#game', ['koinonia-sheep-'], 'sheep'],
   ['tosho', '聖書クイズ', 'bible-quiz/', ['bible-quiz-']], ['type', 'みことばタイピングクエスト!', 'typing/', ['typingQuestSave']], ['kujira', 'ヨナと大きな魚', 'jonah/', ['koinonia-jonah']], ['ichijiku', '木の上の特等席', 'zacchaeus/', []], ['ishi', 'ダビデとゴリヤテ', 'goliath/', ['goliath5_']],
-  ['hanabi', '花火まで、あと20秒。', 'hanabi/', ['hanabi20.']], ['shindai', '午前零時の忘れ物係', 'wasuremono/', ['shinonome_wasuremono']], ['shindai', '夜行列車と赤い糸', 'akaito/', ['yakou_akaito']], ['kujira', '背中の上の百年市', 'hyakunen/', ['hyakunen.']], ['isu', '最後の椅子', '', ['saigo-no-isu'], 'saigo-no-isu'],
+  ['hanabi', '花火まで、あと20秒。', 'hanabi/', ['hanabi20.']], ['shindai', '午前零時の忘れ物係', 'wasuremono/', ['shinonome_wasuremono']], ['shindai', '夜行列車と赤い糸', 'akaito/', ['yakou_akaito']], ['kujira', '背中の上の百年市', 'hyakunen/', ['hyakunen.']], ['isu', '最後の椅子', 'isu/', ['saigo-no-isu'], 'saigo-no-isu'],
   /* ここから下は、線路つなぎでも手に入る品が一つ届く */
   ['hashi', 'モーセと海の道', 'moses/', []], ['hanabatake', 'ルツと黄金の穂', 'ruth/', []], ['gaito', '夜明けの153', 'dawn153/', []], ['todai', 'エリコの城壁', 'jericho/', ['jericho_save']], ['shokudo', 'ヨセフの七つの倉', 'joseph/', ['joseph7-']],
   ['pan', '五つのパンと二匹の魚', 'five-loaves/', ['fiveloaves_save']], ['funsui', '一騎当八百', 'ichido800/', ['ichido800']], ['ao', '真夜中のうた', 'midnight-song/', ['mayonaka-no-uta']], ['sakura', '風を縫う', 'kaze/', ['kazenuu.']]];
