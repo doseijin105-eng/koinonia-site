@@ -450,6 +450,7 @@
   <div class="typing-area" id="typing-area">
     <div class="reference" id="verse-ref">📖 -</div>
     <div class="japanese-container"><div class="japanese" id="verse-jp">-</div></div>
+    <p class="verse-copy" data-nofuri id="verse-copy" hidden>聖書 新改訳2017©2017新日本聖書刊行会</p>
     <div class="romaji" id="verse-romaji" aria-label="入力するローマ字"></div><div class="word-progress"><span id="word-progress"></span></div><label class="touch-input-label" for="typing-input">ここをタップ。英字（a・b・c）で打ってね</label><input id="typing-input" class="typing-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="タイピング入力" placeholder="ここをタップして打ってね"><div class="keyboard-hint"><span>次に押すキー</span> <kbd id="next-key">A</kbd><span id="key-tip">光っている英字を押してね</span></div>
   </div>
   
@@ -496,7 +497,7 @@
  <label class="book-search-label" for="book-search">言葉やお話の名前で探す</label>
  <input id="book-search" class="book-search" type="search" placeholder="例えば：愛、パスカル、ナルト" oninput="searchWordBook(this.value)">
  <p id="book-count" class="book-count" role="status" aria-live="polite"></p>
- <div id="book-list" class="word-book-list"></div>
+ <div id="book-list" class="word-book-list"></div><p class="verse-copy" data-nofuri id="book-copy" hidden>聖書 新改訳2017©2017新日本聖書刊行会</p>
  <nav class="book-pagination" aria-label="本のページ"><button class="btn" id="book-previous" onclick="moveWordBook(-1)">← 前</button><span id="book-page"></span><button class="btn" id="book-next" onclick="moveWordBook(1)">次 →</button></nav>
  <button class="btn" onclick="showScreen('screen-menu')">ホームに戻る</button>
 </section>
@@ -620,7 +621,7 @@
   const mapStages = [
     { id: 'stage1', name: 'エルサレム', verse: versesData[2], icon: '🏛️', seal: 'assets/seal-jerusalem.webp', x: 75, y: 65 },
     { id: 'stage2', name: 'ダマスコ', verse: versesData[3], icon: '🛣️', seal: 'assets/seal-damascus.webp', x: 65, y: 50 },
-    { id: 'stage3', name: 'アンテオケ', verse: versesData[4], icon: '⚓', seal: 'assets/seal-antioch.webp', x: 55, y: 35 },
+    { id: 'stage3', name: 'アンティオキア', verse: versesData[4], icon: '⚓', seal: 'assets/seal-antioch.webp', x: 55, y: 35 },
     { id: 'stage4', name: 'エペソ', verse: versesData[0], icon: '🏛️', seal: 'assets/seal-ephesus.webp', x: 45, y: 50 },
     { id: 'stage5', name: 'ローマ', verse: versesData[5], icon: '👑', seal: 'assets/seal-rome.webp', x: 30, y: 35 }
   ];
