@@ -52,6 +52,23 @@ h1 b{color:#ffd877;font-size:1.25em}
 .stars i{color:#ffffff40;font-style:normal}
 @media(max-height:620px){section#panel{padding-top:58px}h1{font-size:28px;margin:2px 0}#desc{line-height:1.6;font-size:13px;margin:4px 0 10px}#btns button.main{padding:9px 28px}}
 #pimg{width:min(300px,62vw,34vh);aspect-ratio:8/9;object-fit:cover;border-radius:14px;border:2px solid #ffffff55;box-shadow:0 6px 20px #0006;margin:0 auto 8px;flex:none}#pimg[hidden]{display:none}
+
+/* ===== 青年版の見た目(body.seinen) ===== */
+.seinen{background:#04101a;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif}
+.seinen main{background:#04101a}
+.seinen section#panel{background:#04101ad9}
+.seinen section#panel.home{background:linear-gradient(#04101a00 36%,#04101ae6 58%,#04101a 76%),url(img_seinen/s1.webp) 50% 0/max(100%,60dvh) auto no-repeat #04101a;justify-content:safe flex-end;padding-bottom:22px}
+@media(orientation:landscape){.seinen section#panel.home{background:linear-gradient(#04101a22 0%,#04101acc 60%,#04101af5),url(img_seinen/s1.webp) 50% 26%/cover no-repeat #04101a}}
+.seinen .home #pimg{display:none}
+.seinen #pimg{border-radius:4px;border:1px solid #7fd6d255;box-shadow:0 0 30px #3cc9c233;width:min(330px,70vw,38vh)}
+.seinen h1{letter-spacing:.12em}.seinen h1 b{color:#f2f6f7;font-size:1.2em}
+.seinen #desc{color:#d5e3e8;font-weight:500}.seinen .home #desc{background:none;line-height:1.85;margin:2px 0 12px;max-width:min(640px,80vw)}.seinen .home h1{font-size:clamp(25px,5vw,52px);margin:4px 0}.seinen .home #btns{gap:8px}.seinen .home #btns button:not(.main){padding:8px 14px;font-size:14px}.seinen .home #best{margin-top:10px}
+.seinen #label{color:#7fd6d2}
+.seinen button,.seinen #back{border-radius:4px}
+.seinen #btns button.main{background:#0d2b3ad9;color:#f4e3b0;border:1px solid #d9b765;box-shadow:0 0 22px #3cc9c244;letter-spacing:.16em}
+.seinen #hud div,.seinen #tip,.seinen #pop{border-radius:4px;background:#04101acc;border:1px solid #7fd6d233}
+.seinen .talk #desc{background:#0a1c28cc;border:1px solid #7fd6d233;border-radius:4px;padding:14px 18px;text-align:left}
+.seinen .talk h1{font-size:clamp(26px,6vw,40px)}
 </style>
 <script src="/analytics.js" defer></script>
 <script src="/sfx.js"></script>
@@ -80,6 +97,17 @@ let mode='panel',scene='title',T=0,clk=0,shake=0;
 let muted=false,ac=null,popT=0,tipT=0;
 let save={st:[0,0,0],done:0};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.st)&&s.st.length===3)save=s}catch(e){}
+/* ===== 絵のえらび方(絵本版・青年版)。?look=seinen でも開ける ===== */
+let seinen=false;
+try{const q=new URLSearchParams(location.search).get('look');seinen=q?q==='seinen':localStorage.getItem('koinonia-jonah-look')==='seinen'}catch(e){}
+const Y=(a,b)=>seinen?b:a;// a=絵本版の文 b=青年版の文
+document.body.classList.toggle('seinen',seinen);
+function setLook(v){seinen=v;document.body.classList.toggle('seinen',v);try{localStorage.setItem('koinonia-jonah-look',v?'seinen':'ehon')}catch(e){}loadArt();home();bgmSync()}
+let hard=false;try{hard=localStorage.getItem('koinonia-jonah-hard')==='1'}catch(e){}
+const HD=()=>seinen&&hard;// 「挑戦」のとき true
+function setHard(v){hard=v;try{localStorage.setItem('koinonia-jonah-hard',v?'1':'0')}catch(e){}home()}
+const CALM=matchMedia('(prefers-reduced-motion:reduce)');// 端末の「動きをへらす」設定
+function mark(i,st){save.st[i]=max(save.st[i],st);if(HD()){save.hd=Array.isArray(save.hd)?save.hd:[0,0,0];save.hd[i]=max(save.hd[i],st)}store()}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
 function track(k){window.kTrack&&window.kTrack('game/jonah/'+k)}
 
@@ -94,7 +122,7 @@ function SE(n,v){return !muted&&!!window.KSfx&&KSfx.play('sfx/'+n+'.mp3',v)}
 window.KSfx&&KSfx.preload(['splash_s','splash_l','thud','land','gulp','spit','bump','light1','light2','light3','light4','light5','light6','heart1','heart2','heart3','heart4','heart5','clear'].map(n=>'sfx/'+n+'.mp3'));
 /* BGM(Gemini 作)。「おと」がONのとき、さいしょの操作のあとから流れる */
 const BGM=new Audio('bgm.mp3');BGM.loop=true;BGM.volume=.28;
-function bgmSync(){if(!muted&&ac&&!document.hidden){const q=BGM.play();q&&q.catch&&q.catch(()=>{})}else BGM.pause()}
+function bgmSync(){BGM.preservesPitch=BGM.mozPreservesPitch=BGM.webkitPreservesPitch=false;BGM.playbackRate=seinen?.84:1;if(!muted&&ac&&!document.hidden){const q=BGM.play();q&&q.catch&&q.catch(()=>{})}else BGM.pause()}
 {const _a=audio;audio=function(){_a();bgmSync()}}
 $('sound').addEventListener('click',bgmSync);document.addEventListener('visibilitychange',bgmSync);
 
@@ -113,7 +141,7 @@ function starStr(n,of=3){let s='';for(let i=0;i<of;i++)s+=i<n?'★':'<i>★</i>'
 function panel(o){
   mode='panel';hideHud();
   const p=$('panel');p.hidden=false;p.className=o.cls||'';
-  const pi=$('pimg');if(o.img){pi.src='img/'+o.img+'.webp';pi.hidden=false}else{pi.hidden=true;pi.removeAttribute('src')}
+  const pi=$('pimg');if(o.img){pi.src=Y('img/','img_seinen/')+o.img+'.webp';pi.hidden=false}else{pi.hidden=true;pi.removeAttribute('src')}
   $('label').innerHTML=R(o.label||'');$('title').innerHTML=R(o.title||'');$('desc').innerHTML=R(o.desc||'');
   const bx=$('btns');bx.innerHTML='';
   (o.btns||[]).forEach((b,i)=>{const e=document.createElement('button');e.type='button';e.innerHTML=R(b[0]);e.className=b[2]||(i===0?'main':'');e.onclick=()=>{audio();tone(7,.18,.04);b[1]()};bx.appendChild(e)});
@@ -127,9 +155,11 @@ function home(){
   const any=save.st.some(v=>v>0);
   const btns=[['はじめから ▶',()=>intro1()]];
   if(any)btns.push(['{章|しょう}をえらぶ',chapters]);
+  if(seinen){btns.push(['むずかしさ:'+(hard?'{挑戦|ちょうせん}':'ふつう'),()=>setHard(!hard)]);btns.push(['{語|かた}り{合|あ}う',()=>talk(0)])}
+  btns.push([Y('{青年版|せいねんばん}の{絵|え}で{遊|あそ}ぶ','{絵本版|えほんばん}の{絵|え}で{遊|あそ}ぶ'),()=>setLook(!seinen)]);
   panel({cls:'home',img:'s1',label:'ヨナ{書|しょ} 1〜4{章|しょう}',title:'ヨナと<br><b>{大|おお}きな{魚|さかな}</b>',
-    desc:'{神|かみ}さまに「ニネベの{町|まち}へ{行|い}きなさい」と{言|い}われたヨナ。<br>でもヨナは、{反対|はんたい}の{方|ほう}へ{向|む}かう{船|ふね}に{乗|の}ってしまいました……',
-    btns,foot:any?'これまでの{星|ほし} '+starStr(totalStars(),9)+(save.done?'　・　さいごまでクリア!':''):'タップ・クリックだけで{遊|あそ}べます(やく8{分|ぷん})'});
+    desc:Y('{神|かみ}さまに「ニネベの{町|まち}へ{行|い}きなさい」と{言|い}われたヨナ。<br>でもヨナは、{反対|はんたい}の{方|ほう}へ{向|む}かう{船|ふね}に{乗|の}ってしまいました……','「{立|た}って、ニネベへ{行|い}きなさい。」<br>その{声|こえ}に{背|せ}を{向|む}けて、{彼|かれ}は{反対|はんたい}{方向|ほうこう}の{船|ふね}に{乗|の}った。'),
+    btns,foot:any?'これまでの{星|ほし} '+starStr(totalStars(),9)+(save.done?'　・　さいごまでクリア!':'')+(seinen&&save.hd?'<br>{挑戦|ちょうせん} '+starStr(save.hd.reduce((a,b)=>a+b,0),9):''):'タップ・クリックだけで{遊|あそ}べます(やく8{分|ぷん})'});
 }
 function chapters(){
   const names=['あらしの{海|うみ}','{魚|さかな}のおなか','ニネベの{町|まち}'],go=[intro1,intro2,intro3];
@@ -148,16 +178,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 /* =====================================================
    第1章 あらしの海
    ===================================================== */
-const C1N=12;
+const C1N_=()=>HD()?18:12;let C1N=12;
 let c1={crates:[],fly:[],drops:[],thrown:0,spawned:0,bumps:0,next:0,storm:1,phase:'toss',jt:0,flash:0};
 function intro1(){
   scene='ch1';c1={crates:[],fly:[],drops:[],thrown:0,spawned:0,bumps:0,next:0,storm:1,phase:'wait',jt:0,flash:0};
   panel({img:'s2',label:'{第|だい}1{章|しょう}　ヨナ{書|しょ} 1{章|しょう}',title:'あらしの {海|うみ}',
-    desc:'ヨナはタルシシュ{行|ゆ}きの{船|ふね}に{乗|の}りました。<br>すると{主|しゅ}が{海|うみ}に{大風|おおかぜ}を{送|おく}られ、{船|ふね}はこわれそうになりました。<br><br>{船|ふね}を{軽|かる}くするために、{積|つ}み{荷|に}をタップして{海|うみ}へ{投|な}げよう!<br>{積|つ}み{荷|に}が{船|ふね}のはしにぶつかると、{船|ふね}がゆれるよ。',
+    desc:Y('ヨナはタルシシュ{行|ゆ}きの{船|ふね}に{乗|の}りました。<br>すると{主|しゅ}が{海|うみ}に{大風|おおかぜ}を{送|おく}られ、{船|ふね}はこわれそうになりました。<br><br>{船|ふね}を{軽|かる}くするために、{積|つ}み{荷|に}をタップして{海|うみ}へ{投|な}げよう!<br>{積|つ}み{荷|に}が{船|ふね}のはしにぶつかると、{船|ふね}がゆれるよ。','{行|い}き{先|さき}はタルシシュ。{主|しゅ}の{前|まえ}から{逃|に}れるための{船|ふね}だった。<br>だが{主|しゅ}は{海|うみ}に{大風|おおかぜ}を{送|おく}り、{船|ふね}は{砕|くだ}けそうになる。<br><br>{船|ふね}を{軽|かる}くするため、{積|つ}み{荷|に}をタップして{海|うみ}へ{投|な}げろ。<br>{船|ふね}の{端|はし}にぶつかると、{船体|せんたい}が{揺|ゆ}れる。'),
     btns:[['{船|ふね}にのる ▶',start1]]});
 }
 function start1(){
-  track('start');scene='ch1';T=0;c1.phase='toss';c1.next=.4;
+  C1N=C1N_();track('start');scene='ch1';T=0;c1.phase='toss';c1.next=.4;
   for(let i=0;i<3;i++)spawnCrate(-.45+i*.45);
   mode='play';showHud();tip('{積|つ}み{荷|に}をタップして、{海|うみ}へ{投|な}げよう!',3);sync1();
 }
@@ -165,7 +195,7 @@ function spawnCrate(u){c1.spawned++;c1.crates.push({u:u??(rnd()-.5)*.9,v:(rnd()-
 function ship(){
   const s=c1.storm;
   const dw=min(VW*.4,380);// 絵の船は、船体の下のほうが水につかる高さに
-  return {cx:VW/2,dw,y:(art('ship')?VH*.66-dw*.14:VH*.6)+sin(clk*1.7)*9*s,ang:(sin(clk*1.15)*.15+sin(clk*.47+1)*.07)*s}
+  return {cx:VW/2,dw,y:(art('ship')?VH*.66-dw*.14:VH*.6)+sin(clk*1.7)*9*s,ang:(sin(clk*1.15)*.15+sin(clk*.47+1)*.07)*s*(HD()?1.3:1)}
 }
 function toWorld(sh,lx,ly){return {x:sh.cx+lx*cos(sh.ang)-ly*sin(sh.ang),y:sh.y+lx*sin(sh.ang)+ly*cos(sh.ang)}}
 function cratePos(sh,c){return toWorld(sh,c.u*sh.dw,-c.s*.5-c.drop*VH*.45)}
@@ -185,7 +215,7 @@ function throwCrate(c,sh){
 function update1(dt){
   const sh=ship(),grav=sin(sh.ang);
   if(c1.phase==='toss'){
-    if(T>c1.next&&c1.spawned<C1N&&c1.crates.length<5){spawnCrate();c1.next=T+1.35}
+    if(T>c1.next&&c1.spawned<C1N&&c1.crates.length<(HD()?7:5)){spawnCrate();c1.next=T+(HD()?.95:1.35)}
     for(const c of c1.crates){
       if(c.drop>0){c.drop=max(0,c.drop-dt*2.2);if(c.drop===0)SE('land',.3)||noise(.15,.05,400);continue}
       c.v+=(grav*2.1+sin(clk*3+c.wob)*.05)*dt;c.v*=1-.35*dt;c.u+=c.v*dt;
@@ -205,18 +235,18 @@ function update1(dt){
 }
 function beat1(){
   panel({img:'s3',label:'ヨナ{書|しょ} 1{章|しょう}',title:'それでも あらしは やまない',
-    desc:'{積|つ}み{荷|に}をぜんぶ{投|な}げすてても、{海|うみ}はますます{荒|あ}れていきます。<br>そのころヨナは、{船底|ふなぞこ}でぐっすり{眠|ねむ}っていました。<br>{船長|せんちょう}に{起|お}こされたヨナは、{自分|じぶん}が{神|かみ}さまから{逃|に}げてきたことを{話|はな}しました。',
+    desc:Y('{積|つ}み{荷|に}をぜんぶ{投|な}げすてても、{海|うみ}はますます{荒|あ}れていきます。<br>そのころヨナは、{船底|ふなぞこ}でぐっすり{眠|ねむ}っていました。<br>{船長|せんちょう}に{起|お}こされたヨナは、{自分|じぶん}が{神|かみ}さまから{逃|に}げてきたことを{話|はな}しました。','{積|つ}み{荷|に}をすべて{捨|す}てても、{海|うみ}は{荒|あ}れるばかりだった。<br>そのころヨナは、{船底|ふなぞこ}で{深|ふか}く{眠|ねむ}っていた。<br>{船長|せんちょう}に{起|お}こされた{彼|かれ}は、{主|しゅ}の{前|まえ}から{逃|に}げてきたことを{打|う}ち{明|あ}ける。'),
     btns:[['つづき ▶',beat1b]]});
 }
 function beat1b(){
   panel({img:'s4',label:'ヨナ{書|しょ} 1{章|しょう}',title:'わたしを {海|うみ}へ',
-    desc:'ヨナは{言|い}いました。<br>「わたしを{海|うみ}に{投|な}げ{込|こ}んでください。そうすれば{海|うみ}は{静|しず}まります。<br>このあらしは、わたしのせいなのです。」<br><small>{水夫|すいふ}たちは{陸|りく}へもどろうと{必死|ひっし}にこぎましたが、もどれませんでした。</small>',
+    desc:Y('ヨナは{言|い}いました。<br>「わたしを{海|うみ}に{投|な}げ{込|こ}んでください。そうすれば{海|うみ}は{静|しず}まります。<br>このあらしは、わたしのせいなのです。」<br><small>{水夫|すいふ}たちは{陸|りく}へもどろうと{必死|ひっし}にこぎましたが、もどれませんでした。</small>','「わたしを{海|うみ}に{投|な}げ{込|こ}んでください。そうすれば{海|うみ}は{静|しず}まります。<br>この{嵐|あらし}は、わたしのせいなのです。」<br><small>{水夫|すいふ}たちは{陸|りく}へ{戻|もど}ろうと{必死|ひっし}に{漕|こ}いだ。だが、{戻|もど}れなかった。</small>'),
     btns:[['つづき ▶',()=>{c1.phase='calm';c1.jt=0;mode='play';showHud();$('pause').hidden=true;tip('……',1)}]]});
 }
 function end1(){
-  const st=c1.bumps<=3?3:c1.bumps<=8?2:1;save.st[0]=max(save.st[0],st);store();fanfare();
+  const st=c1.bumps<=3?3:c1.bumps<=8?2:1;mark(0,st);fanfare();
   panel({label:'{第|だい}1{章|しょう} クリア　'+starStr(st),title:'{海|うみ}が {静|しず}まった',
-    desc:'すると{海|うみ}は、ぴたりと{静|しず}まりました。<br>{水夫|すいふ}たちは{主|しゅ}をおそれ、{主|しゅ}にいけにえをささげました。<br><br>{海|うみ}の{中|なか}へ{沈|しず}んでいくヨナ。<br>そこへ、{大|おお}きな{影|かげ}が{近|ちか}づいてきます……',
+    desc:Y('すると{海|うみ}は、ぴたりと{静|しず}まりました。<br>{水夫|すいふ}たちは{主|しゅ}をおそれ、{主|しゅ}にいけにえをささげました。<br><br>{海|うみ}の{中|なか}へ{沈|しず}んでいくヨナ。<br>そこへ、{大|おお}きな{影|かげ}が{近|ちか}づいてきます……','{海|うみ}は、{激|はげ}しい{怒|いか}りを{収|おさ}めた。<br>{水夫|すいふ}たちは{主|しゅ}を{恐|おそ}れ、いけにえをささげた。<br><br>{海|うみ}の{中|なか}へ{沈|しず}んでいくヨナ。<br>その{下|した}から、{巨大|きょだい}な{影|かげ}が{近|ちか}づいてくる。'),
     btns:[['{第|だい}2{章|しょう}へ ▶',intro2],['タイトルへ',home]],foot:'ごとん '+c1.bumps+'{回|かい}　(3{回|かい}までなら ★3)'});
 }
 
@@ -229,13 +259,13 @@ const PRAY=['{苦|くる}しみの{中|なか}から、ヨナは{主|しゅ}に{
 function intro2(){
   scene='ch2';c2={hold:false,dist:0,y:.25,vy:0,obs:[],lights:[],got:0,bumps:0,inv:0,seg:-1,intro:3,outro:-1,jx:0,jy:0,fx:1.2};gen2();
   panel({img:'s5',label:'{第|だい}2{章|しょう}　ヨナ{書|しょ} 2{章|しょう}',title:'{大|おお}きな{魚|さかな}の おなかで',
-    desc:'{主|しゅ}は{大|おお}きな{魚|さかな}を{備|そな}えて、ヨナを{呑|の}み{込|こ}ませました。<br>ヨナは{三日三晩|みっかみばん}、{魚|さかな}のおなかの{中|なか}にいました。<br><br>{画面|がめん}をおしている{間|あいだ}は{上|うえ}へ、はなすと{下|した}へ。<br>{岩|いわ}をよけて、いのりの{光|ひかり}を{集|あつ}めよう。',
+    desc:Y('{主|しゅ}は{大|おお}きな{魚|さかな}を{備|そな}えて、ヨナを{呑|の}み{込|こ}ませました。<br>ヨナは{三日三晩|みっかみばん}、{魚|さかな}のおなかの{中|なか}にいました。<br><br>{画面|がめん}をおしている{間|あいだ}は{上|うえ}へ、はなすと{下|した}へ。<br>{岩|いわ}をよけて、いのりの{光|ひかり}を{集|あつ}めよう。','{主|しゅ}は{大|おお}きな{魚|さかな}を{備|そな}え、ヨナを{呑|の}み{込|こ}ませた。<br>{三日三晩|みっかみばん}、{光|ひかり}の{届|とど}かない{場所|ばしょ}で、{彼|かれ}は{祈|いの}る。<br><br>{画面|がめん}を{押|お}している{間|あいだ}は{上|うえ}へ、{離|はな}すと{下|した}へ。<br>{岩|いわ}を{避|さ}け、{祈|いの}りの{光|ひかり}を{集|あつ}めよう。'),
     btns:[['{海|うみ}の{中|なか}へ ▶',start2]]});
 }
 function gen2(){
   const o=[];let x=1150;
   while(x<L2-900){
-    const p=x/L2,gap=.5-.15*p,ty=rnd();
+    const p=x/L2,gap=(HD()?.43:.5)-(HD()?.13:.15)*p,ty=rnd();
     if(ty<.4){const c=.3+rnd()*.4;o.push({x,w:190,kind:'both',lo:c+gap/2,hi:c-gap/2,c})}
     else if(ty<.72){const tip=.42+rnd()*.14-p*.08;o.push({x,w:200,kind:'bot',lo:tip,hi:-1,c:(SURF+tip)/2})}
     else{const tip=.5+rnd()*.12+p*.08;o.push({x,w:200,kind:'top',lo:2,hi:tip,c:(tip+FLOOR)/2})}
@@ -265,21 +295,21 @@ function update2(dt){
     c2.jy=lerp(.12,.42,min(1,k*1.4));
     c2.fx=lerp(1.25,.27,ease(clamp((k-.25)/.55,0,1)));
     c2.y=lerp(.55,.44,clamp((k-.3)/.5,0,1));
-    if((art('fish_open')?c2.fx*VW-50<VW*.5:k>.78)&&!c2.gulp){c2.gulp=1;if(!SE('gulp',.4)){tone(-12,.4,.08,0,'triangle');noise(.3,.08,300)}pop('ごくん!',1)}
+    if((art('fish_open')?c2.fx*VW-50<VW*.5:k>.78)&&!c2.gulp){c2.gulp=1;if(!SE('gulp',.4)){tone(-12,.4,.08,0,'triangle');noise(.3,.08,300)}seinen||pop('ごくん!',1)}
     if(c2.intro<=0){c2.intro=0;c2.vy=0;tip('おしている{間|あいだ}は{上|うえ}へ、はなすと{下|した}へ',3)}
     return;
   }
   if(c2.outro>=0){
     c2.outro+=dt;const t=c2.outro;
     c2.y=lerp(c2.y,.5,dt*2);
-    if(t>1.3&&!c2.spit){c2.spit=1;if(!SE('spit',.55)){noise(.3,.08,500);tone(7,.3,.06,0,'triangle')}pop('ぺっ!',1)}
+    if(t>1.3&&!c2.spit){c2.spit=1;if(!SE('spit',.55)){noise(.3,.08,500);tone(7,.3,.06,0,'triangle')}seinen||pop('ぺっ!',1)}
     if(t>4&&!c2.ended){c2.ended=1;end2()}
     return;
   }
   c2.vy+=(c2.hold?-1.7:1.0)*dt;c2.vy=clamp(c2.vy,-.55,.5);c2.y+=c2.vy*dt;
   if(c2.y<SURF+.07){c2.y=SURF+.07;c2.vy=max(0,c2.vy)}
   if(c2.y>FLOOR-.07){c2.y=FLOOR-.07;c2.vy=min(0,c2.vy)}
-  c2.dist+=165*dt;
+  c2.dist+=(HD()?205:165)*dt;
   const seg=min(5,floor(c2.dist/SEG));
   if(seg!==c2.seg){c2.seg=seg;tip(PRAY[seg],4.5);if(seg)tone(seg%2?0:7,.6,.04,0,'triangle');sync2()}
   const fx=c2.dist+FX(),fy=c2.y*VH,r=34;
@@ -302,9 +332,9 @@ function update2(dt){
 }
 function end2(){
   const ratio=c2.got/c2.lights.length,st=ratio>=.8&&c2.bumps<=3?3:ratio>=.5?2:1;
-  save.st[1]=max(save.st[1],st);store();fanfare();
+  mark(1,st);fanfare();
   panel({label:'{第|だい}2{章|しょう} クリア　'+starStr(st),title:'{陸|りく}に {着|つ}いた!',
-    desc:'{三日三晩|みっかみばん}、ヨナは{魚|さかな}のおなかの{中|なか}で{祈|いの}りました。<br>{主|しゅ}が{魚|さかな}に{命|めい}じると、{魚|さかな}はヨナを{陸|りく}に{吐|は}き{出|だ}しました。<br><br>そして、{主|しゅ}のことばがもう{一度|いちど}ヨナにありました。<br>「{立|た}って、あの{大|おお}きな{町|まち}ニネベに{行|い}きなさい。」',
+    desc:Y('{三日三晩|みっかみばん}、ヨナは{魚|さかな}のおなかの{中|なか}で{祈|いの}りました。<br>{主|しゅ}が{魚|さかな}に{命|めい}じると、{魚|さかな}はヨナを{陸|りく}に{吐|は}き{出|だ}しました。<br><br>そして、{主|しゅ}のことばがもう{一度|いちど}ヨナにありました。<br>「{立|た}って、あの{大|おお}きな{町|まち}ニネベに{行|い}きなさい。」','{主|しゅ}が{魚|さかな}に{命|めい}じると、{魚|さかな}はヨナを{陸|りく}に{吐|は}き{出|だ}した。<br><br>そして、{主|しゅ}のことばが、もう{一度|いちど}ヨナに{臨|のぞ}む。<br>「{立|た}って、あの{大|おお}きな{町|まち}ニネベに{行|い}きなさい。」'),
     btns:[['{第|だい}3{章|しょう}へ ▶',intro3],['タイトルへ',home]],
     foot:'いのりの{光|ひかり} '+c2.got+' / '+c2.lights.length+'　・　ごつん '+c2.bumps+'{回|かい}<br>(8{割|わり}{集|あつ}めて、ごつん3{回|かい}までなら ★3)<br>'+COPY});
 }
@@ -317,7 +347,7 @@ let c3={};
 function intro3(){
   scene='ch3';c3={scroll:0,people:[],reached:0,seen:0,next:.8,shout:0,king:null,end:-1,day:-1,walk:0};
   panel({img:'s6',label:'{第|だい}3{章|しょう}　ヨナ{書|しょ} 3{章|しょう}',title:'ニネベの {町|まち}',
-    desc:'こんどはヨナは、{立|た}ってニネベへ{行|い}きました。<br>ニネベは、{歩|ある}いて{回|まわ}るのに{三日|みっか}かかる{大|おお}きな{町|まち}です。<br><br>{窓|まど}や{戸口|とぐち}から{顔|かお}を{出|だ}した{人|ひと}をタップして、{神|かみ}さまのことばを{届|とど}けよう。<br>「あと{四十|よんじゅう}{日|にち}すると、ニネベは{滅|ほろ}びる。」',
+    desc:Y('こんどはヨナは、{立|た}ってニネベへ{行|い}きました。<br>ニネベは、{歩|ある}いて{回|まわ}るのに{三日|みっか}かかる{大|おお}きな{町|まち}です。<br><br>{窓|まど}や{戸口|とぐち}から{顔|かお}を{出|だ}した{人|ひと}をタップして、{神|かみ}さまのことばを{届|とど}けよう。<br>「あと{四十|よんじゅう}{日|にち}すると、ニネベは{滅|ほろ}びる。」','{今度|こんど}は、{立|た}ってニネベへ{向|む}かった。<br>{歩|ある}いて{回|まわ}るのに{三日|みっか}かかるほどの{大|おお}きな{町|まち}。<br><br>{窓|まど}や{戸口|とぐち}に{現|あらわ}れた{人|ひと}をタップして、ことばを{届|とど}けよう。<br>「あと{四十|よんじゅう}{日|にち}すると、ニネベは{滅|ほろ}びる。」'),
     btns:[['{町|まち}へ ▶',start3]],foot:COPY});
 }
 function start3(){track('start');scene='ch3';T=0;mode='play';showHud();sync3();tip('{顔|かお}を{出|だ}した{人|ひと}をタップ!',3)}
@@ -327,9 +357,10 @@ function spawn3(){
   const day=c3.day,animal=day>=1&&rnd()<.28;
   const spot=animal?'street':rnd()<.55?'window':rnd()<.6?'door':'street';
   const yy=spot==='window'?.385+rnd()*.12:spot==='door'?.72:.8;
-  let x,tries=0; // まど・戸口は 家(はば180)の かべの中に おさめる
-  do{x=c3.scroll+VW*(.36+rnd()*.58);if(spot!=='street'){const b=floor(x/180)*180;x=clamp(x,b+42,b+134)}tries++}while(tries<12&&c3.people.some(p=>p.state!=='gone'&&abs(p.x-x)<95&&abs(p.y-yy)<.2));
-  c3.people.push({x,y:yy,spot,kind:animal?(rnd()<.5?'cow':'sheep'):KINDS[floor(rnd()*KINDS.length)],state:'in',t:0,life:[5,4.3,3.6][day],hue:floor(rnd()*5)});
+  let x,tries=0;const near=()=>c3.people.some(p=>p.state!=='gone'&&abs(p.x-x)<95&&abs(p.y-yy)<.2); // まど・戸口は 家(はば180)の かべの中に おさめる
+  do{x=c3.scroll+VW*(.36+rnd()*.58);if(spot!=='street'){const b=floor(x/180)*180;x=clamp(x,b+42,b+134)}tries++}while(tries<12&&near());
+  if(spot!=='street'&&near())return; // あいた場所がないときは、まど・戸口を重ねて出さない
+  c3.people.push({x,y:yy,spot,kind:animal?(rnd()<.5?'cow':'sheep'):KINDS[floor(rnd()*KINDS.length)],state:'in',t:0,life:(HD()?[3.6,3,2.5]:[5,4.3,3.6])[day],hue:floor(rnd()*5)});
 }
 function tap3(x,y){
   let best=null,bd=1e9;
@@ -349,7 +380,7 @@ function update3(dt){
   const day=min(2,floor(T/DAY));
   if(day!==c3.day){c3.day=day;sync3();if(day)tip(['','{二日目|ふつかめ}。{家畜|かちく}たちも{出|で}てくるよ','{三日目|みっかめ}。{王|おう}さまの{宮殿|きゅうでん}をめざそう'][day],3)}
   if(!c3.king){c3.scroll+=62*dt;c3.walk+=dt}
-  if(T<DAY*3-3&&T>c3.next){spawn3();c3.next=T+[1.25,1.0,.85][day]}
+  if(T<DAY*3-3&&T>c3.next){spawn3();c3.next=T+(HD()?[1.0,.8,.68]:[1.25,1.0,.85])[day]}
   if(T>=DAY*3-3&&!c3.king){c3.king={x:c3.scroll+VW*.66,y:.8,kind:'king',state:'up',t:0};clearPalace();tip('{王|おう}さまにも{届|とど}けよう!',4)}
   for(const p of c3.people){
     p.t+=dt;
@@ -373,17 +404,32 @@ function clearPalace(){
 }
 function end3(){
   const ratio=c3.seen?c3.reached/c3.seen:1,st=ratio>=.85?3:ratio>=.6?2:1;
-  save.st[2]=max(save.st[2],st);save.done=1;store();track('end');fanfare();
+  save.done=1;mark(2,st);track('end');fanfare();
   panel({img:'s7',label:'{第|だい}3{章|しょう} クリア　'+starStr(st),title:'ニネベの{人々|ひとびと}が {立|た}ち{返|かえ}った',
-    desc:'ニネベの{人々|ひとびと}は{神|かみ}さまを{信|しん}じ、{断食|だんじき}をして{粗布|あらぬの}をまといました。{王|おう}も、{人|ひと}も、{家畜|かちく}も。<br>{神|かみ}さまは、{人々|ひとびと}が{悪|わる}い{道|みち}から{立|た}ち{返|かえ}ったのをご{覧|らん}になり、わざわいを{下|くだ}すのをやめられました。',
+    desc:Y('ニネベの{人々|ひとびと}は{神|かみ}さまを{信|しん}じ、{断食|だんじき}をして{粗布|あらぬの}をまといました。{王|おう}も、{人|ひと}も、{家畜|かちく}も。<br>{神|かみ}さまは、{人々|ひとびと}が{悪|わる}い{道|みち}から{立|た}ち{返|かえ}ったのをご{覧|らん}になり、わざわいを{下|くだ}すのをやめられました。','ニネベの{人々|ひとびと}は{神|かみ}を{信|しん}じ、{断食|だんじき}をして{粗布|あらぬの}をまとった。{王|おう}も、{民|たみ}も、{家畜|かちく}までも。<br>{彼|かれ}らが{悪|あく}の{道|みち}から{立|た}ち{返|かえ}るのを{見|み}て、{神|かみ}はわざわいを{下|くだ}すのを{思|おも}い{直|なお}された。'),
     btns:[['つづき ▶',ending]],foot:'{届|とど}いた{人|ひと} '+c3.reached+' / '+c3.seen+'　(8{割|わり}5{分|ぶ}{以上|いじょう}で ★3)'});
 }
 function ending(){
   scene='end';
   panel({img:'s8',label:'ヨナ{書|しょ} 4{章|しょう}・おしまい',title:'{神|かみ}さまの「もう{一度|いちど}」',
-    desc:'ところがヨナは、ニネベが{救|すく}われたことを{怒|おこ}りました。<br>{神|かみ}さまは、{日|ひ}かげをつくる{植物|しょくぶつ}を{生|は}えさせ、また{枯|か}らして、ヨナに{教|おし}えられました。<br>{神|かみ}さまは、{十二万|じゅうにまん}{人|にん}{以上|いじょう}の{人々|ひとびと}とたくさんの{家畜|かちく}がいるニネベを、{大切|たいせつ}に{思|おも}っておられるのです。<br><br>{逃|に}げたヨナにも、ニネベの{人|ひと}たちにも、<br>{神|かみ}さまは「もう{一度|いちど}」をくださいました。',
-    btns:[['もういちど {遊|あそ}ぶ',home],['ゲームひろばへ',()=>{location.href='../games/'}]],
+    desc:Y('ところがヨナは、ニネベが{救|すく}われたことを{怒|おこ}りました。<br>{神|かみ}さまは、{日|ひ}かげをつくる{植物|しょくぶつ}を{生|は}えさせ、また{枯|か}らして、ヨナに{教|おし}えられました。<br>{神|かみ}さまは、{十二万|じゅうにまん}{人|にん}{以上|いじょう}の{人々|ひとびと}とたくさんの{家畜|かちく}がいるニネベを、{大切|たいせつ}に{思|おも}っておられるのです。<br><br>{逃|に}げたヨナにも、ニネベの{人|ひと}たちにも、<br>{神|かみ}さまは「もう{一度|いちど}」をくださいました。','ところがヨナは、ニネベが{赦|ゆる}されたことに{怒|おこ}った。<br>{神|かみ}は{日陰|ひかげ}をつくる{植物|しょくぶつ}を{生|は}えさせ、それを{枯|か}らして、ヨナに{問|と}いかける。<br>{十二万|じゅうにまん}{人|にん}{以上|いじょう}の{人々|ひとびと}と、{数多|かずおお}くの{家畜|かちく}がいるこの{町|まち}を、{惜|お}しまずにいられるだろうか、と。<br><br>{逃|に}げたヨナにも、ニネベの{人々|ひとびと}にも、<br>{神|かみ}は「もう{一度|いちど}」を{与|あた}えられた。'),
+    btns:[...(seinen?[['{語|かた}り{合|あ}う ▶',()=>talk(0)]]:[]),['もういちど {遊|あそ}ぶ',home],['ゲームひろばへ',()=>{location.href='../games/'}]],
     foot:'あつめた{星|ほし} '+starStr(totalStars(),9)+'<br>お{話|はなし}はヨナ{書|しょ}1〜4{章|しょう}の{要約|ようやく}です<br>'+COPY});
+}
+
+/* ===== 語り合う(青年版。ヨナ書からの問いかけ。答えは記録しない) ===== */
+const TALK=[
+  ['ヨナ{書|しょ} 1{章|しょう}1〜3{節|せつ}','{逃|に}げた{先|さき}','「{行|い}け」と{言|い}われた{町|まち}の、{反対|はんたい}{方向|ほうこう}へ{向|む}かったヨナ。<br><br>いま、{向|む}き{合|あ}うのを{先|さき}のばしにしていることはありますか。<br>それを{避|さ}けたくなるのは、なぜでしょう。'],
+  ['ヨナ{書|しょ} 1{章|しょう}4〜6{節|せつ}、2{章|しょう}','{嵐|あらし}の{中|なか}で','{嵐|あらし}の{船底|ふなぞこ}で{眠|ねむ}っていたヨナは、{魚|さかな}の{腹|はら}の{中|なか}で{祈|いの}りました。<br><br>どうにもならない{場所|ばしょ}で、あなたは{何|なに}をしますか。<br>だれに、{何|なん}と{言|い}って{助|たす}けを{求|もと}めますか。'],
+  ['ヨナ{書|しょ} 3{章|しょう}1〜3{節|せつ}','もう{一度|いちど}','{主|しゅ}のことばは、{逃|に}げたヨナに{再|ふたた}びありました。<br><br>「もう{一度|いちど}」を{渡|わた}されて、{助|たす}けられたことはありますか。<br>いま、だれかに「もう{一度|いちど}」を{渡|わた}せるとしたら、どんな{形|かたち}でしょう。'],
+  ['ヨナ{書|しょ} 3{章|しょう}10{節|せつ}〜4{章|しょう}4{節|せつ}','{赦|ゆる}しに{怒|おこ}る','ニネベが{滅|ほろ}びなかったことに、ヨナは{怒|おこ}りました。<br><br>ヨナは、{何|なに}に{怒|おこ}っていたのだと{思|おも}いますか。<br>その{気持|きも}ちが{分|わ}かる、と{感|かん}じるところはありますか。'],
+  ['ヨナ{書|しょ} 4{章|しょう}10〜11{節|せつ}','{答|こた}えのない{終|お}わり','ヨナ{書|しょ}は、{神|かみ}さまの{問|と}いかけで{終|お}わります。ヨナの{答|こた}えは{書|か}かれていません。<br><br>あなたがヨナなら、{何|なん}と{答|こた}えますか。<br>ニネベは、いまのあなたにとって、だれのことでしょう。']
+];
+function talk(i){
+  const q=TALK[i],last=i===TALK.length-1;scene='end';
+  panel({cls:'talk',label:'{語|かた}り{合|あ}う　'+(i+1)+' / '+TALK.length+'　'+q[0],title:q[1],desc:q[2],
+    btns:[last?['タイトルへ',home]:['{次|つぎ}の{問|と}い ▶',()=>talk(i+1)],...(i?[['{前|まえ}の{問|と}い',()=>talk(i-1)]]:[]),...(last?[]:[['タイトルへ',home]])],
+    foot:'{一人|ひとり}で{考|かんが}えても、{何人|なんにん}かで{話|はな}しても。{答|こた}えたくない{問|と}いは、とばして{大丈夫|だいじょうぶ}です。<br>{傷|きず}つけられた{人|ひと}に、{赦|ゆる}すことを{急|いそ}がせる{問|と}いではありません。<br>{答|こた}えは、どこにも{記録|きろく}されません。'});
 }
 
 /* ===== 入力 ===== */
@@ -431,7 +477,10 @@ function text(s,x,y,size,c,align='center'){g.font='900 '+size+'px system-ui,"Hir
 const ART_LIST=['cow','cow_sack','crate_barrel','crate_box','crate_jar','fish','fish_open','house_1','house_2','house_3','house_4','jonah_happy','jonah_kneel','jonah_shout','jonah_sleep','jonah_stand','jonah_up','king_cross','king_kneel','palace','ppl_child_cross','ppl_child_kneel','ppl_elder_cross','ppl_elder_kneel','ppl_man_cross','ppl_man_kneel','ppl_merchant_cross','ppl_merchant_kneel','ppl_woman_cross','ppl_woman_kneel','sailor1_pull','sailor1_stand','sailor2_pull','sailor2_stand','sea_day','sea_night','sheep','sheep_sack','ship','sky_calm','sky_storm','title_bg','town_far'];
 const ART_META={shipDeck:.79,shipW:2.3,fishW:200};// 船の絵の甲板の高さ(上から0〜1)・船の幅(甲板の半分の幅の何倍)・魚の長さ
 const ART={};
-ART_LIST.forEach(n=>{const i=new Image();i.onload=()=>{i.ok=1};i.src='assets/'+n+'.webp';ART[n]=i});
+// 青年版で差しかえる絵(jonah/assets_seinen/)。ここにない絵は、絵本版の絵を使う
+const ART_SEINEN=ART_LIST.filter(n=>n!=='title_bg');
+function loadArt(){ART_LIST.forEach(n=>{const i=new Image();i.onload=()=>{i.ok=1};i.src=(seinen&&ART_SEINEN.includes(n)?'assets_seinen/':'assets/')+n+'.webp';ART[n]=i})}
+loadArt();
 function art(n){const i=ART[n];return i&&i.ok?i:null}
 // 高さ h にそろえて描く。ax,ay は絵の中の基準点(0〜1)
 function spr(i,x,y,h,ax=.5,ay=1,flip=false){const w=h*i.naturalWidth/i.naturalHeight;g.save();g.translate(x,y);if(flip)g.scale(-1,1);g.drawImage(i,-w*ax,-h*ay,w,h);g.restore()}
@@ -504,7 +553,7 @@ function bigFish(x,y,s,o={}){
   g.save();g.translate(x,y);g.scale(s*(o.flip?-1:1),s);g.rotate(o.rot||0);
   const t=clk,tail=sin(t*5)*.18,body='#2c6f8e',belly='#a9dfe0',fin='#1f5670';
   const im=art((o.mouth||0)>0?'fish_open':'fish');
-  if(im){g.save();g.rotate(sin(t*2.5)*.025);sprW(im,0,0,ART_META.fishW,.5,.5);g.restore()}else{
+  if(im){g.save();g.rotate(sin(t*2.5)*.025);sprW(im,0,0,seinen?270:ART_META.fishW,.5,.5);g.restore()}else{
   g.save();g.translate(-70,0);g.rotate(tail);poly([0,0,-46,-38,-36,0,-46,38],fin);g.restore();
   poly([-8,-34,16,-62,36,-34],fin);
   g.beginPath();g.moveTo(-78,0);g.bezierCurveTo(-60,-48,40,-54,86,-8);g.quadraticCurveTo(92,4,84,12);g.bezierCurveTo(40,50,-60,44,-78,0);fillC(o.flash?'#ffe8a8':body);
@@ -539,9 +588,10 @@ function drawSea1(front){
       g.lineTo(x,y);
     }
     g.lineTo(VW,VH);g.closePath();
-    g.fillStyle=front?vgrad(sea,VH,[mix('#1f5b75','#2b86a6',1-s),mix('#0d2c3e','#155775',1-s)]):vgrad(sea-30,VH,[mix('#2e6e86','#4fb1c8',1-s),mix('#123448','#1b5f7b',1-s)]);
+    g.fillStyle=seinen?(front?vgrad(sea,VH,[mix('#143c50','#2c6478',1-s),mix('#040d16','#0b2535',1-s)]):vgrad(sea-30,VH,[mix('#1f5468','#54808f',1-s),mix('#0a2231','#1f4a5e',1-s)])):front?vgrad(sea,VH,[mix('#1f5b75','#2b86a6',1-s),mix('#0d2c3e','#155775',1-s)]):vgrad(sea-30,VH,[mix('#2e6e86','#4fb1c8',1-s),mix('#123448','#1b5f7b',1-s)]);
     g.fill();
-    if(front&&s>.1){g.globalAlpha=s;for(let i=0;i<14;i++){const x=(i*97+clk*60)%(VW+80)-40,y=sea+VH*.06+sin(x/90+clk*2.2)*25*s;ell(x,y-6,18,5,'#e6f6fb88')}g.globalAlpha=1}
+    if(seinen){g.strokeStyle='rgba(205,232,238,'+(.18+.3*s)+')';g.lineWidth=front?2.4:1.6;g.beginPath();for(let x=0;x<=VW+20;x+=20){const a=(front?28:18)*(s*.9+.1),y=sea+(front?VH*.06:0)+sin(x/(front?90:130)+clk*(front?2.2:1.6))*a+sin(x/41-clk*2.8)*a*.25;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+    if(front&&s>.1&&!seinen){g.globalAlpha=s;for(let i=0;i<14;i++){const x=(i*97+clk*60)%(VW+80)-40,y=sea+VH*.06+sin(x/90+clk*2.2)*25*s;ell(x,y-6,18,5,'#e6f6fb88')}g.globalAlpha=1}
   }
 }
 function drawShip(){
@@ -571,7 +621,7 @@ function drawShip(){
   // 船底のヨナ(まど)
   if(c1.phase!=='calm'){
     const wx=-dw*.45,wy=VH*.035;
-    ell(wx,wy,34,20,'#ffe7a8');g.save();g.beginPath();g.ellipse(wx,wy,34,20,0,0,TAU);g.clip();person(wx+6,wy+12,.62,{pose:'sleep',robe:'#3f6fa8',hair:'#5b3a24',art:'jonah_sleep'});g.restore();
+    ell(wx,wy,34,20,seinen?lamp(wx+16,wy-6,46):'#ffe7a8');g.save();g.beginPath();g.ellipse(wx,wy,34,20,0,0,TAU);g.clip();person(wx+6,wy+12,.62,{pose:'sleep',robe:'#3f6fa8',hair:'#5b3a24',art:'jonah_sleep'});g.restore();
     g.beginPath();g.ellipse(wx,wy,34,20,0,0,TAU);g.strokeStyle='#4a2c19';g.lineWidth=4;g.stroke();
     text('z',wx+24,wy-20-sin(clk*2)*4,14,'#fff');text('Z',wx+34,wy-32-sin(clk*2+1)*4,18,'#fff');
   }
@@ -601,6 +651,20 @@ function coverFast(i,h){
   if(!c||c.width!==pw||c.height!==ph){c=c||document.createElement('canvas');c.width=pw;c.height=ph;const q=c.getContext('2d'),z=max(pw/i.naturalWidth,ph/i.naturalHeight),w=i.naturalWidth*z,hh=i.naturalHeight*z;q.imageSmoothingQuality='high';q.drawImage(i,(pw-w)/2,(ph-hh)/2,w,hh);COVER.set(k,c)}
   g.drawImage(c,0,0,pw/(K*DPR),ph/(K*DPR));
 }
+// 青年版:雲の切れ間の光と、稲妻(4〜5秒に1回。「動きをへらす」設定のときは光らせない)
+function thunder(s){
+  g.save();g.globalCompositeOperation='lighter';
+  const bx=VW*.62,sw=1+.12*sin(clk*.5);
+  for(let i=0;i<3;i++){const w=(26+i*20)*sw,q=g.createLinearGradient(0,0,0,VH*.66);q.addColorStop(0,'rgba(255,206,120,'+(.16*max(.35,s))+')');q.addColorStop(1,'rgba(255,206,120,0)');poly([bx-w*.4,VH*.08,bx+w*.4,VH*.08,bx+60+w*2.2,VH*.66,bx+20-w*1.6,VH*.66],q)}
+  g.restore();
+  const P=4.6,f=clk%P,n=floor(clk/P);if(s<.3||f>.42||CALM.matches)return;
+  const rr_=i=>{const v=sin(n*91.7+i*47.3)*43758.5;return v-floor(v)},al=f<.06?1:f<.12?.25:max(0,1-(f-.12)/.3);
+  const x0=VW*(.14+.6*rr_(0)),pt=[[x0,-10]];for(let i=1;i<10;i++)pt.push([pt[i-1][0]+(rr_(i)-.5)*VW*.11,VH*.6*i/9]);
+  g.save();g.globalAlpha=al;g.fillStyle='rgba(150,190,235,.20)';g.fillRect(0,0,VW,VH);g.globalCompositeOperation='lighter';g.lineJoin='round';
+  const bolt=(ps,w)=>{for(const [k,c] of [[w*5,'rgba(110,160,255,.16)'],[w*2.2,'rgba(170,205,255,.35)'],[w,'#f4f9ff']]){g.beginPath();ps.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.strokeStyle=c;g.lineWidth=k;g.stroke()}};
+  bolt(pt,3.2);for(const k of [3,5]){const b=[pt[k]];for(let i=1;i<4;i++)b.push([b[i-1][0]+(rr_(k*9+i)>.5?1:-1)*VW*(.03+.03*rr_(k+i)),b[i-1][1]+VH*.055]);bolt(b,1.6)}
+  g.restore();
+}
 function drawCh1(){
   const s=c1.storm;
   const skC=art('sky_calm'),skS=art('sky_storm');
@@ -610,7 +674,7 @@ function drawCh1(){
   if(s<.6){g.globalAlpha=1-s/.6;ell(VW*.78,VH*.16,46,46,'#fff4c8');g.globalAlpha=1}
   for(let i=0;i<6;i++){const x=((i*211+clk*(30+60*s))%(VW+300))-150;ell(x,VH*(.08+i%3*.07),120,26,mix('#2b3542','#ffffff',1-s*.85)+'')}
   }
-  if(s>.3&&(clk%5.3)<.12){g.fillStyle='#ffffff55';g.fillRect(0,0,VW,VH)}
+  if(seinen)thunder(s);else if(s>.3&&(clk%5.3)<.12&&!CALM.matches){g.fillStyle='#ffffff55';g.fillRect(0,0,VW,VH)}
   drawSea1(false);drawShip();drawSea1(true);
   if(s>.05){g.strokeStyle='rgba(200,225,240,'+(.45*s)+')';g.lineWidth=1.5;g.beginPath();for(let i=0;i<70;i++){const x=(i*53.7+clk*420)%(VW+100)-50,y=(i*91.3+clk*900)%VH;g.moveTo(x,y);g.lineTo(x-9,y+22)}g.stroke()}
   for(const f of c1.fly)crate(f,f.s,f.kind,f.r);
@@ -631,17 +695,17 @@ function drawCh2(){
   // 遠くの岩
   g.globalAlpha=sd?.45:1;  g.fillStyle=mix('#1b5672','#0a1d33',n);g.beginPath();g.moveTo(0,VH);for(let x=0;x<=VW+40;x+=40){const wx=x+cam*.4;g.lineTo(x,VH*(.8-.1*sin(wx/260)-.06*sin(wx/97)))}g.lineTo(VW,VH);g.fill();g.globalAlpha=1;
   // 水面
-  g.fillStyle=mix('#8fd3e6','#1b3560',n);g.beginPath();g.moveTo(0,0);for(let x=0;x<=VW+20;x+=20)g.lineTo(x,VH*SURF+sin(x/60+clk*2)*4);g.lineTo(VW,0);g.fill();
+  g.fillStyle=seinen?'#0b2536':mix('#8fd3e6','#1b3560',n);g.beginPath();g.moveTo(0,0);for(let x=0;x<=VW+20;x+=20)g.lineTo(x,VH*SURF+sin(x/60+clk*2)*4);g.lineTo(VW,0);g.fill();
   // 海の底
-  g.fillStyle=mix('#d8c08e','#3d3a4a',n);g.beginPath();g.moveTo(0,VH);for(let x=0;x<=VW+20;x+=20){const wx=x+cam;g.lineTo(x,VH*FLOOR+sin(wx/80)*5)}g.lineTo(VW,VH);g.fill();
+  g.fillStyle=seinen?'#16323f':mix('#d8c08e','#3d3a4a',n);g.beginPath();g.moveTo(0,VH);for(let x=0;x<=VW+20;x+=20){const wx=x+cam;g.lineTo(x,VH*FLOOR+sin(wx/80)*5)}g.lineTo(VW,VH);g.fill();
   // 陸(ゴール)
   const shoreX=L2+VW*.55-cam;
-  if(shoreX<VW+300){g.fillStyle=mix('#e8d29b','#4a4558',n);g.beginPath();g.moveTo(shoreX-120,VH);g.quadraticCurveTo(shoreX,VH*.55,shoreX+100,VH*.4);g.lineTo(VW+400,VH*.38);g.lineTo(VW+400,VH);g.fill();
+  if(shoreX<VW+300){g.fillStyle=seinen?mix('#8c8570','#4a4558',n):mix('#e8d29b','#4a4558',n);g.beginPath();g.moveTo(shoreX-120,VH);g.quadraticCurveTo(shoreX,VH*.55,shoreX+100,VH*.4);g.lineTo(VW+400,VH*.38);g.lineTo(VW+400,VH);g.fill();
     for(let i=0;i<3;i++){const px=shoreX+140+i*90;lineP([px,VH*.4,px+8,VH*.18],'#7a5a3a',6);for(let k=0;k<5;k++){const a=k/5*PI+PI;lineP([px+8,VH*.18,px+8+cos(a)*40,VH*.18+sin(a)*14+14],'#4f8a3f',5)}}}
   // 岩と海草
   for(const b of c2.obs){
     const x=b.x-cam;if(x<-b.w||x>VW+b.w)continue;
-    const col=mix('#5a6f7a','#2a3346',n),dk=mix('#3e505b','#1a2030',n);
+    const col=seinen?'#28404d':mix('#5a6f7a','#2a3346',n),dk=seinen?'#0c1c27':mix('#3e505b','#1a2030',n);
     if(b.lo<=1){g.beginPath();g.moveTo(x-b.w/2,VH*FLOOR+8);for(let i=0;i<=16;i++){const k=i/16*2-1;g.lineTo(x+k*b.w/2,lerp(b.lo,FLOOR,abs(k)**1.6)*VH+sin(i*2.3)*4)}g.lineTo(x+b.w/2,VH*FLOOR+8);rock(b,x,b.lo*VH,VH*FLOOR+8,col,dk,n);
       for(let k=0;k<3;k++){const sx=x-b.w*.35+k*b.w*.3;g.beginPath();g.moveTo(sx,VH*FLOOR);for(let j=1;j<7;j++)g.lineTo(sx+sin(clk*2+j+k)*6,VH*FLOOR-j*14);g.strokeStyle=mix('#3c9a62','#1f5a45',n);g.lineWidth=4;g.stroke()}}
     if(b.hi>=0){g.beginPath();g.moveTo(x-b.w/2,VH*SURF-8);for(let i=0;i<=16;i++){const k=i/16*2-1;g.lineTo(x+k*b.w/2,lerp(b.hi,SURF,abs(k)**1.6)*VH+sin(i*2.1)*4)}g.lineTo(x+b.w/2,VH*SURF-8);rock(b,x,b.hi*VH,VH*SURF-8,col,dk,n);
@@ -671,7 +735,7 @@ function drawCh2(){
 
 /* 岩のぬり(いま作った道すじの中を、水彩のにじみと かげで ぬる)。tip=先のy、base=ねもとのy */
 function rock(b,x,tip,base,col,dk,n){
-  const w=b.w,h=base-tip,lt=mix('#8fa9ad','#46567a',n),rd=i=>{const v=sin(b.x*.013+i*12.9898)*43758.5453;return v-floor(v)};
+  const w=b.w,h=base-tip,lt=seinen?'#4d7480':mix('#8fa9ad','#46567a',n),rd=i=>{const v=sin(b.x*.013+i*12.9898)*43758.5453;return v-floor(v)};
   const gr=g.createLinearGradient(x-w*.42,0,x+w*.42,0);gr.addColorStop(0,lt);gr.addColorStop(.45,col);gr.addColorStop(1,dk);
   g.save();g.fillStyle=gr;g.fill();g.strokeStyle=dk;g.lineWidth=5;g.lineJoin='round';g.stroke();g.clip();
   for(let i=0;i<16;i++){ // にじみ
@@ -688,11 +752,12 @@ function rock(b,x,tip,base,col,dk,n){
 const WALL=['#e8c48f','#dcb07a','#efd3a3','#d49f6a'];
 function drawCh3(){
   const cam=c3.scroll,dayT=(T%DAY)/DAY,ev=sin(dayT*PI);
+  if(seinen)duskSky(dayT);else{
   g.fillStyle=vgrad(0,VH*.7,[mix('#f6b27a','#7cc6ea',ev),mix('#fbd6a0','#c6ecf6',ev)]);g.fillRect(0,0,VW,VH);
-  ell(lerp(VW*.1,VW*.9,dayT),VH*(.3-ev*.18),30,30,'#fff1c2');
+  ell(lerp(VW*.1,VW*.9,dayT),VH*(.3-ev*.18),30,30,'#fff1c2');}
   // 遠くの町なみ
   const tf=art('town_far');
-  if(tf){const h=VH*.2,w=h*tf.naturalWidth/tf.naturalHeight,off=(cam*.3)%w;for(let x=-off;x<VW;x+=w-1)g.drawImage(tf,x,VH*.38-h,w,h);g.fillStyle='#d8bd92';g.fillRect(0,VH*.38-2,VW,VH*.44)}
+  if(tf){const h=VH*.2,w=h*tf.naturalWidth/tf.naturalHeight,off=(cam*.3)%w;for(let x=-off;x<VW;x+=w-1)g.drawImage(tf,x,VH*.38-h,w,h);g.fillStyle=seinen?vgrad(VH*.38,VH*.8,['#6a5079','#4b3a63','#352a50','#241c3a']):'#d8bd92';g.fillRect(0,VH*.38-2,VW,VH*.44)}
   else{g.fillStyle='#d9b88caa';
   for(let i=-1;i<VW/70+2;i++){const wx=i*70-(cam*.3%70),h=VH*(.18+.1*abs(sin((i+floor(cam*.3/70))*1.7)));g.fillRect(wx,VH*.62-h,60,h);}}
   // 手前の家(上の窓・戸口の位置はひとごとに絵を足す)
@@ -700,6 +765,11 @@ function drawCh3(){
   for(let i=first;i<first+VW/bw+3;i++){
     const x=i*bw-cam,h=VH*(.5+.06*sin(i*2.1)),col=WALL[((i%4)+4)%4],hs=art('house_'+(((i%4)+4)%4+1));
     if(c3.king&&hs&&palaceW()&&abs(x+bw/2-(c3.king.x-cam))<palaceW()/2-10)continue; // 宮殿のうしろは空ける
+    if(hs&&seinen){ // 青年版の壁:屋根かざりと日よけ(上の cap)は形をたもち、れんがの段(1周期 L)を下へ継ぎ足す。引きのばさない
+      const nw=hs.naturalWidth,nh=hs.naturalHeight,k=(bw+2)/nw,cap=nh-324,L=302,top=VH*(.21-.03*sin(i*2.1)),y1=top+(cap-(nh-530))*k,yb=VH*.8+4;
+      g.drawImage(hs,0,0,nw,cap,x-4,y1-cap*k,bw+2,cap*k+1);
+      for(let y=y1;y<yb;y+=L*k){const n=min(L,(yb-y)/k);g.drawImage(hs,0,cap,nw,n,x-4,y,bw+2,n*k+1)}
+      const q=g.createLinearGradient(0,VH*.62,0,yb);q.addColorStop(0,'rgba(20,12,34,0)');q.addColorStop(1,'rgba(20,12,34,.5)');g.fillStyle=q;g.fillRect(x-1,VH*.62,bw-4,yb-VH*.62);continue}
     if(hs){ // 絵の家:下の300が かべ、その上は植木ばち。屋根と日よけは形をたもち、下のかべだけを のばす
       const nw=hs.naturalWidth,nh=hs.naturalHeight,k=(bw+2)/nw,cut=nh-300+130,top=VH*(.21-.03*sin(i*2.1)),y1=top+130*k;
       g.drawImage(hs,0,0,nw,cut,x-4,y1-cut*k,bw+2,cut*k+1);g.drawImage(hs,0,cut,nw,nh-cut-2,x-4,y1,bw+2,VH*.8+4-y1);continue}
@@ -713,7 +783,8 @@ function drawCh3(){
   if(c3.king&&art('palace')){g.globalAlpha=min(1,c3.king.t/.5+.2);spr(art('palace'),c3.king.x-cam,VH*.8+4,palaceH(),.5,1);g.globalAlpha=1}
   else if(c3.king){const kx=c3.king.x-cam;rr(kx-150,VH*.18,300,VH*.62,6,'#e9d6b0');for(let k=0;k<5;k++)rr(kx-130+k*58,VH*.3,22,VH*.5,4,'#d7bf92');poly([kx-170,VH*.2,kx,VH*.06,kx+170,VH*.2],'#c9a467');rr(kx-60,VH*.62,120,VH*.18,8,'#b0473c');}
   // 道
-  g.fillStyle='#caa577';g.fillRect(0,VH*.8,VW,VH*.2);g.fillStyle='#b8946a';for(let i=0;i<VW/60+2;i++)g.fillRect(i*60-(cam%60),VH*.86,30,4);
+  g.fillStyle=seinen?vgrad(VH*.8,VH,['#5a4557','#1d1728']):'#caa577';g.fillRect(0,VH*.8,VW,VH*.2);g.fillStyle=seinen?'#7b5d66':'#b8946a';for(let i=0;i<VW/60+2;i++)g.fillRect(i*60-(cam%60),VH*.86,30,4);
+  if(seinen)torches(cam);
   // 人々
   const list=c3.people.slice().sort((a,b)=>a.y-b.y);
   for(const p of list)drawTown(p);
@@ -721,8 +792,20 @@ function drawCh3(){
   // ヨナ
   const jx=VW*.17,step=c3.king?0:sin(c3.walk*8);
   jonah(jx,VH*.84+abs(step)*-3,art('jonah_stand')?1.6:1.05,c3.shout>0?'shout':'stand',c3.shout>0?'shout':'calm');
-  if(c3.shout>0){g.save();g.globalAlpha=min(1,c3.shout*3);if(art('jonah_shout'))g.translate(4,-34);rr(jx+10,VH*.84-120,118,40,16,'#fff');poly([jx+24,VH*.84-82,jx+18,VH*.84-68,jx+40,VH*.84-82],'#fff');text('あと40にち!',jx+69,VH*.84-100,17,'#b23a2a');g.restore()}
+  if(c3.shout>0){g.save();g.globalAlpha=min(1,c3.shout*3);if(art('jonah_shout'))g.translate(4,-34);rr(jx+10,VH*.84-120,118,40,16,'#fff');poly([jx+24,VH*.84-82,jx+18,VH*.84-68,jx+40,VH*.84-82],'#fff');text(Y('あと40にち!','あと四十日'),jx+69,VH*.84-100,17,'#b23a2a');g.restore()}
   drawDrops();
+}
+// 青年版:灯りのもれる窓・戸口の色、夕やみの空、通りのたいまつ
+function lamp(x,y,r){const q=g.createRadialGradient(x,y,2,x,y,r);q.addColorStop(0,'#ffd98a');q.addColorStop(.55,'#d8803c');q.addColorStop(1,'#5a2a1e');return q}
+function duskSky(d){
+  g.fillStyle=vgrad(0,VH*.62,['#10163a','#4a3a6e','#c86f58','#ffbe78']);g.fillRect(0,0,VW,VH);
+  for(let i=0;i<46;i++){const x=(i*137.5)%VW,y=((i*61.8)%100)/100*VH*.26;g.globalAlpha=.25+.55*abs(sin(clk*.8+i*1.7));ell(x,y,1.1+(i%3)*.35,1.1+(i%3)*.35,'#fff4dc')}g.globalAlpha=1;
+  const mx=lerp(VW*.2,VW*.8,d),my=VH*(.16-.05*sin(d*PI)),q=g.createRadialGradient(mx,my,10,mx,my,90);q.addColorStop(0,'#fff1cfcc');q.addColorStop(.25,'#ffe2ae44');q.addColorStop(1,'#ffe2ae00');g.fillStyle=q;g.fillRect(mx-90,my-90,180,180);ell(mx,my,20,20,'#fff3d8');
+}
+function torches(cam){
+  g.save();for(let i=floor(cam/270)-1;i<cam/270+VW/270+2;i++){const x=i*270+176-cam,y=VH*.70,k=1+.08*sin(clk*11+i*2)+.05*sin(clk*17+i);
+    lineP([x,y+4,x,VH*.80+2],'#1a1420',4);g.globalCompositeOperation='lighter';const q=g.createRadialGradient(x,y-8,2,x,y-8,86*k);q.addColorStop(0,'rgba(255,190,96,.62)');q.addColorStop(.3,'rgba(255,140,60,.20)');q.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=q;g.fillRect(x-90,y-100,180,190);g.globalCompositeOperation='source-over';
+    g.beginPath();g.moveTo(x-5,y);g.quadraticCurveTo(x-9*k,y-12,x+sin(clk*9+i)*2,y-25*k);g.quadraticCurveTo(x+9*k,y-12,x+5,y);fillC('#ffb84a');g.beginPath();g.moveTo(x-2.6,y);g.quadraticCurveTo(x-4,y-7,x,y-14*k);g.quadraticCurveTo(x+4,y-7,x+2.6,y);fillC('#fff2c0')}g.restore();
 }
 function drawTown(p){
   const x=p.x-(c3.scroll),y=p.y*VH;
@@ -738,8 +821,8 @@ function drawTown(p){
     return;
   }
   // まど・戸口の枠
-  if(p.spot==='window'){rr(x-34,y-62,68,66,14,'#5a3b25');rr(x-28,y-56,56,58,10,'#2f2018')}
-  else if(p.spot==='door'){g.beginPath();g.moveTo(x-34,y+8);g.lineTo(x-34,y-58);g.arc(x,y-58,34,PI,TAU);g.lineTo(x+34,y+8);fillC('#3a281c')}
+  if(p.spot==='window'){rr(x-34,y-62,68,66,14,'#5a3b25');rr(x-28,y-56,56,58,10,seinen?lamp(x,y-24,40):'#2f2018')}
+  else if(p.spot==='door'){g.beginPath();g.moveTo(x-34,y+8);g.lineTo(x-34,y-58);g.arc(x,y-58,34,PI,TAU);g.lineTo(x+34,y+8);fillC(seinen?lamp(x,y-30,70):'#3a281c')}
   if(!pop)return;
   g.save();
   if(p.spot==='window'){g.beginPath();g.rect(x-28,y-120,56,122);g.clip()}
@@ -780,8 +863,14 @@ function update(dt){
 function draw(){
   g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
   g.setTransform(DPR*K,0,0,DPR*K,0,0);
-  if(shake>0)g.translate(sin(clk*80)*shake*10,cos(clk*70)*shake*6);
+  if(shake>0&&!CALM.matches)g.translate(sin(clk*80)*shake*10,cos(clk*70)*shake*6);
   if(scene==='ch1')drawCh1();else if(scene==='ch2')drawCh2();else if(scene==='ch3')drawCh3();else drawTitle();
+  if(seinen)seinenTone();
+}
+// 青年版の色:まわりを暗くして、まん中に目がいくようにする
+function seinenTone(){
+  g.setTransform(DPR,0,0,DPR,0,0);g.save();
+  g.globalCompositeOperation='source-over';const v=g.createRadialGradient(W/2,H*.5,min(W,H)*.35,W/2,H*.5,hypot(W,H)*.6);v.addColorStop(0,'#04101a00');v.addColorStop(1,'#04101a99');g.fillStyle=v;g.fillRect(0,0,W,H);g.restore();
 }
 let last=0;
 function frame(t){
