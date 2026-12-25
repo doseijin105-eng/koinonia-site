@@ -2076,7 +2076,7 @@ const Core = { MW, MH, TURN_YEARS, MAX_YEARS, SEAS, SEA_IDS, BT, BUILD_ORDER, IN
 
 // ===== src/ui/20_art.js =====
 // ───────── 絵の部品(建物・木・人) ─────────
-// すべて Canvas の図形で描く。画像ファイルは使わない。
+// 建物と木は Gemini の絵(下の「町の絵」)。読めないときは Canvas の図形で描く。人・道・海・クジラは図形。
 // 建物は「タイルの下辺の中央」を原点、タイル幅を 40 とした座標で描く(上がマイナス)。
 const ROOFS = ['#d9644a', '#e08a3c', '#5b8fb0', '#6a9a6a', '#b0688f', '#d6b24a', '#c7554f', '#4f8f8a'];
 const WALLS = ['#f6ead2', '#f2e2c4', '#f7efe1', '#efe0d0', '#f4e6d8'];
@@ -2107,11 +2107,95 @@ const WINDOWS = {
 };
 const CHIMNEY = { house: [9, -31], bakery: [-10, -34], workshop: [-9, -33], cafe: [11, -27] };
 
+// ── 町の絵(Gemini。assets/town_buildings.webp・town_trees.webp の2枚)──
+// 読めないときは、下の図形の絵で描く。切り出す場所=[左, 上, 幅, 高さ, 窓(絵の中の割合)。幅0は煙の出る所]
+const ART_POS = { b: {"house0":[0,0,232,226,[[0.601,0.662,0.147,0.169],[0.758,0.008,0.0,0.0]]],"house1":[234,0,233,227,[[0.613,0.678,0.139,0.15],[0.759,0.004,0.0,0.0]]],"house2":[469,0,235,226,[[0.632,0.68,0.112,0.117],[0.755,0.004,0.0,0.0]]],"house3":[706,0,234,223,[[0.618,0.672,0.131,0.153],[0.753,0.004,0.0,0.0]]],"bakery":[0,229,234,229,[[0.178,0.703,0.156,0.182],[0.662,0.703,0.182,0.156],[0.244,0.004,0.0,0.0]]],"cafe":[236,229,233,208,[[0.146,0.657,0.204,0.204],[0.653,0.657,0.201,0.204],[0.511,0.322,0.0,0.0]]],"market":[471,229,244,142],"workshop":[717,229,237,208,[[0.663,0.633,0.104,0.122],[0.24,0.004,0.0,0.0]]],"school":[0,460,236,243,[[0.086,0.65,0.079,0.084],[0.205,0.65,0.079,0.084],[0.719,0.65,0.079,0.084],[0.838,0.65,0.079,0.084],[0.086,0.787,0.079,0.084],[0.205,0.787,0.079,0.084],[0.719,0.787,0.079,0.084],[0.838,0.787,0.079,0.084]]],"library":[238,460,238,209,[[0.175,0.593,0.079,0.207],[0.75,0.593,0.079,0.207],[0.436,0.557,0.146,0.081]]],"theater":[478,460,230,228,[[0.119,0.66,0.078,0.146],[0.8,0.66,0.078,0.146]]],"memorial":[710,460,234,245,[[0.16,0.684,0.091,0.149],[0.749,0.684,0.095,0.149]]],"lookout":[0,707,120,288,[[0.241,0.224,0.44,0.083],[0.404,0.499,0.113,0.047]]],"port":[122,707,235,187,[[0.531,0.573,0.094,0.173],[0.913,0.318,0.069,0.132]]],"plaza":[359,707,248,183],"park":[609,707,244,143],"farm0":[0,997,252,173],"farm1":[254,997,252,173],"farm2":[508,997,252,178],"farm3":[0,1177,253,173]},
+  t: {"sakura":[0,0,148,169],"young":[150,0,156,167],"green":[308,0,144,172],"green2":[454,0,153,173],"pine":[609,0,136,172],"red":[0,175,144,172],"orange":[146,175,144,172],"yellow":[292,175,144,172],"bare":[438,175,150,166],"pinew":[590,175,135,172]} };
+// 町の中での幅(タイル幅40の座標)
+const ART_W = { house: 34, bakery: 35, cafe: 35, market: 37, workshop: 35, school: 37, library: 36, theater: 36, memorial: 36, lookout: 26, port: 33, plaza: 38, park: 38, farm: 38 };
+const ART_IMG = {}, ART_CV = new Map();
+function artLoad(k, file) {            // 読めなかったら1・3・8秒おいて3回まで読み直す
+  const im = new Image(), url = 'assets/' + file + '.webp'; let n = 0;
+  im.onload = () => { ART_IMG[k] = im; if (typeof G !== 'undefined' && G.book) { G.book.drawn = {}; G.book.cmp = null; } };
+  im.onerror = () => { if (n < 3) { const q = ++n; setTimeout(() => { im.src = url + '?r=' + q; }, [1000, 3000, 8000][q - 1]); } };
+  im.src = url;
+}
+if (typeof Image !== 'undefined') { artLoad('b', 'town_buildings'); artLoad('t', 'town_trees'); }
+const artOk = k => !!ART_IMG[k];
+// 切り出した絵。fx: ''=そのまま、s=雪、v=空き家、w=冬枯れ。lv=1/2 ずつ小さくした段(縮めてもちらつかないように)
+function artCv(k, name, fx, lv) {
+  const id = name + '|' + fx + '|' + lv; let cv = ART_CV.get(id); if (cv) return cv;
+  cv = document.createElement('canvas'); const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high';
+  if (lv > 0) { const up = artCv(k, name, fx, lv - 1); cv.width = Math.max(1, Math.round(up.width / 2)); cv.height = Math.max(1, Math.round(up.height / 2)); c.imageSmoothingQuality = 'high'; c.drawImage(up, 0, 0, cv.width, cv.height); }
+  else {
+    const p = ART_POS[k][name], w = p[2], h = p[3]; cv.width = w; cv.height = h; c.drawImage(ART_IMG[k], p[0], p[1], w, h, 0, 0, w, h);
+    c.globalCompositeOperation = 'source-atop';
+    if (fx.includes('w')) { c.fillStyle = 'rgba(176,172,150,0.45)'; c.fillRect(0, 0, w, h); }
+    if (fx.includes('v')) { c.fillStyle = 'rgba(138,143,150,0.55)'; c.fillRect(0, 0, w, h); }
+    if (fx.includes('s')) {
+      const flat = /^(plaza|park|farm)/.test(name), g = c.createLinearGradient(0, 0, 0, h);
+      if (flat) { g.addColorStop(0, 'rgba(248,251,255,0.7)'); g.addColorStop(1, 'rgba(248,251,255,0.55)'); } else { g.addColorStop(0, 'rgba(248,251,255,0.9)'); g.addColorStop(k === 't' ? 0.4 : 0.3, 'rgba(248,251,255,0.62)'); g.addColorStop(k === 't' ? 0.8 : 0.52, 'rgba(248,251,255,0)'); }
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      if (!flat) {                     // 上を向いたふちに雪を積もらせる
+        const q = document.createElement('canvas'), d = Math.round(h * 0.045); q.width = w; q.height = h; const e = q.getContext('2d'); e.drawImage(cv, 0, 0); e.globalCompositeOperation = 'source-in'; e.fillStyle = '#fbfdff'; e.fillRect(0, 0, w, h); e.globalCompositeOperation = 'destination-out'; e.drawImage(cv, 0, d); e.fillRect(0, h * (k === 't' ? 0.75 : 0.55), w, h); c.drawImage(q, 0, 0);
+      }
+    }
+    c.globalCompositeOperation = 'source-over';
+  }
+  ART_CV.set(id, cv); return cv;
+}
+// 下の辺の中央が (x, y)、幅 w になるように描く
+function artDraw(c, k, name, fx, x, y, w) {
+  const p = ART_POS[k][name], m = c.getTransform(), px = w * Math.hypot(m.a, m.b); let lv = 0; while (lv < 4 && p[2] / (2 << lv) >= px * 0.95) lv++;
+  const h = w * p[3] / p[2]; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(artCv(k, name, fx, lv), x - w / 2, y - h, w, h);
+}
+const artName = (type, h, season) => type === 'house' ? 'house' + Math.floor((h || 0) * 97) % 4 : type === 'farm' ? 'farm' + (season || 0) : type;
+// 絵の中の窓を、タイル幅40の座標になおす。幅0は煙の出る所
+function artSpots(type, h) {
+  const n = artName(type, h, 0), p = ART_POS.b[n]; if (!p || !p[4]) return []; const w = ART_W[type], hh = w * p[3] / p[2];
+  return p[4].map(q => [q[0] * w - w / 2, q[1] * hh - hh, q[2] * w, q[3] * hh]);
+}
+function artBuilding(c, type, o) {
+  const h = o.h || 0, flat = type === 'park' || type === 'plaza' || type === 'farm', fx = (o.snow ? 's' : type === 'park' && o.season === 3 ? 'w' : '') + (o.vacant ? 'v' : '');
+  if (!flat) { c.fillStyle = 'rgba(40,50,60,0.18)'; c.beginPath(); c.ellipse(2, -0.5, type === 'lookout' ? 13 : 18.5, 4, 0, 0, 6.2832); c.fill(); }
+  if (type === 'port') {               // 桟橋と舟は水の方向へのびるので、これまでどおり図形で
+    const d = o.dir || [0, 1]; c.save(); c.translate(0, -8); c.rotate(Math.atan2(d[1] * 0.75, d[0]));
+    box(c, 4, -4, 24, 8, '#b98f62', '#7a5a3a'); c.strokeStyle = '#8a6a45'; c.lineWidth = 0.6; c.beginPath(); for (let i = 0; i < 6; i++) { c.moveTo(7 + i * 4, -4); c.lineTo(7 + i * 4, 4); } c.stroke();
+    circ(c, 27, -4, 1.3, '#6a4a30'); circ(c, 27, 4, 1.3, '#6a4a30');
+    c.translate(22, 10 + Math.sin((o.t || 0) * 1.7 + h * 9) * 1.2); poly(c, [-8, -2, 8, -2, 6, 3, -6, 3]); fs(c, '#d9644a', '#7a3a2a', 0.8); box(c, -0.5, -11, 1, 9, '#6a4a30'); poly(c, [0.5, -11, 6.5, -4, 0.5, -3]); fs(c, '#fff8ec', '#b0a89a', 0.5); c.restore();
+  }
+  if (type === 'park') drawTree(c, 1, -18, 1.2, o.season, 0.3 + h * 0.4, o.snow);
+  if (type === 'house' && h > 0.5) c.scale(-1, 1);
+  artDraw(c, 'b', artName(type, h, o.season), fx, 0, flat ? 1 : 0.5, ART_W[type]);
+  if (type === 'plaza') {
+    c.fillStyle = 'rgba(255,255,255,0.85)'; for (let k = 0; k < 6; k++) { const f = ((o.t || 0) * 0.9 + k / 6) % 1, sg = k % 2 ? 1 : -1; c.beginPath(); c.arc(sg * 5.5 * f, -26 - 9 * f * (1 - f) + 9 * f, 0.55, 0, 6.2832); c.fill(); }
+    if (o.fest) {
+      box(c, -16, -31, 1, 22, '#8a6a4a'); box(c, 15, -31, 1, 22, '#8a6a4a'); c.beginPath(); c.moveTo(-15.5, -30); c.quadraticCurveTo(0, -23, 15.5, -30); c.strokeStyle = '#7a6a5a'; c.lineWidth = 0.5; c.stroke();
+      const fc = ['#e0603a', '#f0b040', '#5f9fd0', '#7fb050', '#d06aa0']; for (let i = 0; i < 7; i++) { const u = -12.6 + i * 4.2, y = -29.6 + (1 - Math.pow((i - 3) / 3.6, 2)) * 3.2; poly(c, [u - 1.6, y, u + 1.6, y, u, y + 3.6]); fs(c, fc[i % 5]); }
+    }
+  }
+  if (type === 'theater' && o.night) for (let i = 0; i < 8; i++) circ(c, -7.7 + i * 2.2, -19.4, 0.7, (i + Math.floor((o.t || 0) * 3)) % 2 ? '#fff2a0' : '#e0a030');
+  if (o.vacant) { c.strokeStyle = '#4a3a2c'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-6, -12); c.lineTo(6, -3); c.moveTo(6, -12); c.lineTo(-6, -3); c.stroke(); }
+  if (o.damaged) { c.strokeStyle = 'rgba(60,40,30,0.8)'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(-9, -15); c.lineTo(-6, -10); c.lineTo(-9, -6); c.moveTo(8, -5); c.lineTo(11, -9); c.lineTo(9, -13); c.stroke(); if (!flat && type !== 'market') box(c, 5, -24, 6.5, 4.2, '#b99a6a', '#6a4a2a'); }
+}
+const TREE_ART = { sakura: 18.5, young: 18, green: 18, green2: 18.5, pine: 16.5, red: 18, orange: 18, yellow: 18, bare: 18, pinew: 16.5 };
+function artTree(c, season, v, snow) {
+  season = season || 0; let n;
+  if (v > 0.72) n = season === 3 || snow ? 'pinew' : 'pine';
+  else if (season === 3 || snow) n = v < 0.5 ? 'bare' : 'green2';
+  else if (season === 0) n = v < 0.3 ? 'sakura' : 'young';
+  else if (season === 1) n = v < 0.36 ? 'green2' : 'green';
+  else n = v < 0.3 ? 'red' : v > 0.45 ? 'yellow' : 'orange';
+  c.fillStyle = 'rgba(40,50,60,0.18)'; c.beginPath(); c.ellipse(1, -0.2, 6.5, 2, 0, 0, 6.2832); c.fill();
+  artDraw(c, 't', n, (n === 'green2' && (season === 3 || snow) ? 'w' : '') + (snow ? 's' : ''), 0, 0.4, TREE_ART[n]);
+}
+
 // 建物を描く。o: {h: 見た目のゆらぎ(0..1), win: 窓の色, season, dir: [dx,dy](港の向き), vacant, damaged, fest, lod, t}
 function drawBuilding(c, type, o) {
   const h = o.h || 0, roof = ROOFS[Math.floor(h * 97) % ROOFS.length], wall = WALLS[Math.floor(h * 53) % WALLS.length], win = o.win || '#7fa3b8';
   const st = dark(wall, 0.45);
   c.lineJoin = 'round';
+  if (artOk('b')) return artBuilding(c, type, o);
   if (o.lod) {        // 遠くから見るときは簡単に
     if (type === 'park') { circ(c, 0, -10, 9, '#5f9f5a'); return; }
     if (type === 'plaza') { circ(c, 0, -10, 10, '#e6dcc6'); return; }
@@ -2262,6 +2346,7 @@ function drawBuilding(c, type, o) {
 function drawTree(c, x, y, s, season, v, snow, sapling) {
   c.save(); c.translate(x, y); c.scale(s, s);
   if (sapling) { box(c, -0.5, -5, 1, 5, '#7a5a3a'); circ(c, 0, -6.5, 2.6, season === 3 ? '#9aa890' : '#8fc46a', '#5a8a4a'); c.restore(); return; }
+  if (artOk('t')) { artTree(c, season, v, snow); c.restore(); return; }
   const pine = v > 0.72;
   const cols = [['#8fc970', '#f3b6c6'], ['#5fa35a', '#4f9460'], ['#e0913a', '#c9553a'], ['#93a58c', '#8a9a84']][season || 0];
   let col = pine ? ['#5f9a6a', '#3f7f5a', '#4f7f55', '#5f8a6a'][season || 0] : (v < 0.3 && (season === 0 || season === 2) ? cols[1] : cols[0]);
@@ -2551,7 +2636,7 @@ function drawWorld(c, v) {
       c.save(); c.translate(sx + tw / 2, sy + th * 0.93); c.scale(z, z);
       let dir = null; if (b.type === 'port') for (const d of NB4) { const j = idx(x + d[0], y + d[1]); if (inMap(x + d[0], y + d[1]) && m.elev[j] <= 0) { dir = d; break; } }
       drawBuilding(c, b.type, { h: hh, season: sIdx, snow, vacant: !open, damaged: b.cond < 60, fest: fest && b.type === 'plaza', dir, lod, t, night: night > 0.5, lamp: night > 0.3 });
-      const ch = CHIMNEY[b.type];
+      const sm = artOk('b') ? artSpots(b.type, hh).find(q => !q[2]) : null, ch = artOk('b') ? (sm ? [sm[0], sm[1] + 3] : null) : CHIMNEY[b.type];
       if (ch && !lod && open && (b.type === 'house' ? b.res.length && (night > 0.2 || v.tod < 0.16 || sIdx === 3 || snow) : b.workers.length && night < 0.6)) {
         for (let k = 0; k < 3; k++) { const f = (t * 0.32 + k / 3 + hh) % 1, flip = (b.type === 'house' && hh > 0.5) ? -1 : 1; c.fillStyle = 'rgba(255,255,255,' + (0.55 * (1 - f)) + ')'; c.beginPath(); c.arc(ch[0] * flip - 7 * f + Math.sin(t + k) * 1.2, ch[1] - 3 - 15 * f, 1.8 + 3.6 * f, 0, 6.2832); c.fill(); }
       }
@@ -2606,7 +2691,7 @@ function drawWorld(c, v) {
         if (!lit && b.type !== 'plaza') continue;
         const sx = ox + (x + 0.5) * tw, sy = oy + y * th - hD(m, i) * eh + th * 0.93, a = night, flip = (b.type === 'house' && hash2(b.id, 7) > 0.5) ? -1 : 1;
         c.globalAlpha = a * 0.5; const gs = (b.type === 'lookout' ? 70 : 46) * z; c.drawImage(GLOW, sx - gs / 2, sy - (b.type === 'lookout' ? 50 : 14) * z - gs / 2, gs, gs);
-        if (!lod) { c.globalAlpha = a * 0.95; c.fillStyle = '#ffd98a'; for (const w of wins) c.fillRect(sx + (flip > 0 ? w[0] : -w[0] - w[2]) * z, sy + (w[1] + 3) * z, w[2] * z, w[3] * z); }
+        if (!lod) { c.globalAlpha = a * 0.95; c.fillStyle = '#ffd98a'; if (artOk('b')) { c.globalAlpha = a * 0.72; for (const w of artSpots(b.type, hash2(b.id, 7))) if (w[2]) c.fillRect(sx + (flip > 0 ? w[0] : -w[0] - w[2]) * z, sy + (w[1] + 0.5) * z, w[2] * z, w[3] * z); } else for (const w of wins) c.fillRect(sx + (flip > 0 ? w[0] : -w[0] - w[2]) * z, sy + (w[1] + 3) * z, w[2] * z, w[3] * z); }
       }
       c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     }
