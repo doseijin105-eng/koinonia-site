@@ -252,7 +252,7 @@
     if(tab){tab.onclick=function(){open(false)};setInterval(place,1200);addEventListener('resize',place)}
     document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('[data-tutorial]');if(a){e.preventDefault();open(false)}});
     var want=/[?&]tutorial=1/.test(location.search);
-    if(want||auto&&!mem()[game]&&!played())setTimeout(function(){open(!want||true)},want?100:500);else place();
+    if(want||auto&&!mem()[game]&&!played())setTimeout(function(){/* もう遊びはじめていたら、じゃまをしない */if(!want&&window.KEdge&&!KEdge.idle())return place();open(true)},want?100:300);else place();
   };
   function boot(){var s=document.createElement('script');s.src='/tutorial/'+game+'.js';s.charset='utf-8';document.head.appendChild(s)}
   if(document.readyState==='complete')boot();else addEventListener('load',boot);

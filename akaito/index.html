@@ -914,7 +914,12 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
     c.beginPath(); c.arc(hx, hy, 20.5 * s, -1.2, 0.9); c.stroke();
     c.restore();
   };
-  const FACE = {}; Object.keys(LOOK).forEach((k) => { const im = new Image(); im.src = 'img/p_' + k + '.webp'; FACE[k] = im; });   // 顔の絵(Gemini)。読めないときは下の影絵
+  const pic = (n) => {      // 絵を読む。読めなかったら1・3・8秒おいて3回まで読み直す
+    const im = new Image(), url = 'img/' + n + '.webp'; let tries = 0;
+    im.onerror = () => { if (tries < 3) { const k = ++tries; setTimeout(() => { im.src = url + '?r=' + k; }, [1000, 3000, 8000][k - 1]); } };
+    im.src = url; return im;
+  };
+  const FACE = {}; Object.keys(LOOK).forEach((k) => { FACE[k] = pic('p_' + k); });   // 顔の絵(Gemini)。読めないときは下の影絵
   A.portrait = function (cv, id) {
     const c = cv.getContext('2d'), d = cv.width; c.clearRect(0, 0, d, d);
     const im = FACE[id]; if (im && im.complete && im.naturalWidth) { c.drawImage(im, 0, 0, d, d); return; }
@@ -981,7 +986,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
 
   /* ---- 車内と立ち姿の絵(Gemini)。元の絵は 1493×640。世界の座標は px×0.9375(1400×600)。読めないときは下のプログラムの絵 ---- */
   const U = 0.9375, OLDW = { c1: 1500, c2: 1700, c3: 1600, c4: 1500 };
-  const pic = (n) => { const im = new Image(); im.src = 'img/' + n + '.webp'; return im; }, ok = (im) => im && im.complete && im.naturalWidth > 0;
+  const ok = (im) => im && im.complete && im.naturalWidth > 0;
   const WALK = {}, FIG = {}, PLAT = pic('platform'), BENCH = pic('bench_umbrella');
   ['c1', 'c2', 'c3', 'c4'].forEach((k) => { WALK[k] = pic('walk_' + k); });
   Object.keys(LOOK).forEach((k) => { FIG[k] = pic('fig_' + k); });
