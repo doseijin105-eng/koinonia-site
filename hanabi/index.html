@@ -1335,8 +1335,25 @@ const Art = (() => {
     return glows[key];
   }
 
+  // ---- 景色の絵(Gemini)。読めないときは、下のプログラムの絵で描く --------------
+  const IMG = {}, ready = (n) => { const i = IMG[n]; return i && i.complete && i.naturalWidth ? i : null; };
+  function loadImgs(done) {
+    const names = ['tree0', 'tree1', 'tree2', 'house1', 'house2', 'toro', 'stall_ame', 'stall_tako', 'stall_kingyo', 'stall_fusen', 'grass', 'forest', 'pave', 'hedge', 'far', 'far_lights'];
+    let left = names.length; const fin = () => { if (--left === 0) done(); };
+    names.forEach((n) => { const i = IMG[n] = new Image(); i.onload = i.onerror = fin; i.src = 'assets/map/' + n + '.webp'; });
+  }
+  function pic(g, n, x, y, w, h) { const i = ready(n); if (!i) return false; g.imageSmoothingQuality = 'high'; g.drawImage(i, x, y, w, h); return true; }
+  // 地面の模様:1マスぶんを、となりのマスとつながるように切り出す。u,v=絵の横・縦のマス数
+  const TEX = { grass: [8, 4], forest: [8, 4], pave: [5, 2], hedge: [5.625, 3] };
+  function tex(g, n, x, y, px, py, w, h) {
+    const i = ready(n); if (!i) return false;
+    const u = Math.floor(TEX[n][0]), v = Math.floor(TEX[n][1]), cw = i.naturalWidth / TEX[n][0], ch = i.naturalHeight / TEX[n][1];
+    g.imageSmoothingQuality = 'high'; g.drawImage(i, (((x % u) + u) % u) * cw, (((y % v) + v) % v) * ch, cw, ch, px, py, w, h); return true;
+  }
+
   // ---- 木(幅1.4×高1.5、根もと=(0.7,1.4)) --------------------------------
   function tree(g, v) {
+    if (pic(g, 'tree' + (v % 3), 0.11, 0.21, 1.18, 1.25)) return;
     const pal = [['#1f4f36', '#2c6a44', '#3d8554', '#62ad6c'], ['#1b4a40', '#24594a', '#327560', '#55987a'], ['#28553a', '#37743f', '#4c9150', '#7cba6a']][v % 3];
     g.fillStyle = '#5b3a26'; rr(g, 0.63, 0.95, 0.14, 0.47, 0.05); g.fill();
     g.fillStyle = '#44291b'; rr(g, 0.7, 0.95, 0.07, 0.47, 0.03); g.fill();
@@ -1360,6 +1377,7 @@ const Art = (() => {
 
   // ---- 家(幅 n+0.3 × 高1.75、左下の地面 = (0.15,1.7)) --------------------
   function house(g, n, v) {
+    if (n < 3 && pic(g, 'house' + n, n === 1 ? 0.02 : 0, 0.07, n === 1 ? 1.26 : 2.3, 1.66)) return;
     const L = 0.15, R = n + 0.15, B = 1.7, WT = 0.72;
     g.fillStyle = '#e9dcc0'; g.fillRect(L, WT, n, B - WT);
     g.fillStyle = '#7b5236'; g.fillRect(L, 1.28, n, B - 1.28);
@@ -1412,6 +1430,8 @@ const Art = (() => {
   ];
   function stall(g, n, v) {
     const s = STALL[v % STALL.length], L = 0.1, R = n + 0.1, B = 1.45;
+    const art = [null, 'stall_ame', 'stall_tako', null, 'stall_kingyo', 'stall_fusen'][v % STALL.length];
+    if (art && n === (art === 'stall_fusen' ? 3 : 2) && pic(g, art, 0, 0, n + 0.2, 1.47)) { txt(g, s.t, L + n / 2, 1.275, s.t.length > 2 ? 0.19 : 0.21, s.tc); return; }
     g.fillStyle = '#35262a'; g.fillRect(L + 0.03, 0.62, n - 0.06, 0.5);
     const ig = g.createRadialGradient(L + n / 2, 0.95, 0, L + n / 2, 0.95, n * 0.55);
     ig.addColorStop(0, 'rgba(255,205,120,0.75)'); ig.addColorStop(1, 'rgba(255,190,110,0)');
@@ -1448,6 +1468,13 @@ const Art = (() => {
   // ---- 生垣(幅1×高1.34、マスの上端 = y0.34) --------------------------------
   function fence(g, v) {
     const hh = 0.34;
+    if (tex(g, 'hedge', v % 5, (v / 5) | 0, 0, 0, 1, 1)) {        // v=絵の切り出し位置(となりとつながる)
+      tex(g, 'hedge', v % 5, 2, 0, 1, 1, 1); g.fillStyle = 'rgba(8,26,24,0.45)'; g.fillRect(0, 1, 1, hh);
+      const hg = g.createLinearGradient(0, 0.8, 0, 1); hg.addColorStop(0, 'rgba(190,220,120,0)'); hg.addColorStop(1, 'rgba(190,220,120,0.22)'); g.fillStyle = hg; g.fillRect(0, 0.8, 1, 0.2);
+      g.fillStyle = '#c9b27a'; g.fillRect(0, 0.985, 1, 0.045); g.fillStyle = '#8f7b4c'; g.fillRect(0, 1.022, 1, 0.014);
+      for (const x of [0.12, 0.5, 0.88]) { g.fillStyle = '#bfa86f'; g.fillRect(x - 0.022, 1.0, 0.044, hh); g.fillStyle = '#7d6b41'; g.fillRect(x + 0.01, 1.0, 0.012, hh); }
+      return;
+    }
     g.fillStyle = '#2a5a3a'; g.fillRect(0, 1.34 - hh, 1, hh);
     g.fillStyle = '#3f7d4c'; g.fillRect(0, 0, 1, 1.0);
     const r = mulberry(7 + v * 31);
@@ -1465,6 +1492,7 @@ const Art = (() => {
 
   // ---- 石灯籠(飾り。幅1×高1.3、マスの上端 = y0.3) -------------------------
   function toro(g) {
+    if (pic(g, 'toro', 0.21, -0.0, 0.56, 1.2)) return;
     const s = '#9a958c', d = '#6f6b64';
     g.fillStyle = d; rr(g, 0.28, 1.02, 0.44, 0.12, 0.03); g.fill();
     g.fillStyle = s; rr(g, 0.42, 0.62, 0.16, 0.42, 0.03); g.fill();
@@ -1802,7 +1830,7 @@ const Art = (() => {
     g.restore();
   }
 
-  return { rr, ell, txt, sprite, glow, tree, house, stall, fence, toro, mark, plate, bridge, bridgeRail, gate, timerArc, bell, lantern, tlan, wheel, padBase, padTubes, rabbit, clear() { cache.clear(); } };
+  return { loadImgs, ready, tex, rr, ell, txt, sprite, glow, tree, house, stall, fence, toro, mark, plate, bridge, bridgeRail, gate, timerArc, bell, lantern, tlan, wheel, padBase, padTubes, rabbit, clear() { cache.clear(); } };
 })();
 
 // ---------- 45_render.js ----------
@@ -1999,6 +2027,17 @@ const Render = (() => {
 
   function groundTile(g, k, px, py, x, y, T) {
     const h1 = hash2(x, y), h2 = hash2(x + 31, y + 17), h3 = hash2(x * 7 + 5, y * 3 + 11);
+    if (k !== 'earth' && Art.tex(g, k, x, y, px, py, T + 0.6, T + 0.6)) {
+      if (k === 'pave') {            // 石だたみのふちに草をかぶせて、なじませる
+        g.fillStyle = 'rgba(74,104,58,0.5)';
+        const e = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+        for (const d of e) {
+          const q = kindAt(x + d[0], y + d[1]); if (q === 'pave' || q === 'water') continue;
+          for (let i = 0; i < 6; i++) { const u = (i + 0.5) / 6, r = T * (0.05 + 0.05 * hash2(x * 17 + i, y * 13 + d[0] * 3 + d[1])); Art.ell(g, px + (d[0] ? (d[0] > 0 ? T : 0) : u * T), py + (d[1] ? (d[1] > 0 ? T : 0) : u * T), d[0] ? r : T * 0.1, d[0] ? T * 0.1 : r); g.fill(); }
+        }
+      }
+      return;
+    }
     if (k === 'grass' || k === 'forest') {
       const pal = k === 'forest' ? ['#4d7c54', '#4a7952', '#507f57'] : ['#6c9e5d', '#699b5a', '#6fa160'];
       g.fillStyle = pal[(h1 * 3) | 0]; g.fillRect(px, py, T + 0.6, T + 0.6);
@@ -2033,6 +2072,28 @@ const Render = (() => {
       g.fillStyle = 'rgba(90,64,40,0.3)';
       for (let i = 0; i < 4; i++) { Art.ell(g, px + hash2(x * 11 + i, y) * T, py + hash2(x, y * 13 + i) * T, T * 0.03, T * 0.02); g.fill(); }
     }
+  }
+
+  // ---- 遠くの山と町の絵。空の色に合わせて染めたものを作り置きし、色が変わったら作り直す ----
+  let farCv = null, farKey = '';
+  function farView(pal) {
+    const im = Art.ready('far'), li = Art.ready('far_lights'); if (!im || !li) return null;
+    const key = [W, V.hy, dpr, pal.star.toFixed(2), (pal.low[0] / 6) | 0, (pal.low[1] / 6) | 0].join();
+    if (key === farKey) return farCv;
+    farKey = key; farCv = farCv || document.createElement('canvas');
+    const fh = clamp(V.hy * 0.5, 54, 170), iw = im.naturalWidth, ih = im.naturalHeight;
+    let sc = fh / ih, sw = W / sc; if (sw > iw) sw = iw;                          // 画面が横に長すぎるときだけ、横にのばす
+    const cx = clamp(1742 - sw * 0.56, 0, iw - sw);                                // 五重塔が画面の中ほどに来るように
+    farCv.fh = fh; farCv.width = Math.round(W * dpr); farCv.height = Math.round((fh + 2) * dpr);
+    const g = farCv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingQuality = 'high';
+    g.drawImage(im, cx, 0, sw, ih, 0, 0, W, fh + 2);
+    g.globalCompositeOperation = 'source-atop';
+    const n = pal.star, gr = g.createLinearGradient(0, 0, 0, fh);
+    gr.addColorStop(0, rgb(mixRGB(pal.mt, pal.low, 0.35), 0.5 + 0.28 * n)); gr.addColorStop(0.6, rgb(pal.mt2, 0.34 + 0.4 * n)); gr.addColorStop(1, rgb(mixRGB(pal.mt, [10, 10, 30], 0.3), 0.28 + 0.5 * n));
+    g.fillStyle = gr; g.fillRect(0, 0, W, fh + 2);
+    g.globalCompositeOperation = 'lighter'; g.globalAlpha = clamp(0.35 + n * 0.6, 0, 1);
+    g.drawImage(li, cx, 0, sw, ih, 0, 0, W, fh + 2); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    return farCv;
   }
 
   // ---- 空 ------------------------------------------------------------------
@@ -2082,14 +2143,16 @@ const Render = (() => {
       }
     }
     // 山なみ・遠くの町
+    const fr = farView(pal);
     g.save(); g.translate(0, hy - V.hy);
+    if (fr) { g.drawImage(fr, 0, V.hy - fr.fh, W, fr.fh + 2); g.restore(); } else {
     g.fillStyle = rgb(mixRGB(pal.mt, pal.low, 0.3)); g.fill(mtn[0]);
     g.fillStyle = rgb(pal.mt2); g.fill(mtn[1]);
     g.fillStyle = rgb(mixRGB(pal.mt, [10, 10, 30], 0.35)); g.fill(town);
     const wa = clamp(0.25 + pal.star * 0.9, 0, 1);
     g.fillStyle = 'rgba(255,214,140,' + wa + ')';
     for (const w of townWin) g.fillRect(w[0], w[1], w[2], w[2]);
-    g.restore();
+    g.restore(); }
     const hz = g.createLinearGradient(0, hy - 26, 0, hy); hz.addColorStop(0, rgb(pal.glow, 0)); hz.addColorStop(1, rgb(pal.glow, 0.4));
     g.fillStyle = hz; g.fillRect(0, hy - 26, W, 28);
   }
@@ -2244,7 +2307,7 @@ const Render = (() => {
         }
         case 'house': { const c = Art.sprite('house' + it.n + '_' + (it.v % 2), it.n + 0.3, 1.75, T, dpr, (gg) => Art.house(gg, it.n, it.v)); g.drawImage(c, V.ox + (it.x - 0.15) * T, V.oy + (it.y + 1 - 1.7) * T, (it.n + 0.3) * T, 1.75 * T); break; }
         case 'stall': { const c = Art.sprite('stall' + it.n + '_' + it.v, it.n + 0.2, 1.5, T, dpr, (gg) => Art.stall(gg, it.n, it.v)); g.drawImage(c, V.ox + (it.x - 0.1) * T, V.oy + (it.y + 1 - 1.45) * T, (it.n + 0.2) * T, 1.5 * T); break; }
-        case 'fence': { const c = Art.sprite('fence' + (it.v % 5), 1, 1.34, T, dpr, (gg) => Art.fence(gg, it.v % 5)); g.drawImage(c, V.ox + it.x * T, V.oy + (it.y - 0.34) * T, T + 0.5, 1.34 * T); break; }
+        case 'fence': { const fv = Art.ready('hedge') ? (it.x % 5) + 5 * (it.y % 2) : it.v % 5, c = Art.sprite('fence' + fv, 1, 1.34, T, dpr, (gg) => Art.fence(gg, fv)); g.drawImage(c, V.ox + it.x * T, V.oy + (it.y - 0.34) * T, T + 0.5, 1.34 * T); break; }
         case 'toro': { const c = Art.sprite('toro', 1, 1.3, T, dpr, (gg) => Art.toro(gg)); g.drawImage(c, V.ox + it.x * T, V.oy + (it.y - 0.3) * T, T, 1.3 * T); break; }
         case 'gate': { const ci = colOf(o.ch), rm = remainOf(o.ch); cell(o.x, o.y, (gg) => Art.gate(gg, o.orient, o.anim, ci, rm, time)); L(o.x + 0.5, o.y + 0.5, 0.9, CH_COL[ci], 0.25); break; }
         case 'rail': cell(o.x, o.y, (gg) => Art.bridgeRail(gg, o.orient, o.anim)); break;
@@ -3114,6 +3177,7 @@ const Game = (() => {
   function boot() {
     Save.load();
     Render.init($('cv')); Input.init($('cv')); bind();
+    Art.loadImgs(() => Render.build());      // 絵がそろったら、作り置きの地面を描き直す
     AudioSys.setVolume(Save.d.vol); AudioSys.setMuted(Save.d.mute);
     openTitle();
     requestAnimationFrame(frame);
