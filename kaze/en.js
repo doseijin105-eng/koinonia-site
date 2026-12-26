@@ -21,6 +21,13 @@ KI18N.add({
 '自己ベスト更新 −#':'New best  −#','はじめての記録':'Your first record','自己ベスト # (+#)':'Best #  (+#)',
 '1周目 # 2周目 #':'Lap 1 #1   Lap 2 #2','縫い目 #/# 隠しルート #/# 墜落 #':'Stitches #/#   Hidden routes #/#   Crashes #','縫い目 #/#(★#) 隠しルート #/# 墜落 #':'Stitches #/# (★#)   Hidden routes #/#   Crashes #','最高 # km/h':'Top speed # km/h','最高 # km/h ・ 次の評価まで −#':'Top speed # km/h  ·  Next rank −#',
 '機体「{}」を解放':'New plane: {1}','隠しルートを新しく # つ発見':'New hidden routes found: #','もう一度押すと 記録をすべて消去':'Press again to erase all records','消去しました':'Erased',
+// はじめの手ほどきと、結果の「つぎは」(2026-12-26)
+'矢印の先の 金の輪を くぐってみよう':'Follow the arrow through the gold ring','金の輪の つぎは 青い輪へ':'After the gold ring, reach the blue one',
+'つぎは: 墜落を へらそう。水面が 近づいたら、早めに はなして 上へ':'Next: crash less. Release early to climb when the water gets close.',
+'つぎは: 縫い目を あと # 組。金の輪から 青い輪へ つなぐほど、2周目が 速くなる':function(n,l){return 'Next: '+n+' more '+(n==='1'?'stitch':'stitches')+'. Every gold-to-blue link makes lap 2 faster.'},
+'つぎは: 縫い目の ★を ふやそう。速く 低く つなぐほど、追い風が 強くなる':'Next: earn more ★ on your stitches. Faster and lower links make a stronger tailwind.',
+'つぎは: あと # 秒で 評価 S':'Next: # seconds faster for rank S','つぎは: あと # 秒で 評価 A':'Next: # seconds faster for rank A','つぎは: あと # 秒で 評価 B':'Next: # seconds faster for rank B',
+'すばらしい飛行。隠しルートも さがしてみよう':'Wonderful flight. Now look for the hidden routes.',
 // れんしゅう(tutorial/kaze.js)
 'おすと 急降下、はなすと 上昇。それだけで 飛べます。':'Hold to dive, release to climb. That’s all you need to fly.','おすと おりる':'Hold to go down',
 'おしている あいだは 下へ、はなすと 上へ。光る 高さを たもとう。':'You go down while you hold and up when you release. Stay in the glowing band.','輪を つなぐ':'Link the rings',

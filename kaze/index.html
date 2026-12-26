@@ -130,7 +130,7 @@ body:not(.port) .card canvas,.card .cimg{max-height:24vh;object-fit:cover}
 .rhead{display:flex;align-items:center;gap:14px}.rk.big{width:58px;height:58px;font-size:32px;border-width:2px;flex:0 0 auto}
 #rTime{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
 #rBest{font-size:12.5px;opacity:.85}#rBest.nb{color:var(--gold);opacity:1;font-weight:700}
-#rTip{margin:8px 0 4px;padding:8px 12px;border-radius:12px;background:rgba(255,233,168,.16);font-size:14px;line-height:1.6;font-weight:600}
+#rTip{margin:8px 0 4px;padding:8px 12px;border-radius:12px;background:rgba(255,233,168,.16);font-size:14px;line-height:1.8;font-weight:600}#rTip rt{font-size:.55em}
 #rLaps{font-size:13px;line-height:1.75;font-variant-numeric:tabular-nums}.dim{opacity:.7}
 .unl{font-size:12.5px;color:var(--gold);font-weight:700;margin-top:3px}
 body:not(.port) #result .panel{grid-template-columns:1.25fr 1fr;align-items:center}
@@ -2049,11 +2049,11 @@ var Snd = (function () {
   // つぎに試すことを、いちばん効くものから一つだけ伝える
   function tipFor(st, stars, rank, id, t) {
     var n = course.pairs.length;
-    if (R.crashes > 2) return 'つぎは: 墜落を へらそう。水面が近づいたら、早めに 離して上昇';
-    if (st < n) return 'つぎは: 縫い目を あと ' + (n - st) + ' 組。金の輪から 青い輪へ つなぐほど、2周目が 速くなる';
-    if (stars < n * 3) return 'つぎは: 縫い目の ★を ふやそう。速く 低く つなぐほど、追い風が 強くなる';
-    if (rank !== 'S') return 'つぎは: あと ' + (t - RANK[id][rank === 'A' ? 0 : rank === 'B' ? 1 : 2]).toFixed(2) + ' 秒で 評価 ' + (rank === 'A' ? 'S' : rank === 'B' ? 'A' : 'B');
-    return 'すばらしい飛行。隠しルートも さがしてみよう';
+    if (R.crashes > 2) return 'つぎは: {墜落|ついらく}を へらそう。{水面|すいめん}が {近|ちか}づいたら、{早|はや}めに はなして {上|うえ}へ';
+    if (st < n) return 'つぎは: {縫|ぬ}い{目|め}を あと ' + (n - st) + ' {組|くみ}。{金|きん}の{輪|わ}から {青|あお}い{輪|わ}へ つなぐほど、2{周目|しゅうめ}が {速|はや}くなる';
+    if (stars < n * 3) return 'つぎは: {縫|ぬ}い{目|め}の ★を ふやそう。{速|はや}く {低|ひく}く つなぐほど、{追|お}い{風|かぜ}が {強|つよ}くなる';
+    if (rank !== 'S') return 'つぎは: あと ' + (t - RANK[id][rank === 'A' ? 0 : rank === 'B' ? 1 : 2]).toFixed(2) + ' {秒|びょう}で {評価|ひょうか} ' + (rank === 'A' ? 'S' : rank === 'B' ? 'A' : 'B');
+    return 'すばらしい{飛行|ひこう}。{隠|かく}しルートも さがしてみよう';
   }
   function finishRace() {
     resultShown = true; window.kTrack&&kTrack('game/kaze/end');
@@ -2070,7 +2070,7 @@ var Snd = (function () {
     $('rBest').className = isBest ? 'nb' : '';
     var nx = rank === 'S' ? '' : '  ・  次の評価まで −' + (t - RANK[id][rank === 'A' ? 0 : rank === 'B' ? 1 : 2]).toFixed(2);
     $('rLaps').innerHTML = '1周目 ' + Gfx.fmt(R.lapT[0]) + '　2周目 ' + Gfx.fmt(R.lapT[1]) + '<br>縫い目 ' + st + '/' + course.pairs.length + (stars ? '(★' + stars + ')' : '') + '　隠しルート ' + sec.length + '/' + course.nGold + '　墜落 ' + R.crashes + '<br><span class="dim">最高 ' + Math.round(R.maxV * 0.36) + ' km/h' + nx + '</span>';
-    $('rTip').textContent = tipFor(st, stars, rank, id, t);
+    $('rTip').innerHTML = tipFor(st, stars, rank, id, t).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
     var u = ''; got.forEach(function (p) { u += '<div class="unl">機体「' + p.name + '」を解放</div>'; }); if (secNew) u += '<div class="unl">隠しルートを新しく ' + secNew + ' つ発見</div>'; $('rUnl').innerHTML = u;
     $('bNext').style.display = ci < courses.length - 1 ? '' : 'none';
     if (isBest) Snd.sfx('record');
