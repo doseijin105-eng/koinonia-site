@@ -41,6 +41,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1d14;font-family:"H
 .tbtns{position:fixed;left:0;right:0;bottom:4vh;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 12px}
 .tbtns button{margin:0;width:46%;max-width:200px;font-size:17px;padding:10px 8px}
 .tbtns .tcopy{width:100%;text-align:center}
+/* スマホを横向きにしたとき(高さが低い画面):題名を小さく、ボタンを4つずつ2段にして、ミッションのボタンが隠れないようにする */
+@media (orientation:landscape) and (max-height:520px){.tcard{margin-top:0}.tcard>p.sub:first-child{display:none}.tcard h1{line-height:1}.tcard h1 .logo{width:auto;height:min(72px,20vh)}.tcard .sub{line-height:1.5;margin:0}.tcard #bMis{margin-top:2px!important}.tbtns{bottom:2vh;gap:6px}.tbtns button{width:23%;max-width:190px;min-height:40px;font-size:15px;padding:5px 4px}.tbtns .tcopy{font-size:10px;line-height:1.2}}
 h2{display:inline-block;min-width:230px;max-width:100%;box-sizing:border-box;margin:.1em 0 .2em;padding:9px 40px 27px;font-size:22px;color:#fff;line-height:1.5;text-shadow:0 2px 0 #6a1414;background:url(assets/ui_ribbon.webp) center/100% 100% no-repeat}h2 rt{color:#ffe9b0}
 .card{position:relative}.card::before,.card::after{content:'';position:absolute;top:4px;width:50px;height:50px;background:url(assets/ui_corner.webp) center/contain no-repeat;pointer-events:none;opacity:.9}.card::before{right:4px}.card::after{left:4px;transform:scaleX(-1)}
 p{margin:.4em 0;line-height:2}
