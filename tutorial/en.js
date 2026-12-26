@@ -1,0 +1,15 @@
+/* 「れんしゅう」(tutorial.js)の共通の文の英語。i18n.js が英語のときだけ読む。
+   作品ごとの文は、そのゲームの en.js に書く。今あるのは tap・grid・hold・link・pick・drag の文 */
+KI18N.add({
+'れんしゅう':'Practice','遊び方':'How to play','すぐに あそぶ':'Play now','すぐに始める':'Play now','とじる':'Close','れんしゅうする':'Practice','練習する':'Practice',
+'1ぷんくらい。いつでも やめられるよ。':'About a minute. You can stop at any time.','1分ほどです。途中でやめられます。':'About a minute. You can stop at any time.',
+'れんしゅうの がめん':'Practice area','とばす':'Skip','つぎへ':'Next','次へ':'Next','できた！':'You did it!','できました':'Done!',
+'じゅんび かんりょう！':'You’re ready!','準備ができました':'You’re ready','もういちど':'Again','もう一度':'Again','あそぶ':'Play','始める':'Play','くわしい あそびかた':'','くわしい解説を読む':'',
+'まと#':'Target #','ちがうもの#':'Not this one #','そう！ あと #':'Yes! # to go','あと #':'# to go',
+'それじゃ ないよ。もういちど！':'Not that one. Try again!','それではありません。もう一度どうぞ':'Not that one. Please try again.','じゅんばんに さわろう':'Touch them in order','順番にさわってください':'Touch them in order',
+'ここまで':'Stay here','この高さへ':'To this height',
+'そっちは とおれないよ':'You can’t go that way','そちらへは進めません':'You can’t go that way','まだ のこっているよ':'There is still some left','まだ残っています':'There is still some left','とまったね。つぎは どっち？':'You stopped. Which way next?','止まりました。次はどちらへ？':'You stopped. Which way next?','さいしょから':'Restart','最初から':'Restart',
+'つぎは わくを タップ':'Now tap a box','次は枠を押します':'Now tap a box','そこには あわないみたい':'It doesn’t fit there','そこには合わないようです':'It doesn’t fit there','そう！ つぎは これ':'Yes! Now the next one','次もどうぞ':'Now the next one',
+'ひかっている ほしから はじめよう':'Start from the one that glows','光っている所から始めます':'Start from the one that glows','つぎは どこへ？':'Where to next?','次は、つなぐ相手を押します':'Now tap the one to link it to','そこには つながらないみたい':'Those two don’t link','その二つは結びつかないようです':'Those two don’t link',
+'もういちど かんがえてみよう':'Think again','もう一度考えてみましょう':'Think again'
+});
