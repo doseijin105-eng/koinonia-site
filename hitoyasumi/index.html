@@ -647,6 +647,14 @@ html.f3 .more{min-height:2.1rem}
 .f3 .askwho .person{width:3.4rem;height:3.4rem}
 .f3 .cups{height:8rem}
 
+/* ---------- v3.0.2 画面の短いスマホ ---------- */
+/* 絵だけの場面は、絵のほうを画面に合わせる(「下につづき」を出さない) */
+.stage.onlypic{display:flex;flex-direction:column;overflow:hidden}
+.stage.onlypic .scene{flex:1 1 auto;min-height:0;max-height:22rem}
+.stage.onlypic .actor{max-height:100%;justify-content:flex-end}
+/* 星の列と帯をつめて、練習用スマホを広く見せる(星をもらった知らせは、画面の上に出る) */
+@media (max-height:700px){.cookbar:not(.end) .stars{display:none}.more{min-height:2.1rem}}
+
 </style>
 </head>
 <body>
@@ -970,7 +978,9 @@ G.setTop=function(title,back,menu,lbl){
   ui.btnBack.hidden=!back; ui.btnBack.onclick=back?()=>{AUDIO.play('tap');back()}:null;
   ui.btnMenu.hidden=(menu===false); ui.btnMenu.onclick=()=>{AUDIO.play('tap');G.openSettings()};
 };
-G.stage=function(html,cls){ ui.stage.className='stage'+(cls?' '+cls:''); ui.stage.innerHTML=html; ui.stage.scrollTop=0; ui.stage.onclick=null; later(); return ui.stage; };
+G.stage=function(html,cls){ ui.stage.className='stage'+(cls?' '+cls:''); ui.stage.innerHTML=html; ui.stage.scrollTop=0;
+  const one=ui.stage.children.length===1&&ui.stage.firstElementChild; ui.stage.classList.toggle('onlypic',!!one&&one.classList.contains('scene')&&!one.classList.contains('small')); /* 絵だけの場面は、空いている高さに絵を合わせる */
+  ui.stage.onclick=null; later(); return ui.stage; };
 G.bar=function(on){ ui.cookbar.hidden=!on; ui.btnTts.hidden=!on||!AUDIO.ttsOk; };
 G.face=function(m){ ui.hintImg.src=ART.face(m||'read'); };
 G.say=function(text,who,mood){
@@ -2324,7 +2334,7 @@ G.PLAYALL=PLAY;
 /* 画面: タイトル、はじめの設定、喫茶店(ホーム)、話の一覧、スタンプ帳、手帳、アルバム、クック、設定 */
 (function(){
 const {$,$$,esc}=G; let S;
-const VERSION='試作 v3.0.1 (2026-12-25)';
+const VERSION='試作 v3.0.2 (2026-12-26)';
 const DAYS=['','喫茶店の朝','AIとお出かけ','あわてない練習','動画を楽しむ','SNSと思いやり','みんなで小旅行'];
 const cleared=()=>G.EPS.filter(e=>S.ep[e.id]&&S.ep[e.id].done).length;
 const nextEp=()=>G.EPS.find(e=>!(S.ep[e.id]&&S.ep[e.id].done));
