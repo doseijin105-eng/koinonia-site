@@ -20,5 +20,10 @@ KI18N.add({
 '縫い目 ★☆☆':'Stitch  ★☆☆','縫い目 ★★☆':'Stitch  ★★☆','縫い目 ★★★':'Stitch  ★★★','この軌跡が 追い風になった':'Your path is now a tailwind','糸が切れた':'The thread broke','隠しルート発見':'Hidden route found','昔 だれかが縫った風が残っている':'A wind someone sewed long ago is still here','#周目':'Lap #','自分が縫った風に乗れ ・ 1周目 #':'Ride the wind you sewed  ·  Lap 1 #',
 '自己ベスト更新 −#':'New best  −#','はじめての記録':'Your first record','自己ベスト # (+#)':'Best #  (+#)',
 '1周目 # 2周目 #':'Lap 1 #1   Lap 2 #2','縫い目 #/# 隠しルート #/# 墜落 #':'Stitches #/#   Hidden routes #/#   Crashes #','縫い目 #/#(★#) 隠しルート #/# 墜落 #':'Stitches #/# (★#)   Hidden routes #/#   Crashes #','最高 # km/h':'Top speed # km/h','最高 # km/h ・ 次の評価まで −#':'Top speed # km/h  ·  Next rank −#',
-'機体「{}」を解放':'New plane: {1}','隠しルートを新しく # つ発見':'New hidden routes found: #','もう一度押すと 記録をすべて消去':'Press again to erase all records','消去しました':'Erased'
+'機体「{}」を解放':'New plane: {1}','隠しルートを新しく # つ発見':'New hidden routes found: #','もう一度押すと 記録をすべて消去':'Press again to erase all records','消去しました':'Erased',
+// れんしゅう(tutorial/kaze.js)
+'おすと 急降下、はなすと 上昇。それだけで 飛べます。':'Hold to dive, release to climb. That’s all you need to fly.','おすと おりる':'Hold to go down',
+'おしている あいだは 下へ、はなすと 上へ。光る 高さを たもとう。':'You go down while you hold and up when you release. Stay in the glowing band.','輪を つなぐ':'Link the rings',
+'金の 輪から 青い 輪へ。つなぐと、2周目に のれる 風に なるよ。':'From the gold ring to the blue one. Link them and you make a wind to ride on lap 2.',
+'おりると 速く なり、その 速さで 高く あがれるよ。':'Diving makes you faster, and that speed carries you higher.','建物の すれすれを 速く 飛ぶほど、強い 風に なるよ。':'The faster and closer to buildings you fly, the stronger the wind.'
 });

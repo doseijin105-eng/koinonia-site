@@ -32,5 +32,9 @@ KI18N.add({
 '全12面を渡りきったよ！ 神さまが海の中に道を開き、人々を救ってくださいました。':'You crossed all 12 stages! God opened a way through the sea and saved his people.',
 '仲間 # 人と向こう岸に着いたよ。 おみごと！':'You reached the far shore with # friends. Well done!',
 '仲間 # 人と向こう岸に着いたよ。 最短は # 手。もう一度挑戦してみよう。':'You reached the far shore with # friends. It can be done in # moves. Want to try again?',
-'クリア # / 12 面':'Cleared # / 12 stages','もう一度':'Play again','次の面へ':'Next stage','面を選ぶ':'Choose a stage'
+'クリア # / 12 面':'Cleared # / 12 stages','もう一度':'Play again','次の面へ':'Next stage','面を選ぶ':'Choose a stage',
+// れんしゅう(tutorial/moses.js)
+'仲間を みんな むかえて、旗まで すすもう。':'Gather all your friends and go to the flag.','とまるまで すすむ':'You move until you stop',
+'スワイプすると、岩か 道の はしまで とまらないよ。仲間の ところを 通って、旗へ いこう。':'When you swipe, you don’t stop until a rock or the edge of the path. Pass by your friend, then go to the flag.','さきに 仲間を むかえよう':'Get your friend first',
+'ぜんいんが そろってから、旗へ すすもう。':'Go to the flag once everyone is with you.','いちばん すくない 手数なら、王冠が もらえるよ。':'Use the fewest moves and you win a crown.','まよったら「ヒント」や「もどす」を つかおう。':'If you get stuck, use “Hint” or “Undo”.'
 });

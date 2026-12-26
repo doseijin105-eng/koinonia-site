@@ -25,5 +25,11 @@ KI18N.add({
 '少し先をねらってみよう':'Try aiming a little ahead','水の中の魚をねらってね':'Aim at the fish in the water',
 'ここまで # 匹 ・ 最大 # れんさ':'# fish so far · Longest chain #','第#章 {}':'Chapter {1}: {2}','次の漁へ':'Fish again',
 'しましまの魚は速い。進む先をねらおう。':'Striped fish are fast. Aim ahead of them.','金の魚からは大きな輪が広がるよ。':'Golden fish send out big rings.','群れが交わるときがチャンス！':'Wait for the moment when the schools cross!',
-'✦ # れんさ ✦':'✦ Chain of # ✦','網をなげた！':'The net is out!','魚をタップ ・ 光の輪をつなごう':'Tap the fish · Link the rings of light','あと # 匹 ・ 最高 # れんさ':'# to go · Longest chain #'
+'✦ # れんさ ✦':'✦ Chain of # ✦','網をなげた！':'The net is out!','魚をタップ ・ 光の輪をつなごう':'Tap the fish · Link the rings of light','あと # 匹 ・ 最高 # れんさ':'# to go · Longest chain #',
+// れんしゅう(tutorial/dawn153.js)
+'夜明けの153':'153 at Dawn','魚の むれを ねらって、網を うとう。':'Aim at a school of fish and cast your net.','むれを ねらって タップ':'Tap the school',
+'およいでいる 魚を タップしよう。本番では、光の わが ひろがって、ふれた 魚から つぎの わが できるよ。':'Tap the swimming fish. In the game, a ring of light spreads out, and every fish it touches makes a new ring.',
+'どこを ねらう？':'Where to aim?','つながりやすい ところを えらぼう。':'Choose the best spot for a chain.','魚が どうなった ときに 網を うつ？':'When should you cast the net?',
+'1ぴきだけの とき':'When there is only one fish','つながる 魚が いないね':'There are no other fish to link','たくさん あつまった とき':'When many fish come together','そう！ わが つぎつぎ つながるよ':'Yes! The rings link one after another',
+'すくない 回数で 153びきを めざそう。':'Try to catch 153 fish in only a few casts.','先の 章では、大きな わを つくる 金の 魚も でてくるよ。':'In later chapters you’ll meet golden fish that make big rings.'
 });

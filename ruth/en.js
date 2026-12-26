@@ -35,5 +35,9 @@ KI18N.add({
 '今回 # 手 最短 # 手 自己ベスト # 手':(n,p,b)=>KRM(n)+' · Fewest '+p+' · Your best '+b,
 '物語のおわりへ':'To the end of the story','次の畑へ':'Next field','もう一度':'Play again',
 '一手戻ってみよう':'Try going back one move','次は {} へ。ここから最短 # 手':(d,n)=>'Next: '+d+'. '+KRM(n)+' from here at best',
-'↑ 上':'↑ up','→ 右':'→ right','↓ 下':'↓ down','← 左':'← left'
+'↑ 上':'↑ up','→ 右':'→ right','↓ 下':'↓ down','← 左':'← left',
+// れんしゅう(tutorial/ruth.js)
+'いちど うごくと、とまるまで すすむ パズルだよ。':'In this puzzle, once you move, you glide until something stops you.','スワイプで うごかす':'Swipe to move',
+'ゆびを すべらせると、岩か はしまで すすむよ。落ち穂を 通って、かごへ いこう。':'Slide your finger and Ruth glides to a rock or the edge. Pass over the fallen grain, then go to the goal.','さきに 落ち穂を ひろおう':'Pick up the grain first',
+'麦の たばの 手前、畑の はし、花の ところで とまるよ。':'You stop in front of a sheaf, at the edge of the field, or on a flower.','こまったら「ヒント」と「一手もどる」。':'If you get stuck, try “Hint” and “Undo”.'
 });

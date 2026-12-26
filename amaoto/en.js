@@ -26,5 +26,9 @@ KI18N.add({
 '一 {}':'1. {1}','二 {}':'2. {1}','三 {}':'3. {1}','四 {}':'4. {1}','五 {}':'5. {1}','六 {}':'6. {1}',
 '{}軒目 {} — 自由演奏':'Shop {1} · {2} — free play','{}軒目 {}':'Shop {1} · {2}',
 '合奏を聴く':'Hear the ensemble','合奏を聴く「{}」':'Hear the ensemble: “{1}”','「{}」':'“{1}”',
-'商店街が、ひとつの楽器になった。':'The whole street became one instrument.','はじめに鳴らした、あのカップから。':'Starting from that very first cup.'
+'商店街が、ひとつの楽器になった。':'The whole street became one instrument.','はじめに鳴らした、あのカップから。':'Starting from that very first cup.',
+// れんしゅう(tutorial/amaoto.js)
+'雨の通り道を変えて、店の曲を取りもどします。':'Change the path of the rain and bring back each shop’s tune.','傘にさわる':'Touch the umbrella','赤い傘にさわると、向きが変わります。':'Touch a red umbrella and it tilts the other way.','雨の落ちる先が変わりました':'Now the rain falls somewhere else',
+'雨の行き先を考える':'Where should the rain go?','どの音を鳴らしたいかを見て、雨を届けます。':'See which sound you want, and send the rain there.','風鈴 ◇':'Wind chime ◇','カップ ●':'Cup ●','ここでは、カップ ● の音を鳴らしましょう':'This time, play the cup ●',
+'「手本」で、めざす曲を聞けます。':'“Listen” plays the tune you are aiming for.','下の ● と ◇ が、音を鳴らす場所と順番です。':'The ● and ◇ below show which sounds to play, and when.','時間制限も失敗もありません。迷ったら「ヒント」へ。':'No time limit, and you can’t fail. If you get stuck, press “Hint”.'
 });

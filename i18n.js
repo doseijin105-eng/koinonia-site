@@ -107,6 +107,8 @@
   function attrs(e){
     for(var i=0;i<ATTR.length;i++){var v=e.getAttribute(ATTR[i]);if(v&&JA.test(v)){var r=tr(v.replace(/<rt>.*?<\/rt>|<[^>]+>/g,''));if(r!==v)e.setAttribute(ATTR[i],r)}}
     if(e.nodeName==='A'&&/\/games\/(#.*)?$/.test(e.getAttribute('href')||''))e.setAttribute('href','/en/play.html');
+    // あそびかたガイドは日本語だけなので、英語のときは入口を出さない
+    if(e.nodeName==='A'&&/(^|\/)guide\.html$/.test(e.getAttribute('href')||''))e.style.display='none';
   }
   function walk(root){
     if(root.nodeType===3){
@@ -121,7 +123,8 @@
     var w=document.createTreeWalker(root,4),l=[],n;while(n=w.nextNode())l.push(n);
     l.forEach(text);
   }
-  new MutationObserver(function(ms){
+  var OPT={childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR};
+  var ob=new MutationObserver(function(ms){
     // ふりがなの付いた文は、先に全部つないでから訳す(「ヨハネの」だけで引かないように)
     ms.forEach(function(m){if(m.type==='childList'&&m.target.isConnected)m.target.querySelectorAll('ruby').forEach(flat)});
     ms.forEach(function(m){
@@ -129,7 +132,11 @@
       else if(m.type==='characterData'){if(m.target.isConnected)walk(m.target)}
       else if(!skip(m.target))attrs(m.target);
     });
-  }).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+  });
+  ob.observe(document.documentElement,OPT);
+  // 「れんしゅう」など、別の囲い(Shadow DOM)の中の文字も訳す。アンケートは出さないので見ない
+  var as=Element.prototype.attachShadow;
+  if(as)Element.prototype.attachShadow=function(){var r=as.apply(this,arguments);if(this.id!=='k-feedback')ob.observe(r,OPT);return r};
 
   // このスクリプトより前に読まれていた所(<title> など)
   document.addEventListener('DOMContentLoaded',function(){walk(document.documentElement)});
@@ -150,5 +157,7 @@
   }
   ['alert','confirm','prompt'].forEach(function(k){var o=window[k];window[k]=function(s,d){return o.call(window,s==null?s:tr(String(s)),d)}});
   // 辞書は、ゲームのスクリプトより先に読み終える
+  // 共通の「れんしゅう」の訳を先に、作品の訳をあとに(同じ鍵なら作品の訳を使う)
+  document.write('<script src="/tutorial/en.js"><\/script>');
   document.write('<script src="'+(me.getAttribute('data-dict')||'en.js')+'"><\/script>');
 })();
