@@ -26,5 +26,7 @@ test('出だしと大きさを はかる。大きさのちがう音も 同じ大
 
 test('効果音の組:ファイルが ぜんぶあり、音量の設定もある', () => {
   for (const k in S.SET.files) { assert.ok(S.MIX[k], k); S.SET.files[k].forEach(f => assert.ok(fs.existsSync(path.join(__dirname, S.SET.dir, f + '.mp3')), f)); }
+  for (const k of ['step', 'drum', 'drumHalf']) assert.strictEqual(new Set(S.SET.files[k]).size, 3, k + ' は3種類');
+  assert.strictEqual(new Set(Object.values(S.SET.files).flat()).size, 15);
   assert.deepStrictEqual(Object.keys(S.SET.files).sort(), Object.keys(S.MIX).sort());
 });
