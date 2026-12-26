@@ -1,0 +1,17 @@
+# おやすみ中(公開から外している)ゲーム。戻すときは、その作品の2行を消す(docs/games/oyasumi.md)
+/kumo /games/junbi?g=kumo 302
+/kumo/* /games/junbi?g=kumo 302
+/yane /games/junbi?g=yane 302
+/yane/* /games/junbi?g=yane 302
+/utsuwa /games/junbi?g=utsuwa 302
+/utsuwa/* /games/junbi?g=utsuwa 302
+/emmaus /games/junbi?g=emmaus 302
+/emmaus/* /games/junbi?g=emmaus 302
+/kishibe /games/junbi?g=kishibe 302
+/kishibe/* /games/junbi?g=kishibe 302
+/arashi /games/junbi?g=arashi 302
+/arashi/* /games/junbi?g=arashi 302
+/sagashite /games/junbi?g=sagashite 302
+/sagashite/* /games/junbi?g=sagashite 302
+/shippo /games/junbi?g=shippo 302
+/shippo/* /games/junbi?g=shippo 302

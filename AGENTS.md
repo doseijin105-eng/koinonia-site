@@ -37,24 +37,25 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `kaze/` | 風を縫う | `kaze/README.md` |
 | `hyakunen/` | 背中の上の百年市 | `hyakunen/README.md` |
 | `arano/` | 荒野の四十年 〜土星うさぎのクックと六つの記憶〜(リーダー・中学生から大人向け) | `arano/README.md` |
-| `sagashite/` | ひつじをさがして！ | `sagashite/README.md` |
-| `yane/` | 屋根から、ともだち！ | `yane/README.md` |
-| `arashi/` | あらしのあとに残る家 | `arashi/README.md` |
-| `utsuwa/` | つぎの器、お願い！ | `utsuwa/README.md` |
-| `emmaus/` | エマオまでのふたり旅 | `emmaus/README.md` |
-| `kishibe/` | 276人の岸辺 | `kishibe/README.md` |
-| `kumo/` | 雲の柱、火の柱 〜荒野の旅〜 | `kumo/README.md` |
+| `sagashite/` | 【おやすみ中】ひつじをさがして！ | `sagashite/README.md` |
+| `yane/` | 【おやすみ中】屋根から、ともだち！ | `yane/README.md` |
+| `arashi/` | 【おやすみ中】あらしのあとに残る家 | `arashi/README.md` |
+| `utsuwa/` | 【おやすみ中】つぎの器、お願い！ | `utsuwa/README.md` |
+| `emmaus/` | 【おやすみ中】エマオまでのふたり旅 | `emmaus/README.md` |
+| `kishibe/` | 【おやすみ中】276人の岸辺 | `kishibe/README.md` |
+| `kumo/` | 【おやすみ中】雲の柱、火の柱 〜荒野の旅〜 | `kumo/README.md` |
 | `yohaku/` | 帰り道の余白 〜信仰と、日常と、僕らの選択。〜(大学生・青年向け) | `yohaku/README.md` |
 | `isu/` | 最後の椅子 〜あなたが席を外したあとで〜(奉仕するリーダー向け) | `isu/README.md` |
 | `hitsujikai/` | 羊を飼う人 〜言葉にならない日曜日〜(青年・大人向け) | `hitsujikai/README.md` |
 | `shokutaku/` | ひび割れた食卓 〜土星うさぎのクックと消えた四食〜(青年・大人向け) | `shokutaku/README.md` |
 | `amaoto/` | 雨音の仕立て屋 | `amaoto/README.md` |
-| `shippo/` | まるいしっぽの向こうに、朝が来る | `shippo/README.md` |
+| `shippo/` | 【おやすみ中】まるいしっぽの向こうに、朝が来る | `shippo/README.md` |
 | `hitoyasumi/` | 土星うさぎのクックと喫茶ひとやすみ(シニア向け・試作版) | `hitoyasumi/README.md` |
 | `osusowake/` | クックのおすそわけ弁当 〜ふたを開けたら〜(大人・シニア向け) | `osusowake/README.md` |
 | `feedback.js` | テストプレイのアンケート(Googleフォーム)の入口。ゲームでは画面のはしの「アンケート」、サイトでは `data-feedback` の付いたリンク。新しいゲームには `</body>` の前に1行入れ、`NAMES` に1つ足す | `docs/games/feedback.md` |
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
 | `<ゲーム>/guide.html` | あそびかたガイド(どんなゲームか・あそびかた・おすすめの人と理由)。見た目とふりがなの変換は `games/guide.css`・`games/guide.js` を共通で読む(`ichido800/`・`usagi-quiz/` は前からの単独のページ)。足したら `games/index.html` の `GAMES` に `guide:1` を書くと、カードに「あそびかた」が出る | このファイルの 7 |
+| `_redirects`・`games/junbi.html` | 公開から外している「おやすみ中」のゲーム。開くと「ただいま じゅんび中」のページへ送る。外し方・戻し方 | `docs/games/oyasumi.md` |
 | `games/talk.html` | はなしてみよう(聖書のゲームのあとに話す問いかけ。1作品4つ、印刷すると1作品がA4の1枚)。聖書の本文は引用せず、箇所だけを書く。足すときは中の `T` と、`games/index.html` の `TALK` の両方に | このページの中のコメント |
 | `functions/api/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.js`)。保存先は Cloudflare D1 | このファイルの 6 |
 | `emoji-ic.js` | ゲームの画面の絵文字を、そろいの絵 `img/ic/*.webp`(128×128)に置きかえる共通スクリプト。`<head>` で `defer` で読みこむだけ。絵を足すときは `img/ic/` に置き、中の対応表 `M` に1つ足す。置きかえたくない所は class `no-ic` | ― |

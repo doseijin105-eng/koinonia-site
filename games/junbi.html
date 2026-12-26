@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ただいま じゅんび中|コイノニア ゲームひろば</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7FBFF;color:#1F3550;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;line-height:2;text-align:center;padding:24px;box-sizing:border-box}
+main{max-width:30em}
+h1{font-size:1.5rem;margin:0 0 12px}
+#name{font-weight:700;margin:0 0 4px}
+#name:empty{display:none}
+p{margin:0 0 20px}
+.en{font-size:.9rem;line-height:1.7}
+ruby{ruby-position:over}rt{font-size:.5em}
+a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.4em 1.6em;border-radius:999px;background:#F59A3A;color:#1A2B40;font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid #1E6CB8;outline-offset:3px}
+@media (prefers-color-scheme:dark){body{background:#121C27;color:#E7EEF5}}
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body>
+<main>
+  <p id="name"></p>
+  <h1>ただいま じゅんび<ruby>中<rt>ちゅう</rt></ruby>です</h1>
+  <p>このゲームは、もっと<ruby>楽<rt>たの</rt></ruby>しくするために、おやすみしています。<br>これまでの<ruby>記録<rt>きろく</rt></ruby>は、<ruby>消<rt>け</rt></ruby>していません。</p>
+  <p class="en" lang="en">This game is taking a break while we make it better.</p>
+  <a href="/games/">ほかのゲームで<ruby>遊<rt>あそ</rt></ruby>ぶ</a>
+</main>
+<script>
+(function(){
+  var N={
+    kumo:'<ruby>雲<rt>くも</rt></ruby>の<ruby>柱<rt>はしら</rt></ruby>、<ruby>火<rt>ひ</rt></ruby>の<ruby>柱<rt>はしら</rt></ruby>',
+    yane:'<ruby>屋根<rt>やね</rt></ruby>から、ともだち！',
+    utsuwa:'つぎの<ruby>器<rt>うつわ</rt></ruby>、お<ruby>願<rt>ねが</rt></ruby>い！',
+    emmaus:'エマオまでのふたり<ruby>旅<rt>たび</rt></ruby>',
+    kishibe:'276<ruby>人<rt>にん</rt></ruby>の<ruby>岸辺<rt>きしべ</rt></ruby>',
+    arashi:'あらしのあとに<ruby>残<rt>のこ</rt></ruby>る<ruby>家<rt>いえ</rt></ruby>',
+    sagashite:'ひつじをさがして！',
+    shippo:'まるいしっぽの<ruby>向<rt>む</rt></ruby>こうに、<ruby>朝<rt>あさ</rt></ruby>が<ruby>来<rt>く</rt></ruby>る'
+  };
+  var m=/[?&]g=([a-z0-9-]+)/.exec(location.search);
+  if(m&&Object.prototype.hasOwnProperty.call(N,m[1]))document.getElementById('name').innerHTML=N[m[1]];
+})();
+</script>
+</body>
+</html>
