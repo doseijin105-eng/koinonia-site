@@ -43,7 +43,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1d14;font-family:"H
 .tbtns .tcopy{width:100%;text-align:center}
 /* スマホを横向きにしたとき(高さが低い画面):題名を小さく、ボタンを4つずつ2段にして、ミッションのボタンが隠れないようにする */
 @media (orientation:landscape) and (max-height:520px){.tcard{margin-top:0}.tcard>p.sub:first-child{display:none}.tcard h1{line-height:1}.tcard h1 .logo{width:auto;height:min(72px,20vh)}.tcard .sub{line-height:1.5;margin:0}.tcard #bMis{margin-top:2px!important}.tbtns{bottom:2vh;gap:6px}.tbtns button{width:23%;max-width:190px;min-height:40px;font-size:15px;padding:5px 4px}.tbtns .tcopy{font-size:10px;line-height:1.2}}
-h2{display:inline-block;min-width:230px;max-width:100%;box-sizing:border-box;margin:.1em 0 .2em;padding:9px 40px 27px;font-size:22px;color:#fff;line-height:1.5;text-shadow:0 2px 0 #6a1414;background:url(assets/ui_ribbon.webp) center/100% 100% no-repeat}h2 rt{color:#ffe9b0}
+h2{display:inline-block;word-break:keep-all;overflow-wrap:anywhere;min-width:230px;max-width:100%;box-sizing:border-box;margin:.1em 0 .2em;padding:9px 40px 27px;font-size:22px;color:#fff;line-height:1.5;text-shadow:0 2px 0 #6a1414;background:url(assets/ui_ribbon.webp) center/100% 100% no-repeat}h2 rt{color:#ffe9b0}
 .card{position:relative}.card::before,.card::after{content:'';position:absolute;top:4px;width:50px;height:50px;background:url(assets/ui_corner.webp) center/contain no-repeat;pointer-events:none;opacity:.9}.card::before{right:4px}.card::after{left:4px;transform:scaleX(-1)}
 p{margin:.4em 0;line-height:2}
 .rules{text-align:left;font-size:15px;line-height:2.1;background:#f3e6cc;border-radius:12px;padding:8px 14px;margin:10px 0}
@@ -947,7 +947,7 @@ function showRank(kind,hi,scope,pending){
 }
 function showEnd(){
   unlock('story');persist();
-  showOv(`<div class="card"><h2>${ruby('{一度|いちど}に{八百人|はっぴゃくにん}、たっせい!')}</h2><p style="font-size:26px;color:#d9682b;margin:0">${starStr(starsFor(stg))}</p><img src="assets/win.webp" alt="" style="height:120px;object-fit:contain"><p style="text-align:left;line-height:2.2">${ruby(EPI)}</p><div class="verse">${ruby(V8)}</div><div class="verse">${ruby(V10)}</div>
+  showOv(`<div class="card"><h2 style="padding-bottom:42px">${ruby('{一度|いちど}に{八百人|はっぴゃくにん}、<br>たっせい!')}</h2><p style="font-size:26px;color:#d9682b;margin:0">${starStr(starsFor(stg))}</p><img src="assets/win.webp" alt="" style="height:120px;object-fit:contain"><p style="text-align:left;line-height:2.2">${ruby(EPI)}</p><div class="verse">${ruby(V8)}</div><div class="verse">${ruby(V10)}</div>
   <p style="font-size:13px;text-align:left">${ruby('おまけ:{歴代誌|れきだいし}{第一|だいいち}11{章|しょう}11{節|せつ}では、{同|おな}じ{人物|じんぶつ}と{考|かんが}えられる「ヤショブアム」が「{三百人|さんびゃくにん}」と{書|か}かれているよ。{読|よ}みくらべてみよう!')}</p>
   <p style="font-size:14px">${ruby('「モードをえらぶ」から、タイムアタック・サバイバル・シャンマの{畑|はたけ}を{守|まも}れにも ちょうせんしよう!')}</p><button id="bTop">${ruby('タイトルへ')}</button>${COPY}</div>`);
   on('bTop',()=>{save.stage=0;save.unlocked=STAGES.length-1;persist();showTitle();});
