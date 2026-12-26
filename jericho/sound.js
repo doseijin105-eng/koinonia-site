@@ -10,12 +10,12 @@
 (function (root) {
   'use strict';
 
-  /* 効果音の組。ファイルを足すときは、ここの名前だけ書きかえる(2つ以上書くと、同じ音が続かないように えらぶ)
-     V2(足音・大太鼓・小太鼓が3種類ずつ)が届いたら files を書きかえ、dir を新しい名前にする */
+  /* 効果音の組(ChatGPT作のV2。2026-12-26)。2つ以上書くと、同じ音が続かないように えらぶ。
+     入れかえるときは 新しいフォルダに置き、dir と files を書きかえる(前の音が端末に残っていても まざらない) */
   const SET = {
-    dir: 'assets/sfx/',
+    dir: 'assets/sfx2/',
     files: {
-      step: ['step'], drum: ['drum'], drumHalf: ['drum_half'],
+      step: ['step', 'step_02', 'step_03'], drum: ['drum', 'drum_02', 'drum_03'], drumHalf: ['drum_half', 'drum_half_02', 'drum_half_03'],
       horn: ['horn1', 'horn2'], shout: ['shout'], rumble: ['rumble'], ng: ['miss'], fan: ['clear']
     }
   };
