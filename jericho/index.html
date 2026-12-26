@@ -310,6 +310,8 @@ const SND={
   o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(outTo());[o,o2,lfo].forEach(x=>{x.start(at);x.stop(at+d+.05)})},
  shout:at=>{noise(at,.35,.22,500+Math.random()*500,.6);osc(220+Math.random()*90,at,.25,.04,'sawtooth')},
  rumble:at=>{noise(at,2.6,.6,120,.5,'lowpass');noise(at+.15,2,.3,500,.6);[0,.4,.9,1.4].forEach(x=>osc(60,at+x,.6,.4,'sine',30))},
+ // 太鼓の皮をたたいた瞬間の かるい音。V2の太鼓は80Hzくらいの低い音で、スマホのスピーカーでは聞こえにくいので うすく重ねる
+ skin:(at,v,half)=>{const f=(half?620:430)*(.96+Math.random()*.08);osc(f,at,.08,.25*v,'triangle',f*.72);noise(at,.04,.28*v,half?2600:1900,.8)},
  ng:at=>{osc(330,at,.18,.12,'triangle',220)},
  cheer:n=>{const at=NOW();[587.3,698.5,880,1174.7].slice(0,Math.min(4,n+1)).forEach((f,i)=>osc(f,at+.05+i*.07,.3,.07,'triangle'))},   // 10回つづくたびに、音が1つずつふえる
  ui:()=>{osc(880,NOW(),.1,.11,'triangle')},
@@ -317,7 +319,7 @@ const SND={
  fan:()=>{const at=NOW();[392,494,587,784,587,784].forEach((f,i)=>osc(f,at+i*.13,.4,.11,'triangle'))}
 };
 // その場で作る音も、種類ごとの通り道に流す(sound.js の図)
-const CHAN={step:'hit',click:'hit',drum:'hit',drumHalf:'hit',horn:'hit',ng:'hit',bass:'music',mel:'music',pad:'music',shout:'crowd',rumble:'hit'};
+const CHAN={step:'hit',click:'hit',drum:'hit',drumHalf:'hit',skin:'hit',horn:'hit',ng:'hit',bass:'music',mel:'music',pad:'music',shout:'crowd',rumble:'hit'};
 Object.keys(SND).forEach(k=>{const f=SND[k];SND[k]=(...a)=>{CH=CHAN[k]||'ui';try{f(...a)}finally{CH='ui'}}});
 /* 効果音ファイル(ChatGPT が合成した音。組は sound.js の SET)。ページを開いたときに取りよせておき、はじめてのタップで使えるようにする。
    読めないときは、上の その場で作る音で鳴らす */
@@ -327,7 +329,7 @@ let sfxReq=false;
 function sfxLoad(){if(sfxReq||!AC)return;sfxReq=true;
  for(const k in sfxGet)Promise.all(sfxGet[k].map(q=>q.then(a=>a&&new Promise((ok,ng)=>{const p=AC.decodeAudioData(a,ok,ng);if(p&&p.catch)p.catch(ng)})).catch(()=>null))).then(bs=>bs.forEach(b=>b&&E.add(k,b)))}
 // ファイルがあれば それを、なければ その場で作る音を鳴らす
-function hit(k,at,o){if(!AC)return;if(E.has(k))E.play(k,at,o);else SND[k](at)}
+function hit(k,at,o){if(!AC)return;if(E.has(k)){E.play(k,at,o);if(k==='drum'||k==='drumHalf')SND.skin(at==null?AC.currentTime:at,o&&o.g!=null?o.g:1,k==='drumHalf')}else SND[k](at)}
 function horns(at){if(!AC)return;E.duck('music',at,.35,1.6);if(E.has('horn'))E.horns(at);else SND.horn(at,1.8)}
 function crowd(at,g){if(!AC)return;if(E.has('shout'))E.crowd(at,g);else SND.shout(at)}
 function fanfare(){if(!AC)return;const at=AC.currentTime+.03;E.duck('bgm',at,.3,1.4,.4);if(E.has('fan'))E.play('fan',at);else SND.fan()}
