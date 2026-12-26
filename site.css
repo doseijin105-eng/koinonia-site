@@ -457,6 +457,7 @@ section.block{padding-block:72px 56px}
 .hero h1 .nw{display:inline-block}
 .js-more .pgrid:not(.open) .pmore{display:none}
 .pmore-btn[hidden]{display:none}
+.pgrid .pcat{grid-column:1/-1;margin:18px 0 -4px;font-size:1.2rem}.pgrid .pcat:first-child{margin-top:0}
 .pmore-wrap{margin-top:18px;text-align:center}
 .en-more{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
 .en-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.5em;margin:10px 0;padding:.7em 1.3em;border:2px solid #1F3550;border-radius:999px;font-family:var(--f-head);font-weight:700;color:#1F3550;background:rgba(255,255,255,.7);min-height:48px}
