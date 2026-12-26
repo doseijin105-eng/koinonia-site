@@ -40,6 +40,8 @@
       <img class="logo-mark" src="assets/logo_mark.webp" alt="" aria-hidden="true" onerror="this.remove()">
       <h1><span class="l1" data-r="{聖書|せいしょ}クイズ"></span><span class="l2" data-r="クックと {聖書|せいしょ}の{旅|たび}"></span></h1>
     </div>
+    <!-- 開いてすぐ遊べる入口。今日の5問 → 終わっていれば、旅のつづき -->
+    <button class="quick" id="quickBtn"><span class="qk-go" aria-hidden="true">▶</span><span class="qk-tx"><b id="quickT"></b><small id="quickS"></small></span></button>
     <!-- きせつの問題(教会暦にあわせて、クリスマス・受難節・イースター・ペンテコステ・ふだんは教会暦クイズ) -->
     <button class="season xmas" id="seasonBtn" hidden>
       <span class="sn-snow" aria-hidden="true"></span>
@@ -48,8 +50,6 @@
       <span class="sn-go" aria-hidden="true">▶</span>
     </button>
     <div class="cook" id="cookHome"></div>
-    <div class="win lvcard" id="lvCard"></div>
-    <div class="win missions" id="missions"></div>
     <div class="modes">
       <button class="mode m-journey wide" id="goJourney"><span class="art" data-art="icon_journey" data-emoji="🗺️"></span><span class="mt" data-r="{聖書|せいしょ}の{旅|たび}"></span><span class="ms" id="mJourneySub"></span></button>
       <button class="mode m-people wide" id="goPeople"><span class="art" data-art="icon_people" data-emoji="👤"></span><span class="mt" data-r="{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}"></span><span class="ms" id="mPeopleSub"></span></button>
@@ -60,6 +60,8 @@
       <button class="mode m-exam" id="goExam"><span class="art" data-art="icon_exam" data-emoji="🎓"></span><span class="mt" data-r="{聖書|せいしょ}{知識|ちしき}{検定|けんてい}"></span><span class="ms" id="mExamSub"></span></button>
       <button class="mode m-chal" id="goChal"><span class="art" data-art="icon_chal" data-emoji="❤️"></span><span class="mt">れんぞくチャレンジ</span><span class="ms" id="mChalSub"></span></button>
     </div>
+    <div class="win lvcard" id="lvCard"></div>
+    <div class="win missions" id="missions"></div>
     <div class="subnav">
       <button class="chip" id="goShelf"><span aria-hidden="true">📚</span><span data-r="66{巻|かん}の{本棚|ほんだな}"></span></button>
       <button class="chip" id="goStickers"></button>

@@ -303,11 +303,16 @@ function goHome(){
   setR($("#mChalSub"), core.state.chal.best ? `さいこう ${core.state.chal.best}{問|もん}` : "3{回|かい} まちがえるまで");
   [["people","#mPeopleSub"],["places","#mPlacesSub"],["animals","#mAnimalsSub"]].forEach(([k, id]) => { const S = SETS[k], n = setGot(k).length; setR($(id), n ? S.got(n, S.list.length) : S.sub); });
   renderMissions(); refreshChips();
+  // 受け取れるミッションがあるときだけ、遊びのボタンより上に出す
+  const mis = $("#missions"), modes = $("#home .modes");
+  if (core.missions(todayKey()).some(x => x.done && !x.claimed)) modes.before(mis); else $("#lvCard").after(mis);
+  setR($("#quickT"), d.done ? "{聖書|せいしょ}の{旅|たび}へ" : "すぐに あそぶ"); setR($("#quickS"), d.done ? "{今日|きょう}の5{問|もん}は おわったよ" : "{今日|きょう}の5{問|もん}・{時間|じかん}{制限|せいげん}なし");
   renderSeason();
   const m = missedAvailable().length; $("#reviewBtn").hidden = m === 0; setR($("#reviewBtn"), `🔁 {復習|ふくしゅう}(${m}{問|もん})`);
 }
 $("#goJourney").addEventListener("click", openJourney);
 $("#goDaily").addEventListener("click", startDaily);
+$("#quickBtn").addEventListener("click", () => core.daily(todayKey()).done ? openJourney() : startDaily());
 $("#goFree").addEventListener("click", () => { show("start"); updateStart(); });
 $("#goPeople").addEventListener("click", () => openSet("people"));
 $("#goPlaces").addEventListener("click", () => openSet("places"));
