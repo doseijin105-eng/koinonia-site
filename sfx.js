@@ -8,12 +8,16 @@ window.KSfx=(function(){
       .then(a=>new Promise((res,rej)=>{ const p=c.decodeAudioData(a,res,rej); if(p&&p.catch) p.catch(rej); }))
       .then(b=>{ buf[u]=b; }).catch(()=>{ buf[u]=null; });
   }
-  function play(u,vol){
+  // opt は省ける:{pan:-1〜1(左右), rate:速さと高さ}
+  function play(u,vol,opt){
     try{
       const c=ac(); if(!c) return false; const b=buf[u];
       if(!b){ if(b===undefined) load(u); return false; }
       const s=c.createBufferSource(), g=c.createGain(); s.buffer=b; g.gain.value=(vol==null?.5:vol);
-      s.connect(g); g.connect(c.destination); s.start(); return true;
+      let out=g; s.connect(g);
+      if(opt&&opt.rate) s.playbackRate.value=opt.rate;
+      if(opt&&opt.pan!=null&&c.createStereoPanner){ out=c.createStereoPanner(); out.pan.value=Math.max(-1,Math.min(1,opt.pan)); g.connect(out); }
+      out.connect(c.destination); s.start(); return true;
     }catch(e){ return false; }
   }
   // AudioContext は最初のタップのあとで作る(ブラウザのきまり)。それまでは読みこむ予定だけためておく
