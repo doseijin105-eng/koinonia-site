@@ -49,10 +49,18 @@
     }
     return null;
   }
+  // 前後に ★ 🔒 ✓ ▶ などの印や「」が付いただけの文は、中だけを引く(印つきの鍵を書かなくてすむように)
+  function around(n){
+    var m=/^「([^「」]+)」$/.exec(n),r=m&&core(m[1]);if(r!=null&&m)return '\u201c'+r+'\u201d';
+    m=/^((?:[^\p{L}\p{N}\p{P}]|[\u30fb])+)(.+)$/u.exec(n);if(m&&(r=core(m[2])||around(m[2])))return m[1].replace(/\u30fb/g,'\u00b7')+r;
+    m=/^(.+?)([^\p{L}\p{N}\p{P}]+)$/u.exec(n);if(m&&(r=core(m[1])||around(m[1])))return r+m[2];
+    return null;
+  }
   function tr(s){
     if(!JA.test(s))return s;
     if(s in cache)return cache[s];
     var n=norm(s),r=core(n);
+    if(r==null)r=around(n);
     if(r==null){missing[n]=1;return s}
     // 前後の空白は残す(となりの文字とくっつかないように)
     r=(/^[\s\u3000]/.test(s)?' ':'')+r+(/[\s\u3000]$/.test(s)?' ':'');
