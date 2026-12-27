@@ -820,7 +820,7 @@ window.ART={PEOPLE,deco,portrait,cafe,gem,
 })();
 
 /* ==== src/audio.js ==== */
-/* 音: 効果音とBGMをその場で合成する(外部ファイルなし)。音は任意。大きな警報音は使わない。 */
+/* 音: BGMはその場で合成、効果音は sfx/ のファイル(読めないときは合成)。音は任意。大きな警報音は使わない。 */
 (function(){
 let ctx=null, master=null, bgmGain=null, sfxGain=null, timer=null, nextT=0, step=0, playing=false;
 const A={sfxOn:true,bgmOn:true};
@@ -861,7 +861,13 @@ const SFX={
   treat:t=>[659,784,988,1319].forEach((f,i)=>tone(f,t+i*.06,.3,'triangle',.14)),
   ring:t=>{for(let i=0;i<2;i++){tone(880,t+i*.5,.18,'sine',.12);tone(1100,t+i*.5+.02,.18,'sine',.1)}}
 };
-A.play=function(name){ if(!A.sfxOn) return; const c=ensure(); if(!c) return; resume(); try{(SFX[name]||SFX.tap)(c.currentTime+.01)}catch(e){} };
+/* 効果音ファイル(hitoyasumi/sfx/。ChatGPT で作成)。読めないときは、上のその場で作る音にもどる */
+const FV={tap:.35,page:.5,ok:.6,clue:.5,soft:.55,star:.6,stamp:.85,flip:.4,coin:.45,cook:.5,treat:.55,ring:.5}, FB={}; let fLoad=false;
+function loadFiles(){ if(fLoad||!window.fetch) return; fLoad=true;
+  Object.keys(FV).forEach(n=>fetch('sfx/'+n+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(b=>new Promise((y,z)=>{ const p=ctx.decodeAudioData(b,y,z); if(p&&p.catch) p.catch(z); })).then(b=>{FB[n]=b}).catch(()=>{})); }
+function playFile(n){ const b=FB[n]; if(!b) return false; const s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=b; g.gain.value=FV[n]; s.connect(g); g.connect(sfxGain); s.start(); return true; }
+A.play=function(name){ if(!A.sfxOn) return; const c=ensure(); if(!c) return; resume(); loadFiles(); try{ if(playFile(SFX[name]?name:'tap')) return; (SFX[name]||SFX.tap)(c.currentTime+.01)}catch(e){} };
 A.step=function(i){ if(!A.sfxOn) return; const c=ensure(); if(!c) return; resume(); const n=[0,2,4,7,9,12,14,16,19,21,24][Math.min(i,10)], f=523*Math.pow(2,n/12), t=c.currentTime+.01; try{ tone(f,t,.3,'sine',.2); tone(f*2,t+.02,.18,'sine',.06); }catch(e){} }; // 続けて合うと、音が少しずつ高くなる
 /* ---- BGM: ゆったりした喫茶店のジャズ風ループ ---- */
 const N=n=>440*Math.pow(2,(n-69)/12);

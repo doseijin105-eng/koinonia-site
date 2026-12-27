@@ -160,7 +160,10 @@
     g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
     o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+0.02);
   }
+  var lastB=0;
   function sndBleat(pan,pitch){
+    /* 迷子の羊は子羊の声(2)、ほかの羊は1と3をかわるがわる。高さも毎回すこし変える */
+    lastB=lastB===1?3:1; if(seFile(pitch>1.2?'bleat'+lastB:'bleat2',0.32,{pan:pan==null?0:pan*0.8,rate:0.96+Math.random()*0.08})) return;
     var a=ac(); if(!a) return; var t=a.currentTime, p=pitch||1;
     var o=a.createOscillator(), lfo=a.createOscillator(), lg=a.createGain(), fl=a.createBiquadFilter(), g=a.createGain();
     o.type='sawtooth'; o.frequency.setValueAtTime(420*p,t); o.frequency.linearRampToValueAtTime(360*p,t+0.5);
@@ -171,11 +174,12 @@
   }
   /* 効果音ファイル(ChatGPT で作成、img/sheep/sfx/)。サイト共通の sfx.js をあとから読みこむ。鳴らせないときは合成音 */
   (function(){ if(window.KSfx||document.querySelector('script[data-ksfx]')) return; var sc=document.createElement('script'); sc.src=BASE+'sfx.js'; sc.defer=true; sc.setAttribute('data-ksfx','1');
-    sc.onload=function(){ if(window.KSfx) KSfx.preload(['tap','found','clear'].map(function(k){return BASE+'img/sheep/sfx/se_'+k+'.mp3';})); }; document.head.appendChild(sc); })();
-  function seFile(k,v){ return !!(soundOn && window.KSfx && KSfx.play(BASE+'img/sheep/sfx/se_'+k+'.mp3', v)); }
-  function sndBell(){ if(seFile('clear',0.5)) return; tone(1320,0.7,'sine',0.12); tone(1980,0.5,'sine',0.06,0.01); tone(1568,0.6,'sine',0.08,0.12);}
-  function sndMiss(){ if(seFile('tap',0.35)) return; tone(220,0.16,'triangle',0.1,0,130);}
-  function sndFound(){ if(seFile('found',0.5)) return; [523,659,784,1047].forEach(function(fq,i){tone(fq,0.35,'triangle',0.1,i*0.09);});}
+    sc.onload=function(){ if(window.KSfx) KSfx.preload(['bleat1','bleat2','bleat3','found2','bell','miss','wind','growl','start'].map(function(k){return BASE+'img/sheep/sfx/se_'+k+'.mp3';})); }; document.head.appendChild(sc); })();
+  function seFile(k,v,o){ return !!(soundOn && window.KSfx && KSfx.play(BASE+'img/sheep/sfx/se_'+k+'.mp3', v, o)); }
+  function sndStart(){ seFile('start',0.4); }
+  function sndBell(){ if(seFile('bell',0.5)) return; tone(1320,0.7,'sine',0.12); tone(1980,0.5,'sine',0.06,0.01); tone(1568,0.6,'sine',0.08,0.12);}
+  function sndMiss(){ if(seFile('miss',0.35)) return; tone(220,0.16,'triangle',0.1,0,130);}
+  function sndFound(){ if(seFile('found2',0.5)) return; [523,659,784,1047].forEach(function(fq,i){tone(fq,0.35,'triangle',0.1,i*0.09);});}
 
   /* やさしい笛のBGM(音ONのときだけ。オリジナルの短いメロディ) */
   var MEL=[0,4,7,9,7,4,2,4, 0,2,4,7,4,2,0,-1], bgmStep=0, bgmNext=0;
@@ -201,6 +205,7 @@
   }
 
   function sndWind(){
+    if(seFile('wind',0.4)) return;
     var a=ac(); if(!a) return; var t=a.currentTime, n=a.sampleRate*1.6, buf=a.createBuffer(1,n,a.sampleRate), d=buf.getChannelData(0);
     for(var i=0;i<n;i++) d[i]=Math.random()*2-1;
     var src=a.createBufferSource(), fl=a.createBiquadFilter(), g=a.createGain();
@@ -209,6 +214,7 @@
     src.connect(fl); fl.connect(g); g.connect(a.destination); src.start(t); src.stop(t+1.6);
   }
   function sndGrowl(pan){
+    if(seFile('growl',0.42,{pan:pan==null?0:pan*0.8})) return;
     var a=ac(); if(!a) return; var t=a.currentTime, o=a.createOscillator(), fl=a.createBiquadFilter(), g=a.createGain();
     o.type='sawtooth'; o.frequency.setValueAtTime(85,t); o.frequency.linearRampToValueAtTime(70,t+0.7);
     fl.type='lowpass'; fl.frequency.value=380; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.06,t+0.12); g.gain.exponentialRampToValueAtTime(0.0001,t+0.8);
@@ -601,7 +607,7 @@
         over.hidden=false; over.style.display='';
       },950);
     }
-    function go(m){
+    function go(m){ if(round===0) sndStart();
       if(round>=ROUNDS){showIntro(); return;} // もう一度:まず、さがす羊とモードをえらぶ画面へ
       if(round===0&&m) setMode(m);
       shepImg.style.display='none'; msg.hidden=false; resultEl.textContent=''; b100.style.display='none';
