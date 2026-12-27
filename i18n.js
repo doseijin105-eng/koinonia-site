@@ -24,13 +24,14 @@
 
   function norm(s){return s.replace(/\{([^|{}]+)\|[^{}]*\}/g,'$1').replace(/[\s\u3000]+/g,' ').trim()}
   function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
-  /* 鍵の書き方: # は数字、{} は何でも(中身も訳す)。{} のある鍵の訳は {1} {2}… で順に受ける */
+  /* 鍵の書き方: # は数字(「#」そのものは \\#)、{} は何でも(中身も訳す)。{} のある鍵の訳は {1} {2}… で順に受ける */
   function add(o){
     Object.keys(o).forEach(function(k){
       var n=norm(k);
       // # と数字がまざった鍵(「# / 12 面」)は、数字をまとめて # にする早道では引けないので、型として調べる
-      if(n.indexOf('{}')<0&&!(n.indexOf('#')>=0&&/\d/.test(n))){dict[n]=o[k];return}
-      pats.push([new RegExp('^'+n.split(/(#|\{\})/).map(function(p){return p==='#'?'('+NUM+')':p==='{}'?'(.+?)':esc(p)}).join('')+'$'),o[k]]);
+      var h=n.replace(/\\#/g,''); // \# は「#」そのもの(#9110 など)
+      if(n.indexOf('{}')<0&&!(h.indexOf('#')>=0&&/\d/.test(h))){dict[h.indexOf('#')<0?n.replace(/\\#/g,'#'):n]=o[k];return}
+      pats.push([new RegExp('^'+n.split(/(\\#|#|\{\})/).map(function(p){return p==='#'?'('+NUM+')':p==='{}'?'(.+?)':esc(p==='\\#'?'#':p)}).join('')+'$'),o[k]]);
     });
     cache=Object.create(null);
   }
@@ -38,7 +39,7 @@
   function out(v,a){
     if(typeof v==='function')return v.apply(null,a);
     var i=0;
-    return v.replace(/\{(\d)\}|#(\d)?/g,function(m,w,n){return w?a[w-1]:n?a[n-1]:a[i++]});
+    return v.replace(/\\#|\{(\d)\}|#(\d)?/g,function(m,w,n){return m==='\\#'?'#':w?a[w-1]:n?a[n-1]:a[i++]});
   }
   // 訳。なければ null。型({})の中に訳せない所があるときは、次の型や下の手だても試し、だめなら part に残す
   var part=null;
