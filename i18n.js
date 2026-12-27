@@ -43,10 +43,13 @@
   }
   // 訳。なければ null。型({})の中に訳せない所があるときは、次の型や下の手だても試し、だめなら part に残す
   var part=null;
-  function core(s){
+  function exact(s){
     if(s in dict)return out(dict[s],[]);
     var a=[],k=s.replace(new RegExp(NUM,'g'),function(m){a.push(m);return '#'});
-    if(k in dict)return out(dict[k],a);
+    return k in dict?out(dict[k],a):null;
+  }
+  function core(s){
+    var k=exact(s);if(k!=null)return k;
     k=sentences(s);if(k!=null)return k;
     for(var i=0;i<pats.length;i++){
       var m=pats[i][0].exec(s);if(!m)continue;
@@ -69,9 +72,19 @@
       if(r.indexOf(null)<0)return r.join(' ');
     }
     // 「A → B → C」「A / B」のように並べただけの文字列は、1つずつ引く
-    for(i=0;i<2;i++)if(n.indexOf([' \u2192 ',' / '][i])>0){
-      r=n.split([' \u2192 ',' / '][i]).map(function(x){return JA.test(x)?find(x):x});
-      if(r.indexOf(null)<0)return r.join([' \u2192 ',' / '][i]);
+    for(i=0;i<3;i++)if(n.indexOf(d=[' \u2192 ',' / ',' \uff0f '][i])>0){
+      r=n.split(d).map(function(x){return JA.test(x)?find(x):x});
+      if(r.indexOf(null)<0)return r.join(i?' / ':d);
+    }
+    // 「A、B、C」と並べただけの文字列も、1つずつ引く(「、」の入った鍵は長いほうから)
+    if(n.indexOf('\u3001')>0){
+      var q=n.split('\u3001'),o=[];
+      for(i=0;i<q.length;i=d){
+        for(d=q.length;d>i;d--){m=q.slice(i,d).join('\u3001');if(m!==n&&(r=JA.test(m)?core(m.trim()):m))break}
+        if(d===i)break;
+        o.push(r);
+      }
+      if(i>=q.length)return o.join(', ');
     }
     m=/^((?:[^\p{L}\p{N}\p{P}]|[\u30fb])+)(.+)$/u.exec(n);if(m&&(r=find(m[2])))return m[1].replace(/\u30fb/g,'\u00b7')+r;
     m=/^(.+?)([^\p{L}\p{N}\p{P}]+)$/u.exec(n);if(m&&(r=find(m[1])))return r+m[2];
@@ -81,7 +94,12 @@
   function sentences(n){
     var a=n.match(/[^\u3002\uff01\uff1f!?]+[\u3002\uff01\uff1f!?]+[\u300d\uff09)]*|.+$/g);
     if(!a||a.length<2)return null;
-    for(var i=0,o=[];i<a.length;i++){var r=JA.test(a[i])?core(a[i].trim()):a[i].trim();if(r==null)return null;o.push(r)}
+    for(var i=0,j,r,s,o=[];i<a.length;i=j){
+      // 2文以上で1つの鍵になっているところは、まとめて引く
+      for(r=null,j=a.length;j>i+1&&r==null;j--){s=a.slice(i,j).join('').trim();if(s!==n)r=exact(s)}
+      if(r!=null)j++;else{j=i+1;s=a[i].trim();r=JA.test(s)?core(s):s}
+      if(r==null)return null;o.push(r);
+    }
     return o.join(' ');
   }
   // 改行でつないだ文字列は、1行ずつ引く(ぜんぶ引けたときだけ。改行は残す)

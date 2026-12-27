@@ -377,7 +377,7 @@ A.svg = function(id, face){
 };
 A.avatar = id => { const p = CH[id] || CH.sys; return '<span class="av" style="background:' + p.col + '">' + A.face(id) + '</span>'; };
 /* 丸い顔。文字(名前の頭)の上に絵を重ねるので、絵が読めなければ文字が見える */
-A.face = id => K.esc(((CH[id] || CH.sys).n || '・').slice(0, 1)) + (FILES[id] ? '<img alt="" src="' + A.url('img/av_' + id + '.webp') + '">' : '');
+A.face = id => K.esc((window.KI18N ? KI18N.tr((CH[id] || CH.sys).n || '・') : (CH[id] || CH.sys).n || '・').slice(0, 1)) + (FILES[id] ? '<img alt="" src="' + A.url('img/av_' + id + '.webp') + '">' : '');
 A.nameOf = id => (CH[id] ? CH[id].n : id);
 
 /* ---------- 切符の夜景(8枚で1枚の絵) ---------- */

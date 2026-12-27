@@ -27,16 +27,18 @@ K.dom = function(){
 K.waitTap = function(){ chk(); if (K.T.auto || K.fast) return Promise.resolve(); return new Promise(r => { tapRes = r; nx.classList.add('on'); }); };
 K.release = function(){ skipType && skipType(); if (tapRes){ const r = tapRes; tapRes = null; r(); } };
 
+const EN = !!(window.KI18N && window.KI18N.lang === 'en');
 function typeText(text){
   return K.P(res => {
     let i = 0; txt.textContent = '';
     const fin = () => { clearInterval(id); txt.textContent = text; skipType = null; res(); };
-    const id = setInterval(() => { i += 2; txt.textContent = text.slice(0, i); K.audio.tick(); if (i >= text.length) fin(); }, 28);
+    const id = setInterval(() => { i += EN ? 5 : 2; txt.textContent = text.slice(0, i); K.audio.tick(); if (i >= text.length) fin(); }, 28);
     skipType = fin;
   });
 }
 async function line(kind, name, text){
   chk(); K.cue(text); K.logs.push([name || (kind === 't' ? '(心)' : ''), text]); if (K.logs.length > 80) K.logs.shift();
+  if (EN) text = window.KI18N.tr(text); // 英語のときは、1文ずつ出す前に訳す
   box.classList.remove('hide'); who.textContent = name || ''; txt.className = kind;
   for (const pg of pages(text)){
     if (K.T.auto || K.fast || K.S.set.calm){ txt.textContent = pg; } else await typeText(pg);
@@ -46,7 +48,7 @@ async function line(kind, name, text){
 /* 箱に入りきらない長い文は、文の切れ目で分けて順に出す(文字を大きくしても欠けないように) */
 function pages(text){
   txt.textContent = text; if (txt.scrollHeight <= txt.clientHeight + 1) return [text];
-  const parts = text.match(/[^。！？]+[。！？」）]*|.+/g) || [text], out = []; let cur = '';
+  const parts = text.match(EN ? /[^.!?…]+[.!?…”’)]*\s*|.+/g : /[^。！？]+[。！？」）]*|.+/g) || [text], out = []; let cur = '';
   for (const p of parts){ txt.textContent = cur + p; if (cur && txt.scrollHeight > txt.clientHeight + 1){ out.push(cur); cur = p; } else cur += p; }
   out.push(cur); if (K.T.auto) K.T.split = (K.T.split || 0) + out.length - 1; return out;
 }

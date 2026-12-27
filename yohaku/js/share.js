@@ -75,7 +75,7 @@ K.cardPaint = async function(o){
   c.restore();
   if (o.stamp){ const m = await K.loadImg('img/st_' + o.stamp + '.webp'), z = 236, t = document.createElement('canvas'); t.width = t.height = z; const d = t.getContext('2d'); d.drawImage(m, 0, 0, z, z); d.globalCompositeOperation = 'source-in'; d.fillStyle = o.ink; d.fillRect(0, 0, z, z); c.save(); c.translate(W - P - 112, P + ih + 58); c.rotate(-.14); c.globalAlpha = .9; c.beginPath(); c.fillStyle = 'rgba(246,239,223,.82)'; c.arc(0, 0, z * .47, 0, 7); c.fill(); c.drawImage(t, -z / 2, -z / 2); c.restore(); }
   /* 言葉。はがきの幅で折り返す(二行まで) */
-  const mw = iw - (o.stamp ? 250 : 20); c.fillStyle = '#2c2a35'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; let fs = 46; const lines = () => { c.font = '600 ' + fs + 'px ' + F; const r = ['']; for (const ch of o.word || ''){ if (c.measureText(r[r.length - 1] + ch).width > mw && !/[、。」）！？]/.test(ch)) r.push(''); r[r.length - 1] += ch; } return r; };
+  const mw = iw - (o.stamp ? 250 : 20); c.fillStyle = '#2c2a35'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; let fs = 46; const lines = () => { c.font = '600 ' + fs + 'px ' + F; const r = ['']; for (const ch of window.KI18N ? KI18N.words(o.word || '') : o.word || ''){ if (c.measureText(r[r.length - 1] + ch).width > mw && !/[、。」）！？]/.test(ch)) r.push(''); r[r.length - 1] += ch; } return r; };
   let L = lines(); while (L.length > 2 && fs > 26){ fs -= 3; L = lines(); } L.slice(0, 3).forEach((s, i) => c.fillText(s, P + 8, P + ih + (L.length > 1 ? 66 : 88) + i * fs * 1.36, mw + 30));
   c.fillStyle = '#7a6a55'; c.font = '500 27px ' + F; c.fillText((o.view === 'town' && o.nm ? o.nm + '　' : '') + '帰り道の余白', P + 8, H - 42, mw); return cv;
 };
