@@ -16,7 +16,7 @@
   try{lang=localStorage.getItem(KEY)||'ja'}catch(e){}
   if(q){lang=q[1];try{localStorage.setItem(KEY,lang)}catch(e){}}
   var en=lang==='en';
-  var JA=/[\u300c\u300d\u2460-\u2473\u3040-\u30ff\u3400-\u9fff]/,NUM='\\d+(?:[.:]\\d+)*';
+  var JA=/[\u3001\u3002\u300c\u300d\u2460-\u2473\u3040-\u30ff\u3400-\u9fff]/,NUM='\\d+(?:[.:]\\d+)*';
   var dict=Object.create(null),pats=[],cache=Object.create(null),missing=Object.create(null);
   var K=window.KI18N={lang:lang,missing:missing,tr:function(s){return en?tr(String(s)):s},add:add,
     // 自分で行を折り返すゲーム用。英語は訳してから語ごとに、日本語はそのまま(1字ずつ)返す
@@ -34,6 +34,7 @@
     });
     cache=Object.create(null);
   }
+  add({'\u3002':'.','\u3001':','}); // タグのあとに残った句読点
   function out(v,a){
     if(typeof v==='function')return v.apply(null,a);
     var i=0;
