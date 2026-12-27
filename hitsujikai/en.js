@@ -1,6 +1,14 @@
 /* 羊を飼う人
    鍵は画面の日本語(ふりがななし)。# は数字、{} は何でも。書き方は docs/games/i18n.md */
 KI18N.add({
+// れんしゅう(tutorial/)
+'相手の言葉と、自分の想像を分けながら聴く物語です。':'A story about listening, telling the other person’s words apart from your own guesses.',
+'言葉と想像を分ける':'Sort words and guesses','聞いたとおりの言葉と、自分の想像を分けます。':'Sort what you really heard from what you only imagined.',
+'「眠れなくて」':'“I can’t sleep”','悩みがあるはず':'Must be worried','その人が実際に言ったことでしょうか':'Did the person really say that?',
+'言葉を引っこめる':'Take words back','言いかけた前置きを、さわって引っこめます。言わないことも選べます。':'Touch an opening line you were about to say to take it back. You can choose not to say it.',
+'そのぶん、相手が話す間ができます':'That leaves room for the other person to talk','点数はありません。急がず、読み進めてください。':'There are no scores. Take your time as you read.',
+'集めたものは「喫茶室の棚」で見られます。':'See what you have collected on “The coffee room shelf”.',
+
 'メニュー':'Menu',
 '羊を飼う人 ― 言葉にならない日曜日 ―':'One Who Tends Sheep: Sundays Without Words',
 '安全':'Safety',

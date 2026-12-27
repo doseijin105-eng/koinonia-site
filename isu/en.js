@@ -1,6 +1,17 @@
 /* 最後の椅子
    鍵は画面の日本語(ふりがななし)。# は数字、{} は何でも。書き方は docs/games/i18n.md */
 KI18N.add({
+// れんしゅう(tutorial/)
+'会議の時間を配り、仲間に任せていく物語です。':'A story about sharing out meeting time and trusting your teammates with the work.',
+'さわって進む':'Touch to go on','文章は画面をさわると進みます。場面によって、言い方を選びます。':'Touch the screen to read on. In some scenes you choose how to say things.',
+'準備が遅れている仲間に、声をかけます。':'You speak to a teammate who is behind with the preparations.',
+'「どこで止まっている？」':'“Where did you get stuck?”','「私がやっておくね」':'“I’ll do it for you”','言い方で、相手の動きが変わります':'How you say it changes what they do',
+'席を決める':'Decide the seats','名前の札を、席へ動かします。名前や席をさわると、わけが聞けます。':'Move the name cards to the seats. Touch a name or a seat to hear the reason.',
+'会計の担当':'Treasurer','はじめての人':'Newcomer','記録の机':'Record desk',
+'練習では、会計＝記録の机、はじめての人＝入口のそばに置いてください':'For practice, put the treasurer at the record desk and the newcomer by the entrance',
+'全8話、1話はおよそ8分です。途中でやめても続きから遊べます。':'8 episodes, about 8 minutes each. You can stop partway and pick up again later.',
+'「学びの部屋」には、30分の研修やふたりで遊ぶ形もあります。':'“The study room” also has a 30-minute training and a way to play as two.',
+
 '最後の椅子 ― あなたが席を外したあとで':'The Last Chair: After You Leave Your Seat',
 'このゲームを遊ぶには JavaScript を有効にしてください。':'Please turn on JavaScript to play this game.',
 '読み返す':'Read again',
