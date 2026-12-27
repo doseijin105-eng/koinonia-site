@@ -34,3 +34,9 @@
 ## あそびかたガイド(2026-12-25)
 - `zacchaeus/guide.html`:どんなゲームか・あそびかた・おすすめの人と理由。遊び方を変えたら、ここも直す(見た目は `games/guide.css`)
 - 1分の紹介動画 `games/video/zacchaeus.mp4`(表紙は `.webp`):はじめの10秒の映像は Gemini、声は Google AI Studio(Gemini の読み上げ)、あとは実際の画面の録画
+
+## 英語(2026-12-27)
+- 画面の「English」ボタンか `?lang=en` で英語になる。文は `en.js`、しくみは `/i18n.js`(`docs/games/i18n.md`)
+- 日本語の文を足したり直したりしたら、`en.js` の同じ文(鍵)も直す
+- 聖書の本文(ルカ19:5、9、10)は、英語のときは World English Bible(著作権なし)を出す
+- 切りかえボタンは、はじめの場面(人ごみ)の左はしだけに出る。場面の名前は `<html data-scene>` に入る

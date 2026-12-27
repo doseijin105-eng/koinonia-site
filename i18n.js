@@ -22,7 +22,7 @@
     // 自分で行を折り返すゲーム用。英語は訳してから語ごとに、日本語はそのまま(1字ずつ)返す
     words:function(s){return en?tr(String(s)).match(/\S+\s*/g)||[]:s}};
 
-  function norm(s){return s.replace(/[\s\u3000]+/g,' ').trim()}
+  function norm(s){return s.replace(/\{([^|{}]+)\|[^{}]*\}/g,'$1').replace(/[\s\u3000]+/g,' ').trim()}
   function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
   /* 鍵の書き方: # は数字、{} は何でも(中身も訳す)。{} のある鍵の訳は {1} {2}… で順に受ける */
   function add(o){

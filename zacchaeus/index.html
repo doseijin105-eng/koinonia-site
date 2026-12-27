@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>木の上の特等席</title>
+<script src="/i18n.js" data-dict="en.js" data-in="#stage" data-style="position:absolute;left:0;top:46%;z-index:5;min-height:44px;padding:0 12px 0 10px;border:2px solid #4a3426;border-left:0;border-radius:0 14px 14px 0;background:#fff8e6;color:#4a3426;font:700 13px system-ui,sans-serif;white-space:nowrap;cursor:pointer"></script>
+<style>html[data-scene]:not([data-scene=ground]) #ki18n{display:none}</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="コイノニア ゲームひろば">
 <meta property="og:title" content="木の上の特等席">
@@ -194,7 +196,7 @@ function switchTo(name){
   if(G.name==='ground')freeBag('ground');else if(G.name==='lookout')freeBag('look');
   hideBig();endEl.classList.remove('show');capEl.classList.remove('book');lastCap=null;
   ptrs={};hold.L=hold.R=hold.A=hold.D=false;
-  cur=SC[name];G.name=name;cur.enter();
+  cur=SC[name];G.name=name;document.documentElement.setAttribute('data-scene',name);cur.enter();
   if(name==='ground'){window.kTrack&&kTrack('game/zacchaeus/start');}else if(name==='end'){window.kTrack&&kTrack('game/zacchaeus/end');}
 }
 var CHAP={ground:'ground',climb:'climb',lookout:'lookout',call:'lookout',descend:'descend',house:'house',end:'house'};
