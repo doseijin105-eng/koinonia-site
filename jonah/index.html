@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ヨナと大きな魚 ｜ ヨナ書のゲーム</title>
+<script src="/i18n.js" data-dict="en.js" data-in="#nav"></script>
+<style>html[lang=en] #desc .how::before{content:"How to play"!important}html[lang=en] #desc{line-height:1.6}body:not(:has(#panel.home:not([hidden]))) #ki18n{display:none}</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="コイノニア ゲームひろば">
 <meta property="og:title" content="ヨナと大きな魚 ｜ ヨナ書のゲーム">
@@ -425,7 +427,7 @@ function ending(){
   scene='end';
   panel({img:'s8',label:'ヨナ{書|しょ} 4{章|しょう}・おしまい',title:'{神|かみ}さまの「もう{一度|いちど}」',
     desc:Y('ところがヨナは、ニネベが{救|すく}われたことを{怒|おこ}りました。<br>{神|かみ}さまは、{日|ひ}かげをつくる{植物|しょくぶつ}を{生|は}えさせ、また{枯|か}らして、ヨナに{教|おし}えられました。<br>{神|かみ}さまは、{十二万|じゅうにまん}{人|にん}{以上|いじょう}の{人々|ひとびと}とたくさんの{家畜|かちく}がいるニネベを、{大切|たいせつ}に{思|おも}っておられるのです。<br><br>{逃|に}げたヨナにも、ニネベの{人|ひと}たちにも、<br>{神|かみ}さまは「もう{一度|いちど}」をくださいました。','ところがヨナは、ニネベが{赦|ゆる}されたことに{怒|おこ}った。<br>{神|かみ}は{日陰|ひかげ}をつくる{植物|しょくぶつ}を{生|は}えさせ、それを{枯|か}らして、ヨナに{問|と}いかける。<br>{十二万|じゅうにまん}{人|にん}{以上|いじょう}の{人々|ひとびと}と、{数多|かずおお}くの{家畜|かちく}がいるこの{町|まち}を、{惜|お}しまずにいられるだろうか、と。<br><br>{逃|に}げたヨナにも、ニネベの{人々|ひとびと}にも、<br>{神|かみ}は「もう{一度|いちど}」を{与|あた}えられた。'),
-    btns:[...(seinen?[['{語|かた}り{合|あ}う ▶',()=>talk(0)]]:[]),['もういちど {遊|あそ}ぶ',home],...(seinen?[]:[['おうちの{人|ひと}と {話|はな}してみよう',()=>{location.href='../games/talk.html#jonah'}]]),['ゲームひろばへ',()=>{location.href='../games/'}]],
+    btns:[...(seinen?[['{語|かた}り{合|あ}う ▶',()=>talk(0)]]:[]),['もういちど {遊|あそ}ぶ',home],...(seinen||(window.KI18N&&KI18N.lang==='en')?[]:[['おうちの{人|ひと}と {話|はな}してみよう',()=>{location.href='../games/talk.html#jonah'}]]),['ゲームひろばへ',()=>{location.href=window.KI18N&&KI18N.lang==='en'?'/en/play.html':'../games/'}]],
     foot:'あつめた{星|ほし} '+starStr(totalStars(),9)+'<br>お{話|はなし}はヨナ{書|しょ}1〜4{章|しょう}の{要約|ようやく}です<br>'+COPY});
 }
 
@@ -457,7 +459,7 @@ const release=()=>{c2.hold=false};
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
 addEventListener('blur',release);
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(mode==='play')pause();else if($('panel').querySelector('button')?.textContent.startsWith('つづける'))resume();return}
+  if(e.key==='Escape'){if(mode==='play')pause();else if($('panel').querySelector('button')?.textContent.match(/^(つづける|Continue)/))resume();return}
   if(mode!=='play')return;
   if(e.code==='Space'||e.key==='Enter'||e.key==='ArrowUp'){
     e.preventDefault();audio();
