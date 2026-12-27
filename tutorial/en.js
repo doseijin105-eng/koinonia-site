@@ -1,5 +1,5 @@
 /* 「れんしゅう」(tutorial.js)の共通の文の英語。i18n.js が英語のときだけ読む。
-   作品ごとの文は、そのゲームの en.js に書く。今あるのは tap・grid・hold・link・pick・drag の文 */
+   作品ごとの文は、そのゲームの en.js に書く。今あるのは tap・grid・hold・link・pick・drag・fill・trace の文 */
 KI18N.add({
 'れんしゅう':'Practice','遊び方':'How to play','すぐに あそぶ':'Play now','すぐに始める':'Play now','とじる':'Close','れんしゅうする':'Practice','練習する':'Practice',
 '1ぷんくらい。いつでも やめられるよ。':'About a minute. You can stop at any time.','1分ほどです。途中でやめられます。':'About a minute. You can stop at any time.',
@@ -11,5 +11,6 @@ KI18N.add({
 'そっちは とおれないよ':'You can’t go that way','そちらへは進めません':'You can’t go that way','まだ のこっているよ':'There is still some left','まだ残っています':'There is still some left','とまったね。つぎは どっち？':'You stopped. Which way next?','止まりました。次はどちらへ？':'You stopped. Which way next?','さいしょから':'Restart','最初から':'Restart',
 'つぎは わくを タップ':'Now tap a box','次は枠を押します':'Now tap a box','そこには あわないみたい':'It doesn’t fit there','そこには合わないようです':'It doesn’t fit there','そう！ つぎは これ':'Yes! Now the next one','次もどうぞ':'Now the next one',
 'ひかっている ほしから はじめよう':'Start from the one that glows','光っている所から始めます':'Start from the one that glows','つぎは どこへ？':'Where to next?','次は、つなぐ相手を押します':'Now tap the one to link it to','そこには つながらないみたい':'Those two don’t link','その二つは結びつかないようです':'Those two don’t link',
-'もういちど かんがえてみよう':'Think again','もう一度考えてみましょう':'Think again'
+'もういちど かんがえてみよう':'Think again','もう一度考えてみましょう':'Think again',
+'そのまま おしていてね':'Keep holding','そのまま押し続けます':'Keep holding','もうすこし！ また おしてね':'Almost! Press again','もう少し。もう一度押してください':'Almost. Press again','そこから つづけて なぞろう':'Carry on tracing from there','そこから続けてなぞれます':'You can carry on from there'
 });
