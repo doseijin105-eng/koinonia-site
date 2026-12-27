@@ -1,0 +1,37 @@
+/* 『ヨセフの七つの倉』の英語。鍵は画面の日本語(ふりがななし)。書き方は docs/games/i18n.md
+   町の名前の前には絵のしるしが入るので、文がそこで二つに分かれる所がある */
+KI18N.add({
+'ヨセフの七つの倉':'Joseph’s Seven Storehouses','おとを けす':'Turn sound off','おとを だす':'Turn sound on','さいしょから やりなおす':'Start over','かわと みっつの まちの ちず':'Map of the river and the three towns',
+'ファラオは ふしぎな 夢を 見ました。よく みのった 七つの 穂と、やせた 七つの 穂。':'Pharaoh had a strange dream: seven full ears of grain, and seven thin ones.',
+'神さまは その いみを ヨセフに 知らせて くださいました。豊作が 7年。そのあと、食べものが とれない「ききん」が 7年。':'God showed Joseph what it meant. Seven years of plenty would come, and after them seven years of famine, when no food would grow.',
+'きみは ヨセフを てつだう 倉の かかり。町に こくもつを たくわえよう!':'You are Joseph’s storehouse helper. Store up grain in the towns!','はじめる':'Start','聖書: 創世記 41章':'Bible: Genesis 41',
+'やし':'Palm','はす':'Lotus','さかな':'Fish','やしの町':'Palm Town','はすの町':'Lotus Town','さかなの町':'Fish Town',
+'みんなの':'For','ぶん':'everyone','そなえ':'To store',
+'とれた 束の 5つに 1つは、そなえの ぶん。どの町に しまう?':'One sheaf in every five is set aside. Which town will you store it in?',
+'かんばんの 束は、ききんの 間に その町で いる数。今年は どこに しまう?':'The sheaves on each sign show how many that town will need in the famine. Where will you store this year’s?',
+'豊作の #年目。今年の そなえは どの町に しまう?':'Year # of plenty. Which town will you store this year’s grain in?',
+'{}の町に 倉が たったよ! ほかの町を タップすると かえられるよ。':'{1} Town has a new storehouse! Tap another town to change it.',
+'つぎの年へ':'Next year','7年の そなえが できた!':'Seven years stored!',
+'7年の 豊作が おわり、ききんが やって来ました。畑には もう なにも みのりません。':'The seven years of plenty are over, and the famine has come. Nothing grows in the fields any more.',
+'ききんが やって来ました':'The Famine Has Come','畑には もう なにも みのりません。けれども 町には、豊作の 7年の 間に たくわえた 倉が あります。':'Nothing grows in the fields any more. But the towns have storehouses, filled during the seven good years.','こんどは 倉の とびらを ひらいて、こくもつを まっている 町へ とどける 番です。':'Now it’s time to open their doors and take grain to the towns that are waiting.','倉の とびらを ひらく':'Open the storehouses',
+'すなあらし':'Sandstorm','しゅうりちゅう':'Under repair','つぎ':'Next','今年':'This year','さいごの 年':'The last year',
+'ききんの #年目。':'Year # of the famine. ','{}の町が こくもつを まっているよ。こくもつの ある 倉を タップ!':'{1} Town is waiting for grain. Tap a storehouse that has some!','{}の町へ とどけよう。どの 倉から 運ぶ?':'{1} Town needs grain. Which storehouse will you bring it from?',
+'白い 石を じゅんに なぞって、':'Trace the white stones in order to ','{}の町まで 運ぼう。':'{1} Town.',
+'その 近道は、今年は 通れないよ。ほかの 道を さがそう。':'That shortcut is closed this year. Look for another road.','白い 石を じゅんに タップするか、道を なぞって 運んでね。':'Tap the white stones in order, or trace the road.','この町の 倉は からっぽ。こくもつの ある 倉を えらぼう。':'This town’s storehouses are empty. Choose one that has grain.',
+'すぐそばの 倉から とどいた! 人びとは 大よろこび。':'It came from the storehouse right there! Everyone is so happy.','とどいた! 今年の 道のりは':'It’s there! This year’s distance: ','#歩。':(n)=>' '+n+(+n===1?' step.':' steps.'),'とどいた! 今年の 道のりは {} #歩。':(d,n)=>'It’s there! This year’s distance: '+d+' '+n+(+n===1?' step.':' steps.'),
+'やりなおす':'Try again','14年を ふりかえる':'Look back on 14 years','14年を はやおくりで ふりかえるよ。':'Let’s look back on the 14 years, fast-forward.',
+'ききんの 7年が おわりました':'The Seven Years of Famine Are Over','神さまは、ききんが 来る 前に そなえを させて くださいました。ヨセフは 先を 見て、人びとの ために はたらきました。':'God had them prepare before the famine came. Joseph looked ahead and worked for the people.',
+'聖書では、ヨセフは 町の まわりの 畑で とれた 食べものを その町に たくわえました。ききんに なると 倉を あけて、こくもつを 人びとに 売りました。ほかの 国の 人びとも、エジプトまで 買いに 来ました。このゲームでは、運ぶ ところだけを あそびました。':'In the Bible, Joseph stored in each town the food grown in the fields around it. When the famine came, he opened the storehouses and sold grain to the people. People from other countries came to Egypt to buy, too. In this game you played only the part of carrying it.',
+'けっかを 見る':'See the result','聖書の ばしょ: 創世記 41章 33〜57節。聖書の ことばは そのまま 写さず、短く まとめて 書いています。':'In the Bible: Genesis 41:33–57. The Bible’s words are not copied here, but summed up briefly.',
+'ゲームの ために 作った ところ: 倉が 七つという 数、三つの 町と その 名前・しるし、川・橋・道・近道の ならび、砂あらしと 橋の しゅうり、束や 道のりの 数、「倉の かかり」という やくわり、荷車と ろば。大きな 絵3まい、ヨセフと 土星うさぎのクックの 絵、曲2つは、AI(Gemini)で 作りました。クックは このゲームの あんない役で、聖書には でてきません。':'Made up for this game: the number of seven storehouses; the three towns, their names and signs; the river, bridge, roads and shortcuts; the sandstorm and the bridge repairs; the numbers of sheaves and steps; the job of storehouse helper; the cart and donkey. The three large pictures, the pictures of Joseph and Cook the Saturn rabbit, and the two pieces of music were made with AI (Gemini). Cook is the guide of this game and does not appear in the Bible.',
+'ぴったり とどいた!':'Delivered Perfectly!','7年の ききんを のりこえた!':'You Made It Through Seven Years of Famine!','運んだ 道のり':'Distance carried: ','歩':'steps','左: ききんに いる 束 ▸ 右: たてた 倉':'Left: sheaves needed ▸ Right: storehouses built',
+'どの町にも、すぐそばの 倉から とどきました。先を 見て そなえた おかげだね!':'Every town got its grain from a storehouse close by. That’s what comes of looking ahead!',
+'この 倉の ならびでは、いちばん 短い 道のり! 倉を たてる 町を かえたら、もっと 短く なるかな?':'That’s the shortest distance for these storehouses! Could it be shorter if you built them in other towns?',
+'おなじ 倉の ならびでも、道のりは #歩まで 短く できるよ。どの年に どの倉を 使うか、もういちど ためしてみよう!':'With these same storehouses, it can be done in # steps. Try again, and think about which one to use in which year!',
+'{}の町と':'{1} Town and ','{}の町は 倉が たりなかったね。':'{1} Town did not have enough storehouses.','{}の町は 倉が たりなかったね。川の むこうにも 倉を たてて おけば よかったかな?':'{1} Town did not have enough storehouses. Perhaps some should have been built across the river too?',
+'まえの いちばん: #歩 ▸ こんど: #歩':'Best before: # steps ▸ This time: # steps','まえの いちばん: #歩 ▸ こんど: #歩 あたらしい きろく!':'Best before: # steps ▸ This time: # steps. A new record!',
+'おなじ地図で もういちど':'Same map again','ちがう地図を えらぶ':'Choose another map','地図の あとを 見る':'See the map','おはなしに もどる':'Back to the story','いろの ついた 線は、倉から 町へ 運んだ 道すじだよ。':'The colored lines show how you carried grain from storehouse to town.','けっかに もどる':'Back to the result',
+'地図を えらぶ':'Choose a Map','絵は、ききんの 間に それぞれの 町で いる 束の 数。':'The pictures show how many sheaves each town needs in the famine.','はじめての 地図':'First map','やしの町が 大きい 地図':'A bigger Palm Town','川の むこうが 大きい 地図':'A bigger town across the river','いちばん 短い きろく: #歩':'Shortest so far: # steps','もどる':'Back','豊作の 1年目から やりなおす?':'Start over from year 1 of plenty?','やめる':'Cancel',
+// れんしゅう(tutorial/joseph.js)
+'豊作の 年に しまって、ききんの 年に とどけよう。':'Store in the good years, deliver in the famine.','倉に しまう':'Store it away','看板の 数を みて、たくさん いる 町の 倉に しまおう。':'Look at the numbers and store the grain in the town that needs more.','いる 数: #':'Needs: #','もっと たくさん いる 町が あるよ':'Another town needs more','道を なぞって とどける':'Trace the road','ききんの 年は、倉から こまっている 町まで、道を なぞるよ。':'In the famine, trace the road from the storehouse to the town in need.','とおれなくなる 近道も あるよ。':'Some shortcuts will be closed.','まよったら、クックの ヒントを よもう。':'If you get stuck, read Cook’s hints.'
+});
