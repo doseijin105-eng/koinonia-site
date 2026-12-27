@@ -1,5 +1,5 @@
 // モフ博士のうさぎクイズ: オフラインでも遊べるようにするためのキャッシュ
-const VERSION = "usagi-quiz-v38";
+const VERSION = "usagi-quiz-v39";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./config.js", "./furigana.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
@@ -26,7 +26,7 @@ self.addEventListener("fetch", e => {
       (await cached(key)) || Response.error()));
     return;
   }
-  if (url.origin === location.origin && url.pathname.endsWith("/config.js")) { e.respondWith(fetch(req).then(netFirst).catch(() => cached(req))); return; }
+  if (url.origin === location.origin && /\/(config|en|i18n)\.js$/.test(url.pathname)) { e.respondWith(fetch(req).then(netFirst).catch(() => cached(req))); return; }
   if (url.origin === location.origin || url.hostname.endsWith("fonts.googleapis.com") || url.hostname.endsWith("fonts.gstatic.com")) {
     e.respondWith(cached(req).then(hit => hit || fetch(req).then(netFirst)));
   }
