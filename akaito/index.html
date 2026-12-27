@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>夜行列車と赤い糸</title>
+<script src="/i18n.js" data-dict="en.js" data-in="#title .row"></script>
+<style>html[lang=en] #tools button{font-size:11px;letter-spacing:0;white-space:nowrap}</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="コイノニア ゲームひろば">
 <meta property="og:title" content="夜行列車と赤い糸">
@@ -1111,7 +1113,10 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
     '<linearGradient id="gWool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8596"/><stop offset="1" stop-color="#465868"/></linearGradient>' +
     '<pattern id="pKnit" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 L3 6 L6 3" stroke="rgba(0,0,0,.25)" fill="none"/></pattern></defs>';
   const hs = (id, body, hit) => '<g class="hs" data-hs="' + id + '">' + hit + body + '</g>';
-  const T = (x, y, size, txt, extra) => '<text x="' + x + '" y="' + y + '" font-size="' + size + '" ' + (extra || '') + '>' + txt + '</text>';
+  const T = (x, y, size, txt, extra) => { // 英語は長いので、もとの幅に収まるように字を小さくする
+    if (window.KI18N && KI18N.lang === 'en') { const e = KI18N.tr(txt); if (e !== txt) { size = +Math.min(size, txt.length * size * 1.2 / (e.length * 0.5)).toFixed(1); txt = e; } }
+    return text(x, y, size, txt, extra); };
+  const text = (x, y, size, txt, extra) => '<text x="' + x + '" y="' + y + '" font-size="' + size + '" ' + (extra || '') + '>' + txt + '</text>';
   A.exhibit = {
     watch: { f: svg('<path d="M160 52 q-34 -40 -78 -22" stroke="#9a9da2" stroke-width="3" fill="none" stroke-dasharray="5 3"/><rect x="151" y="44" width="18" height="20" rx="4" fill="url(#gSil)"/><circle cx="160" cy="170" r="104" fill="url(#gSil)"/>' +
       hs('w_dial', '<g stroke="#3b3024" stroke-width="2">' + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return '<line x1="' + (160 + Math.sin(a) * 74) + '" y1="' + (170 - Math.cos(a) * 74) + '" x2="' + (160 + Math.sin(a) * 84) + '" y2="' + (170 - Math.cos(a) * 84) + '"/>'; }).join('') + '<line x1="160" y1="170" x2="196" y2="150" stroke-width="4"/><line x1="160" y1="170" x2="150" y2="104" stroke-width="2.5"/></g><circle cx="160" cy="170" r="5" fill="#3b3024"/><path d="M118 110 l30 44 l-8 30 l26 52" stroke="rgba(255,255,255,.75)" stroke-width="1.2" fill="none"/>', '<circle cx="160" cy="170" r="90" fill="#f3ecd8"/>')),
@@ -1128,7 +1133,7 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
       b: svg('<rect x="40" y="70" width="240" height="172" rx="18" fill="url(#gWool)"/><rect x="40" y="70" width="240" height="172" rx="18" fill="url(#pKnit)"/>' + hs('m_label', '<rect x="132" y="150" width="56" height="20" fill="#e9e2cf"/>' + T(160, 163, 6.5, '純毛 PURE WOOL', 'text-anchor="middle" fill="#5a4a36"'), '<rect x="120" y="138" width="80" height="44" fill="rgba(0,0,0,0)"/>')) },
     book: { f: svg(hs('b_mark', '<rect x="168" y="14" width="26" height="40" fill="#f3ead2" transform="rotate(6 180 30)"/><path d="M172 26 h16 M172 32 h16 M172 38 h10" stroke="#9a8b6a" transform="rotate(6 180 30)"/>', '<rect x="158" y="8" width="46" height="48" fill="rgba(0,0,0,0)"/>') +
       '<rect x="78" y="40" width="164" height="252" rx="4" fill="#1d2b44"/><rect x="78" y="40" width="10" height="252" fill="#16213a"/><path d="M150 210 l10 -86 l10 86 z" fill="#d9d3c0"/><circle cx="160" cy="118" r="7" fill="#f6dca6"/><path d="M110 236 q50 -18 100 0" stroke="rgba(255,255,255,.25)" fill="none"/>' +
-      '<text x="212" y="70" font-size="15" fill="#e9e2cf" font-family="serif" writing-mode="tb" style="writing-mode:vertical-rl">霧笛の消えた夜</text>'),
+      '<text x="212" y="70" font-size="' + (window.KI18N && KI18N.lang === 'en' ? 13.5 : 15) + '" fill="#e9e2cf" font-family="serif" writing-mode="tb" style="writing-mode:vertical-rl">霧笛の消えた夜</text>'),
       b: svg('<rect x="70" y="36" width="180" height="256" rx="3" fill="url(#gPap)"/><rect x="238" y="36" width="12" height="256" fill="#c9b98c"/>' +
         hs('b_fever', ['0:10  39.2', '1:00  39.0', '2:00  38.6', '3:00  38.1', '4:00  37.8', '5:00  37.4'].map((r, i) => T(104, 214 + i * 10, 6.5, r, 'fill="#5a5148" font-family="serif"')).join('') + '<path d="M100 204 h60" stroke="#8d8270" stroke-width=".6"/>', '<rect x="92" y="194" width="84" height="80" fill="rgba(0,0,0,0)"/>')) },
     knit: { f: svg('<path d="M70 130 q90 -40 180 0 l14 140 q-104 36 -208 0 z" fill="#7c6a4f"/><path d="M70 130 q90 -40 180 0" stroke="#4d3f2b" stroke-width="5" fill="none"/><line x1="120" y1="30" x2="190" y2="170" stroke="#d8c08a" stroke-width="4" stroke-linecap="round"/><line x1="214" y1="26" x2="150" y2="170" stroke="#d8c08a" stroke-width="4" stroke-linecap="round"/><circle cx="96" cy="230" r="26" fill="#8ea0ad"/><path d="M76 222 q20 -14 40 0 M74 234 q22 -12 44 0" stroke="rgba(0,0,0,.2)" fill="none"/>' +
@@ -1287,10 +1292,10 @@ textarea{width:100%;height:84px;background:#120d09;border:1px solid var(--line);
   }
   function showLine() {
     const l = dlg.q[dlg.i]; if (l[2]) cue(l[2]);
-    const face = (l[0] === 'n' || l[0] === 'rei') ? null : l[0], txt = l[0] === 'n' ? l[1] : '「' + l[1] + '」';
+    const face = (l[0] === 'n' || l[0] === 'rei') ? null : l[0], EN = window.KI18N && KI18N.lang === 'en', txt = EN ? (l[0] === 'n' ? KI18N.tr(l[1]) : '“' + KI18N.tr(l[1]) + '”') : l[0] === 'n' ? l[1] : '「' + l[1] + '」'; // 英語は先に訳してから1字ずつ出す
     setLine(NAME(l[0]), '', face, l[0] === 'n'); dlg.full = txt; clearInterval(dlg.typing);
     if (FAST) { $('#dtext').textContent = txt; dlg.typing = 0; return; }
-    let n = 0; dlg.typing = setInterval(() => { n += UI.opts.speed > 1 ? 3 : 1; $('#dtext').textContent = txt.slice(0, n); if (n >= txt.length) { clearInterval(dlg.typing); dlg.typing = 0; } }, 26);
+    let n = 0; dlg.typing = setInterval(() => { n += (UI.opts.speed > 1 ? 3 : 1) * (EN ? 2 : 1); $('#dtext').textContent = txt.slice(0, n); if (n >= txt.length) { clearInterval(dlg.typing); dlg.typing = 0; } }, 26);
   }
   function advance() {
     if (!UI.busy) return;

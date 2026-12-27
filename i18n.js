@@ -40,29 +40,62 @@
     var i=0;
     return v.replace(/\{(\d)\}|#(\d)?/g,function(m,w,n){return w?a[w-1]:n?a[n-1]:a[i++]});
   }
+  // 訳。なければ null。型({})の中に訳せない所があるときは、次の型や下の手だても試し、だめなら part に残す
+  var part=null;
   function core(s){
     if(s in dict)return out(dict[s],[]);
     var a=[],k=s.replace(new RegExp(NUM,'g'),function(m){a.push(m);return '#'});
     if(k in dict)return out(dict[k],a);
+    k=sentences(s);if(k!=null)return k;
     for(var i=0;i<pats.length;i++){
-      var m=pats[i][0].exec(s);
-      if(m)return out(pats[i][1],m.slice(1).map(function(x){return JA.test(x)?tr(x):x}));
+      var m=pats[i][0].exec(s);if(!m)continue;
+      var ok=true,c=m.slice(1).map(function(x){if(!JA.test(x))return x;var r=find(norm(x));if(r==null){ok=false;return x}return r});
+      if(ok)return out(pats[i][1],c);
+      if(!part)part=[pats[i][1],m.slice(1)];
     }
     return null;
   }
+  function find(n){var r=core(n);if(r==null)r=around(n);if(r==null&&K.kana)r=romaji(n);return r}
   // 前後に ★ 🔒 ✓ ▶ などの印や「」が付いただけの文は、中だけを引く(印つきの鍵を書かなくてすむように)
   function around(n){
-    var m=/^「([^「」]+)」$/.exec(n),r=m&&core(m[1]);if(r!=null&&m)return '\u201c'+r+'\u201d';
-    m=/^((?:[^\p{L}\p{N}\p{P}]|[\u30fb])+)(.+)$/u.exec(n);if(m&&(r=core(m[2])||around(m[2])))return m[1].replace(/\u30fb/g,'\u00b7')+r;
-    m=/^(.+?)([^\p{L}\p{N}\p{P}]+)$/u.exec(n);if(m&&(r=core(m[1])||around(m[1])))return r+m[2];
+    var m,r,i,d;
+    if(/^「.+」$/.test(n)){ // いちばん外の「」が1組のとき
+      for(i=0,d=0;i<n.length;i++){if(n[i]==='「')d++;else if(n[i]==='」'&&--d===0)break}
+      if(i===n.length-1&&(r=find(n.slice(1,-1).trim())))return '\u201c'+r+'\u201d';
+    }
+    // 「A → B → C」「A / B」のように並べただけの文字列は、1つずつ引く
+    for(i=0;i<2;i++)if(n.indexOf([' \u2192 ',' / '][i])>0){
+      r=n.split([' \u2192 ',' / '][i]).map(function(x){return JA.test(x)?find(x):x});
+      if(r.indexOf(null)<0)return r.join([' \u2192 ',' / '][i]);
+    }
+    m=/^((?:[^\p{L}\p{N}\p{P}]|[\u30fb])+)(.+)$/u.exec(n);if(m&&(r=find(m[2])))return m[1].replace(/\u30fb/g,'\u00b7')+r;
+    m=/^(.+?)([^\p{L}\p{N}\p{P}]+)$/u.exec(n);if(m&&(r=find(m[1])))return r+m[2];
     return null;
+  }
+  // いくつかの文をつないだ文字列は、1文ずつ引く
+  function sentences(n){
+    var a=n.match(/[^\u3002\uff01\uff1f!?]+[\u3002\uff01\uff1f!?]+[\u300d\uff09)]*|.+$/g);
+    if(!a||a.length<2)return null;
+    for(var i=0,o=[];i<a.length;i++){var r=JA.test(a[i])?core(a[i].trim()):a[i].trim();if(r==null)return null;o.push(r)}
+    return o.join(' ');
+  }
+  // K.kana=1 の作品だけ:カタカナの名前をローマ字にする
+  var RO={'ア':'a','イ':'i','ウ':'u','エ':'e','オ':'o','カ':'ka','キ':'ki','ク':'ku','ケ':'ke','コ':'ko','サ':'sa','シ':'shi','ス':'su','セ':'se','ソ':'so','タ':'ta','チ':'chi','ツ':'tsu','テ':'te','ト':'to','ナ':'na','ニ':'ni','ヌ':'nu','ネ':'ne','ノ':'no','ハ':'ha','ヒ':'hi','フ':'fu','ヘ':'he','ホ':'ho','マ':'ma','ミ':'mi','ム':'mu','メ':'me','モ':'mo','ヤ':'ya','ユ':'yu','ヨ':'yo','ラ':'ra','リ':'ri','ル':'ru','レ':'re','ロ':'ro','ワ':'wa','ヲ':'o','ン':'n','ガ':'ga','ギ':'gi','グ':'gu','ゲ':'ge','ゴ':'go','ザ':'za','ジ':'ji','ズ':'zu','ゼ':'ze','ゾ':'zo','ダ':'da','ヂ':'ji','ヅ':'zu','デ':'de','ド':'do','バ':'ba','ビ':'bi','ブ':'bu','ベ':'be','ボ':'bo','パ':'pa','ピ':'pi','プ':'pu','ペ':'pe','ポ':'po'};
+  function romaji(n){
+    if(!/^[\u30a1-\u30f4\u30fc]+( [\u30a1-\u30f4\u30fc]+)*$/.test(n))return null;
+    return n.split(' ').map(function(w){
+      var s=w.replace(/([キシチニヒミリギジビピ])([ャュョ])/g,function(m,a,b){return RO[a].slice(0,-1)+(/[シチジ]/.test(a)?'':'y')+{'ャ':'a','ュ':'u','ョ':'o'}[b]}).replace(/[\u30a1-\u30f4]/g,function(c){return RO[c]||c}).replace(/ッ(.)/g,'$1$1').replace(/\u30fc/g,'').replace(/ou/g,'o').replace(/uu/g,'u');
+      return s.charAt(0).toUpperCase()+s.slice(1)}).join(' ');
   }
   function tr(s){
     if(!JA.test(s))return s;
     if(s in cache)return cache[s];
-    var n=norm(s),r=core(n);
-    if(r==null)r=around(n);
-    if(r==null){missing[n]=1;return s}
+    var n=norm(s);part=null;var r=find(n),p=part;
+    if(r==null){
+      if(!p){missing[n]=1;return s}
+      r=out(p[0],p[1].map(function(x){return JA.test(x)?tr(x):x}));missing[n]=1;
+    }
+    if(/^(the|an?) /.test(r)&&/[\u3002\uff01\uff1f!?]$/.test(n))r=r.charAt(0).toUpperCase()+r.slice(1);
     // 前後の空白は残す(となりの文字とくっつかないように)
     r=(/^[\s\u3000]/.test(s)?' ':'')+r+(/[\s\u3000]$/.test(s)?' ':'');
     if(Object.keys(cache).length>2000)cache=Object.create(null);
@@ -99,6 +132,7 @@
 
   var ATTR=['aria-label','placeholder','title','alt'];
   function skip(e){return !e||e.id==='ki18n'||/^(SCRIPT|STYLE|TEXTAREA)$/.test(e.nodeName)||e.closest&&e.closest('#ki18n,[data-no-i18n]')}
+  function hands(e){return !e||e.id==='ki18n'||e.closest&&e.closest('#ki18n,[data-no-i18n]')} // 属性は textarea のものも訳す
   function flat(r){ // ふりがなを外して、文をひとつながりにする
     var p=r.parentNode;if(!p)return;
     r.querySelectorAll('rt,rp').forEach(function(x){x.remove()});
@@ -130,7 +164,7 @@
     if(root.nodeType!==1||skip(root))return;
     if(root.nodeName==='RUBY'){var q=root.parentNode;if(q){flat(root);walk(q)}return}
     root.querySelectorAll('ruby').forEach(flat);
-    attrs(root);root.querySelectorAll('[aria-label],[placeholder],[title],[alt],a').forEach(function(e){if(!skip(e))attrs(e)});
+    attrs(root);root.querySelectorAll('[aria-label],[placeholder],[title],[alt],a').forEach(function(e){if(!hands(e))attrs(e)});
     var w=document.createTreeWalker(root,4),l=[],n;while(n=w.nextNode())l.push(n);
     l.forEach(text);
   }
@@ -141,7 +175,7 @@
     ms.forEach(function(m){
       if(m.type==='childList')m.addedNodes.forEach(function(n){if(n.isConnected)walk(n)});
       else if(m.type==='characterData'){if(m.target.isConnected)walk(m.target)}
-      else if(!skip(m.target))attrs(m.target);
+      else if(!hands(m.target))attrs(m.target);
     });
   });
   ob.observe(document.documentElement,OPT);
