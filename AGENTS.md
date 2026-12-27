@@ -56,6 +56,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `games/` | ゲームひろば(全ゲームの一覧・みんなのランキング・みんなの感想) | このファイルの 6 |
 | `<ゲーム>/guide.html` | あそびかたガイド(どんなゲームか・あそびかた・おすすめの人と理由)。見た目とふりがなの変換は `games/guide.css`・`games/guide.js` を共通で読む(`ichido800/`・`usagi-quiz/` は前からの単独のページ)。足したら `games/index.html` の `GAMES` に `guide:1` を書くと、カードに「あそびかた」が出る | このファイルの 7 |
 | `_redirects`・`games/junbi.html` | 公開から外している「おやすみ中」のゲーム。開くと「ただいま じゅんび中」のページへ送る。外し方・戻し方 | `docs/games/oyasumi.md` |
+| ゲームの並べ方 | ゲームひろばの `PICK`(おすすめ)と `GROUPS`(分類)、`play.html` のカードの順番。新しいゲームは `GROUPS` にも id を書く | `docs/games/narabi.md` |
 | `games/talk.html` | はなしてみよう(聖書のゲームのあとに話す問いかけ。1作品4つ、印刷すると1作品がA4の1枚)。聖書の本文は引用せず、箇所だけを書く。足すときは中の `T` と、`games/index.html` の `TALK` の両方に | このページの中のコメント |
 | `functions/api/` | 「みんなのランキング」のサーバー側(1ゲーム1ファイル)と「みんなの感想」(`reviews.js`)。保存先は Cloudflare D1 | このファイルの 6 |
 | `emoji-ic.js` | ゲームの画面の絵文字を、そろいの絵 `img/ic/*.webp`(128×128)に置きかえる共通スクリプト。`<head>` で `defer` で読みこむだけ。絵を足すときは `img/ic/` に置き、中の対応表 `M` に1つ足す。置きかえたくない所は class `no-ic` | ― |
