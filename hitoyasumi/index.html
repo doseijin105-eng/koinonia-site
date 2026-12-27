@@ -922,7 +922,7 @@ document.addEventListener('visibilitychange',()=>{ if(!ctx) return; if(document.
 A.ttsOk=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
 A.speak=function(text){
   if(!A.ttsOk||!text) return;
-  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(text).replace(/[「」『』]/g,' ')); u.lang='ja-JP'; u.rate=.95; u.pitch=1.05; speechSynthesis.speak(u);}catch(e){}
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance((window.KI18N&&KI18N.lang==='en'?KI18N.tr(String(text)):String(text)).replace(/[「」『』]/g,' ')); u.lang='ja-JP'; u.rate=.95; u.pitch=1.05; speechSynthesis.speak(u);}catch(e){}
 };
 A.hush=function(){ if(A.ttsOk){ try{speechSynthesis.cancel()}catch(e){} } };
 window.AUDIO=A;
@@ -2559,16 +2559,17 @@ G.trialText=function(){
   const by={}, ord=[]; T.steps.forEach(x=>{ if(!by[x.e]){ by[x.e]={s:0,h:0,m:0}; ord.push(x.e); } const b=by[x.e]; b.s+=x.s; b.h+=x.h; b.m+=x.m; });
   const hard=T.steps.filter(x=>x.h>0||x.m>1||x.s>=60).sort((a,b)=>(b.s+b.h*30+b.m*20)-(a.s+a.h*30+a.m*20)).slice(0,6);
   const d=new Date(T.at), F=['','標準','大','特大'];
+  const L=x=>window.KI18N&&KI18N.lang==='en'?KI18N.tr(x):x; // 英語のときは、部分ごとに訳してつなぐ
   return ['【ためし遊びのまとめ】'+(d.getMonth()+1)+'月'+d.getDate()+'日','文字: '+(F[T.font]||'標準')+' / 音: '+(T.sound?'あり':'なし'),
    '最後まで遊んだ話: '+(T.done.length?T.done.map(n=>'第'+n+'話').join('、'):'なし'),'','■ かかった時間']
    .concat(ord.map(e=>'・'+e+' '+mmss(by[e].s)+'(ヒント'+by[e].h+'回、やり直し'+by[e].m+'回)'),['','■ 時間がかかった・迷ったかもしれない場面'],
-   hard.length?hard.map(x=>'・'+x.e+' '+x.n+(x.p?'「'+x.p+'」':'')+' '+mmss(x.s)+(x.h?'、ヒント'+x.h+'回':'')+(x.m?'、やり直し'+x.m+'回':'')):['・とくにありません'],
+   hard.length?hard.map(x=>'・'+L(x.e)+' '+L(x.n)+(x.p?L('「'+x.p+'」'):'')+' '+L(mmss(x.s))+(x.h?L('、ヒント'+x.h+'回'):'')+(x.m?L('、やり直し'+x.m+'回'):'')):['・とくにありません'],
    ['','■ 見ていて気づいたこと(ここに書き足してください)','']).join('\n');
 };
 function report(fresh){
   G.bar(false); G.setTop('ためし遊びのまとめ',G.home);
   G.stage(`<div class="note">${fresh?'おつかれさまでした。元の記録にもどっています。<br>':''}下の文に気づいたことを書き足してコピーし、LINEやメモ、Claudeへの連絡にはり付けられます。お名前は書かないでください。</div>
-   <textarea id="trTx" class="trtext" aria-label="ためし遊びのまとめ">${esc(G.trialText())}</textarea>
+   <textarea id="trTx" class="trtext" aria-label="ためし遊びのまとめ">${esc(window.KI18N&&KI18N.lang==='en'?G.trialText().split('\n').map(x=>KI18N.tr(x)).join('\n'):G.trialText())}</textarea>
    <div class="stack"><button class="btn primary" id="trCp">この文をコピーする</button><button class="btn" id="trHm">喫茶店にもどる</button></div>
    <p class="mocknote">時間は、読んでいた時間や話していた時間もふくむ目安です。</p>`);
   $('#trHm').onclick=()=>{ AUDIO.play('tap'); G.home(); };

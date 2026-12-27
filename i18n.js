@@ -22,7 +22,7 @@
     // 自分で行を折り返すゲーム用。英語は訳してから語ごとに、日本語はそのまま(1字ずつ)返す
     words:function(s){return en?tr(String(s)).match(/\S+\s*/g)||[]:s}};
 
-  function norm(s){return s.replace(/\{([^|{}]+)\|[^{}]*\}/g,'$1').replace(/[\s\u3000]+/g,' ').trim()}
+  function norm(s){return s.replace(/\{([^|{}]+)\|[^{}]*\}/g,'$1').replace(/[\s\u3000]+/g,' ').replace(/\u3002{2,}/g,'\u3002').trim()}
   function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
   /* 鍵の書き方: # は数字(「#」そのものは \\#)、{} は何でも(中身も訳す)。{} のある鍵の訳は {1} {2}… で順に受ける */
   function add(o){
@@ -31,7 +31,7 @@
       // # と数字がまざった鍵(「# / 12 面」)は、数字をまとめて # にする早道では引けないので、型として調べる
       var h=n.replace(/\\#/g,''); // \# は「#」そのもの(#9110 など)
       if(n.indexOf('{}')<0&&!(h.indexOf('#')>=0&&/\d/.test(h))){dict[h.indexOf('#')<0?n.replace(/\\#/g,'#'):n]=o[k];return}
-      pats.push([new RegExp('^'+n.split(/(\\#|#|\{\})/).map(function(p){return p==='#'?'('+NUM+')':p==='{}'?'(.+?)':esc(p==='\\#'?'#':p)}).join('')+'$'),o[k]]);
+      pats.push([new RegExp('^'+n.split(/(\\#|#|\{\})/).map(function(p){return p==='#'?'('+NUM+')':p==='{}'?'(.+?)':esc(p==='\\#'?'#':p)}).join('')+'$'),o[k],n]);
     });
     cache=Object.create(null);
   }
@@ -59,7 +59,7 @@
       if(ok)return out(pats[i][1],c);
       if(!part)part=[pats[i][1],m.slice(1)];
     }
-    return null;
+    return /[^\u3002]\u3002$/.test(s)&&(k=core(s.slice(0,-1)))!=null?k+'.':null;
   }
   function find(n){var r=core(n);if(r==null)r=around(n);if(r==null&&K.kana)r=romaji(n);return r}
   // 前後に ★ 🔒 ✓ ▶ などの印や「」が付いただけの文は、中だけを引く(印つきの鍵を書かなくてすむように)
@@ -99,6 +99,17 @@
     m=/^((?:[^\p{L}\p{N}\p{P}]|[\u30fb])+)(.+)$/u.exec(n);if(m&&(r=find(m[2])))return m[1].replace(/\u30fb/g,'\u00b7')+r;
     m=/^(.+?)([^\p{L}\p{N}\p{P}]+)$/u.exec(n);if(m&&(r=find(m[1])))return r+m[2];
     return null;
+  }
+  // {} の所が空の文(「{}季節の花は、…」の前が何もないときなど)。ほかの手だてがぜんぶだめだったときだけ、字がいちばん多く合う型で引く
+  function empty(n){
+    var best=0,r=null;
+    pats.forEach(function(p){
+      var len=p[2].replace(/\{\}|[^\u3040-\u30ff\u3400-\u9fff]/g,'').length;if(len<4||len<=best||p[2].indexOf('{}')<0)return;
+      var m=(p[3]||(p[3]=new RegExp(p[0].source.replace(/\(\.\+\?\)/g,'(.*?)')))).exec(n);if(!m||m.slice(1).indexOf('')<0)return;
+      var c=m.slice(1).map(function(x){return JA.test(x)?find(norm(x)):x});if(c.indexOf(null)>=0)return;
+      best=len;r=out(p[1],c);
+    });
+    return r&&r.replace(/ {2,}/g,' ').replace(/ ([.,!?])/g,'$1').trim();
   }
   function wide(s){
     var a=s.trim().split(/\s*\u3000\s*/).map(function(x){x=norm(x);return JA.test(x)?find(x):x});
@@ -147,6 +158,7 @@
     var r=n in dict?null:lines(s);if(r!=null)return cache[s]=r;
     r=find(n);var p=part;
     if(r==null&&s.indexOf('\u3000')>0)r=wide(s); // 全角の空白で区切った「見出し　説明」は、分けて引く
+    if(r==null)r=empty(n);
     if(r==null){
       if(!p){missing[n]=1;return s}
       r=out(p[0],p[1].map(function(x){return JA.test(x)?tr(x):x}));missing[n]=1;
@@ -190,14 +202,21 @@
   function skip(e){return !e||e.id==='ki18n'||/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(e.nodeName)||e.closest&&e.closest('#ki18n,[data-no-i18n]')}
   var svg=+(me&&me.getAttribute('data-svgfit'))||0;
   function hands(e){return !e||e.id==='ki18n'||e.closest&&e.closest('#ki18n,[data-no-i18n]')} // 属性は textarea のものも訳す
+  // ページを読みこんでいる途中(電波が弱いときなど)で、まだ続きが届くかもしれない所。
+  // ここでふりがなを外すと、あとから届く字が消えてしまうので、読み終わるまで待つ(DOMContentLoaded でまとめて訳す)
+  function unread(n){
+    if(document.readyState!=='loading')return false;
+    for(;n&&n!==document;n=n.parentNode)if(n.nextSibling)return false;
+    return n===document;
+  }
   function flat(r){ // ふりがなを外して、文をひとつながりにする
-    var p=r.parentNode;if(!p)return;
+    var p=r.parentNode;if(!p||unread(r))return;
     r.querySelectorAll('rt,rp').forEach(function(x){x.remove()});
     while(r.firstChild)p.insertBefore(r.firstChild,r);
     p.removeChild(r);p.normalize();
   }
   function text(n){
-    if(!JA.test(n.data)||skip(n.parentNode))return;
+    if(!JA.test(n.data)||skip(n.parentNode)||unread(n.parentNode))return;
     var r=tr(n.data);
     if(r===n.data)return;
     var a=n.previousSibling,b=n.nextSibling;

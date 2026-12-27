@@ -3,6 +3,7 @@
    鍵は画面の日本語(ふりがななし)。# は数字、{} は何でも。書き方は docs/games/i18n.md */
 /* *強調* のしるしを外した文(読み上げ用の属性など)も引けるように、しるしなしの鍵も足す */
 (function(o){KI18N.add(o);var d={};for(var k in o)if(k.indexOf("*")>=0)d[k.split("*").join("")]=typeof o[k]=="string"?o[k].split("*").join(""):o[k];KI18N.add(d)})({
+'{}：':'{1}:',
 'メニュー':'Menu',
 '研修の進行(進行役の手引きと、つぎの段へ)':'Workshop steps (leader’s guide, next step)',
 'クックのノート':'Cook’s notebook',

@@ -2654,3 +2654,5 @@ KI18N.add({
 '{}へ':'To {1}',
 '{}分':'{1} min'
 });
+// 見出しの帯:英語は長いので、小さめの字で2行まで見せる
+addEventListener('DOMContentLoaded',function(){var s=document.createElement('style');s.textContent='#hdTitle,.sHead h2{white-space:normal;font-size:.82rem;line-height:1.2;letter-spacing:.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}';document.head.appendChild(s)});

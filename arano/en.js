@@ -1,6 +1,7 @@
 /* 荒野の四十年:英語。聖書は自分のことばの要旨。本文の引用は申命記31章6節だけ(World English Bible、パブリックドメイン)
    鍵は画面の日本語(ふりがななし)。# は数字、{} は何でも。書き方は docs/games/i18n.md */
 KI18N.add({
+'入力や記録を外へ送る仕組みはありません。':'Nothing you type or record is sent anywhere.','記憶 # / 6・#巡目':'Memory {1} / 6 · journey {2}','語りの星 #・#巡目':'Stars of telling {1} · journey {2}',
 '荒野の四十年 ― 土星うさぎのクックと六つの記憶':'Forty Years in the Wilderness: Cook the Saturn Rabbit and Six Memories',
 'もどる':'Back',
 '旅帳をひらく':'Open the journal',
@@ -2267,7 +2268,7 @@ KI18N.add({
 '{}の番。相手に話したい三つを、話す順にえらびます。':'{1}’s turn. Choose three you want to tell, in the order you want to tell them.',
 '日が沈んだ。まだ {} 人が、列に残っている。':'The sun has set. There are still {1} people in line.',
 '「{}」が増えた。棚から出して、置いてみよう。':'“{1}” is new. Take it from the shelf and put it out.',
-'入力や記録を外へ送る仕組みはありません。{}':'Nothing you type or record is sent anywhere.{1}',
+'入力や記録を外へ送る仕組みはありません。{}':'Nothing you type or record is sent anywhere. {1}',
 '子どもたちから受け取った問い {} / 20':'Questions received from the children {1} / 20',
 '「{}」をたどると、行けるようになります。':'It opens when you have followed “{1}”.',
 '(のこりの布 {} 枚は、地点や寄り道で)':'({1} more cloths at the places and detours)',
@@ -2435,3 +2436,5 @@ KI18N.arano={
  q33:[['When the cloud ','lifted, ','the people ','camped.'],3,'set out'],
  q34:[['At night the cloud ','over the tabernacle ','looked like ','water.'],3,'fire']};
 Object.keys(KI18N.arano).forEach(function(k){var q=KI18N.arano[k],e=/[.”]+$/.exec(q[0][q[1]].trim());KI18N.arano[k]={s:q[0],w:q[1],a:q[2]+(e?e[0]:'')}});
+// 見出しの帯:英語は長いので、小さめの字で2行まで見せる
+addEventListener('DOMContentLoaded',function(){var s=document.createElement('style');s.textContent='.top h1{white-space:normal;font-size:.8rem;line-height:1.15;letter-spacing:.01em}.top h1 small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';document.head.appendChild(s)});

@@ -3063,7 +3063,6 @@ KI18N.add({
 'みんなの前では：{}':'In front of everyone: {1}',
 '代理の{}さんに頼む':'Ask {1}, the deputy',
 '合宿までの8週間{}':'8 weeks to the camp {1}',
-'{}1周目を始めます':'{1} Starting round 1',
 '第{}話 ふりかえり':'Episode {1}: Looking back',
 '{}から1枚もどす':'Take one back from {1}',
 '父の定年祝い：{}':'Dad’s retirement party: {1}',

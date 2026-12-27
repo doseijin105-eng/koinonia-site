@@ -1861,7 +1861,7 @@ function makeBook(state) {
         if (br.name && br.by) t.push(nm(br.by) + 'が 毎日のように 渡るので、橋は「' + br.name + '」と 呼ばれるように なりました。');
         else if (br.name) t.push('橋は いつしか「' + br.name + '」と 呼ばれるように なりました。');
         t.push('これまでに のべ ' + br.total + '回、だれかが この橋を 渡りました。'); art.pid = br.by || 0;
-      } else { const l = state.lost.find(x => x.type === 'bridge'); t.push('その橋は ' + (l ? l.why : 'なくなって') + 'しまいました。' + (f.name ? '「' + f.name + '」という 名前だけが、人びとの 口に 残っています。' : '')); }
+      } else { const l = state.lost.find(x => x.type === 'bridge'); t.push('その橋は ' + (l ? l.why.replace(/た$/, 'て') : 'なくなって') + 'しまいました。' + (f.name ? '「' + f.name + '」という 名前だけが、人びとの 口に 残っています。' : '')); }
     }
     pg.push({ k: 'bridge', title: 'はじめての橋', text: t, art }); }
   // いちばん長く続いた店

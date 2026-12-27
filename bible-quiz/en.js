@@ -1,6 +1,7 @@
 /* bible-quiz の英語
    鍵は画面の日本語(ふりがななし)。# は数字、{} は何でも。書き方は docs/games/i18n.md */
 KI18N.add({
+'こたえは「{}」。':'The answer is “{1}”.',
 'ホームへ':'Home',
 'ふりがなの切りかえ':'Furigana on/off',
 '音の切りかえ':'Sound on/off',

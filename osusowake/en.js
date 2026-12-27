@@ -1,6 +1,8 @@
 /* 『クックのおすそわけ弁当』の英語。聖書のことばを本文で出す2か所(ローマ12:15・ガラテヤ6:2)は World English Bible、ほかは要旨
    鍵は画面の日本語(ふりがななし)。# は数字、{} は何でも。書き方は docs/games/i18n.md */
 KI18N.add({
+'「包みは、{}の柄」':'“The cloth: {1}”','きょうは「{}」。{}です。時間は はかりません。':'Today: “{1}”. It’s {2}. There is no timer.','{}の 絵。':'Picture of {1}.','お弁当の 絵。':'Picture of a bento.',
+'小さな箱 #':'Small Box {1}','ましかくの箱 #':'Square Box {1}','大きな箱 #':'Big Box {1}',
 'クックのおすそわけ弁当':'Cook’s Shared Bento',
 'クックのおすそわけ弁当 ― ふたを開けたら ―':'Cook’s Shared Bento: When You Open the Lid',
 'このゲームは JavaScript を使います。ブラウザの設定で有効にしてください。':'This game uses JavaScript. Please turn it on in your browser settings.',

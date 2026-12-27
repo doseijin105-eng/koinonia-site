@@ -2,6 +2,14 @@
    鍵は画面の日本語(ふりがななし)。# は数字、{} は何でも。書き方は docs/games/i18n.md */
 KI18N.kana=1; // カタカナの名前はローマ字にする
 KI18N.add({
+'{}(#歳・)':'{1} (age {2})',
+'その橋は 取りのぞかれてしまいました。':'That bridge was taken away.','「{}」という 名前だけが、人びとの 口に 残っています。':'Only the name “{1}” still lives on people’s lips.',
+'通いなれた{}が取り壊された':'{1}, where I often went, was torn down','通いなれた{}がなくなった':'{1}, where I often went, is gone','{}:建てられる場所がありません':'{1}: there is nowhere to build it',
+'この道すじに引きます(資金#、木を切って木材+#)':'Lay it along here (funds {1}; cutting trees gives +{2})','{}に{}の仕事を託しました。あとは見守るだけです。':'I’ve handed over my work at {2} to {1}. Now I just watch over them.',
+'舟で町を去った':'Left town by boat','#:せなか町':'{1}: Whaleback','#:うたくじら町':'{1}: Singing Whale','#:なぎの背町':'{1}: Calmwater Back','#:ひげくじら町':'{1}: Baleen','#:みなも町':'{1}: Minamo',
+'あなたが 見守った {}。みんな、この背中で 生きて、旅立ちました。':'You watched over {1}. They all lived on this back and set out from it.',
+'あなたが 見守った {}。その 暮らしは、まだ つづいて いきます。':'You watched over {1}. Life here still goes on.',
+'旅立った':'Passed away','#:しおふき町':'{1}: Spouting Town',
 'クジラの背中の町':'The town on the whale’s back',
 'メニュー':'Menu',
 '海図をひらく':'Open the sea chart',
@@ -380,8 +388,8 @@ KI18N.add({
 '最初のパン屋':'The First Bakery',
 'この町には、とうとう 橋が かかりませんでした。':'In the end, no bridge was ever built in this town.',
 '干潮のときだけ あらわれる 干潟の 道を、人びとは 潮を 読みながら 渡りました。':'People read the tide and crossed by the paths of the tidal flats that appear only at low water.',
-'その橋は なくなって しまいました。':'That bridge is gone now.',
-'その橋は 嵐で流されて しまいました。':'That bridge was swept away by a storm.',
+'その橋は なくなってしまいました。':'That bridge is gone now.',
+'その橋は 嵐で流されてしまいました。':'That bridge was swept away by a storm.',
 'はじめての橋':'The First Bridge',
 'この町には、店らしい 店は ありませんでした。':'This town had no shops to speak of.',
 '人びとは 畑のものを 分けあい、夕方には 家の前で 話しこんで、百年を 暮らしました。':'People shared what they grew, talked in front of their houses in the evening, and so lived a hundred years.',

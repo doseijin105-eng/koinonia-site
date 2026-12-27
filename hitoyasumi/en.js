@@ -1,6 +1,10 @@
 /* 土星うさぎのクックと喫茶ひとやすみ:英語。{n} は呼び名(KI18N.fill が入れる。{N}=文のはじめ、{n,}=文のはじめの呼びかけ、{,n}=文の終わりの呼びかけ、{v:are|is}=you のときと名前のとき)
    鍵は画面の日本語(ふりがななし)。# は数字、{} は何でも。書き方は docs/games/i18n.md */
 KI18N.add({
+'#分':'{1} min',
+'下の文に気づいたことを書き足してコピーし、LINEやメモ、Claudeへの連絡にはり付けられます。お名前は書かないでください。':'Add what you noticed to the text below and copy it. You can paste it into a message or a note. Please do not write anyone’s name.',
+'・記録と呼び名はこの端末の中だけに保存され、外には送られません。':'· Your record and name are kept only on this device and are not sent anywhere.',
+'最後まで遊んだ話: なし':'Stories played to the end: none','、ヒント#回':', hints: {1}','、やり直し#回':', retries: {1}',
 'せりふを読み上げる':'Read the lines aloud',
 '3つの星':'Three stars',
 'クックにヒントを聞く':'Ask Cook for a hint',
@@ -2237,7 +2241,7 @@ KI18N.add({
 '{}「{}」から「{}」まで来ましたね。':'{1} You came from “{2}” to “{3}”.',
 '{}種類の頭の体操を、好きなだけ':'{1} kinds of brain exercises, as many as you like',
 'にんじんクッキー のこり {}枚':'Carrot cookies: {1} left',
-'【ためし遊びのまとめ】{}1月{}日':'[Trial play summary] {1}/{2}',
+'【ためし遊びのまとめ】#月#日':'[Trial play summary] {1}/{2}',
 '・{} {}(ヒント{}回、やり直し{}回)':'· {1} {2} ({3} hints, {4} retries)',
 '\\#9110 にかける(練習)':'Call \\#9110 (practice)',
 '警察相談専用電話 \\#9110':'Police advice line \\#9110 (Japan)',
@@ -2297,7 +2301,7 @@ KI18N.add({
 '豆 {}つぶ':'{1} beans',
 '{}のうち {}':'{2} of {1}',
 '{}日目 {}／{}':'Day {1}: {2}/{3}',
-'{}1日目 {}':'Day {1}: {2}',
+'#日目 {}':'Day {1}: {2}',
 '第{}話 {}':'Story {1}: {2}',
 'あと{}つ':'{1} to go',
 'あと{}枚':'{1} cards to go',
@@ -2306,7 +2310,7 @@ KI18N.add({
 'あと{}こ':'{1} to go',
 '{}のメモ':'{1}’s memo',
 '{}日目 {}':'Day {1}: {2}',
-'{}1日目':'Day {1}',
+'#日目':'Day {1}',
 '・{} {} {}':'· {1} {2} {3}',
 '#-#-#／{}':'{1}-{2}-{3}; {4}',
 '「{}」。{}':'“{1}”. {2}',

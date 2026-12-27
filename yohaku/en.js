@@ -1,6 +1,10 @@
 /* 帰り道の余白:英語。聖書の引用は World English Bible(パブリックドメイン)、ほかは自分のことばの要旨
    鍵は画面の日本語(ふりがななし)。# は数字、{} は何でも。書き方は docs/games/i18n.md */
 KI18N.add({
+'選んだ道：{}／大きかった声：{}':'Path chosen: {1} / Loudest voice: {2}',
+'{}と、{}':'{1}, {2}','{}仕立ての鍋に、{}。ほかにもいろいろ。リクエストは、ちゃんと届いていた。':'In a {1} hot pot: {2}, and more. The request had arrived.',
+'#年#月#日に押した。季節の花は、{}。':function(y,m,d,f){return 'Stamped on '+KI18N.mon(m)+' '+d+', '+y+'. Flower of the season: '+KI18N.tr(f)+'.'},'もう少し小さい番号が、まだ台に残っています。':'There’s still a smaller number on the cart.',
+'#段目 #つ目の線路':'Row {1}, track {2}','#段目 #つ目の線路（家）':'Row {1}, track {2} (house)',
 'かばんのお守り':'Charm on your bag',
 '選択':'Choices',
 '文章を進める':'Go on with the text',
@@ -2271,7 +2275,7 @@ KI18N.add({
 'あのとき、いちばん大きかった声：「{}」':'The voice that was loudest then: “{1}”',
 '「{}」——口の中で、一度言ってみた。':'“{1}”: I tried it once under my breath.',
 '気になるものを、{}つだけ。（あと{}つ）':'Choose just {1} that catch your eye. ({2} more)',
-'頼れる人がいる、とわかったこと。{}':'Knowing that there are people I can rely on.{1}',
+'頼れる人がいる、とわかったこと。{}':'Knowing that there are people I can rely on. {1}',
 '{}(本文の引用ではなく、要旨です)':'{1} (not a quotation but the gist)',
 '、置けていない。空きは {} つ。':'not placed. {1} spaces free.',
 '「{}」。題字の空に、うかびます。':'“{1}”. It floats in the sky of the title.',
@@ -2285,10 +2289,8 @@ KI18N.add({
 '{}／問われて、希望を語った':'{1} / Asked, and spoke of hope',
 'ヒント：「{}」の景色の中':'Hint: in the view “{1}”',
 '{}／千尋さんに打ち明けた':'{1} / Opened up to Chihiro',
-'{}1段目 {}1つ目の線路{}':'{1}Row 1, {2}track 1{3}',
 '{}／黙って、そこにいた':'{1} / Was there in silence',
 '{} 終電は23:38':'{1}, last train 23:38',
-'もう少し深く {}1 {}':'A little deeper {1}1 {2}',
 '第{}駅で選んだ一歩：':'The step you chose at station {1}:',
 '{}（ひとりで決めた）':'{1} (decided alone)',
 '{}／祈りを言葉にした':'{1} / Put a prayer into words',
@@ -2339,8 +2341,6 @@ KI18N.add({
 'わらう{}':'The Laughing {1}',
 '音を{}':'Turn sound {1}',
 '第{}駅':'Station {1}',
-'窓{}1':'Window {1}1',
-'星{}1':'Star {1}1',
 '# {} {}':'#1 {2} {3}',
 '※ {}':'* {1}',
 '{}・{}・{}':'{1}, {2} and {3}',
@@ -2351,3 +2351,5 @@ KI18N.add({
 '{}・{}':'{1} and {2}'
 });
 KI18N.mon=function(m){return ['','January','February','March','April','May','June','July','August','September','October','November','December'][+m]||m};
+// 町の名前の「おまかせ」(日本語で付けた町と、友だちの町を見るとき用)
+(function(){var A={'みずうみ':'Lake','灯':'Lamplight','こがらし':'Winter Wind','ゆうなぎ':'Evening Calm','わすれな':'Forget-me-not','坂の上':'Hilltop','ひだまり':'Sunny Spot','七つ星':'Seven Stars','川ばた':'Riverside','雨あがり':'After-the-Rain'},B={'町':'Town','村':'Village','通り':'Street','ヶ丘':'Hill','台':'Heights'},o={},a,b;for(a in A)for(b in B)o[a+b]=A[a]+' '+B[b];KI18N.add(o)})();

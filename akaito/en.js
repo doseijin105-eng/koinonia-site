@@ -1,6 +1,7 @@
 /* 『夜行列車と赤い糸』の英語。人の名は「姓 名」の順(刻印 T.T.・S.S. が手がかりなので)
    鍵は画面の日本語(ふりがななし)。# は数字、{} は何でも。書き方は docs/games/i18n.md */
 KI18N.add({
+'守':'守',
 '左へ歩く':'Walk left',
 '右へ歩く':'Walk right',
 '夜行列車と赤い糸':'Night Train and the Red Thread',
