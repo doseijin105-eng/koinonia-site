@@ -5,7 +5,7 @@
   const K = window.K, A = K.art, $ = K.$, h = K.h, esc = K.esc;
   const el = { get stage() { return $('#stage'); }, get scene() { return $('#scene'); }, get hud() { return $('#hud'); }, get panel() { return $('#panel'); }, get screen() { return $('#screen'); }, get modal() { return $('#modal'); } };
   K.el = el;
-  const fmt = t => esc(t).replace(/\n/g, '<br>').replace(/【(.+?)】/g, '<b>$1</b>');
+  const fmt = t => esc(K.tt(t)).replace(/\n/g, '<br>').replace(/【(.+?)】/g, '<b>$1</b>');
 
   /* ── 場面 ── */
   K.scene = function (svg, cls) { if (cls !== undefined) K.stageCls = cls; el.scene.innerHTML = svg; el.stage.className = (K.stageCls || '') + (svg.includes('lt-night') && !/dark/.test(K.stageCls || '') ? ' dark' : ''); $('#app').classList.toggle('night', /dark/.test(el.stage.className)); };
@@ -18,7 +18,7 @@
       `<div class="hb">${K.safe ? '<button class="hbtn safe" data-a="safe" aria-label="安全を優先する">安全</button>' : ''}<button class="hbtn" data-a="log" aria-label="読み返す">ログ</button><button class="hbtn" data-a="led" aria-label="議事録">議事録</button><button class="hbtn" data-a="menu" aria-label="メニュー">≡</button></div>`;
   };
   K.banner = async function (t, cls, ms) {
-    K.clearPanel(); const b = $('#banner'); b.className = cls || ''; b.innerHTML = fmt(t).replace(/&lt;(\/?)small&gt;/g, '<$1small>'); b.hidden = false;
+    K.clearPanel(); const b = $('#banner'); b.className = cls || ''; { const [a, s] = t.split(/<\/?small>/); b.innerHTML = fmt(a) + (s ? `<small>${fmt(s)}</small>` : ''); } b.hidden = false;
     await K.sleep(!K.auto && K.wasRead('b' + t) && K.canSkip() ? 600 : ms || 1500); b.hidden = true;
   };
   K.toast = function (t) { const e = $('#toast'); e.innerHTML = fmt(t); e.hidden = false; clearTimeout(K._tt); K._tt = setTimeout(() => { e.hidden = true; }, 2600); };
@@ -97,7 +97,7 @@
   };
   /* 読みもの1枚(議事録の抜き書きなど) */
   K.card = function (title, body, btn) {
-    K.log.push({ w: title, t: body.replace(/<[^>]+>/g, '') });
+    K.log.push({ w: title, t: K.plain(body) });
     if (K.auto) return Promise.resolve();
     if (K.wasRead(title + body) && K.canSkip()) return pass();
     return new Promise(res => {

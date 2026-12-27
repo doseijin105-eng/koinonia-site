@@ -6,7 +6,7 @@
 'use strict';
 (function () {
   const K = window.K, A = K.art, $ = K.$, $$ = K.$$, esc = K.esc;
-  const fmt = t => esc(t).replace(/\n/g, '<br>');
+  const fmt = t => esc(K.tt(t)).replace(/\n/g, '<br>');
   const ALK = K.KEY + '.al';
   const blank = () => ({ ph: {}, sd: {}, ring: { n: 0, day: '' }, tk: {}, ev: {}, bag: [], bn: 0, rd: {}, ct: {} });
   K.al = blank();

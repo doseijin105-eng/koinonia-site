@@ -3,7 +3,7 @@
 'use strict';
 (function () {
   const K = window.K, A = K.art, $ = K.$, $$ = K.$$, esc = K.esc;
-  const fmt = t => esc(t).replace(/\n/g, '<br>');
+  const fmt = t => esc(K.tt(t)).replace(/\n/g, '<br>');
   const ss = { set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { } }, get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, del(k) { try { sessionStorage.removeItem(k); } catch (e) { } } };
   K.ss = ss;
   /* 中断して別の所へ。ページを読み直して、進行中の脚本を確実に止める。読み直せない環境では、その場で行き先を開く */

@@ -9,6 +9,9 @@
   K.$ = (s, r) => (r || document).querySelector(s);
   K.$$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   K.h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  /* 英語のとき(i18n.js)は、改行や【】を印に変える前に、1文ごと訳す */
+  K.tt = t => window.KI18N && KI18N.lang === 'en' ? KI18N.tr(String(t)) : t;
+  K.plain = b => { if (!window.KI18N || KI18N.lang !== 'en') return String(b).replace(/<[^>]+>/g, ''); const d = document.createElement('div'), o = []; d.innerHTML = b; const w = document.createTreeWalker(d, 4); while (w.nextNode()) if (w.currentNode.data.trim()) o.push(K.tt(w.currentNode.data.trim())); return o.join(' / '); };
   K.esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   K.set = { text: 0, motion: 1, bgm: 5, se: 6, save: 1, sound: 1, skip: 1 };

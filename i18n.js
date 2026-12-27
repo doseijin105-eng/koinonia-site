@@ -50,6 +50,7 @@
   }
   function core(s){
     var k=exact(s);if(k!=null)return k;
+    if(/[^\u3002]\u3002$/.test(s)&&(k=exact(s.slice(0,-1)))!=null)return k+'.'; // 鍵に「。」がないとき
     k=sentences(s);if(k!=null)return k;
     k=pieces(s);if(k!=null)return k;
     for(var i=0;i<pats.length;i++){
@@ -66,7 +67,7 @@
     var m,r,i,d;
     if(/^「.+」$/.test(n)){ // いちばん外の「」が1組のとき
       for(i=0,d=0;i<n.length;i++){if(n[i]==='「')d++;else if(n[i]==='」'&&--d===0)break}
-      if(i===n.length-1&&(r=find(n.slice(1,-1).trim())))return '\u201c'+r+'\u201d';
+      if(i===n.length-1&&(r=n.slice(1,-1).trim(),r=JA.test(r)?find(r):r))return '\u201c'+r+'\u201d';
     }
     if(n.indexOf('」 「')>0){
       r=n.replace(/」 「/g,'」\u0001「').split('\u0001').map(find);
@@ -77,7 +78,8 @@
       if(r.indexOf(null)<0){r=r.join('\u201d \u201c');return d===n?r:'\u201c'+r+'\u201d'}
     }
     // 「A → B → C」「A / B」のように並べただけの文字列は、1つずつ引く
-    for(i=0;i<3;i++)if(n.indexOf(d=[' \u2192 ',' / ',' \uff0f '][i])>0){
+    if(/^\(.+\)$/.test(n)&&(r=find(n.slice(1,-1).trim())))return '('+r+')';
+    for(i=0;i<4;i++)if(n.indexOf(d=[' \u2192 ',' / ',' \uff0f ','\uff0f'][i])>0){
       r=n.split(d).map(function(x){return JA.test(x)?find(x):x});
       if(r.indexOf(null)<0)return r.join(i?' / ':d);
     }
@@ -91,9 +93,16 @@
       }
       if(i>=q.length)return o.join(', ');
     }
+    // 終わりに「。」、始めに「※」だけが付いているとき
+    if(/[^\u3002]\u3002$/.test(n)&&(r=find(n.slice(0,-1))))return r+'.';
+    if(n[0]==='\u203b'&&(r=find(n.slice(1).trim())))return '* '+r;
     m=/^((?:[^\p{L}\p{N}\p{P}]|[\u30fb])+)(.+)$/u.exec(n);if(m&&(r=find(m[2])))return m[1].replace(/\u30fb/g,'\u00b7')+r;
     m=/^(.+?)([^\p{L}\p{N}\p{P}]+)$/u.exec(n);if(m&&(r=find(m[1])))return r+m[2];
     return null;
+  }
+  function wide(s){
+    var a=s.trim().split(/\s*\u3000\s*/).map(function(x){x=norm(x);return JA.test(x)?find(x):x});
+    return a.length>1&&a.indexOf(null)<0?a.join(' \u2003'):null;
   }
   // いくつかの文をつないだ文字列は、1文ずつ引く
   function sentences(n){
@@ -137,6 +146,7 @@
     var n=norm(s);part=null;
     var r=n in dict?null:lines(s);if(r!=null)return cache[s]=r;
     r=find(n);var p=part;
+    if(r==null&&s.indexOf('\u3000')>0)r=wide(s); // 全角の空白で区切った「見出し　説明」は、分けて引く
     if(r==null){
       if(!p){missing[n]=1;return s}
       r=out(p[0],p[1].map(function(x){return JA.test(x)?tr(x):x}));missing[n]=1;
