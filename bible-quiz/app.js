@@ -35,6 +35,7 @@ function fillArt(root){ (root || document).querySelectorAll(".art[data-art]").fo
 document.querySelectorAll("[data-r]").forEach(e => setR(e, e.dataset.r));
 
 const store = { getItem(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, setItem(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+if (window.KI18N && KI18N.quiz) KI18N.quiz([window.QDATA, window.PEOPLE, window.PLACES, window.ANIMALS]);   // 英語のとき:同じ日本語でも問題によって英語がちがう選択肢を直す(en.js)
 let questions = (window.QDATA || []).slice().sort((a,b) => (a.order||0) - (b.order||0));
 
 // テーマの100問(人物・地名・動物)。検定・チャレンジ・旅・今日の5問には出さないので、questions には まぜない
@@ -435,7 +436,7 @@ function startGate(gid){ const list = core.pickGate(gid); if (!list) return; con
 function startDaily(){ const key = todayKey(); startGame(core.pickDaily(key), { kind:"daily", key, label:"{今日|きょう}の5{問|もん}", keepOrder:true }); }
 
 /* ---------- 本棚 ---------- */
-function shortName(n){ return n.replace("人への手紙","").replace("への手紙","").replace("の手紙","").replace("の福音書","").replace("ヨハネの黙示録","黙示録").replace("第一","Ⅰ").replace("第二","Ⅱ").replace("第三","Ⅲ"); }
+function shortName(n){ if (window.KI18N && KI18N.lang === "en") return KI18N.tr(n).replace("Thessalonians", "Thess."); return n.replace("人への手紙","").replace("への手紙","").replace("の手紙","").replace("の福音書","").replace("ヨハネの黙示録","黙示録").replace("第一","Ⅰ").replace("第二","Ⅱ").replace("第三","Ⅲ"); }
 function openShelf(){
   show("shelf");
   const tiers = BK.map(b => core.mastery(b.name).tier), gold = tiers.filter(t => t === 3).length;
@@ -738,7 +739,7 @@ function finish(){
   got.forEach(t => { const li = el("li", "", R(`${t.ico} ${t.name}`) + "<small>" + R(t.desc) + "</small>"); nt.appendChild(li); });
   $("#newTitles").hidden = got.length === 0;
   const wrong = results.filter(x => !x.ok), list = $("#readItems"); list.innerHTML = "";
-  wrong.forEach(x => { const li = el("li", "", `<span class="rq">${x.q.hints ? R(x.q.hints.join("。") + "。") : R(x.q.q)}</span><span class="ra">${R(`{正解|せいかい}:${x.q.answer}` + (x.q.ref ? `(${x.q.ref})` : ""))}</span>`); list.appendChild(li); });
+  wrong.forEach(x => { const li = el("li", "", `<span class="rq">${x.q.hints ? R(x.q.hints.join("。") + "。") : R(x.q.q)}</span><span class="ra">${R("{正解|せいかい}:")}<span>${R(x.q.answer)}</span>${x.q.ref ? `<span>${R(`(${x.q.ref})`)}</span>` : ""}</span>`); list.appendChild(li); });
   $("#readlist").hidden = wrong.length === 0;
   const ns = $("#nextStepBtn"); ns.hidden = !nextStep; if (nextStep){ setR(ns, nextStep.label); ns.onclick = nextStep.go; }
   setR($("#againBtn"), c.kind === "daily" ? "{本棚|ほんだな}を {見|み}る" : "もう{一度|いちど} あそぶ");
@@ -830,7 +831,9 @@ function startExam(id){
 /* 合格証(canvas に かいて、画像として ほぞんできる) */
 const CERT_KEY = "bible-quiz-cert-name";
 function rubyText(c, str, x, y, size, align){
-  const parts = []; String(str).replace(/\{([^|}]+)\|([^}]+)\}|([^{]+)/g, (m, k, yomi, plain) => { parts.push(plain ? { t:plain } : { t:k, r:yomi }); return m; });
+  const parts = [];
+  if (window.KI18N && KI18N.lang === "en"){ parts.push({ t:KI18N.tr(String(str).replace(/\{([^|}]+)\|([^}]+)\}/g, "$1")) }); size = Math.min(size, size * 1040 / Math.max(1, (c.font = `bold ${size}px sans-serif`, c.measureText(parts[0].t).width))); }
+  else String(str).replace(/\{([^|}]+)\|([^}]+)\}|([^{]+)/g, (m, k, yomi, plain) => { parts.push(plain ? { t:plain } : { t:k, r:yomi }); return m; });
   c.font = `bold ${size}px "Hiragino Maru Gothic ProN","Rounded Mplus 1c","Noto Sans JP",sans-serif`;
   const w = parts.reduce((a, p) => a + c.measureText(p.t).width, 0); let px = align === "center" ? x - w / 2 : x;
   c.textAlign = "left"; c.textBaseline = "alphabetic";

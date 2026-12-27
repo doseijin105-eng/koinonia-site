@@ -1579,7 +1579,7 @@ function result(){
   if(BOARDS[m]) mountRankPanel(m, value);
   $("#share").onclick=()=>{
     const done=()=>{$("#copied").textContent="コピーしました。SNSやメッセージに貼り付けてどうぞ。"};
-    try{navigator.clipboard.writeText(shareText).then(done,()=>{$("#copied").textContent=shareText})}catch(e){$("#copied").textContent=shareText}
+    try{navigator.clipboard.writeText(window.KI18N?KI18N.tr(shareText):shareText).then(done,()=>{$("#copied").textContent=shareText})}catch(e){$("#copied").textContent=shareText}
   };
 }
 
