@@ -2,7 +2,7 @@
    - 使い方:<head> の中(ゲームのスクリプトより前)に1行。defer は付けない。
        <script src="/i18n.js" data-dict="en.js" data-in="footer"></script>
      data-dict=英語の辞書(そのゲームのフォルダの en.js)、data-in=切りかえボタンを入れる場所(CSSセレクタ)
-     data-style=ボタンの見た目(省略可)、data-watch=中身が作りなおされる窓(省略可)、data-fit=canvasの文字の幅の上限(省略可)
+     data-svgfit=SVG の絵の中の字の幅の上限(省略可)、data-style=ボタンの見た目(省略可)、data-watch=中身が作りなおされる窓(省略可)、data-fit=canvasの文字の幅の上限(省略可)
    - ゲーム本体の日本語は書きかえない。画面に出る直前に、辞書にある文だけを英語に差しかえる
      (HTMLの文字、aria-label などの属性、canvas の fillText)。辞書にない文は日本語のまま出る。
    - 英語になるのは、?lang=en で開いたときと、ボタンで選んだとき。選んだ言葉は端末の koinonia.lang に残る。
@@ -63,6 +63,10 @@
       for(i=0,d=0;i<n.length;i++){if(n[i]==='「')d++;else if(n[i]==='」'&&--d===0)break}
       if(i===n.length-1&&(r=find(n.slice(1,-1).trim())))return '\u201c'+r+'\u201d';
     }
+    if(n.indexOf('」 「')>0){
+      r=n.replace(/」 「/g,'」\u0001「').split('\u0001').map(find);
+      if(r.indexOf(null)<0)return r.join(' ');
+    }
     // 「A → B → C」「A / B」のように並べただけの文字列は、1つずつ引く
     for(i=0;i<2;i++)if(n.indexOf([' \u2192 ',' / '][i])>0){
       r=n.split([' \u2192 ',' / '][i]).map(function(x){return JA.test(x)?find(x):x});
@@ -79,6 +83,12 @@
     for(var i=0,o=[];i<a.length;i++){var r=JA.test(a[i])?core(a[i].trim()):a[i].trim();if(r==null)return null;o.push(r)}
     return o.join(' ');
   }
+  // 改行でつないだ文字列は、1行ずつ引く(ぜんぶ引けたときだけ。改行は残す)
+  function lines(s){
+    var a=s.split('\n');if(a.length<2)return null;
+    for(var i=0,o=[];i<a.length;i++){var x=norm(a[i]),r=JA.test(x)?find(x):x;if(r==null)return null;o.push(r)}
+    part=null;return o.join('\n');
+  }
   // K.kana=1 の作品だけ:カタカナの名前をローマ字にする
   var RO={'ア':'a','イ':'i','ウ':'u','エ':'e','オ':'o','カ':'ka','キ':'ki','ク':'ku','ケ':'ke','コ':'ko','サ':'sa','シ':'shi','ス':'su','セ':'se','ソ':'so','タ':'ta','チ':'chi','ツ':'tsu','テ':'te','ト':'to','ナ':'na','ニ':'ni','ヌ':'nu','ネ':'ne','ノ':'no','ハ':'ha','ヒ':'hi','フ':'fu','ヘ':'he','ホ':'ho','マ':'ma','ミ':'mi','ム':'mu','メ':'me','モ':'mo','ヤ':'ya','ユ':'yu','ヨ':'yo','ラ':'ra','リ':'ri','ル':'ru','レ':'re','ロ':'ro','ワ':'wa','ヲ':'o','ン':'n','ガ':'ga','ギ':'gi','グ':'gu','ゲ':'ge','ゴ':'go','ザ':'za','ジ':'ji','ズ':'zu','ゼ':'ze','ゾ':'zo','ダ':'da','ヂ':'ji','ヅ':'zu','デ':'de','ド':'do','バ':'ba','ビ':'bi','ブ':'bu','ベ':'be','ボ':'bo','パ':'pa','ピ':'pi','プ':'pu','ペ':'pe','ポ':'po'};
   function romaji(n){
@@ -90,7 +100,9 @@
   function tr(s){
     if(!JA.test(s))return s;
     if(s in cache)return cache[s];
-    var n=norm(s);part=null;var r=find(n),p=part;
+    var n=norm(s);part=null;
+    var r=n in dict?null:lines(s);if(r!=null)return cache[s]=r;
+    r=find(n);var p=part;
     if(r==null){
       if(!p){missing[n]=1;return s}
       r=out(p[0],p[1].map(function(x){return JA.test(x)?tr(x):x}));missing[n]=1;
@@ -131,7 +143,8 @@
   var st=document.createElement('style');st.textContent='#k-feedback{display:none!important}';document.head.appendChild(st);
 
   var ATTR=['aria-label','placeholder','title','alt'];
-  function skip(e){return !e||e.id==='ki18n'||/^(SCRIPT|STYLE|TEXTAREA)$/.test(e.nodeName)||e.closest&&e.closest('#ki18n,[data-no-i18n]')}
+  function skip(e){return !e||e.id==='ki18n'||/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(e.nodeName)||e.closest&&e.closest('#ki18n,[data-no-i18n]')}
+  var svg=+(me&&me.getAttribute('data-svgfit'))||0;
   function hands(e){return !e||e.id==='ki18n'||e.closest&&e.closest('#ki18n,[data-no-i18n]')} // 属性は textarea のものも訳す
   function flat(r){ // ふりがなを外して、文をひとつながりにする
     var p=r.parentNode;if(!p)return;
@@ -147,7 +160,11 @@
     // 英語は語の間に空白がいる(<b> などのとなり)
     if(a&&a.nodeType===1&&/^(B|STRONG|EM|SPAN|I)$/.test(a.nodeName)&&/^[A-Za-z(]/.test(r))r=' '+r;
     if(b&&b.nodeType===1&&/^(B|STRONG|EM|SPAN|I)$/.test(b.nodeName)&&/[A-Za-z,.:;]$/.test(r))r+=' ';
-    n.data=r;
+    // data-svgfit:SVG の絵の中の字。もとの幅の何倍かをこえたら、字を小さくして収める
+    var sv=svg&&n.parentNode;if(!sv||!sv.getComputedTextLength){n.data=r;return}
+    var w0=0,w1=0;try{w0=sv.getComputedTextLength()}catch(e){}
+    n.data=r;try{w1=sv.getComputedTextLength()}catch(e){}
+    if(w0&&w1>w0*svg)sv.style.fontSize=(parseFloat(getComputedStyle(sv).fontSize)*Math.max(.45,w0*svg/w1)).toFixed(2)+'px';
   }
   function attrs(e){
     for(var i=0;i<ATTR.length;i++){var v=e.getAttribute(ATTR[i]);if(v&&JA.test(v)){var r=tr(v.replace(/<rt>.*?<\/rt>|<[^>]+>/g,''));if(r!==v)e.setAttribute(ATTR[i],r)}}
@@ -200,6 +217,9 @@
     });
     P.measureText=function(s){return mt.call(this,tr(String(s)))};
   }
+  // 読み上げ(speechSynthesis)も英語の文を英語の声で
+  var SP=window.SpeechSynthesis&&SpeechSynthesis.prototype;
+  if(SP&&SP.speak){var spk=SP.speak;SP.speak=function(u){try{u.text=tr(u.text);if(!/[\u3040-\u30ff\u4e00-\u9fff]/.test(u.text)){u.lang='en-US';u.voice=null}}catch(e){}return spk.call(this,u)}}
   ['alert','confirm','prompt'].forEach(function(k){var o=window[k];window[k]=function(s,d){return o.call(window,s==null?s:tr(String(s)),d)}});
   // 辞書は、ゲームのスクリプトより先に読み終える
   // 共通の「れんしゅう」の訳を先に、作品の訳をあとに(同じ鍵なら作品の訳を使う)

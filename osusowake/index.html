@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='52' height='44' rx='10' fill='%238a5a2e'/%3E%3Crect x='11' y='15' width='42' height='34' rx='6' fill='%23fbf3e4'/%3E%3Crect x='14' y='18' width='17' height='28' rx='4' fill='%23fff'/%3E%3Ccircle cx='22.5' cy='32' r='4' fill='%23c8553d'/%3E%3Crect x='34' y='18' width='16' height='12' rx='3' fill='%23e9b949'/%3E%3Ccircle cx='39' cy='39' r='5' fill='%232f6b4f'/%3E%3Ccircle cx='47' cy='41' r='3.5' fill='%23e07b39'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#6b4222">
 <title>クックのおすそわけ弁当 ― ふたを開けたら ―</title>
+<script src="/i18n.js" data-dict="en.js" data-in=".scr.home .menu" data-watch="#app" data-style="grid-column:1/-1;min-height:48px;border-radius:14px;border:2px solid #b98b4e;background:#fffaf0;color:#5a3a22;font:700 1rem system-ui,sans-serif;cursor:pointer"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="コイノニア ゲームひろば">
 <meta property="og:title" content="クックのおすそわけ弁当 ― ふたを開けたら ―">
@@ -1307,9 +1308,10 @@ window.TWO_DATA={"cards":[{"id":"c1","label":"おむすびを 二つ ならべ�
   };
   R.wrapText = function (ctx, text, maxW, maxLines) {
     var lines = [], cur = '', i, ch;
+    if (window.KI18N) text = KI18N.words(text); // 英語のときは語ごと、日本語はそのまま1字ずつ
     for (i = 0; i < text.length; i++) {
-      ch = text.charAt(i);
-      if (ch === '\n') { lines.push(cur); cur = ''; continue; }
+      ch = text[i];
+      if (/\n/.test(ch)) { lines.push(cur + ch.trim()); cur = ''; continue; }
       if (ctx.measureText(cur + ch).width > maxW && cur) { lines.push(cur); cur = ch; } else cur += ch;
     }
     if (cur) lines.push(cur);
