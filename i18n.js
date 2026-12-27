@@ -65,7 +65,7 @@
     if(!box||box.querySelector('#ki18n'))return;
     var old=document.getElementById('ki18n');if(old)old.remove();
     var b=document.createElement('button');
-    b.id='ki18n';b.type='button';b.lang=en?'ja':'en';b.textContent=en?'日本語':'English';
+    b.id='ki18n';b.type='button';b.setAttribute('data-noruby','');b.lang=en?'ja':'en';b.textContent=en?'日本語':'English';
     b.setAttribute('aria-label',en?'日本語にする':'Play in English');
     var css=me.getAttribute('data-style');if(css)b.style.cssText=css;
     b.addEventListener('click',function(e){
