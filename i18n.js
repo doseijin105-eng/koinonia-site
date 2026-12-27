@@ -51,6 +51,7 @@
   function core(s){
     var k=exact(s);if(k!=null)return k;
     k=sentences(s);if(k!=null)return k;
+    k=pieces(s);if(k!=null)return k;
     for(var i=0;i<pats.length;i++){
       var m=pats[i][0].exec(s);if(!m)continue;
       var ok=true,c=m.slice(1).map(function(x){if(!JA.test(x))return x;var r=find(norm(x));if(r==null){ok=false;return x}return r});
@@ -70,6 +71,10 @@
     if(n.indexOf('」 「')>0){
       r=n.replace(/」 「/g,'」\u0001「').split('\u0001').map(find);
       if(r.indexOf(null)<0)return r.join(' ');
+    }
+    if((d=n.replace(/^「(.+)」$/,'$1')).indexOf('」「')>0){ // 「A」「B」か、その内がわの A」「B
+      r=d.split('」「').map(function(x){return JA.test(x)?find(x):x});
+      if(r.indexOf(null)<0){r=r.join('\u201d \u201c');return d===n?r:'\u201c'+r+'\u201d'}
     }
     // 「A → B → C」「A / B」のように並べただけの文字列は、1つずつ引く
     for(i=0;i<3;i++)if(n.indexOf(d=[' \u2192 ',' / ',' \uff0f '][i])>0){
@@ -98,6 +103,16 @@
       // 2文以上で1つの鍵になっているところは、まとめて引く
       for(r=null,j=a.length;j>i+1&&r==null;j--){s=a.slice(i,j).join('').trim();if(s!==n)r=exact(s)}
       if(r!=null)j++;else{j=i+1;s=a[i].trim();r=JA.test(s)?core(s):s}
+      if(r==null)return null;o.push(r);
+    }
+    return o.join(' ');
+  }
+  // 「〜けど、」のように「、」で終わる鍵をつないだ文字列は、長いほうから順に引く(ぜんぶ鍵にあるときだけ)
+  function pieces(n){
+    var a=n.match(/[^\u3001\u3002\uff01\uff1f!?]+[\u3001\u3002\uff01\uff1f!?]+[\u300d\uff09)]*|.+$/g);
+    if(!a||a.length<2)return null;
+    for(var i=0,j,r,s,o=[];i<a.length;i=j){
+      for(r=null,j=a.length;j>i;j--){s=a.slice(i,j).join('').trim();if(s!==n&&(r=exact(s))!=null)break}
       if(r==null)return null;o.push(r);
     }
     return o.join(' ');
