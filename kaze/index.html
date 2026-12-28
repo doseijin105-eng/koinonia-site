@@ -74,17 +74,27 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .csub{font-size:11px;opacity:.78;padding-right:10px;line-height:1.5}
 .cstat{grid-column:1/3;display:flex;align-items:center;gap:9px;padding:9px 14px 0;min-height:39px}
 .bt{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}.mini{font-size:11px;opacity:.8}
+#mis{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:0 0 5px}
+.mi{display:inline-flex;align-items:center;gap:4px;padding:2px 9px 2px 7px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(8,10,40,.35);font-size:11.5px;line-height:1.5;font-weight:600;white-space:nowrap}
+.mi i{font-style:normal;opacity:.55}.mi rt{font-size:.5em}
+.mi.on{border-color:var(--gold);color:var(--gold)}.mi.on i{opacity:1}
+.mi.new{background:rgba(255,214,110,.22);box-shadow:0 0 0 2px rgba(255,214,110,.35);animation:minew .9s ease-out 1}
+@keyframes minew{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.mi.new{animation:none}}
+.card{position:relative}.mis3{position:absolute;top:8px;right:10px;padding:1px 8px;border-radius:99px;background:rgba(8,10,40,.6);font-size:11px;letter-spacing:1px;color:var(--gold)}
+.mih{font-size:11px;font-weight:700;opacity:.85;align-self:center;margin-right:2px}.mih rt{font-size:.5em}
+#rMis{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:8px 0 0}
 #target{font-size:11.5px;opacity:.9;text-align:center;font-variant-numeric:tabular-nums;margin:2px 0 8px;text-shadow:0 1px 8px rgba(0,0,40,.8)}
 #select footer{display:flex;flex-direction:column;align-items:center;width:100%}
 #rot{display:none;font-size:11px;opacity:.75;margin-bottom:4px;text-shadow:0 1px 8px rgba(0,0,40,.8)}
 @media (pointer:coarse){body.port #rot{display:block}}
 body:not(.port) .card canvas,.card .cimg{max-height:24vh;object-fit:cover}
-@media (max-height:430px){.card{width:min(250px,60vw)}.csub{display:none}.cno{font-size:26px}.card canvas,.card .cimg{max-height:20vh!important;margin-bottom:5px}.cstat{min-height:32px;padding-top:4px}#target{margin-bottom:5px}}
+@media (max-height:430px){#mis{margin-bottom:3px}.mi{font-size:10.5px;padding:1px 8px 1px 6px}.card{width:min(250px,60vw)}.csub{display:none}.cno{font-size:26px}.card canvas,.card .cimg{max-height:20vh!important;margin-bottom:5px}.cstat{min-height:32px;padding-top:4px}#target{margin-bottom:5px}}
 </style>
 <section id="select" class="scr">
   <header><b>風を縫う</b><span class="row"><button class="btn" id="bHangar">機体</button><button class="btn" id="bHelp">遊び方・設定</button></span></header>
   <div id="cards"></div>
-  <footer><div id="rot">横向きにすると、先が広く見えます</div><div id="target"></div><button class="btn pri" id="bFly">飛ぶ</button></footer>
+  <footer><div id="rot">横向きにすると、先が広く見えます</div><div id="mis"></div><div id="target"></div><button class="btn pri" id="bFly">飛ぶ</button></footer>
 </section>
 
 <style>
@@ -138,7 +148,7 @@ body:not(.port) #result .panel{grid-template-columns:1.25fr 1fr;align-items:cent
 body:not(.port) #result .row{justify-content:flex-start}
 </style>
 <section id="result" class="scr"><div class="panel">
-  <canvas id="poster" width="960" height="400"></canvas>
+  <div><canvas id="poster" width="960" height="400"></canvas><div id="rMis"></div></div>
   <div>
     <div class="rhead"><span id="rRank" class="rk big">A</span><div><div id="rTime">0:00.00</div><div id="rBest"></div></div></div>
     <p id="rTip"></p><p id="rLaps"></p><div id="rUnl"></div>
@@ -973,7 +983,9 @@ var Gfx = (function () {
     { id: 'indigo', name: '藍の刺し子', wing: '#2c4a8c', far: '#22386e', keel: '#152552', trail: '170,200,255', stitch: 1, how: '縫い目を通算30本つくる' },
     { id: 'akane', name: '茜', wing: '#e8514a', far: '#c23a3e', keel: '#8f2630', trail: '255,170,150', how: '3コースでA評価以上' },
     { id: 'yako', name: '夜光', wing: '#9ff7e6', far: '#5fd9cf', keel: '#2f9aa0', trail: '140,255,230', glow: '120,255,225', how: '「星空の海」を完走' },
-    { id: 'gold', name: '金箔', wing: '#ffe08a', far: '#f0b84a', keel: '#b8842a', trail: '255,226,130', glow: '255,214,110', how: '全コースでS評価' }
+    { id: 'gold', name: '金箔', wing: '#ffe08a', far: '#f0b84a', keel: '#b8842a', trail: '255,226,130', glow: '255,214,110', how: '全コースでS評価' },
+    // 課題をぜんぶ達成したごほうび。色はその場で変わり、絵もプログラムで描く(素材なし)
+    { id: 'niji', name: '{虹|にじ}', wing: '#ffffff', far: '#e6e6ff', keel: '#b9b9e6', trail: '255,255,255', glow: '255,255,255', rainbow: 1, how: 'コースの{課題|かだい}を ぜんぶ {達成|たっせい}' }
   ];
 
   function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return c; }
@@ -1447,7 +1459,9 @@ var Gfx = (function () {
   }
 
   // ---------- 機体・軌跡 ----------
+  function hueRgb(h) { h = ((h % 360) + 360) % 360; var x = 1 - Math.abs(h / 60 % 2 - 1), r = h < 60 ? [1, x, 0] : h < 120 ? [x, 1, 0] : h < 180 ? [0, 1, x] : h < 240 ? [0, x, 1] : h < 300 ? [x, 0, 1] : [1, 0, x]; return Math.round(150 + 105 * r[0]) + ',' + Math.round(150 + 105 * r[1]) + ',' + Math.round(150 + 105 * r[2]); }
   function drawPlane(x, y, th, P, flex, alpha, sc, flut) {
+    if (P.rainbow) { var hh = time * 80; P = { id: P.id, glow: P.glow, wing: 'rgb(' + hueRgb(hh) + ')', far: 'rgb(' + hueRgb(hh + 70) + ')', keel: 'rgb(' + hueRgb(hh + 140) + ')' }; }
     var s = cam.s * sc * (W < H ? 1.4 : 1);   // 縦向きでは見た目だけ大きく(当たり判定は同じ)
     g.save(); g.translate(x, y); g.rotate(-th + (flut ? Math.sin(time * 38) * 0.09 * flut : 0)); g.scale(s, s); g.globalAlpha = alpha;
     if (P.glow && alpha > 0.5) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.45; g.drawImage(glow[P.id] || (glow[P.id] = glowSprite(P.glow)), -52, -52, 104, 104); g.globalCompositeOperation = 'source-over'; g.globalAlpha = alpha; }
@@ -1468,7 +1482,7 @@ var Gfx = (function () {
       var a = Math.floor(n * seg / 4), b = Math.min(n - 1, Math.floor(n * (seg + 1) / 4)); if (b <= a) continue;
       g.beginPath(); g.moveTo(X(trailBuf[a * 2]), Y(trailBuf[a * 2 + 1])); for (var i = a + 1; i <= b; i++) g.lineTo(X(trailBuf[i * 2]), Y(trailBuf[i * 2 + 1]));
       var k = (seg + 1) / 4;
-      g.strokeStyle = 'rgba(' + P.trail + ',' + 0.16 * k * alphaK + ')'; g.lineWidth = (5 + 9 * k) * cam.s; g.stroke();
+      g.strokeStyle = 'rgba(' + (P.rainbow ? hueRgb(time * 80 - (3 - seg) * 45) : P.trail) + ',' + (P.rainbow ? 0.34 : 0.16) * k * alphaK + ')'; g.lineWidth = (5 + 9 * k) * cam.s; g.stroke();
       g.strokeStyle = 'rgba(255,255,255,' + 0.75 * k * k * alphaK + ')'; g.lineWidth = Math.max(1, (0.8 + 2 * k) * cam.s); g.stroke();
     }
   }
@@ -1884,7 +1898,7 @@ var Snd = (function () {
   // 評価のしきい値(秒)。自動操縦の検証値をもとに設定
   var RANK = /*RANKS*/{ harbor: [55, 61, 72], highway: [71, 79, 94], windfarm: [62, 69, 82], skycity: [48, 54, 64], storm: [62, 69, 82], starsea: [59, 66, 78] }/*END*/;
   var KEY = 'kazenuu.v1';
-  var save = { v: 1, best: {}, sec: {}, sel: 0, last: 0, snd: 1, ghost: 1, lowq: 0, runs: 0, stitches: 0, planes: ['white'], hints: 0 };
+  var save = { v: 1, best: {}, sec: {}, sel: 0, last: 0, snd: 1, ghost: 1, lowq: 0, runs: 0, stitches: 0, planes: ['white'], hints: 0, ms: {} };
   try { var s0 = JSON.parse(localStorage.getItem(KEY)); if (s0 && s0.v === 1) for (var k0 in s0) save[k0] = s0[k0]; } catch (e) { }
   function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { } }
   function ghostSave(id, tr) {
@@ -1903,6 +1917,34 @@ var Snd = (function () {
       for (i = 0; i < n; i++) { o[i * 3] = a[i * 3]; o[i * 3 + 1] = a[i * 3 + 1] / 16; o[i * 3 + 2] = a[i * 3 + 2] / 8000 - 2; }
       return o;
     } catch (e) { return null; }
+  }
+  // コースごとの課題(3つずつ、全部で18)。達成は save.ms[コースid] に [0/1,0/1,0/1] で残す。
+  // 数字は、自動操縦(輪をねらう設定)の結果より少しやさしくしてある(人が遊んだ結果ではない)
+  var MIS = {
+    harbor: [['st', 1], ['cr', 0], ['lap', 1]],
+    highway: [['st', 3], ['sec', 1], ['rank', 'A']],
+    windfarm: [['st', 2], ['cr', 2], ['star', 4]],
+    skycity: [['kmh', 500], ['st', 3], ['rank', 'A']],
+    storm: [['cr', 0], ['st', 3], ['lap', 2]],
+    starsea: [['st', 4], ['star', 8], ['rank', 'A']]
+  };
+  function rb(s) { return String(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>'); }   // {漢字|よみ} → ふりがな
+  function misText(m) {
+    var k = m[0], n = m[1];
+    return k === 'st' ? '{縫|ぬ}い{目|め}を ' + n + '{組|くみ}' : k === 'all' ? '{縫|ぬ}い{目|め}を ぜんぶ' : k === 'cr' ? (n ? '{墜落|ついらく} ' + n + '{回|かい}まで' : '{墜落|ついらく}なしで ゴール')
+      : k === 'lap' ? '2{周目|しゅうめ}を ' + n + '{秒|びょう} {速|はや}く' : k === 'rank' ? (n === 'S' ? '{評価|ひょうか} S' : '{評価|ひょうか} ' + n + ' {以上|いじょう}')
+      : k === 'sec' ? '{隠|かく}しルートを ' + n + 'つ' : k === 'star' ? '★を ' + n + 'こ' : '{最高|さいこう} ' + n + ' km/h';
+  }
+  function misOk(m, s) {
+    var k = m[0], n = m[1];
+    return k === 'st' ? s.st >= n : k === 'all' ? s.st >= s.pairs : k === 'cr' ? s.cr <= n : k === 'lap' ? s.lap[0] - s.lap[1] >= n : k === 'rank' ? RV[s.rank] >= RV[n]
+      : k === 'sec' ? s.sec >= n : k === 'star' ? s.stars >= n : s.kmh >= n;
+  }
+  function misOf(id) { var a = save.ms && save.ms[id]; return [a && a[0] ? 1 : 0, a && a[1] ? 1 : 0, a && a[2] ? 1 : 0]; }
+  function misCount() { var n = 0; courses.forEach(function (c) { misOf(c.id).forEach(function (v) { n += v; }); }); return n; }
+  function misHtml(id, fresh) {
+    var d = misOf(id);
+    return '<span class="mih"><ruby>課題<rt>かだい</rt></ruby></span>' + MIS[id].map(function (m, i) { return '<span class="mi' + (d[i] ? ' on' : '') + (fresh && fresh[i] ? ' new' : '') + '"><i>' + (d[i] ? '✓' : '・') + '</i><span>' + rb(misText(m)) + '</span></span>'; }).join('');
   }
   function rankOf(id, t) { var r = RANK[id]; return t <= r[0] ? 'S' : t <= r[1] ? 'A' : t <= r[2] ? 'B' : 'C'; }
   var RV = { S: 3, A: 2, B: 1, C: 0 };
@@ -1990,7 +2032,7 @@ var Snd = (function () {
       var st = document.createElement('span'); st.className = 'cstat';
       st.innerHTML = b ? '<b class="rk rk' + b.rank + '">' + b.rank + '</b><span class="bt">' + Gfx.fmt(b.t) + '</span><span class="mini">縫い目 ' + b.st + '/' + c.pairs.length + ' ・ 隠し ' + sec + '/' + c.nGold + '</span>'
         : '<span class="mini">未飛行 ・ 縫い目 ' + c.pairs.length + '組 ・ 隠しルート ' + c.nGold + '</span>';
-      d.appendChild(st);
+      var m3 = document.createElement('span'); m3.className = 'mis3'; m3.setAttribute('aria-hidden', 'true'); m3.textContent = misOf(c.id).map(function (v) { return v ? '◆' : '◇'; }).join(''); d.appendChild(st); d.appendChild(m3);
       d.addEventListener('click', function () { Snd.unlock(); if (ci === i) startRace(i); else pick(i, true); });
       box.appendChild(d);
     });
@@ -2001,6 +2043,7 @@ var Snd = (function () {
     if (scroll && cs[i]) { try { cs[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) { } }
     var b = save.best[course.id], r = RANK[course.id];
     $('target').textContent = '評価の目安  S ' + Gfx.fmt(r[0]) + '  ・  A ' + Gfx.fmt(r[1]) + '  ・  B ' + Gfx.fmt(r[2]) + (b ? '   自己ベスト ' + Gfx.fmt(b.t) : '');
+    $('mis').innerHTML = misHtml(course.id);
     $('bFly').textContent = '「' + course.name + '」を飛ぶ';
     if (!demo || demo.c !== course) newDemo();
     Snd.sfx('ui');
@@ -2008,15 +2051,16 @@ var Snd = (function () {
   function unlockCheck() {
     var got = [], secs = 0, aCnt = 0, sAll = true, id;
     courses.forEach(function (c) { secs += (save.sec[c.id] || []).length; var b = save.best[c.id]; if (b && RV[b.rank] >= 2) aCnt++; if (!b || b.rank !== 'S') sAll = false; });
-    var cond = { white: true, dawn: !!save.best.harbor, grid: secs >= 3, indigo: save.stitches >= 30, akane: aCnt >= 3, yako: !!save.best.starsea, gold: sAll };
+    var cond = { white: true, dawn: !!save.best.harbor, grid: secs >= 3, indigo: save.stitches >= 30, akane: aCnt >= 3, yako: !!save.best.starsea, gold: sAll, niji: misCount() >= 18 };
     PL.forEach(function (p) { if (cond[p.id] && save.planes.indexOf(p.id) < 0) { save.planes.push(p.id); got.push(p); } });
     return got;
   }
+  var NIJI = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 -24 68 40"><defs><linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#ff9aa2"/><stop offset=".25" stop-color="#ffd59a"/><stop offset=".5" stop-color="#b9f3a8"/><stop offset=".75" stop-color="#9adcff"/><stop offset="1" stop-color="#d0a8ff"/></linearGradient><linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#e06c8a"/><stop offset=".5" stop-color="#6cc7b0"/><stop offset="1" stop-color="#7a86e0"/></linearGradient></defs><path d="M27 0L-27-20L-20-6z" fill="url(#b)"/><path d="M27 0L-17 0L-23 9z" fill="#8f86c8"/><path d="M27 0Q0-4-25-12L-17 0z" fill="url(#a)"/></svg>');
   function buildHangar() {
     var box = $('planes'); box.innerHTML = '';
     PL.forEach(function (p, i) {
       var own = save.planes.indexOf(p.id) >= 0, d = document.createElement('button'); d.type = 'button'; d.className = 'pl' + (own ? '' : ' lock') + (save.sel === i ? ' sel' : '');
-      d.innerHTML = '<img src="assets/plane' + i + '.webp" alt="" width="110" height="54" style="width:110px;height:54px;object-fit:contain;' + (own ? '' : 'filter:brightness(0) opacity(.45);') + '"><b>' + (own ? p.name : '？？？') + '</b><span>' + (own ? (save.sel === i ? '使用中' : 'タップで選ぶ') : p.how) + '</span>';
+      d.innerHTML = '<img src="' + (p.rainbow ? NIJI : 'assets/plane' + i + '.webp') + '" alt="" width="110" height="54" style="width:110px;height:54px;object-fit:contain;' + (own ? '' : 'filter:brightness(0) opacity(.45);') + '"><b>' + (own ? rb(p.name) : '？？？') + '</b><span>' + (own ? (save.sel === i ? '使用中' : 'タップで選ぶ') : rb(p.how) + (p.rainbow ? '(' + misCount() + '/18)' : '')) + '</span>';
       d.addEventListener('click', function () { if (!own) return; save.sel = i; store(); Snd.sfx('ui'); buildHangar(); });
       box.appendChild(d);
     });
@@ -2081,7 +2125,11 @@ var Snd = (function () {
     R.secrets.forEach(function (g) { if (sec.indexOf(g) < 0) { sec.push(g); secNew++; } }); save.sec[id] = sec;
     save.runs++; save.stitches += st;
     if (isBest) { save.best[id] = { t: t, laps: R.lapT.slice(0, 2), rank: rank, st: st, stars: stars, cr: R.crashes }; ghostSave(id, R.trail); }
+    var mStat = { st: st, stars: stars, pairs: course.pairs.length, cr: R.crashes, lap: [R.lapT[0] || 0, R.lapT[1] || 0], rank: rank, sec: R.secrets.length, kmh: Math.round(R.maxV * 0.36) }, mOld = misOf(id), mNew = [0, 0, 0], mAny = 0;
+    MIS[id].forEach(function (m, n) { if (!mOld[n] && misOk(m, mStat)) { mOld[n] = 1; mNew[n] = 1; mAny = 1; } });
+    if (mAny) { if (!save.ms) save.ms = {}; save.ms[id] = mOld; }
     var got = unlockCheck(); store();
+    $('rMis').innerHTML = misHtml(id, mNew);
     Gfx.poster($('poster'), course, R.trail, R.streams, { title: 1, time: t });
     $('rRank').textContent = rank; $('rRank').className = 'rk big rk' + rank; $('rTime').textContent = Gfx.fmt(t);
     $('rBest').textContent = isBest ? (prev ? '自己ベスト更新  −' + (prev.t - t).toFixed(2) : 'はじめての記録') : '自己ベスト ' + Gfx.fmt(prev.t) + '  (+' + (t - prev.t).toFixed(2) + ')';
@@ -2089,9 +2137,9 @@ var Snd = (function () {
     var nx = rank === 'S' ? '' : '  ・  次の評価まで −' + (t - RANK[id][rank === 'A' ? 0 : rank === 'B' ? 1 : 2]).toFixed(2);
     $('rLaps').innerHTML = '1周目 ' + Gfx.fmt(R.lapT[0]) + '　2周目 ' + Gfx.fmt(R.lapT[1]) + '<br>縫い目 ' + st + '/' + course.pairs.length + (stars ? '(★' + stars + ')' : '') + '　隠しルート ' + sec.length + '/' + course.nGold + '　墜落 ' + R.crashes + '<br><span class="dim">最高 ' + Math.round(R.maxV * 0.36) + ' km/h' + nx + '</span>';
     $('rTip').innerHTML = tipFor(st, stars, rank, id, t).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
-    var u = ''; got.forEach(function (p) { u += '<div class="unl">機体「' + p.name + '」を解放</div>'; }); if (secNew) u += '<div class="unl">隠しルートを新しく ' + secNew + ' つ発見</div>'; $('rUnl').innerHTML = u;
+    var u = ''; got.forEach(function (p) { u += '<div class="unl">機体「' + rb(p.name) + '」を解放</div>'; }); if (secNew) u += '<div class="unl">隠しルートを新しく ' + secNew + ' つ発見</div>'; $('rUnl').innerHTML = u;
     $('bNext').style.display = ci < courses.length - 1 ? '' : 'none';
-    if (isBest) Snd.sfx('record');
+    if (isBest) Snd.sfx('record'); else if (mAny) Snd.sfx('secret');
     go('result'); state = 'result';
   }
 
@@ -2159,7 +2207,7 @@ var Snd = (function () {
   on('bWipe', function () {
     if (!wipeArm) { wipeArm = 1; $('bWipe').textContent = 'もう一度押すと 記録をすべて消去'; setTimeout(function () { wipeArm = 0; $('bWipe').textContent = '記録を消す'; }, 4000); return; }
     try { courses.forEach(function (c) { localStorage.removeItem(KEY + '.g.' + c.id); }); localStorage.removeItem(KEY); } catch (e) { }
-    save.best = {}; save.sec = {}; save.sel = 0; save.runs = 0; save.stitches = 0; save.planes = ['white']; store(); wipeArm = 0; $('bWipe').textContent = '消去しました'; buildCards(); pick(ci, false);
+    save.best = {}; save.sec = {}; save.ms = {}; save.sel = 0; save.runs = 0; save.stitches = 0; save.planes = ['white']; store(); wipeArm = 0; $('bWipe').textContent = '消去しました'; buildCards(); pick(ci, false);
   });
   on('bPause', function () { setPause(true); }); on('bRetry', restart);
   on('bResume', function () { setPause(false); }); on('bRestart', function () { paused = false; restart(); }); on('bQuit', function () { Snd.sfx('ui'); go('select'); });
