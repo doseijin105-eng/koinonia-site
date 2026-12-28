@@ -210,7 +210,7 @@ K.week = function(def){
     const left = () => def.cards.filter(c => !given[c.k] && !Object.values(cells).some(x => x.card === c.k));
     const draw = () => {
       grid.innerHTML = ''; grid.append(el('div', { class: 'cell head' })); def.slots.forEach(s => grid.append(el('div', { class: 'cell head', text: s })));
-      def.days.forEach((d, di) => { grid.append(el('div', { class: 'cell head', text: d }));
+      def.days.forEach((d, di) => { grid.append(el('div', { class: 'cell head', text: window.KI18N && KI18N.lang === 'en' ? KI18N.tr(d + '曜') : d }));
         def.slots.forEach((s, si) => { const id = di + '-' + si, x = cells[id];
           if (!x){ grid.append(el('div', { class: 'cell fix', text: '—' })); return; }
           if (x.fix){ grid.append(el('div', { class: 'cell fix', text: x.fix })); return; }

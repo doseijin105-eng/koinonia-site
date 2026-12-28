@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>羊を飼う人 ― 言葉にならない日曜日 ―</title>
+<script src="/i18n.js" data-dict="en.js" data-in=".tBtns" data-watch="#screen" data-style="min-height:44px;margin:8px auto 0;padding:6px 18px;border:1px solid rgba(255,255,255,.55);border-radius:12px;background:rgba(40,32,24,.5);color:#fff;font:600 14px system-ui,sans-serif;display:block"></script>
+<style>html[lang=en] .chip.voice::after{content:"(what I wanted to say)"}html[lang=en] .box.gist::before{content:"Gist (this game’s summary, not the Bible text)"}html[lang=en] .box.limit::before{content:"⚠ Limits in applying it"}html[lang=en] .menu button.done::after{content:"Done"}html[lang=en] .tl .clash::after{content:" ⚠ overlaps"}</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="コイノニア ゲームひろば">
 <meta property="og:title" content="羊を飼う人 ― 言葉にならない日曜日 ―">
@@ -981,8 +983,10 @@ ${e.blush ? '<g fill="#e58f7a" opacity=".28"><ellipse cx="74" cy="118" rx="9" ry
     speaker(who);
     K.logAdd(who, text, o.k || (who === 'n' ? 'n' : who === 'me' ? 'm' : 'h'));
     if (K.rec) K.rec.push([who === 'me' ? 'm' : who === 'n' ? 'n' : 'h', text]);
-    K._full = text; nb.classList.remove('ready');
-    let i = 0; const full = text;
+    /* 英語のときは、記録は日本語のまま、出す文だけを訳してから順に出す */
+    const EN = !!(window.KI18N && KI18N.lang === 'en'), full = EN ? KI18N.tr(text) : text;
+    K._full = full; nb.classList.remove('ready');
+    let i = 0;
     const done = () => { typing = null; tx.textContent = full; if (o.hold) res(); else nb.classList.add('ready'); };
     if (o.hold) { nb.hidden = true; nextFn = null; }
     else { nb.hidden = false; nextFn = () => { if (typing) { clearTimeout(typing); done(); return; } nextFn = null; nb.classList.remove('ready'); res(); }; }
@@ -990,7 +994,7 @@ ${e.blush ? '<g fill="#e58f7a" opacity=".28"><ellipse cx="74" cy="118" rx="9" ry
     tx.textContent = '';
     const step = () => {
       if (i >= full.length) { done(); return; }
-      const ch = full[i++]; tx.textContent = full.slice(0, i);
+      i += EN ? 2 : 1; const ch = full[i - 1]; tx.textContent = full.slice(0, i);
       const w = ch === '…' ? 210 : ch === '。' || ch === '？' || ch === '！' ? 190 : ch === '、' ? 110 : ch === '\n' ? 160 : 26;
       if (K.audio && i % 3 === 1 && who !== 'n') K.audio.sfx('tick');
       typing = setTimeout(step, w);

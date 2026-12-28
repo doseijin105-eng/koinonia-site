@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>午前零時の忘れ物係</title>
+<script src="/i18n.js" data-dict="en.js" data-in="body.title #acts" data-watch="#acts" data-style="min-height:48px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:transparent;color:#bfb198"></script>
+<style>html[lang=en] .tabs button{padding:0 5px;font-size:12.5px;letter-spacing:0}html[lang=en] .grid{font-size:11px}html[lang=en] .grid td button{min-width:36px}html[lang=en] #nav button{font-size:14px;letter-spacing:0}</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="コイノニア ゲームひろば">
 <meta property="og:title" content="午前零時の忘れ物係">
@@ -247,14 +249,15 @@ function bust(p,k,x,y,sc){ sc=sc||1;
   <path d="M0 -80 Q34 -78 32 -40 Q30 0 0 2Z" fill="url(#${p}shade)" opacity=".55"/></g>`;
 }
 // ---- 切符
+const EN=!!(window.KI18N&&KI18N.lang==='en'); // 英語のときは、絵の中の字を小さくして枠に収める
 function ticket(kind,o){ o=o||{}; const yuki=kind==='yuki';
   const base=o.old?'#e3d3ae':'#eadcbd';
   return `<g ${o.t?`transform="${o.t}"`:''} ${o.op?`opacity="${o.op}"`:''}><rect x="-88" y="-30" width="176" height="60" rx="3" fill="${base}" stroke="#8a7a58" stroke-width="1"/>
   <rect x="-88" y="-30" width="176" height="13" fill="#b4573f" opacity=".75"/>
   <path d="M-88 -30 v60" stroke="#8a7a58" stroke-width="2" stroke-dasharray="3 3"/>
   <text x="-80" y="-20" font-family="${SERIF}" font-size="9" fill="#fff5e0" font-weight="700">往復乗車券 〈しののめ〉</text>
-  <text x="-80" y="12" font-family="${SERIF}" font-size="24" font-weight="700" fill="#2a2118">${yuki?'ゆき':'かえり'}</text>
-  <text x="${yuki?-18:2}" y="4" font-family="${SERIF}" font-size="13" fill="#2a2118">${yuki?'雪代 → 汐見':'汐見 → 雪代'}</text>
+  <text x="-80" y="12" font-family="${SERIF}" font-size="${EN&&!yuki?17:24}" font-weight="700" fill="#2a2118">${yuki?'ゆき':'かえり'}</text>
+  <text x="${yuki?-18:2}" y="4" font-family="${SERIF}" font-size="${EN?8.6:13}" fill="#2a2118">${yuki?'雪代 → 汐見':'汐見 → 雪代'}</text>
   <text x="${yuki?-18:2}" y="22" font-family="${SERIF}" font-size="14" font-weight="700" fill="#7a2a1e">№0314</text>
   ${yuki&&!o.noPunch?'<path d="M70 30 l8 0 l-4 -9z" fill="#1a1410"/>':''}
   <circle cx="72" cy="0" r="11" fill="none" stroke="#a8402c" stroke-width="1.3" opacity=".6"/><text x="72" y="4" text-anchor="middle" font-family="${SERIF}" font-size="8" fill="#a8402c" opacity=".7">3.14</text></g>`;
@@ -262,8 +265,8 @@ function ticket(kind,o){ o=o||{}; const yuki=kind==='yuki';
 function ticketBack(o){ o=o||{};
   return `<g ${o.t?`transform="${o.t}"`:''}><rect x="-88" y="-30" width="176" height="60" rx="3" fill="#dccba6" stroke="#8a7a58" stroke-width="1"/>
   <path d="M88 -30 v60" stroke="#8a7a58" stroke-width="2" stroke-dasharray="3 3"/>
-  <text x="-74" y="-4" font-family="${SERIF}" font-size="15" fill="#5a5148" opacity=".8" transform="rotate(-3)">零時 峠 窓ぎわに${o.full?'います':''}</text>
-  ${o.full?`<text x="52" y="20" font-family="${SERIF}" font-size="14" fill="#5a5148" opacity=".8" transform="rotate(-3)">母</text>`:''}
+  ${EN?`<text x="-70" y="-10" font-family="${SERIF}" font-size="13" fill="#5a5148" opacity=".8" transform="rotate(-3)">Midnight. The pass.</text><text x="-70" y="7" font-family="${SERIF}" font-size="13" fill="#5a5148" opacity=".8" transform="rotate(-3)">${o.full?'I’ll be at the window':'By the window'}</text>`:`<text x="-74" y="-4" font-family="${SERIF}" font-size="15" fill="#5a5148" opacity=".8" transform="rotate(-3)">零時 峠 窓ぎわに${o.full?'います':''}</text>`}
+  ${o.full?`<text x="${EN?30:52}" y="${EN?23:20}" font-family="${SERIF}" font-size="14" fill="#5a5148" opacity=".8" transform="rotate(-3)">母</text>`:''}
   <path d="M-70 30 l-8 0 l4 -9z" fill="#1a1410"/></g>`;
 }
 // ---- 品物(300x220)
@@ -271,13 +274,13 @@ function item(id,back){ const p='i'+(uid++); let g='';
   const bg=`<rect width="300" height="220" rx="10" fill="#2a1a10"/><ellipse cx="150" cy="120" rx="150" ry="90" fill="${C.amber}" opacity=".13"/><rect x="0" y="150" width="300" height="70" fill="#1d120b" opacity=".5"/>`;
   if(id==='t') g = back? ticketBack({t:'translate(150,108) scale(1.35)'}) : ticket('yuki',{t:'translate(150,108) scale(1.35)',old:1});
   if(id==='p') g = `<g transform="translate(150,112) rotate(-12)"><rect x="-90" y="-9" width="150" height="18" rx="2" fill="#d08a1e"/><rect x="-90" y="-9" width="150" height="5" fill="#f0b040" opacity=".7"/><path d="M60 -9 L92 0 L60 9Z" fill="#e8cfa0"/><path d="M80 -3.4 L92 0 L80 3.4Z" fill="#c07a10"/>
-     ${back?`<rect x="-62" y="-10" width="54" height="20" fill="#efe3c8"/><text x="-35" y="4" text-anchor="middle" font-family="${SERIF}" font-size="8.5" fill="#2a2118">画材 ノクターン</text>`:`<rect x="-62" y="-10" width="54" height="20" fill="#e6d6b4"/>`}</g>`;
-  if(id==='m') g = back? `<g transform="translate(150,112)"><rect x="-78" y="-52" width="156" height="104" rx="6" fill="#6a4426" stroke="#2a180c" stroke-width="2"/><rect x="-58" y="-30" width="116" height="60" rx="3" fill="#c8a35a" stroke="#8a6a2a"/><text x="0" y="-6" text-anchor="middle" font-family="${SERIF}" font-size="13" fill="#3a2a10">文乃先生へ</text><text x="0" y="16" text-anchor="middle" font-family="${SERIF}" font-size="9.5" fill="#3a2a10">第三十二回卒業生一同</text>${[[-68,-42],[68,-42],[-68,42],[68,42]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3" fill="#2a180c"/>`).join('')}</g>`
+     ${back?`<rect x="-62" y="-10" width="54" height="20" fill="#efe3c8"/><text x="-35" y="4" text-anchor="middle" font-family="${SERIF}" font-size="${EN?5:8.5}" fill="#2a2118">画材 ノクターン</text>`:`<rect x="-62" y="-10" width="54" height="20" fill="#e6d6b4"/>`}</g>`;
+  if(id==='m') g = back? `<g transform="translate(150,112)"><rect x="-78" y="-52" width="156" height="104" rx="6" fill="#6a4426" stroke="#2a180c" stroke-width="2"/><rect x="-58" y="-30" width="116" height="60" rx="3" fill="#c8a35a" stroke="#8a6a2a"/><text x="0" y="-6" text-anchor="middle" font-family="${SERIF}" font-size="13" fill="#3a2a10">文乃先生へ</text><text x="0" y="16" text-anchor="middle" font-family="${SERIF}" font-size="${EN?7.6:9.5}" fill="#3a2a10">第三十二回卒業生一同</text>${[[-68,-42],[68,-42],[-68,42],[68,42]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3" fill="#2a180c"/>`).join('')}</g>`
      : `<g transform="translate(150,116)"><path d="M-74 -30 L74 -30 L84 40 L-84 40Z" fill="#7a4e2a" stroke="#2a180c" stroke-width="2"/><path d="M-74 -30 L74 -30 L66 -48 L-66 -48Z" fill="#9a6a3a" stroke="#2a180c" stroke-width="2"/><path d="M-40 6 q40 -22 80 0" stroke="#c8a35a" stroke-width="2" fill="none"/><circle cx="0" cy="12" r="4" fill="#c8a35a"/><path d="M84 6 h22 v-16" stroke="#c8a35a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="106" cy="-14" r="6" fill="#e6d6b4"/></g>`;
-  if(id==='d') g = back? `<g transform="translate(150,112)"><ellipse rx="92" ry="60" fill="#e9ece8" stroke="#22364a" stroke-width="4"/><ellipse rx="52" ry="33" fill="none" stroke="#c9cfcc" stroke-width="3"/><rect x="-78" y="-18" width="62" height="24" fill="#f4ecd0" stroke="#8a7a58" transform="rotate(-8)"/><text x="-48" y="-6" text-anchor="middle" font-family="${SERIF}" font-size="9" fill="#2a2118" transform="rotate(-8)">汐見駅 売店</text>
+  if(id==='d') g = back? `<g transform="translate(150,112)"><ellipse rx="92" ry="60" fill="#e9ece8" stroke="#22364a" stroke-width="4"/><ellipse rx="52" ry="33" fill="none" stroke="#c9cfcc" stroke-width="3"/><rect x="-78" y="-18" width="62" height="24" fill="#f4ecd0" stroke="#8a7a58" transform="rotate(-8)"/><text x="-48" y="-6" text-anchor="middle" font-family="${SERIF}" font-size="${EN?6:9}" fill="#2a2118" transform="rotate(-8)">汐見駅 売店</text>
        <g transform="translate(34,6)"><circle r="27" fill="#f1e6c9" stroke="#8a7a58"/><circle r="22" fill="none" stroke="#2c5a8a" stroke-width="1.5"/><path d="M-8 -6 a11 11 0 1 0 12 14 a9 9 0 1 1 -12 -14z" fill="#2c5a8a"/><path d="M10 -9 l2 5 5 0 -4 3 2 5 -5 -3 -5 3 2 -5 -4 -3 5 0z" fill="#2c5a8a"/></g></g>`
      : `<g transform="translate(150,116)"><ellipse rx="96" ry="50" fill="#f3f5f1" stroke="#22364a" stroke-width="4"/><ellipse cy="4" rx="64" ry="30" fill="#e2e7e3"/><ellipse cy="6" rx="42" ry="19" fill="none" stroke="#fffdf4" stroke-width="5" opacity=".9"/><ellipse cy="6" rx="42" ry="19" fill="none" stroke="#cfd5cf" stroke-width="1"/></g>`;
-  if(id==='w') g = back? `<g transform="translate(150,116)"><circle r="68" fill="#b9b9b9" stroke="#5a5a5a" stroke-width="3"/><circle r="58" fill="#cfcfcf"/><rect x="-7" y="-92" width="14" height="22" rx="4" fill="#9a9a9a"/><circle cy="-98" r="12" fill="none" stroke="#9a9a9a" stroke-width="5"/><text y="-6" text-anchor="middle" font-family="${SERIF}" font-size="26" font-weight="700" fill="#3a3a3a">K.S</text><text y="20" text-anchor="middle" font-family="${SERIF}" font-size="12" fill="#3a3a3a">機関区 貸与</text></g>`
+  if(id==='w') g = back? `<g transform="translate(150,116)"><circle r="68" fill="#b9b9b9" stroke="#5a5a5a" stroke-width="3"/><circle r="58" fill="#cfcfcf"/><rect x="-7" y="-92" width="14" height="22" rx="4" fill="#9a9a9a"/><circle cy="-98" r="12" fill="none" stroke="#9a9a9a" stroke-width="5"/><text y="-6" text-anchor="middle" font-family="${SERIF}" font-size="26" font-weight="700" fill="#3a3a3a">K.S</text><text y="20" text-anchor="middle" font-family="${SERIF}" font-size="${EN?9:12}" fill="#3a3a3a">機関区 貸与</text></g>`
      : `<g transform="translate(150,116)"><circle r="68" fill="#b9b9b9" stroke="#5a5a5a" stroke-width="3"/><circle r="58" fill="#fbf8ee"/><rect x="-7" y="-92" width="14" height="22" rx="4" fill="#9a9a9a"/><circle cy="-98" r="12" fill="none" stroke="#9a9a9a" stroke-width="5"/>${Array.from({length:12},(_,i)=>`<rect x="-1.5" y="-54" width="3" height="${i%3?6:11}" fill="#1a1a1a" transform="rotate(${i*30})"/>`).join('')}<path d="M0 0 L-17 -27" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/><path d="M0 0 L5 -44" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/><g class="sec"><path d="M0 8 L0 -48" stroke="#a8402c" stroke-width="1.4"/></g><circle r="3.5" fill="#1a1a1a"/></g>`;
   if(id==='g') g = `<g transform="translate(150,116)"><ellipse cx="-44" rx="36" ry="26" fill="#cfe2ea" fill-opacity=".25" stroke="#c8a35a" stroke-width="3"/><ellipse cx="44" rx="36" ry="26" fill="#cfe2ea" fill-opacity=".25" stroke="#c8a35a" stroke-width="3"/><path d="M-8 -4 q8 -8 16 0" stroke="#c8a35a" stroke-width="3" fill="none"/>
      ${back?`<path d="M-80 -4 L-118 -36 M80 -4 L118 -36" stroke="#c8a35a" stroke-width="3"/><rect x="88" y="-40" width="40" height="14" rx="2" fill="#2a1a10" stroke="#c8a35a" transform="rotate(-40 100 -30)"/><text x="104" y="-22" text-anchor="middle" font-family="${SERIF}" font-size="9" fill="#ffdca6" transform="rotate(-40 100 -30)">+1.50</text>`:`<path d="M-80 -4 L-112 4 M80 -4 L112 4" stroke="#c8a35a" stroke-width="3"/><path d="M-62 -10 l14 -8 M26 -10 l14 -8" stroke="#fff" stroke-width="2" opacity=".5"/>`}</g>`;
@@ -550,8 +553,8 @@ function nextLine(){ if(typing){ clearInterval(typing); typing=null; $('#text').
 function logLine(who,txt){ if(!S||!txt) return; if(!S.log) S.log=[]; const L=S.log, last=L[L.length-1]; if(last&&last[0]===who&&last[1]===txt) return; L.push([who,txt]); if(L.length>150) L.splice(0,L.length-150); }
 function setFace(who,txt){ const f=$('#face'), ok=who&&D.people[who]&&/^[KFWHYA]$/.test(who); f.hidden=!ok; $('#panel').classList.toggle('hasface',!!ok); if(ok){ const src='assets/face/'+who+(/[！？!?…]/.test(txt||'')?'_b':'')+'.webp'; if(f.getAttribute('src')!==src) f.src=src; } }
 function showLine(who,txt){ logLine(who,txt); skipBtn(); setFace(who,txt); const w=$('#who'); curWho=who; if(who==='n'){ w.hidden=true; $('#text').className='narr'; } else { w.hidden=false; w.textContent=D.people[who]?D.people[who].name:who; $('#text').className='talk'; }
-  full=txt; let i=0; const t=$('#text'); t.textContent=''; $('#next').hidden=true;
-  typing=setInterval(()=>{ i+=2; t.textContent=full.slice(0,i); if(i>=full.length){ clearInterval(typing); typing=null; $('#next').hidden=false; } },34); }
+  const en=window.KI18N&&KI18N.lang==='en'; full=en?KI18N.tr(txt):txt; let i=0; const t=$('#text'); // 英語は先に訳してから1字ずつ出す t.textContent=''; $('#next').hidden=true;
+  typing=setInterval(()=>{ i+=en?4:2; t.textContent=full.slice(0,i); if(i>=full.length){ clearInterval(typing); typing=null; $('#next').hidden=false; } },34); }
 function still(text,who){ // 会話でない一言を出して、そのまま操作を待つ
   if(text&&text.length>12) logLine(who||'n',text); skipBtn(); if(typing){ clearInterval(typing); typing=null; } Q=[]; qDone=null; $('#panel').classList.remove('live'); setFace(who,text); const w=$('#who'); if(who){ w.hidden=false; w.textContent=D.people[who].name; $('#text').className='talk'; } else { w.hidden=true; $('#text').className='narr'; } $('#text').textContent=text; $('#next').hidden=true; }
 $('#panel').addEventListener('click',()=>{ if($('#panel').classList.contains('live')){ nextLine(); } });
@@ -628,7 +631,7 @@ function wipe(o){ // o:{kind,w,h,sill,semi:[rect],target:rect,hot:[{id,x,y,w,h}]
     for(let i=0;i<260;i++){ const x=rnd()*o.w,y=rnd()*fogTop,rr=1+rnd()*2.6; bx.fillStyle='rgba(235,242,248,'+(0.10+rnd()*0.18)+')'; bx.beginPath(); bx.arc(x,y,rr,0,7); bx.fill(); }
     if(fogTop<o.h) bx.drawImage(sharp,0,fogTop,o.w,o.h-fogTop,0,fogTop,o.w,o.h-fogTop);
     ready=true; dirty=true; };
-  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ART.behind(o.kind,o.w,o.h,o.opt));
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent((s=>window.KI18N&&KI18N.lang==='en'?s.replace(/>([^<>]+)</g,(m,x)=>'>'+KI18N.tr(x)+'<'):s)(ART.behind(o.kind,o.w,o.h,o.opt)));
   function draw(){ if(!ready||!dirty) return; dirty=false; cx.drawImage(blur,0,0); const tx=T.getContext('2d'); tx.globalCompositeOperation='source-over'; tx.clearRect(0,0,o.w,o.h); tx.drawImage(sharp,0,0); tx.globalCompositeOperation='destination-in'; tx.drawImage(M,0,0); cx.drawImage(T,0,0); }
   let alive=true; (function loop(){ if(!alive) return; draw(); requestAnimationFrame(loop); })();
   const pos=e=>{ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*o.w/r.width,y:(e.clientY-r.top)*o.h/r.height}; };

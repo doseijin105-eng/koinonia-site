@@ -25,7 +25,7 @@
   };
 
   /* ふりかえりの「ほかの人の席から」:名前の横に、小さな写真を添える */
-  K.voiceHTML = v => { const w = Object.keys(K.art.cast).find(k => k !== 'me' && K.art.cast[k].name === v[0]); return `<div class="view${w ? ' vf' : ''}">${w ? `<span class="vp" aria-hidden="true">${K.art.face(w, 'n')}</span>` : ''}<b>${K.esc(v[0])}</b><span>${K.esc(v[1]).replace(/\n/g, "<br>")}</span></div>`; };
+  K.voiceHTML = v => { const w = Object.keys(K.art.cast).find(k => k !== 'me' && K.art.cast[k].name === v[0]); return `<div class="view${w ? ' vf' : ''}">${w ? `<span class="vp" aria-hidden="true">${K.art.face(w, 'n')}</span>` : ''}<b>${K.esc(v[0])}</b><span>${K.esc(K.tt(v[1])).replace(/\n/g, "<br>")}</span></div>`; };
   /* 感想の入口。さわったときだけ、別の画面でGoogleフォームが開く(ゲームからは何も送らない) */
   K.fbHTML = t => `<a class="go2 fb" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/forms/d/e/1FAIpQLSc6YaFFRYaTUv_Qp9GB1eCB71IPKtZz9Tjc6NPLDZqMoHYL-g/viewform?usp=pp_url&amp;entry.338812382=${encodeURIComponent('最後の椅子')}">${t || '感想を書く'}<small>アンケート・3〜4分・名前は書きません</small></a>`;
 

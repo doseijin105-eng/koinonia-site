@@ -144,6 +144,8 @@ function transfer(){
 function transferTo(n){ const y = K.$('#screen').scrollTop; transfer(); K.$('#screen').scrollTop = y; K.toast('町に届きました'); }
 function naming(){
   const t = T(), pad = el('div', { class: 'pad' }); K.backTo = () => view({}); const inp = el('input', { class: 'nm', id: 'tnm', type: 'text', maxlength: 10, placeholder: '灯りの町', value: t.nm, 'aria-label': '町の名前' }), A = ['みずうみ', '灯', 'こがらし', 'ゆうなぎ', 'わすれな', '坂の上', 'ひだまり', '七つ星', '川ばた', '雨あがり'], B = ['町', '村', '通り', 'ヶ丘', '台'];
+  // 英語のときの「おまかせ」は、10文字に入る英語の町の名前にする
+  if (window.KI18N && KI18N.lang === 'en') { A.splice(0, 10, 'Lake', 'Lamp', 'Moon', 'Star', 'Sun', 'Hill', 'River', 'Rain', 'Clover', 'Wind'); B.splice(0, 5, 'dale', 'ford', 'port', 'side', 'wood'); }
   pad.append(...K.topBar('町の名前', '町へ'), el('p', { class: 'note', text: '絵はがきと合言葉にのります。自分や人の本名、学校名は使わないでください。' }), el('div', { class: 'nmr' }, inp, el('button', { class: 'btn ghost', text: 'おまかせ', on: { click: () => { const r = a => a[Math.floor(Math.random() * a.length)]; inp.value = r(A) + r(B); K.audio.sfx('pen'); } } })), el('div', { class: 'row' }, el('button', { class: 'btn', text: 'これにする', on: { click: () => { t.nm = inp.value.trim().slice(0, 10); K.save(); K.audio.sfx('stamp'); view({}); } } }))); K.screen(pad, true);
 }
 /* となり町から見る */

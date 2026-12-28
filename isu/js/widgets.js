@@ -5,7 +5,7 @@
 'use strict';
 (function () {
   const K = window.K, $ = K.$, $$ = K.$$, esc = K.esc;
-  const fmt = t => esc(t).replace(/\n/g, '<br>').replace(/【(.+?)】/g, '<b>$1</b>');
+  const fmt = t => esc(K.tt(t)).replace(/\n/g, '<br>').replace(/【(.+?)】/g, '<b>$1</b>');
   const mount = (cls, html) => { const p = K.el.panel; p.className = cls; p.innerHTML = html; p.onclick = null; p.scrollTop = 0; return p; };
   const auto = (kind, cfg) => K.auto ? Promise.resolve(K.auto.pick(kind, cfg)) : null;
   const se = n => K.audio.se(n);
@@ -13,7 +13,7 @@
   /* ── 部屋を調べる ── spots=[{id,label,title,body,x,y,z,hidden}] */
   K.observe = function (cfg) {
     cfg.spots = cfg.spots.filter(Boolean);
-    const a = auto('observe', cfg); if (a) return a.then(r => { cfg.spots.forEach(s => { if (r.includes(s.id)) { K.log.push({ w: s.title || s.label, t: String(s.body).replace(/<[^>]+>/g, '') }); if (s.onSee) s.onSee(); } }); return r; });
+    const a = auto('observe', cfg); if (a) return a.then(r => { cfg.spots.forEach(s => { if (r.includes(s.id)) { K.log.push({ w: s.title || s.label, t: K.plain(s.body) }); if (s.onSee) s.onSee(); } }); return r; });
     return new Promise(res => {
       const seen = [];
       const hot = cfg.spots.map(s => ({ id: s.id, x: s.x, y: s.y, z: s.z, label: s.label, quiet: s.hidden }));
@@ -26,7 +26,7 @@
       };
       const show = id => {
         const s = cfg.spots.find(x => x.id === id); if (!s) return;
-        if (!seen.includes(id)) { seen.push(id); if (s.onSee) s.onSee(); K.log.push({ w: s.title || s.label, t: String(s.body).replace(/<[^>]+>/g, '') }); }
+        if (!seen.includes(id)) { seen.push(id); if (s.onSee) s.onSee(); K.log.push({ w: s.title || s.label, t: K.plain(s.body) }); }
         se(s.se || 'page');
         const p = mount('p-card', `<div class="doc"><div class="dt">${esc(s.title || s.label)}</div><div class="db">${s.body}</div></div><button class="go1">もどる</button>`);
         $('.go1', p).onclick = () => { se('tap'); list(); };

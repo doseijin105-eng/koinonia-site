@@ -3,7 +3,7 @@
 'use strict';
 (function () {
   const K = window.K, A = K.art, $ = K.$, $$ = K.$$, esc = K.esc;
-  const fmt = t => esc(t).replace(/\n/g, '<br>');
+  const fmt = t => esc(K.tt(t)).replace(/\n/g, '<br>');
   const wait = (s, sel) => new Promise(r => { s.onclick = ev => { const b = ev.target.closest(sel); if (b && !b.disabled) { K.audio.se('tap'); r(b); } }; });
 
   /* ── 題字 ── */

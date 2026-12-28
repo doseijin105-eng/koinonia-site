@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1c2540">
 <title>ひび割れた食卓 ― 土星うさぎのクックと消えた四食 ―</title>
+<script src="/i18n.js" data-dict="en.js" data-in=".title .menu" data-watch="#stage" data-style="width:100%;min-height:40px;margin-top:8px;border:2px solid #fff6;border-radius:12px;background:#2a2f52cc;color:#fff6e2;font:700 14px system-ui,sans-serif" data-svgfit="1.15"></script>
+<style>html[lang=en] .pool:empty::after{content:"(empty)"!important}html[lang=en] .msgb.fwd::before{content:"Forwarded"!important}html[lang=en] .destb[aria-pressed="true"]::after{content:"✓ Send"!important}html[lang=en] .destb.sent::after{content:"✓ Sent"!important}</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="コイノニア ゲームひろば">
 <meta property="og:title" content="ひび割れた食卓 ― 土星うさぎのクックと消えた四食 ―">
@@ -803,7 +805,7 @@ function personFace(id, ex) {
   if (src) return h('img', { src, alt: '' });
   return h('div', { class: 'ini', style: { background: c.col || '#555' } }, c.ini || '・');
 }
-function fmt(text) { return esc(text).replace(/\*([^*\n]+)\*/g, '<em>$1</em>'); }
+function fmt(text) { if (window.KI18N) text = KI18N.tr(String(text)); return esc(text).replace(/\*([^*\n]+)\*/g, '<em>$1</em>'); }
 
 const UI = {
   stageEl: null, talkEl: null,

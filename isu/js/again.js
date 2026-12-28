@@ -4,7 +4,7 @@
 'use strict';
 (function () {
   const K = window.K, $ = K.$, $$ = K.$$, esc = K.esc;
-  const fmt = t => esc(t).replace(/\n/g, '<br>');
+  const fmt = t => esc(K.tt(t)).replace(/\n/g, '<br>');
   const N = 3, item = id => K.BAG.find(x => x.id === id);
   K.bagRun = null;
 

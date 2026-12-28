@@ -32,6 +32,8 @@ button,.btn,.iconbtn,.rtab,.topbar .brand{min-height:44px}
 .cb-ribbon rt,.es-title rt,.es-fin rt{font-size:.38em}
 </style>
 <title>モフ博士のうさぎクイズ</title>
+<script src="/i18n.js" data-dict="en.js" data-in=".foot" data-style="display:block;margin:10px auto 0;padding:8px 18px;border:1.5px solid var(--clover);border-radius:999px;background:var(--card);color:var(--clover);font:700 15px/1.2 system-ui,sans-serif"></script>
+<style>/* 英語のときだけ(題名の絵は日本語なので、上に英語の題名を足す) */html[lang=en] .titlescr::before{content:"Dr. Mofu’s Rabbit Quiz";font:700 26px/1.2 var(--f-display);color:var(--clover);text-align:center}html[lang=en] .titlescr small{text-align:center}html[lang=en] .topbar .hud{flex-wrap:wrap;justify-content:flex-end;flex-shrink:1}html[lang=en] .topbar .brand{flex:1 0 5em}html[lang=en] .certttl{font-size:32px;letter-spacing:.06em;padding-left:0}html[lang=en] .certname input{font-size:18px;width:min(260px,94%)}html[lang=en] .toast{width:max-content}html[lang=en] .toast b{white-space:normal}html[lang=en] .topbar .chip{padding-inline:7px;font-size:11.5px}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
@@ -1577,7 +1579,7 @@ function result(){
   if(BOARDS[m]) mountRankPanel(m, value);
   $("#share").onclick=()=>{
     const done=()=>{$("#copied").textContent="コピーしました。SNSやメッセージに貼り付けてどうぞ。"};
-    try{navigator.clipboard.writeText(shareText).then(done,()=>{$("#copied").textContent=shareText})}catch(e){$("#copied").textContent=shareText}
+    try{navigator.clipboard.writeText(window.KI18N?KI18N.tr(shareText):shareText).then(done,()=>{$("#copied").textContent=shareText})}catch(e){$("#copied").textContent=shareText}
   };
 }
 
@@ -2437,10 +2439,10 @@ function playScene(lines,done,opt={}){
     screen.querySelector(".a-mimi")?.classList.toggle("speak",who==="mimi"); screen.querySelector(".a-sora")?.classList.toggle("speak",who==="sora");
     if(who==="mimi") setMood(".a-mimi",mood||""); if(who==="hakase") setMood(".a-hk",mood||"");
     $("#vstep").textContent=`${k+1} / ${lines.length}`;
-    full=text; const el=$("#vtext"); el.textContent="";
+    full=window.KI18N?KI18N.tr(text):text; const el=$("#vtext"); el.textContent="";
     if(reduced){el.textContent=full;return}
     let c=0; clearInterval(typing);
-    typing=setInterval(()=>{c++; el.textContent=full.slice(0,c); if(c%3===0) tone([[520+Math.random()*80,.03,"sine",.025]]); if(c>=full.length){clearInterval(typing);typing=null}},32);
+    const step=window.KI18N&&KI18N.lang==="en"?2:1; typing=setInterval(()=>{c+=step; el.textContent=full.slice(0,c); if(c%3===0) tone([[520+Math.random()*80,.03,"sine",.025]]); if(c>=full.length){clearInterval(typing);typing=null}},32);
   };
   const next=()=>{
     if(typing){clearInterval(typing);typing=null;$("#vtext").textContent=full;return}

@@ -6,6 +6,7 @@ var FURI_DICT={"背中":[["背中","せなか"]],"上":[["上","うえ"]],"百�
    ・辞書を直すときは docs の手順で作り直す(tools/build_furi.py) */
 (function(){
   "use strict";
+  if(window.KI18N && KI18N.lang==="en") return; // 英語のときは、ふりがなは要らない
   var D = FURI_DICT, byFirst = new Map();
   Object.keys(D).forEach(function(k){ var c=k[0]; if(!byFirst.has(c)) byFirst.set(c,[]); byFirst.get(c).push(k); });
   byFirst.forEach(function(list){ list.sort(function(a,b){ return b.length-a.length; }); });

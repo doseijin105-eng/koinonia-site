@@ -6,6 +6,7 @@
 <meta name="description" content="スマホの「こまった」を、土星うさぎのクックと一緒に解決する喫茶店のゲーム。あやしい知らせの確かめ方やAI・動画・SNSとの付き合い方を、練習用の画面で体験できます。シニア向け・大きな文字・時間制限なし。">
 <script src="/analytics.js" defer></script>
 <title>土星うさぎのクックと喫茶ひとやすみ 〜まちのスマホ相談室〜</title>
+<script src="/i18n.js" data-dict="en.js" data-in=".title" data-watch="#stage" data-style="min-height:44px;margin-top:6px;padding:6px 20px;border:2px solid #6b4a2b55;border-radius:12px;background:#fffaf0;color:#5a3a22;font:700 15px system-ui,sans-serif" data-svgfit="1.3"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="コイノニア ゲームひろば">
 <meta property="og:title" content="土星うさぎのクックと喫茶ひとやすみ 〜まちのスマホ相談室〜">
@@ -921,7 +922,7 @@ document.addEventListener('visibilitychange',()=>{ if(!ctx) return; if(document.
 A.ttsOk=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
 A.speak=function(text){
   if(!A.ttsOk||!text) return;
-  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(text).replace(/[「」『』]/g,' ')); u.lang='ja-JP'; u.rate=.95; u.pitch=1.05; speechSynthesis.speak(u);}catch(e){}
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance((window.KI18N&&KI18N.lang==='en'?KI18N.tr(String(text)):String(text)).replace(/[「」『』]/g,' ')); u.lang='ja-JP'; u.rate=.95; u.pitch=1.05; speechSynthesis.speak(u);}catch(e){}
 };
 A.hush=function(){ if(A.ttsOk){ try{speechSynthesis.cancel()}catch(e){} } };
 window.AUDIO=A;
@@ -954,8 +955,10 @@ G.load=function(){
 G.save=function(){ if(!G.canSave) return; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ G.canSave=false; } };
 G.wipe=function(){ try{ localStorage.removeItem(KEY); }catch(e){} };
 G.reset=function(){ try{ localStorage.removeItem(KEY); }catch(e){} G.load(); };
-G.nm=()=> S.name? S.name+'さん':'あなた';
-const fill=t=>String(t).replace(/\{n\}/g,G.nm());
+// 英語(KI18N、en.js)のときは、「さん」を付けず、名前の入る文を先に訳す
+G.nm=()=> EN? S.name||'you': S.name? S.name+'さん':'あなた';
+const EN=window.KI18N&&KI18N.lang==='en';
+const fill=G.fill=t=>EN?KI18N.fill(t,S.name):String(t).replace(/\{n\}/g,G.nm());
 G.applySet=function(){
   const h=document.documentElement; h.classList.toggle('f2',S.set.font===2); h.classList.toggle('f3',S.set.font===3);
   document.body.classList.toggle('calm',!!S.set.calm);
@@ -2031,7 +2034,8 @@ M.coin=function(st){
 };
 
 /* ---------- 5) ひとつだけちがう ---------- */
-const PAIR=[[['め','ぬ'],['ね','れ'],['わ','ね'],['ほ','は'],['る','ろ'],['大','犬'],['日','目'],['鳥','島'],['王','玉'],['人','入']],[['右','石'],['牛','午'],['茶','菜'],['休','体'],['木','本'],['水','氷'],['刀','力'],['白','百'],['ソ','ン'],['シ','ツ']],[['待','持'],['緑','縁'],['鳥','烏'],['未','末'],['土','士'],['便','使'],['遺','遣'],['輸','輪'],['網','綱'],['候','侯']]];
+const HT=window.KI18N&&KI18N.hito; // 英語のときの、ことばの材料(en.js)
+const PAIR=HT?HT.pair:[[['め','ぬ'],['ね','れ'],['わ','ね'],['ほ','は'],['る','ろ'],['大','犬'],['日','目'],['鳥','島'],['王','玉'],['人','入']],[['右','石'],['牛','午'],['茶','菜'],['休','体'],['木','本'],['水','氷'],['刀','力'],['白','百'],['ソ','ン'],['シ','ツ']],[['待','持'],['緑','縁'],['鳥','烏'],['未','末'],['土','士'],['便','使'],['遺','遣'],['輸','輪'],['網','綱'],['候','侯']]];
 M.odd=function(st){
   const lv=st.lv, rounds=st.rounds||3; let r=0, ans; run=0; const used=[];
   const el=G.stage(head('ひとつだけ ちがうものは？')+`<div id="od"></div>`);
@@ -2044,14 +2048,14 @@ M.odd=function(st){
 };
 
 /* ---------- 6) ことば作り ---------- */
-const WORDS=[
+const WORDS=HT?HT.words:[
  [['コーヒー','朝の一杯。豆をひいて淹れます'],['アプリ','スマホに入れて使う道具'],['カメラ','写真をとる道具'],['ケーキ','お祝いの日の甘いもの'],['ひまわり','夏に咲く、大きな黄色い花'],['あさがお','朝にひらく、夏の花'],['ふうりん','チリンと鳴る、夏の音'],['こたつ','冬のぬくぬく。みかんが合います'],['すいか','夏のくだもの。種があります'],['メール','電子の手紙']],
  [['ログイン','名前と合言葉で、中に入ること'],['リンク','押すと、別の画面へ進むところ'],['マナー','まわりへの心くばり'],['ゆきだるま','冬の庭に立つ、白いお客さま'],['つりばし','谷にかかる、ゆれる橋'],['かざぐるま','風でくるくる回るおもちゃ'],['おりがみ','一枚の紙が、つるになります'],['たまごやき','お弁当の人気者。甘い派？ だし派？'],['てんきよほう','あしたの空を知らせます'],['はなみずき','春に白や桃色で咲く街路樹']],
  [['パスワード','だれにも教えない、合言葉'],['スクロール','画面を上下に動かすこと'],['ダウンロード','中身を自分の機械に取りこむこと'],['イヤホン','耳につけて、音を聞く道具'],['バッテリー','スマホの電気をためるところ'],['スクリーン','画面のこと'],['まちあわせ','時間と場所を決めて会うこと'],['ひなたぼっこ','縁側の、ねこの日課'],['おすそわけ','たくさんあるものを、ご近所へ'],['ゆうびんきょく','手紙や荷物を送るところ']]];
 M.word=function(st){
   const lv=st.lv, rounds=st.rounds||2, ws=some(WORDS[L5(lv,[0,1,1,2,2])],rounds), ex=L5(lv,[0,0,2,2,3]); let r=0, w, k, tiles; run=0;
   const el=G.stage(head('字をならべると？')+`<div id="wd"></div>`);
-  const fresh=()=>{ w=ws[r]; k=0; const cs=[...w[0]], kata=/[ァ-ヶ]/.test(w[0]), dec=some([...(kata?'アカサタナマラヨケテ':'あかさたなまらよけて')].filter(c=>!cs.includes(c)),ex); do tiles=shuffle(cs.concat(dec)).map(c=>({c})); while(tiles.map(t=>t.c).join('').startsWith(w[0])); cnt((r+1)+'／'+rounds+'問目'); draw(); };
+  const fresh=()=>{ w=ws[r]; k=0; const cs=[...w[0]], kata=/[ァ-ヶ]/.test(w[0]), dec=some([...(HT?HT.extra:kata?'アカサタナマラヨケテ':'あかさたなまらよけて')].filter(c=>!cs.includes(c)),ex); do tiles=shuffle(cs.concat(dec)).map(c=>({c})); while(tiles.map(t=>t.c).join('').startsWith(w[0])); cnt((r+1)+'／'+rounds+'問目'); draw(); };
   const draw=()=>{ const cs=[...w[0]]; $('#wd',el).innerHTML=`<div class="clue">${esc(w[1])}</div><div class="slots">${cs.map((c,i)=>`<span class="${i<k?'in':''}">${i<k||(lv<2&&i===0)?c:'　'}</span>`).join('')}</div><div class="tiles">${tiles.map((t,i)=>`<button data-i="${i}" ${t.u?'disabled class="used"':''}>${t.c}</button>`).join('')}</div>`; };
   G.say(ex?'まぎれこんだ字が '+ex+'つあります。使わない字は、そのままで大丈夫です。':'ヒントを読んで、はじめの字からタップしてください。','cook','think'); fresh();
   el.onclick=e=>{ const b=e.target.closest('.tiles button'); if(!b||b.disabled||k>=[...w[0]].length) return; const t=tiles[+b.dataset.i]; if(t.c!==[...w[0]][k]) return bad(b,(k+1)+'番目の字は、ほかの字のようです。'); good(); t.u=1; k++; G.hl(null); draw();
@@ -2060,8 +2064,8 @@ M.word=function(st){
 };
 
 /* ---------- 7) しりとり ---------- */
-const SIRI='りんご ごま まめ めだか からす すずめ めがね ねこ こま まくら らくだ だるま まり りす すいか かさ さくら らっぱ ぱせり あさがお おにぎり いぬ ぬりえ えび びわ わに にわとり とけい いか かめ めんこ こたつ つくし しか かえで でんわ わた たぬき きつね ねぎ ぎんがみ みずうみ みそしる くり くま つばめ つき きのこ このは はさみ みつばち ちず ちくわ わかめ ふくろう うさぎ うちわ うめぼし しお おりがみ なす なべ べんとう とけいだい つくえ えき ゆき やま もち てがみ さかな なまこ たいこ こけし しいたけ けいと とり とうふ ふね ねくたい いえ えほん たけのこ のり のこぎり のれん ふとん みかん らいおん きりん やかん だいこん ずかん ごはん かばん にんじん うどん こうえん しんかんせん さいふ ふうせん つりばし しまうま ひつじ じしん ひよこ ふうりん すみれ れもん れんこん れいぞうこ せみ せんべい いす'.split(' ').filter(w=>!/る$/.test(w));
-const isN=w=>/ん$/.test(w);
+const SIRI=HT?HT.chain:'りんご ごま まめ めだか からす すずめ めがね ねこ こま まくら らくだ だるま まり りす すいか かさ さくら らっぱ ぱせり あさがお おにぎり いぬ ぬりえ えび びわ わに にわとり とけい いか かめ めんこ こたつ つくし しか かえで でんわ わた たぬき きつね ねぎ ぎんがみ みずうみ みそしる くり くま つばめ つき きのこ このは はさみ みつばち ちず ちくわ わかめ ふくろう うさぎ うちわ うめぼし しお おりがみ なす なべ べんとう とけいだい つくえ えき ゆき やま もち てがみ さかな なまこ たいこ こけし しいたけ けいと とり とうふ ふね ねくたい いえ えほん たけのこ のり のこぎり のれん ふとん みかん らいおん きりん やかん だいこん ずかん ごはん かばん にんじん うどん こうえん しんかんせん さいふ ふうせん つりばし しまうま ひつじ じしん ひよこ ふうりん すみれ れもん れんこん れいぞうこ せみ せんべい いす'.split(' ').filter(w=>!/る$/.test(w));
+const isN=w=>(HT?HT.end:/ん$/).test(w);
 G._siri=SIRI;
 M.siri=function(st){
   const lv=st.lv, n=L5(lv,[4,5,5,6,7]), opt=L5(lv,[3,3,4,4,5]); let chain, k=0; run=0;
@@ -2079,7 +2083,7 @@ M.siri=function(st){
 
 /* ---------- 8) 飛び石 ---------- */
 M.steps=function(st){
-  const lv=st.lv, n=L5(lv,[8,12,12,12,16]), mode=L5(lv,['n','n','d','k','k']), kana='あいうえおかきく'; run=0;
+  const lv=st.lv, n=L5(lv,[8,12,12,12,16]), mode=L5(lv,['n','n','d','k','k']), kana=HT?HT.kana:'あいうえおかきく'; run=0;
   const seq=Array.from({length:n},(_,i)=>mode==='n'?i+1:mode==='d'?n-i:(i%2?kana[(i-1)/2]:i/2+1)).map(String), rows=Math.ceil((n+(n<16?4:0))/4), cells=shuffle(Array.from({length:rows*4},(_,i)=>i)).slice(0,n); let k=0;
   const say=mode==='n'?'1から順番に、石をわたりましょう。':mode==='d'?'こんどは大きい数から。'+n+'、'+(n-1)+'、'+(n-2)+'…と、わたりましょう。':'1、あ、2、い、3、う…と、数字と かなを かわりばんこに。';
   G.say(say,'cook','read'); const el=G.stage(head(mode==='k'?'数字と かなを かわりばんこに':mode==='d'?'大きい数から 順番に':'小さい数から 順番に')+`<div class="pond">${Array.from({length:rows*4},(_,c)=>{ const i=cells.indexOf(c); return i<0?'<span></span>':`<button data-i="${i}" style="transform:translate(${ri(-4,4)}px,${ri(-4,4)}px)">${seq[i]}</button>`; }).join('')}</div>`); cnt('あと'+n);
@@ -2276,7 +2280,7 @@ D.start=function(){
   const go=()=>{ ups=[]; let steps=[]; set.forEach((p,i)=>{ if(i) steps.push({t:'talk',lines:[[who,q.c[i-1]+(i===2?' さいごは、「':' つぎは、「')+p.name+'」。']]}); steps=steps.concat(mk(p)); });
     G.startEpisode({id:'daily',no:0,title:'きょうの一杯',steps},{title:'きょうの一杯',daily:{done:()=>{ S.lastSet=set.map(p=>p.id); fin(); }}}); };
   const fin=()=>{ const first=!S.daily[dk], cup=D.cups[Object.keys(S.daily).length%D.cups.length], n=S.pal[who]=(S.pal[who]||0)+1, mi=NEED.indexOf(n); if(first){ S.daily[dk]={cup:cup[0]}; S.cookies++; }
-    const w=D.words[(new Date().getDate()+cnt)%D.words.length].replace('{n}',G.nm());
+    const w=G.fill(D.words[(new Date().getDate()+cnt)%D.words.length]);
     ending({title:'きょうの一杯',pc:3,bn:first?6:4,party:true,head:`<div class="endcard"><h3>きょうの一杯、どうぞ</h3><div class="cup">${cup[0]}</div><p><b>${esc(cup[1])}</b></p><p class="take"><small>クックのひとこと</small>${esc(w)}</p>${first?'<p class="muted">🥕 にんじんクッキーも 1枚 もらいました</p>':''}</div>`,
       foot:mi>=0?`<div class="paper memoir"><div class="mh">${ART.portrait(who)}<b>${esc(ART.PEOPLE[who].name)}の 思い出話</b></div><p>${esc(q.m[mi])}</p><p class="muted">「思い出帳」で、いつでも読めます</p></div>`:'',
       btns:[{id:'dHome',l:'喫茶店にもどる',c:'primary',f:()=>G.home()},{id:'dAgain',l:'もう一杯(べつのお客さま)',f:()=>D.start()},{id:'dShelf',l:'あそび棚へ',f:()=>G.shelf()}]}); };
@@ -2396,7 +2400,7 @@ G.home=function(){
   if(gap>=3) hello='{n}、お久しぶりです。また会えて、うれしいです。';
   else if(dOpen&&!dDone&&!cur) hello=greet+' きょうの一杯、用意してありますよ。';
   const main=cur?`<i>☕</i><span>つづきから<small>第${cur.no}話「${esc(cur.title)}」</small></span>`:nx?`<i>☕</i><span>${n?'つぎの相談を聞く':'相談を聞く'}<small>第${nx.no}話「${esc(nx.title)}」</small></span>`:`<i>📖</i><span>もう一度、話をえらぶ<small>全${G.EPS.length}話 解決ずみ</small></span>`;
-  G.stage(`<div class="cafe">${ART.cafe(n,h>=18||h<5)}<button class="cookstand" id="hCook" aria-label="クックに話しかける">${ART.cookImg((new Date().getDate()+n)%2?'hello':'coffee')}</button></div><div class="homesay" id="hSay" aria-live="polite">${esc(hello.replace('{n}',G.nm()))}</div>
+  G.stage(`<div class="cafe">${ART.cafe(n,h>=18||h<5)}<button class="cookstand" id="hCook" aria-label="クックに話しかける">${ART.cookImg((new Date().getDate()+n)%2?'hello':'coffee')}</button></div><div class="homesay" id="hSay" aria-live="polite">${esc(G.fill(hello))}</div>
    <div class="homegrid">
     <button class="tile primary wide" id="hMain">${main}</button>
     <button class="tile wide ${dOpen?'':'lock'}" id="hDaily"><i>🍵</i><span>きょうの一杯<small>${dOpen?(dDone?'きょうの分は いただきました。もう一杯どうぞ':'日替わりのお客さまと、3つの頭の体操'):'第1話を終えると開きます'}</small></span>${dOpen&&!dDone?'<span class="dot">きょうの分</span>':''}</button>
@@ -2408,7 +2412,7 @@ G.home=function(){
     <button class="tile" id="hBook"><i>📔</i><span>思い出帳<small>絵や 思い出話</small></span></button>
     <button class="tile wide gold" id="hNote"><i>📒</i><span>学びノート<small>${n?"学んだこと "+n+"／"+G.EPS.length+"。いつでも見返せます":"学んだことが、ここに たまります"}</small></span></button>
    </div><p class="mocknote" style="margin-top:.6rem">クックをタップすると、おしゃべりできます。</p>`);
-  on('#hCook',()=>{ AUDIO.play('cook'); S.said=(S.said||0)+1; const t=S.said%5===1?SEASON[new Date().getMonth()]:CHAT[(S.said+new Date().getDate())%CHAT.length]; $('#hSay').textContent=t.replace('{n}',G.nm()); if(S.set.tts) AUDIO.speak($('#hSay').textContent); G.save(); });
+  on('#hCook',()=>{ AUDIO.play('cook'); S.said=(S.said||0)+1; const t=S.said%5===1?SEASON[new Date().getMonth()]:CHAT[(S.said+new Date().getDate())%CHAT.length]; $('#hSay').textContent=G.fill(t); if(S.set.tts) AUDIO.speak($('#hSay').textContent); G.save(); });
   on('#hMain',()=>{ if(cur) G.startEpisode(cur,{i:S.cur.i,flags:S.cur.flags,stars:S.cur.stars}); else if(nx) G.startEpisode(nx); else G.list(); });
   on('#hDaily',()=>{ if(dOpen) G.daily.start(); else G.modal({big:'🍵',title:'きょうの一杯',text:'第1話の相談を終えると、日替わりのお客さまがやってきます。それまでは「あそび棚」をどうぞ。'}); });
   on('#hList',G.list); on('#hCookP',G.cookPage); on('#hShelf',G.shelf); on('#hDeco',()=>G.decoPage()); on('#hBook',G.book); on('#hNote',G.notes);
@@ -2477,11 +2481,11 @@ G.cookPage=function(){
   const draw=(mood,line)=>{
     const nxt=SECRET.find(s=>s[0]>S.heart);
     G.stage(`<div class="scene" style="min-height:13rem"><div class="win"></div><div class="lamp"></div><div class="actor cook">${ART.cookImg(mood||'olive')}</div></div>
-     <div class="bubble" style="margin:.5rem 0"><div class="who">クック</div><p id="cpL">${esc((line||'ゆっくりしていってください。').replace('{n}',G.nm()))}</p></div>
+     <div class="bubble" style="margin:.5rem 0"><div class="who">クック</div><p id="cpL">${esc(G.fill(line||'ゆっくりしていってください。'))}</p></div>
      <div class="note">なかよし <span class="heart">${'♥'.repeat(Math.min(S.heart,10))||'♡'}</span> <b>${S.heart}</b>${nxt?`<br><small class="muted">あと${nxt[0]-S.heart}で、クックのひみつが1つ分かります</small>`:''}</div>
      <div class="stack"><button class="btn gold" id="cpT"><span class="ic">🥕</span><span>おやつをあげる<span class="sub">にんじんクッキー のこり ${S.cookies}枚</span></span></button>
      <div class="rowbtns"><button class="btn" id="cpC">💬 話す</button><button class="btn" id="cpP">🤲 なでる</button></div></div>
-     <div class="h2" style="margin-top:1rem">クックのひみつノート</div>`+SECRET.map((s,i)=>`<div class="note ${S.heart>=s[0]?'':'lock'}">${S.heart>=s[0]?esc(s[1].replace('{n}',G.nm())):'ひみつ '+(i+1)+'　(なかよし '+s[0]+' で分かります)'}</div>`).join(''));
+     <div class="h2" style="margin-top:1rem">クックのひみつノート</div>`+SECRET.map((s,i)=>`<div class="note ${S.heart>=s[0]?'':'lock'}">${S.heart>=s[0]?esc(G.fill(s[1])):'ひみつ '+(i+1)+'　(なかよし '+s[0]+' で分かります)'}</div>`).join(''));
     on('#cpT',()=>{ if(S.cookies<=0){ AUDIO.play('soft'); return draw('think','クッキーは、相談を1つ解決するか「きょうの一杯」でもらえます。'); }
       S.cookies--; S.heart++; G.save(); AUDIO.play('treat'); const sec=SECRET.find(s=>s[0]===S.heart);
       draw('cookie',TREAT[S.heart%TREAT.length]); if(sec) G.modal({big:'📔',title:'クックのひみつが、1つ分かりました',text:sec[1],buttons:[{label:'そうなんだ',primary:true}]}); });
@@ -2555,16 +2559,17 @@ G.trialText=function(){
   const by={}, ord=[]; T.steps.forEach(x=>{ if(!by[x.e]){ by[x.e]={s:0,h:0,m:0}; ord.push(x.e); } const b=by[x.e]; b.s+=x.s; b.h+=x.h; b.m+=x.m; });
   const hard=T.steps.filter(x=>x.h>0||x.m>1||x.s>=60).sort((a,b)=>(b.s+b.h*30+b.m*20)-(a.s+a.h*30+a.m*20)).slice(0,6);
   const d=new Date(T.at), F=['','標準','大','特大'];
+  const L=x=>window.KI18N&&KI18N.lang==='en'?KI18N.tr(x):x; // 英語のときは、部分ごとに訳してつなぐ
   return ['【ためし遊びのまとめ】'+(d.getMonth()+1)+'月'+d.getDate()+'日','文字: '+(F[T.font]||'標準')+' / 音: '+(T.sound?'あり':'なし'),
    '最後まで遊んだ話: '+(T.done.length?T.done.map(n=>'第'+n+'話').join('、'):'なし'),'','■ かかった時間']
    .concat(ord.map(e=>'・'+e+' '+mmss(by[e].s)+'(ヒント'+by[e].h+'回、やり直し'+by[e].m+'回)'),['','■ 時間がかかった・迷ったかもしれない場面'],
-   hard.length?hard.map(x=>'・'+x.e+' '+x.n+(x.p?'「'+x.p+'」':'')+' '+mmss(x.s)+(x.h?'、ヒント'+x.h+'回':'')+(x.m?'、やり直し'+x.m+'回':'')):['・とくにありません'],
+   hard.length?hard.map(x=>'・'+L(x.e)+' '+L(x.n)+(x.p?L('「'+x.p+'」'):'')+' '+L(mmss(x.s))+(x.h?L('、ヒント'+x.h+'回'):'')+(x.m?L('、やり直し'+x.m+'回'):'')):['・とくにありません'],
    ['','■ 見ていて気づいたこと(ここに書き足してください)','']).join('\n');
 };
 function report(fresh){
   G.bar(false); G.setTop('ためし遊びのまとめ',G.home);
   G.stage(`<div class="note">${fresh?'おつかれさまでした。元の記録にもどっています。<br>':''}下の文に気づいたことを書き足してコピーし、LINEやメモ、Claudeへの連絡にはり付けられます。お名前は書かないでください。</div>
-   <textarea id="trTx" class="trtext" aria-label="ためし遊びのまとめ">${esc(G.trialText())}</textarea>
+   <textarea id="trTx" class="trtext" aria-label="ためし遊びのまとめ">${esc(window.KI18N&&KI18N.lang==='en'?G.trialText().split('\n').map(x=>KI18N.tr(x)).join('\n'):G.trialText())}</textarea>
    <div class="stack"><button class="btn primary" id="trCp">この文をコピーする</button><button class="btn" id="trHm">喫茶店にもどる</button></div>
    <p class="mocknote">時間は、読んでいた時間や話していた時間もふくむ目安です。</p>`);
   $('#trHm').onclick=()=>{ AUDIO.play('tap'); G.home(); };
