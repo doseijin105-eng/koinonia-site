@@ -2622,7 +2622,7 @@ KI18N.add({
 '聖書':'Bible',
 '引用は 聖書 新改訳2017 ©2017 新日本聖書刊行会。本文を照合できた節だけを引用し、ほかは「要旨」と明記した、このゲームのまとめです。ご自分の聖書を開いて、前後もお読みください。':'English quotations are from the World English Bible (public domain). Only passages in quotation marks are quoted; the rest, marked “gist”, is this game’s own summary. Please open your own Bible and read what comes before and after, too.',
 '記録と通信':'Records and sending',
-'記録はこの端末の中だけ。ゲームから外へは、何も送りません。「感想を書く」にさわったときだけ、別の画面でGoogleフォームが開きます。人物の顔・扉絵・寄り道の絵・枠と紙の飾り・曲は画像と音楽の生成AI(Gemini)で作り、部屋の絵と効果音はこのゲームのプログラムで作っています。見出しと手書きの字は、しっぽり明朝と Klee One(SIL Open Font License 1.1)です。':'The record stays only on this device. The game sends nothing out. Only when you tap “Write your thoughts” does a Google form open on another screen. Faces, title pictures, detour pictures, frames, paper decorations and music were made with generative AI (Gemini); the room pictures and sound effects are made by this game’s own program. The Japanese headings and handwriting use Shippori Mincho and Klee One (SIL Open Font License 1.1).',
+'記録はこの端末の中だけ。ゲームから外へは、何も送りません。「感想を書く」にさわったときだけ、別の画面でGoogleフォームが開きます。人物の顔・扉絵・寄り道の絵・枠と紙の飾り・曲は画像と音楽の生成AI(Gemini)で作り、部屋の絵はこのゲームのプログラムで、効果音は ChatGPT で作っています。見出しと手書きの字は、しっぽり明朝と Klee One(SIL Open Font License 1.1)です。':'The record stays only on this device. The game sends nothing out. Only when you tap “Write your thoughts” does a Google form open on another screen. Faces, title pictures, detour pictures, frames, paper decorations and music were made with generative AI (Gemini); the room pictures are made by this game’s own program, and the sound effects were made with ChatGPT. The Japanese headings and handwriting use Shippori Mincho and Klee One (SIL Open Font License 1.1).',
 '研修モード':'Training mode',
 '3〜6人・スマホ1台・およそ30分。個人の記録は出ません':'3–6 people · one phone · about 30 min. Your own record isn’t shown',
 'ふたりで ― 席を替わる':'For two: changing seats',
@@ -2984,7 +2984,7 @@ KI18N.add({
 '円':'yen',
 '#周目を始めます':'Starting round {1}',
 // 数や名前の入る文(長い型が先)
-'企画 新井智也 ／ 制作指示書 ChatGPT ／ 設計・脚本・実装 Claude ／ 絵と曲 Gemini ／ v{}(2026年12月)':'Planning: Tomonari Arai / Production brief: ChatGPT / Design, script and code: Claude / Pictures and music: Gemini / v{1} (December 2026)',
+'企画 新井智也 ／ 制作指示書 ChatGPT ／ 設計・脚本・実装 Claude ／ 絵と曲 Gemini ／ 効果音 ChatGPT ／ v{}(2026年12月)':'Planning: Tomonari Arai / Production brief: ChatGPT / Design, script and code: Claude / Pictures and music: Gemini / Sound effects: ChatGPT / v{1} (December 2026)',
 '残金1万円の配分：補助#千円(うち指定献金5千円)／予備費#千円／おやつ#千円／記念品#千円／講師へのお礼#千円(多数決)':'Splitting the 10,000 yen: travel {1},000 yen (5,000 of it earmarked) / reserve {2},000 / snack {3},000 / keepsakes {4},000 / speaker {5},000 (by vote)',
 '{}、知らない人が座っている。名札には「柚木」。 奏は立ったままだ。壁には、折り畳み椅子が一脚、立てかけてある。':'{1} someone you don’t know is sitting. Her name tag says “Yuzuki”. Kanade is still standing. Against the wall leans one folding chair.',
 '残金1万円の配分：補助{}5千円(うち指定献金5千円)／予備費{}千円／おやつ{}千円／記念品{}千円／講師へのお礼{}千円{}':'Splitting the 10,000 yen: travel {1},000 (5,000 of it earmarked) / reserve {2},000 / snack {3},000 / keepsakes {4},000 / speaker {5},000 {6}',
