@@ -211,7 +211,7 @@ if(!c.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r)
 
 /* ---------- セーブ ---------- */
 const SAVEKEY='goliath5_save_v4';
-let SV={stars:[0,0,0,0,0,0,0,0,0,0],best:[0,0,0,0,0,0,0,0,0,0],ch:0,diff:1,snd:1,blood:1,name:'',seen:{},vs:[0,0,0]};
+let SV={stars:[0,0,0,0,0,0,0,0,0,0],best:[0,0,0,0,0,0,0,0,0,0],ch:0,diff:1,snd:1,blood:1,name:'',seen:{},vs:[0,0,0],fv:0,f1:0};
 /* 古いセーブからの移しかえ:v1=5ステージ、v2=6、v3=8、v4=10ステージ(ワシ と ペリシテ軍 が入った) */
 try{const v4=localStorage.getItem(SAVEKEY);if(v4)Object.assign(SV,JSON.parse(v4));
  else{const L=k=>JSON.parse(localStorage.getItem(k)||'null'),o3=L('goliath5_save_v3'),o2=L('goliath5_save_v2'),o1=L('goliath5_save_v1');
@@ -365,7 +365,16 @@ function startStage(i,chal){
  const ln={practice:'よーし、れんしゅうだ!',eagle:'そらにも ちゅういだ!',pursuit:'ペリシテぐんを おえ!',wolf:'よるも しっかり みはるぞ',lion:'ひつじは ぼくが まもる!',bear:'こんどは くまか…!',errand:'いってきまーす!',brook:'なめらかな いしは どれだ?',challenge:'ぜんぶ あてるぞ!'}[g.id];if(ln)emote(g.d,ln,2.2,128);
  show('game');bgm(g.id=='goliath'||g.id=='pursuit'?'boss':g.id=='wolf'?'night':g.id=='vs'?'vs':'field');if(g.id=='vs')$('rot').style.display=(ch>cw*1.15)?'block':'none';
 }
-function addFaith(n){if(!g||g.id=='brook'||g.id=='errand'||g.id=='armor'||g.id=='vs')return;const b=g.faith;g.faith=clamp(g.faith+n,0,100);if(b<100&&g.faith>=100){sfx.full();fl(g.d.x+40,G-140,'いのりゲージ MAX!','#fff3a0',22)}}
+/* ---------- 五つの石チャレンジ(ゴリヤテをクリアすると開く) ----------
+   石は5こだけ(ひろい直せない)。ひたいに当たれば1ぱつで たおれる(サムエル記第一17章49節のとおり)。
+   たおすたびに次のゴリヤテが出て、ひたいが少しずつ小さくなる。何回つづけて たおせるかを きそう。
+   g.five={n:何回目,used:使った石}。ハートは次の回に持ちこし、勝つと1つ もどる */
+function fiveK(){return g&&g.five?Math.max(.6,1-.06*(g.five.n-1)):1}
+function startFive(n,hp){startStage(8);g.five={n:n||1};g.ammo=5;g.reload=0;g.faith=0;if(hp)g.d.hp=clamp(hp,1,maxHp());
+ const go=g.en.find(e=>e.k=='gol'),ph=(g.five.n-1)%3+1;
+ if(ph>=2){g.en=g.en.filter(e=>e.k!='bearer');go.ph=ph;go.t=1.8}
+ g.hint='いしは 5こだけ! ひたいに あたれば 1ぱつ';banner('いつつの いし チャレンジ '+g.five.n+'かいめ','#ffd84a')}
+function addFaith(n){if(!g||g.five||g.id=='brook'||g.id=='errand'||g.id=='armor'||g.id=='vs')return;const b=g.faith;g.faith=clamp(g.faith+n,0,100);if(b<100&&g.faith>=100){sfx.full();fl(g.d.x+40,G-140,'いのりゲージ MAX!','#fff3a0',22)}}
 function fl(x,y,txt,col,size){g.fl.push({x,y,txt,col:col||'#fff',life:1.1,size:size||20})}
 function puff(x,y,n,col,sp,r,grav){for(let i=0;i<n;i++){const a=rnd(0,PI*2),v=rnd(.3,1)*(sp||160);g.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(sp||160)*.3,life:rnd(.3,.7),col,r:rnd(.5,1)*(r||5),grav:grav==null?500:grav})}}
 /* こうか(エフェクト):わっか・ひばな・ほし・すなぼこり・かけら・紙ふぶき */
@@ -421,7 +430,7 @@ const HAND=()=>({x:g.d.x+16,y:g.d.y-62});
 function aimVec(){if(!ptr||!ptr.drag)return null;let dx=ptr.sx-ptr.x,dy=ptr.sy-ptr.y;const L=Math.hypot(dx,dy);if(L<24)return null;
  const l=Math.min(L,170),sp=280+l/170*820;dx/=L;dy/=L;if(dx<.12)return null;return{vx:dx*sp,vy:dy*sp,l}}
 function fire(){const a=aimVec();if(!a||g.cd>0||g.over)return;
- if(g.id=='goliath'){if(g.reload>0||g.ammo<=0)return;g.ammo--;if(g.ammo==0)g.reload=DF([.7,.9,1.1])}
+ if(g.id=='goliath'){if(g.reload>0||g.ammo<=0)return;g.ammo--;if(g.ammo==0&&!g.five)g.reload=DF([.7,.9,1.1])}
  const h=HAND(),pw=g.power;g.power=false;if(pw){g.faith=0;sfx.pow()}else sfx.thr();
  g.stones.push({x:h.x,y:h.y,vx:a.vx*(pw?1.15:1),vy:a.vy*(pw?1.15:1),r:pw?15:7,pow:pw,alive:true,done:new Set(),hitAny:false,tr:[]});
  g.shots++;g.cd=.26;g.d.thr=.22}
@@ -681,7 +690,7 @@ function mkBearer(gol){return{k:'bearer',gol,x:gol.x-128,y:G,up:0,yo:0,upT:1,t:r
  onHit(s,b){sfx.clang();clangFx(s.x,s.y);fl(s.x,s.y-20,'たてに はじかれた!','#ddd',16);g.combo=0;s.blocked=true;this.hitT=.4;emote(this,pick(['ひえ〜!','あ、あぶない!','まもったぞ…!']),1,150)},
  draw(){drawBearer(this)}}}
 function mkGoliath(){return{k:'gol',x:W-150,y:G,hp:100,max:100,st:'idle',t:3.2,ph:1,fl:0,fall:0,bob:0,flinch:0,wk:0,name:'ゴリヤテ',hi:false,tx:null,taunt:5,
- fore(){if(ok('gol_stand')){const f=GF[golSpr(this)];return{x:this.x+f[0],y:G+f[1],r:DF([20,16,13]),k:'fore'}}return{x:this.x-20,y:G-276+this.bob,r:DF([19,15,12]),k:'fore'}},
+ fore(){if(ok('gol_stand')){const f=GF[golSpr(this)];return{x:this.x+f[0],y:G+f[1],r:DF([20,16,13])*fiveK(),k:'fore'}}return{x:this.x-20,y:G-276+this.bob,r:DF([19,15,12])*fiveK(),k:'fore'}},
  boxes(){if(this.st=='fall')return[];if(ok('gol_stand')){const f=this.fore();return[f,{x:f.x+14,y:f.y-36,r:30,k:'helm'},{x:this.x-72,y:G-185,w:144,h:185,k:'body'}]}return[this.fore(),{x:this.x,y:G-292+this.bob,r:33,k:'helm'},{x:this.x-52,y:G-240,w:104,h:240,k:'body'}]},
  upd(dt){const d=g.d;this.fl=Math.max(0,this.fl-dt);this.flinch=Math.max(0,this.flinch-dt);this.laughT=Math.max(0,(this.laughT||0)-dt);
   if(this.st=='fall')g.kz+=((this.fall<.72?.2:0)-g.kz)*Math.min(1,dt*5);this.bob=Math.sin(g.t*2)*4+(this.ph==3?Math.sin(g.t*7)*5:0);
@@ -698,7 +707,7 @@ function mkGoliath(){return{k:'gol',x:W-150,y:G,hp:100,max:100,st:'idle',t:3.2,p
   else if(this.st=='slam'){this.t-=dt;if(this.t<=0){if(Math.abs(this.x-d.x)<200)hurt(DF([1,2,2]));g.shake=18;sfx.boom();puff(d.x+60,G,16,'#e9dcb8',240,8);this.tx=this.x+200;this.st='idle';this.next()}}},
  next(){this.t=rnd(1.7,2.5)*DF([1.75,1.15,.82])*(this.ph>=2?.85:1)},
  onHit(s,b){const hx=s.x,hy=s.y;
-  if(b.k=='fore'){const dm=s.pow?24:7;this.hp-=dm;this.fl=.2;this.flinch=.6;this.laughT=0;if(s.pow){g.flash=.45;fx('ring',hx,hy,{r:20,life:.55,col:'#fff3a0',w:12,grow:170})}emote(this,pick(['ぐぬぬ…!','い、いたい!','おのれ〜!']),1,330);sfx.crit();blood(hx,hy,7);puff(hx,hy,10,'#fff',240,5);g.shake=9;addFaith(s.pow?0:14);
+  if(b.k=='fore'){const dm=g.five?999:s.pow?24:7;this.hp-=dm;this.fl=.2;this.flinch=.6;this.laughT=0;if(s.pow){g.flash=.45;fx('ring',hx,hy,{r:20,life:.55,col:'#fff3a0',w:12,grow:170})}emote(this,pick(['ぐぬぬ…!','い、いたい!','おのれ〜!']),1,330);sfx.crit();blood(hx,hy,7);puff(hx,hy,10,'#fff',240,5);g.shake=9;addFaith(s.pow?0:14);
    scoreHit(s.pow?900:300,hx,hy-24,'ひたいに めいちゅう!','#ffd84a');g.slowT=Math.max(g.slowT,s.pow?.45:.14);if(this.ph==3)this.tx=(this.tx??this.x)+26;
    if(this.st=='wind'||this.st=='stompw'||this.st=='slam'){this.st='idle';this.t=1.2;fl(hx,hy-70,'こうげきを とめた!','#9df09d',18)}}
   else{const dm=s.pow?(b.k=='helm'?8:5):(b.k=='helm'?2:1);this.hp-=dm;this.fl=.08;sfx.clang();clangFx(s.x,s.y);puff(hx,hy,6,'#ffe9a0',200,3);
@@ -870,9 +879,14 @@ function update(dt){
  if(g.bub){g.bub.t-=dt;if(g.bub.t<=0)g.bub=null}
  if(g.ban){g.ban.t-=dt;if(g.ban.t<=0)g.ban=null}
  $('pray').style.display=(g.faith>=100&&!g.power&&!g.over&&g.id!='brook'&&g.id!='errand'&&g.id!='armor'&&g.id!='vs')?'block':'none';
+ if(g.five&&!g.over&&g.ammo<=0&&!g.stones.some(s=>s.alive)){const go=g.en.find(e=>e.k=='gol');if(go&&go.st!='fall')lose('5つの いしを つかいきった…')}
  if(g.over){g.endT-=dt;if(g.endT<=0)finish()}
 }
 function finish(){const won=g.over==1,i=g.i;window.kTrack&&kTrack('game/goliath/' + (won ? 'win' : 'lose'), 'stage:' + i);let stars=0;paused=true;bgm(null);
+ if(g.five){const n=g.five.n,used=5-g.ammo,run=won?n:n-1,nb=run>SV.fv;if(nb)SV.fv=run;if(won&&used==1)SV.f1=(SV.f1|0)+1;save();
+  if(won){sfx.win();const hp=Math.min(maxHp(),g.d.hp+1);
+   return result('🪨 '+n+'{回目|かいめ} たおした!',null,'つかった {石|いし}: <b>'+used+'こ</b>'+(used==1?'<br>🎉 1こめで たおした!(ダビデと おなじ)':'')+'<br>つづけて たおした {数|かず}: <b>'+run+'</b>'+(nb?' 🎉{新記録|しんきろく}!':'')+'<br>じぶんの さいこう: <b>'+SV.fv+'</b><br><small>つぎは、ひたいが {少|すこ}し {小|ちい}さくなるよ</small>',[['つぎの ゴリヤテへ ▶',()=>startFive(n+1,hp),1],['ステージをえらぶ',openMap]])}
+  return result('ざんねん…',null,(g.loseMsg||'')+'<br>つづけて たおした {数|かず}: <b>'+run+'</b>'+(nb?' 🎉{新記録|しんきろく}!':'')+'<br>じぶんの さいこう: <b>'+SV.fv+'</b>',[['もういちど',()=>startFive(1),1],['ステージをえらぶ',openMap]])}
  if(g.id=='vs'){const V=g.vs;sfx.win();if(V.cpu>=0&&V.win==0){SV.vs[V.cpu]=(SV.vs[V.cpu]|0)+1;save()}
   return result('🏹 '+(V.win==2?'ひきわけ!':V.win==0?'ダビデの かち!':'ヨナタンの かち!'),null,'ダビデ <b>'+V.sc[0]+'</b> − <b>'+V.sc[1]+'</b> ヨナタン'+(V.cpu>=0?'(CPU '+VSL[V.cpu].n+')':'')+'<br>さいこうコンボ '+V.mc[0]+' / '+V.mc[1]+(V.cpu>=0&&V.win==0?'<br>🎉 CPU('+VSL[V.cpu].n+')に かった!':''),[['もういちど',()=>startVs(V.cpu),1],['たいせんを えらぶ',openVs],['ステージをえらぶ',openMap]])}
  if(g.id=='challenge'){const nb=g.score>SV.ch;if(nb)SV.ch=g.score;save();sfx.win();
@@ -1251,8 +1265,9 @@ function hud(){const d=g.d;
   const bw=Math.min(320,W*.4),x=W/2-bw/2;c.lineWidth=3;c.strokeStyle=OL;rr(x,48,bw,12,6,'rgba(255,255,255,.55)');c.fillStyle='#7cc45a';c.beginPath();c.roundRect(x+2,50,Math.max(4,(bw-4)*g.dist/g.goal),8,4);c.fill();txt('⛺',x+bw+16,60,16)}
  else{const mh=maxHp();for(let i=0;i<mh;i++)heart(26+i*30,30,13,i<d.hp?'#ff5a6a':'rgba(255,255,255,.45)');
   /* いのりゲージ */
+  if(g.five)txt('いつつの いし '+g.five.n+'かいめ',18,70,14,'#fff','left');else{
   c.lineWidth=3;c.strokeStyle=OL;rr(14,52,150,16,8,'rgba(255,255,255,.55)');if(g.faith>0){c.fillStyle=g.faith>=100?(Math.floor(TT*8)%2?'#fff3a0':'#ffd84a'):'#ffd84a';c.beginPath();c.roundRect(16,54,146*g.faith/100,12,6);c.fill()}
-  txt(g.power?'✨ つぎの いしが ひかる!':'いのりゲージ',18,84,13,'#fff','left');
+  txt(g.power?'✨ つぎの いしが ひかる!':'いのりゲージ',18,84,13,'#fff','left')}
   txt(String(g.score),W-64,36,24,'#fff','right');
   if(g.combo>=2)txt(g.combo+' コンボ',W-64,62,17,'#ffd84a','right');
   if(g.id=='challenge')txt('のこり '+Math.ceil(g.tl),W/2,40,28,g.tl<10?'#ff8a6b':'#fff');
@@ -1278,6 +1293,9 @@ function openMap(){paused=false;g=null;bgm('title');
  const cb=document.createElement('button'),co=SV.stars[0]>0;cb.className='stg'+(co?'':' lock');
  cb.innerHTML='<span class="ic">'+(co?'⏱':'🔒')+'</span><span><b>'+R('まとあてチャレンジ')+'</b><span class="st" style="color:#7a5b3a;letter-spacing:0">ベスト '+SV.ch+'</span></span>';
  if(co)cb.onclick=()=>{au();sfx.ui();startStage(0,true)};box.appendChild(cb);
+ const fb=document.createElement('button'),fo=SV.stars[8]>0;fb.className='stg'+(fo?'':' lock');
+ fb.innerHTML='<span class="ic">'+(fo?'🪨':'🔒')+'</span><span><b>'+R('{五|いつ}つの{石|いし}チャレンジ')+'</b><span class="st" style="color:#7a5b3a;letter-spacing:0">'+R(fo?'さいこう '+(SV.fv|0)+'{回|かい}'+((SV.f1|0)?' / 1こめで '+SV.f1+'{回|かい}':''):'ゴリヤテを たおすと あそべる')+'</span></span>';
+ if(fo)fb.onclick=()=>{au();sfx.ui();startFive(1)};box.appendChild(fb);
  const vb=document.createElement('button');vb.className='stg';vb.innerHTML='<span class="ic">🏹</span><span><b>'+R('たいせん')+'</b><span class="st" style="color:#7a5b3a;letter-spacing:0">'+R('ふたりで / CPUと')+'</span></span>';vb.onclick=()=>{au();sfx.ui();openVs()};box.appendChild(vb);show('map')}
 function openVs(){paused=false;g=null;bgm('vs');$('vsPic').innerHTML=ok('jon_idle')?'<img src="assets/david_idle.webp" alt="" style="height:86px"> <img src="assets/jon_idle.webp" alt="" style="height:90px">':'🏹';
  $('vsRec').innerHTML=R('CPUに かった かず:よわい '+(SV.vs[0]|0)+' / ふつう '+(SV.vs[1]|0)+' / つよい '+(SV.vs[2]|0));show('vsmenu')}
@@ -1389,7 +1407,7 @@ function loop(now){const raw=Math.min(.033,(now-last)/1000||0);last=now;TT+=raw;
  try{draw()}catch(e){console.error(e)}
  requestAnimationFrame(loop)}
 resize();requestAnimationFrame(loop);
-window.__game={get bgm(){return [bg.k,curA?curA.src.split('/').pop():null,curA?curA.paused:null,curA?curA.currentTime:null]},get g(){return g},S,SV,startStage,update,set dbg(v){DBG=v},set art(v){ART=v}};
+window.__game={get bgm(){return [bg.k,curA?curA.src.split('/').pop():null,curA?curA.paused:null,curA?curA.currentTime:null]},get g(){return g},S,SV,startStage,startFive,update,set dbg(v){DBG=v},set art(v){ART=v}};
 </script>
 <script src="/feedback.js" data-game="goliath" defer></script><script src="/tutorial.js" data-game="goliath" defer></script>
 </body>
