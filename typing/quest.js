@@ -215,6 +215,8 @@ function beginRoundClock() {
   },100);
 }
 window.startGame=function (timeLimit=0) {
+  // 遊びはじめの合図(訪問者分析と、画面のはしの「アンケート」「れんしゅう」のつまみを遊んでいる間かくすため)
+  window.kTrack&&kTrack('game/typing/start','mode:'+currentGameMode);
   stopRound();showScreen('screen-game');
   questState.playing=true;questState.startedAt=null;questState.pausedMs=0;questState.maxCombo=0;questState.solved=0;
   typedCount=0;missCount=0;comboCount=0;totalKeyCount=0;currentVerseIndex=0;totalTimeLimit=timeLimit;timeLeft=timeLimit;
@@ -317,6 +319,7 @@ window.togglePause=function () {
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&questState.playing&&!questState.paused&&currentGameMode!=='multi')togglePause();});
 window.quitGame=function () {
   const multi=currentGameMode==='multi';stopRound();if(multi)disconnectPeer();showScreen('screen-menu');
+  window.KEdge&&KEdge.rest&&KEdge.rest();   // 途中でやめたときは、分析の「終わり」は送らずに、つまみだけ もどす
   showMascotMessage('お疲れさま！ また一緒に遊ぼう！',2500,'rest');
 };
 
@@ -332,6 +335,7 @@ function rewardRound(metrics,won) {
 }
 window.endGame=function (isMultiWinner=false) {
   if(!questState.playing)return;
+  window.kTrack&&kTrack('game/typing/end','mode:'+currentGameMode);
   const elapsed=elapsedRound(), mode=currentGameMode;
   const metrics=Core.metrics(totalKeyCount,missCount,elapsed);
   const won=mode==='boss'?bossHp<=0:mode==='multi'?isMultiWinner:mode==='map'||mode==='daily'?currentVerseIndex>=currentVerseList.length:true;
