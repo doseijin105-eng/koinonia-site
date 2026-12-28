@@ -48,6 +48,10 @@ rt{font-size:.5em;font-weight:500;letter-spacing:0;line-height:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 #g-ichido800 h3{word-break:keep-all}
+.learn{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:.84rem;line-height:1.7;color:var(--ink)}
+.learn b{flex-basis:100%;font:700 .8rem/1.8 var(--f-head);color:var(--sun-ink)}
+.learn span{padding:.1em .7em;border-radius:8px;background:var(--sun-soft)}
+.more .lbox{padding:10px 12px;border-radius:14px;background:var(--sun-soft);font-size:.9rem;line-height:1.8}.lbox b{color:var(--sun-ink);font-family:var(--f-head)}.lbox ul{margin:4px 0 0;padding-left:1.3em}
 .badge.rec{background:#2E7A58;color:#fff}
 .gbody .rec,.more .rec{margin:0;padding:10px 12px;border-radius:14px;background:var(--leaf-soft);color:var(--ink);font-size:.88rem;line-height:1.7}
 .gbody .rec b,.more .rec b{display:inline-block;margin-right:.5em;padding:0 .6em;border-radius:999px;background:var(--leaf);color:#fff;font:700 .74rem/1.8 var(--f-head)}
@@ -338,6 +342,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
         <button type="button" class="chip" data-f="rank" aria-pressed="false">ランキングあり</button>
       </div>
     </div>
+    <p class="lead-learn"><a class="btn ghost small" data-track="hub/manabi" href="manabi.html"><ruby>何<rt>なに</rt></ruby>が まなべるか、<ruby>先<rt>さき</rt></ruby>に<ruby>見<rt>み</rt></ruby>る →</a></p>
     <nav class="gnav" aria-label="ゲームの分類" id="game-nav"></nav>
     <div id="game-groups"></div>
     <p class="hint" style="margin-top:16px"><ruby>外<rt>そと</rt></ruby>のサイトのゲームは、<ruby>新<rt>あたら</rt></ruby>しいタブで<ruby>開<rt>ひら</rt></ruby>きます。ゲームの<ruby>記録<rt>きろく</rt></ruby>は<ruby>遊<rt>あそ</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>の<ruby>端末<rt>たんまつ</rt></ruby>に<ruby>保存<rt>ほぞん</rt></ruby>されます。</p>
@@ -425,6 +430,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
       <div><p class="eyebrow">GUIDES &amp; LINKS</p><h2>あそびかた・リンク</h2></div>
     </div>
     <div class="links">
+      <a href="manabi.html"><b>あそぶ<ruby>前<rt>まえ</rt></ruby>に: まなべること</b><span><ruby>学<rt>まな</rt></ruby>びのゲーム15<ruby>本<rt>ほん</rt></ruby>の<ruby>紹介<rt>しょうかい</rt></ruby></span></a>
       <a href="talk.html"><b>ゲームのあとに、はなしてみよう</b><span><ruby>聖書<rt>せいしょ</rt></ruby>のゲーム15<ruby>本<rt>ほん</rt></ruby>の<ruby>問<rt>と</rt></ruby>いかけ。<ruby>印刷<rt>いんさつ</rt></ruby>もできます</span></a>
       <a href="../ichido800/guide.html"><b>ギボリム あそびかたガイド</b><span><ruby>動画<rt>どうが</rt></ruby>つき</span></a>
       <a href="../usagi-quiz/guide.html"><b>モフ<ruby>博士<rt>はかせ</rt></ruby>のうさぎクイズ あそびかたガイド</b><span><ruby>動画<rt>どうが</rt></ruby>つき</span></a>
@@ -451,6 +457,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
   </div>
 </footer>
 
+<script src="/games/learn.js"></script>
 <script>
 (function(){
 "use strict";
@@ -616,11 +623,12 @@ function cardHTML(g,small){
    (g.api?'<a class="btn ghost small" href="#ranking" data-track="hub/rank/'+g.id+'" data-rank="'+g.id+'">ランキング</a>':"")+
    (TALK.indexOf(g.id)>=0?'<a class="btn ghost small" data-track="hub/talk/'+g.id+'" href="talk.html#'+g.id+'">'+R("{話|はな}してみよう")+'</a>':"")+
    '<a class="btn ghost small" href="#reviews" data-track="hub/review/'+g.id+'" data-review="'+g.id+'">'+R("{感想|かんそう}")+'</a>';
+  var L=window.KLearn&&KLearn.data[g.id],learn=L?'<p class="learn"><b>まなべること</b>'+KLearn.line(g.id)+'</p>':"",lbox=L?'<div class="lbox"><b>まなべること</b>'+KLearn.list(g.id)+'</div>':"";
   var head='<span class="ref">'+R(g.ref)+'</span><h3>'+R(g.name)+'</h3>';
   return '<article class="gcard'+(small?" gmini":"")+'" data-tags="'+tagsOf(g)+'" id="g-'+g.id+'">'+
    '<a class="gthumb" data-track="hub/play/'+g.id+'" href="'+g.url+'"'+tgt+' tabindex="-1" aria-hidden="true"><img src="../img/games/'+g.img+'.webp" alt="" width="800" height="500" loading="lazy">'+badge+(small?"":(g.video?'<span class="vbadge">▶ '+R("{動画|どうが}")+'</span>':"")+rate)+'</a>'+
-   '<div class="gbody">'+head+(small?"":desc)+meta+(small?'<div class="mrow">'+play+rate+'</div>':'<div class="gact">'+play+video+'</div>')+'</div>'+
-   '<details><summary>くわしく</summary><div class="more">'+(small?desc:"")+rec+'<div class="gact">'+(small?video:"")+acts+'</div></div></details>'+'</article>';
+   '<div class="gbody">'+head+(small?"":desc)+learn+meta+(small?'<div class="mrow">'+play+rate+'</div>':'<div class="gact">'+play+video+'</div>')+'</div>'+
+   '<details><summary>くわしく</summary><div class="more">'+(small?desc:"")+lbox+rec+'<div class="gact">'+(small?video:"")+acts+'</div></div></details>'+'</article>';
 }
 (function(){
   var used={},html="",nav="";
