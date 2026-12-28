@@ -26,6 +26,17 @@ KI18N.add({
 'ここまで # 匹 ・ 最大 # れんさ':'# fish so far · Longest chain #','第#章 {}':'Chapter {1}: {2}','次の漁へ':'Fish again',
 'しましまの魚は速い。進む先をねらおう。':'Striped fish are fast. Aim ahead of them.','金の魚からは大きな輪が広がるよ。':'Golden fish send out big rings.','群れが交わるときがチャンス！':'Wait for the moment when the schools cross!',
 '✦ # れんさ ✦':'✦ Chain of # ✦','網をなげた！':'The net is out!','魚をタップ ・ 光の輪をつなごう':'Tap the fish · Link the rings of light','あと # 匹 ・ 最高 # れんさ':'# to go · Longest chain #',
+// 夜明けの進み方・章の★・水の中の光(2026-12-29)
+'第#章':'Chapter #','れんさ':'chain','おしい！':'So close!','投':n=>'casts','# 投':n=>n+(n==1?' cast':' casts'),'#投':n=>n+(n==1?' cast':' casts'),
+'★★★ まで あと # 投':n=>'★★★ for '+n+(n==1?' more cast':' more casts'),'★★ まで あと # 投':n=>'★★ for '+n+(n==1?' more cast':' more casts'),
+'★★★ まで あと # 投 へらそう':n=>'★★★ is '+n+(n==1?' cast':' casts')+' away','★★ まで あと # 投 へらそう':n=>'★★ is '+n+(n==1?' cast':' casts')+' away',
+'章をえらぶ':'Choose a chapter','すきな章だけ あそべるよ':'Play any chapter you like','ベスト # 投 ／ ★★★ は # 投まで':(a,b)=>'Best '+a+' / ★★★ in '+b+' or fewer','★★★ は # 投まで':n=>'★★★ in '+n+' or fewer casts',
+'第#章 クリア！':'Chapter # cleared!','153 匹':'153 fish','いいね！':'Nice!','すごい！':'Amazing!','だいれんさ！':'What a chain!','網が いっぱい！':'The net is full!','大漁だ！':'A great catch!',
+'# 匹！ {}':(n,a)=>n+' fish! '+a,
+'おしたまま動かすと、ねらいを決められるよ。':'Press and slide to aim, then let go.','水の中に 光がさしたよ':'A light shines into the water','魚が集まったら、光の中へ！':'When the fish gather, cast into the light!','光がさしたら、魚が集まるのを待って、その中へ！':'When a light shines in, wait for the fish to gather, then cast into it!',
+'新記録！':'New record!','ベスト # 投':n=>'Best: '+n+(n==1?' cast':' casts'),'# 投 ／ 最大 # れんさ':(n,h)=>n+(n==1?' cast':' casts')+' / Longest chain '+h,'もういちど':'Play again',
+'{}を あと # 投 へらすと ★がふえるよ':(a,n)=>a+': '+n+(n==1?' cast':' casts')+' fewer earns another ★',
+'第#章 {}　':'Chapter {1}: {2}',
 // れんしゅう(tutorial/dawn153.js)
 '夜明けの153':'153 at Dawn','魚の むれを ねらって、網を うとう。':'Aim at a school of fish and cast your net.','むれを ねらって タップ':'Tap the school',
 'およいでいる 魚を タップしよう。本番では、光の わが ひろがって、ふれた 魚から つぎの わが できるよ。':'Tap the swimming fish. In the game, a ring of light spreads out, and every fish it touches makes a new ring.',
