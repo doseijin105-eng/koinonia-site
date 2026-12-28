@@ -82,7 +82,7 @@ h1 b{color:#ffd877;font-size:1.25em}
 @media(max-height:760px) and (orientation:portrait){#pimg,.seinen #pimg{width:min(300px,62vw,23vh)}#desc{line-height:1.75}}
 </style>
 <script src="/analytics.js" defer></script><script src="/pass.js" defer></script>
-<script src="/sfx.js"></script><script src="/enshutsu.js"></script><style>#stamp .off path{fill:rgba(255,255,255,.14);stroke:rgba(255,255,255,.6)}@media(max-height:480px){#stamp .kfx-stars{font-size:36px!important}}</style>
+<script src="/sfx.js"></script><script src="/enshutsu.js"></script><style>@media(max-height:480px){#stamp .kfx-stars{font-size:36px!important}}</style>
 </head>
 <body>
 <main>
@@ -158,7 +158,7 @@ function panel(o){
   (o.btns||[]).forEach((b,i)=>{const e=document.createElement('button');e.type='button';e.innerHTML=R(b[0]);e.className=b[2]||(i===0?'main':'');e.onclick=()=>{audio();tone(7,.18,.04);b[1]()};bx.appendChild(e)});
   $('best').innerHTML=R(o.foot||'');p.scrollTop=0;
   /* 章のおわり:★を1つずつ おす */
-  KFx.stop();const sb=$('stamp');sb.innerHTML='';if(o.stars){const d=document.createElement('div');sb.appendChild(d);KFx.stars(d,{got:o.stars,max:3,size:50,delay:420,step:360,onStar:i=>{if(!muted)KFx.bell(ac,i*2+1,.07);KFx.buzz(10)}});if(o.stars>2)setTimeout(()=>{if(!d.isConnected)return;/* 第3章は 悔い改めの場面なので、静かな光だけ */if(o.img==='s7')KFx.rain({shape:['spark'],colors:'gold',n:30,sec:1.4,size:[2,4.5]});else KFx.cheer(2,{colors:'sea',shape:['drop','star','bubble']})},1650)}
+  KFx.stop();const sb=$('stamp');sb.innerHTML='';if(o.stars){const d=document.createElement('div');sb.appendChild(d);KFx.stars(d,{got:o.stars,max:3,dark:true,size:50,delay:420,step:360,onStar:i=>{if(!muted)KFx.bell(ac,i*2+1,.07);KFx.buzz(10)}});if(o.stars>2)setTimeout(()=>{if(!d.isConnected)return;/* 第3章は 悔い改めの場面なので、静かな光だけ */if(o.img==='s7')KFx.rain({shape:['spark'],colors:'gold',n:30,sec:1.4,size:[2,4.5]});else KFx.cheer(2,{colors:'sea',shape:['drop','star','bubble']})},1650)}
 }
 
 /* ===== タイトル ===== */
