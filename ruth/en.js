@@ -36,6 +36,13 @@ KI18N.add({
 '物語のおわりへ':'To the end of the story','次の畑へ':'Next field','もう一度':'Play again',
 '一手戻ってみよう':'Try going back one move','次は {} へ。ここから最短 # 手':(d,n)=>'Next: '+d+'. '+KRM(n)+' from here at best',
 '↑ 上':'↑ up','→ 右':'→ right','↓ 下':'↓ down','← 左':'← left',
+// きょうの畑・けっかの画面(2026-12-29)
+'矢じるし':'Arrows','上へ':'Up','右へ':'Right','下へ':'Down','左へ':'Left',
+'きょうの畑':'Today’s Field','☀ きょうの畑':'☀ Today’s Field','日がわりの面。みんな同じ畑だよ':'New every day, the same for everyone','またあした、新しい畑ができるよ':'A new field opens tomorrow','あそぶ ▶':'Play ▶','畑 #':'Field #',
+'#/#(日)':'#/# (Sun)','#/#(月)':'#/# (Mon)','#/#(火)':'#/# (Tue)','#/#(水)':'#/# (Wed)','#/#(木)':'#/# (Thu)','#/#(金)':'#/# (Fri)','#/#(土)':'#/# (Sat)',
+'ナオミのもとへ、麦を届けよう！':'Take the barley home to Naomi!','手':'moves','# 手':KRM,'最短 # 手':'Fewest: #','🎉 新記録！':'🎉 New best!',
+'★#つまで あと # 手 ちぢめよう':(a,n)=>'★★★ is '+KRM(n)+' away','これまでに # 日 遊んだね':n=>'You have played on '+n+(n==1?' day':' days')+' so far.',
+'物語の畑へ':'To the story fields','友だちに知らせる':'Tell a friend','コピーしたよ':'Copied!',
 // れんしゅう(tutorial/ruth.js)
 'いちど うごくと、とまるまで すすむ パズルだよ。':'In this puzzle, once you move, you glide until something stops you.','スワイプで うごかす':'Swipe to move',
 'ゆびを すべらせると、岩か はしまで すすむよ。落ち穂を 通って、かごへ いこう。':'Slide your finger and Ruth glides to a rock or the edge. Pass over the fallen grain, then go to the goal.','さきに 落ち穂を ひろおう':'Pick up the grain first',
