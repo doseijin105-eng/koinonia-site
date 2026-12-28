@@ -132,7 +132,8 @@
     tab.hidden=true;
   }
   // チュートリアル(tutorial.js)の「れんしゅう」のつまみが、同じ決まりで置き場所をさがすために使う
-  window.KEdge={free:free,spots:SPOTS,idle:function(){return !playing&&!(dlg&&dlg.open)},at:function(){return tab&&!tab.hidden?at:null}};
+  window.KEdge={free:free,spots:SPOTS,idle:function(){return !playing&&!(dlg&&dlg.open)},rest:function(){playing=false;idle=!endOnly;place()},   // 途中でやめたとき(分析の合図は送らずに、つまみだけ もどす)
+    at:function(){return tab&&!tab.hidden?at:null}};
   function boot(){
     if(game){init();place();setInterval(place,1200);addEventListener('resize',place)}
     document.addEventListener('click',function(e){

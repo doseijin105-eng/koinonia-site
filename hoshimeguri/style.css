@@ -213,3 +213,12 @@ body:not([data-size="0"]) .album button b{font-size:var(--meta)}
 /* 題名と画面の見出しのふりがな */
 .home h1 rt{font:700 13px/1.1 'Hiragino Maru Gothic ProN','Yu Gothic',Meiryo,sans-serif;font-size:max(.27em,12px)!important;letter-spacing:.05em!important;color:#fff3cf;text-shadow:0 1px 4px #031634}
 .mark rt{font-size:9px;letter-spacing:0;line-height:1.1}
+
+/* 英語のとき(/i18n.js が html に lang="en" を付ける) */
+html[lang=en] body,html[lang=en] :is(button,input,textarea){letter-spacing:0}
+html[lang=en] .verse{font-family:Georgia,'Times New Roman',serif;letter-spacing:0;line-height:1.6}
+html[lang=en] h1{font-family:Georgia,'Times New Roman',serif}
+html[lang=en] header .tools .mark{overflow-wrap:normal}
+@media(max-width:345px){html[lang=en] header .tools .mark{font-size:11px!important}html[lang=en] .mark .nb+.nb,html[lang=en] .menu .cta svg:last-child{display:none}}
+/* 横向きのスマホでは、言葉の切りかえボタンを上の段に置く */
+@media(max-height:550px) and (min-aspect-ratio:6/5){.home #ki18n{position:fixed;top:10px;left:40.5%;padding:6px 10px!important}}
