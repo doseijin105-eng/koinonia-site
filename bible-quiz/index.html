@@ -61,6 +61,7 @@
       <button class="mode m-free" id="goFree"><span class="art" data-art="icon_free" data-emoji="🎯"></span><span class="mt">フリークイズ</span><span class="ms" data-r="{範囲|はんい}を{選|えら}んで10{問|もん}"></span></button>
       <button class="mode m-exam" id="goExam"><span class="art" data-art="icon_exam" data-emoji="🎓"></span><span class="mt" data-r="{聖書|せいしょ}{知識|ちしき}{検定|けんてい}"></span><span class="ms" id="mExamSub"></span></button>
       <button class="mode m-chal" id="goChal"><span class="art" data-art="icon_chal" data-emoji="❤️"></span><span class="mt">れんぞくチャレンジ</span><span class="ms" id="mChalSub"></span></button>
+      <button class="mode m-duel wide" id="goDuel"><span class="art" data-art="icon_duel" data-emoji="🤝"></span><span class="mt" data-r="ふたりで はやおし"></span><span class="ms" data-r="1{台|だい}の スマホで たいせん"></span></button>
     </div>
     <div class="win lvcard" id="lvCard"></div>
     <div class="win missions" id="missions"></div>
@@ -153,6 +154,43 @@
     </div>
     <button class="btn gold" id="startBtn">スタート</button>
     <p class="status" id="statusLine"></p>
+  </section>
+
+  <!-- ふたりで はやおし(1台のスマホで2人対戦)。じゅんびの画面と、あそぶ画面 -->
+  <section id="duelSetup" hidden>
+    <h2 class="ribbon"><span data-r="ふたりで はやおし"></span></h2>
+    <div class="cook" id="cookDuel"></div>
+    <div class="win">
+      <div class="field">
+        <p class="flabel">レベル</p>
+        <div class="seg" id="duelLevelSeg">
+          <button data-level="1" aria-pressed="true">かんたん(こども)</button>
+          <button data-level="2" aria-pressed="false">ふつう</button>
+          <button data-level="3" aria-pressed="false">むずかしい</button>
+          <button data-level="mix" aria-pressed="false">ミックス</button>
+        </div>
+      </div>
+      <div class="field">
+        <p class="flabel" data-r="{何点|なんてん}で {勝|か}ち?"></p>
+        <div class="seg" id="duelGoalSeg">
+          <button data-goal="3" aria-pressed="false" data-r="3{点|てん}"></button>
+          <button data-goal="5" aria-pressed="true" data-r="5{点|てん}"></button>
+          <button data-goal="7" aria-pressed="false" data-r="7{点|てん}"></button>
+        </div>
+      </div>
+    </div>
+    <button class="btn gold" id="duelStart">スタート</button>
+    <p class="status" data-r="ふたりの {記録|きろく}は、なかよしレベルや {称号|しょうごう}には {入|はい}りません。"></p>
+  </section>
+  <section id="duel" hidden>
+    <div class="dhalf dtop" id="dP2"></div>
+    <div class="dmid">
+      <button class="dbtn" id="duelQuit">やめる</button>
+      <span class="dno" id="duelNo"></span>
+      <span class="dtime" id="duelTime"><i id="duelBar"></i></span>
+      <span class="dend" id="duelEnd" hidden><button class="dbtn gold" id="duelAgain" data-r="もう{一度|いちど}"></button><button class="dbtn" id="duelHome">おわる</button></span>
+    </div>
+    <div class="dhalf dbot" id="dP1"></div>
   </section>
 
   <!-- テーマの100問(聖書に出てくる人物・地名と土地・聖書に出てくる動物)。文字は app.js の SETS から入れる -->

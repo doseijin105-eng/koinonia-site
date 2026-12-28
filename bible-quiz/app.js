@@ -83,13 +83,13 @@ document.addEventListener("keydown", () => Snd.unlock(), { once:true, capture:tr
 document.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.classList.contains("choice") && !b.closest(".topbar")) Snd.se("tap"); });
 
 /* ---------- 画面の切りかえ ---------- */
-const SCREENS = ["home","journey","chapter","intro","start","play","result","shelf","titles","board","stickers","exams","people"];
-const BGM_OF = { home:"menu", stickers:"shelf", shelf:"shelf", titles:"shelf", exams:"exam", board:"menu", start:"menu", people:"menu", journey:"journey", chapter:"journey", intro:"journey", play:"quiz", result:"result" };
+const SCREENS = ["home","journey","chapter","intro","start","play","result","shelf","titles","board","stickers","exams","people","duelSetup","duel"];
+const BGM_OF = { home:"menu", stickers:"shelf", shelf:"shelf", titles:"shelf", exams:"exam", board:"menu", start:"menu", people:"menu", duelSetup:"menu", duel:"quiz", journey:"journey", chapter:"journey", intro:"journey", play:"quiz", result:"result" };
 let screenNow = "home";
 function show(name){
   screenNow = name;
   SCREENS.forEach(k => { $("#"+k).hidden = (k !== name); });
-  $("#tbHome").hidden = (name === "home" || name === "play");
+  $("#tbHome").hidden = (name === "home" || name === "play" || name === "duel");
   if (name === "play" && ctx) Snd.bgm(ctx.kind === "gate" ? "gate" : ctx.kind === "exam" ? "exam" : ctx.kind === "chal" ? "chal" : ctx.theme === "クリスマス" ? "xmas" : ctx.bgm || "quiz");
   else if (BGM_OF[name]) Snd.bgm(BGM_OF[name]);
   const ba = $("#bgArt");
@@ -936,6 +936,93 @@ async function boardAfterGame(){
   boardOn = true; $("#boardBtn").hidden = false;
   try { myPid = await pidOf(deviceId()); } catch(e){}
 })();
+
+/* ---------- ふたりで はやおし(1台のスマホで2人対戦) ---------- */
+// スマホを まんなかに置き、向かい合って遊ぶ。上の半分は180度回して出す。先に正しい答えを押したほうに1点。
+// まちがえると、その問題は おやすみ。記録(XP・称号・旅・まちがえた問題)には何も書かない(2人で遊ぶので、1人の記録にしない)。
+const DUEL = { level:"1", goal:5, deck:[], i:0, sc:[0,0], out:[false,false], open:false, t:0, tick:0, end:0, quit:false };
+const DUEL_SEC = 15, DUEL_MAX = 30, DUEL_Q = 46, DUEL_A = 12;   // 1問の秒数、問題の上限、問題文と答えの長さの上限(半分の画面に入る長さ)
+const plainLen = s => String(s).replace(/\{([^{}|]+)\|([^{}]+)\}/g, "$1").length;
+const duelEn = s => window.KI18N && KI18N.tr && document.documentElement.lang === "en" ? String(KI18N.tr(String(s).replace(/\{([^{}|]+)\|([^{}]+)\}/g, "$1"))).length : 0;   // 英語のときは、訳した長さでも選ぶ
+function duelFits(q){ const o = [q.answer, ...(q.wrong||[])]; return plainLen(q.q) <= DUEL_Q && o.every(x => plainLen(x) <= DUEL_A) && duelEn(q.q) <= 100 && o.every(x => duelEn(x) <= 32); }
+function duelPool(lv){ return questions.filter(q => !q.hints && (lv === "mix" || String(q.level) === lv) && duelFits(q)); }
+const dHalf = p => $("#dP" + (p + 1));
+function duelSeg(id, attr, set){ $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); set(b.dataset[attr]); Snd.se("tap"); }); }
+duelSeg("#duelLevelSeg", "level", v => DUEL.level = v);
+duelSeg("#duelGoalSeg", "goal", v => DUEL.goal = Number(v));
+$("#goDuel").addEventListener("click", () => {
+  show("duelSetup");
+  cook("#cookDuel", "think", "スマホを まんなかに おいて、むかいあって すわってね。さきに {正|ただ}しい こたえを おした ほうに 1{点|てん}。まちがえると、その {問題|もんだい}は おやすみだよ。");
+});
+$("#duelStart").addEventListener("click", duelBegin);
+$("#duelAgain").addEventListener("click", duelBegin);
+$("#duelHome").addEventListener("click", () => { duelStop(); goHome(); });
+$("#duelQuit").addEventListener("click", () => {
+  if (!DUEL.quit){ DUEL.quit = true; setR($("#duelQuit"), "もう{一度|いちど} おすと やめます"); setTimeout(() => { DUEL.quit = false; setR($("#duelQuit"), "やめる"); }, 2500); return; }
+  duelStop(); goHome();
+});
+function duelStop(){ clearTimeout(DUEL.t); clearInterval(DUEL.tick); DUEL.open = false; }
+function duelBegin(){
+  duelStop();
+  DUEL.deck = shuffle(duelPool(DUEL.level)).slice(0, DUEL_MAX).map(q => ({ ...q, opts: shuffle([q.answer, ...(q.wrong||[])]), right: q.answer }));
+  DUEL.i = 0; DUEL.sc = [0,0]; DUEL.quit = false;
+  [0,1].forEach(p => { dHalf(p).className = "dhalf " + (p ? "dtop" : "dbot");
+    dHalf(p).innerHTML = `<div class="dbar"><span class="dname">${R(p ? "🔵 あお" : "🔴 あか")}</span><span class="dscore" data-sc></span></div><div class="dq"><span data-q></span><div class="dmsg" data-msg hidden></div></div><div class="dch" data-ch></div>`; });
+  setR($("#duelQuit"), "やめる"); $("#duelQuit").hidden = false; $("#duelNo").hidden = false; $("#duelTime").hidden = false; $("#duelEnd").hidden = true;
+  window.kTrack && kTrack("game/bible-quiz/start", "mode:duel");
+  show("duel"); duelScores(); duelNext();
+}
+function duelScores(){ [0,1].forEach(p => { dHalf(p).querySelector("[data-sc]").innerHTML = Array.from({ length:DUEL.goal }, (_, k) => `<i class="${k < DUEL.sc[p] ? "on" : ""}"></i>`).join(""); }); }
+function duelNext(){
+  duelStop();
+  const q = DUEL.deck[DUEL.i]; DUEL.out = [false,false];
+  setR($("#duelNo"), `{第|だい}${DUEL.i+1}{問|もん}`); $("#duelBar").style.transform = "scaleX(1)";
+  [0,1].forEach(p => { const h = dHalf(p); h.classList.remove("rest","dwin","dfin"); h.querySelector("[data-msg]").hidden = true; setR(h.querySelector("[data-q]"), "よーい…"); h.querySelector("[data-ch]").innerHTML = ""; });
+  // 問題と答えは、2人に同時に出す
+  DUEL.t = setTimeout(() => {
+    [0,1].forEach(p => { const h = dHalf(p), box = h.querySelector("[data-ch]"); h.querySelector("[data-q]").innerHTML = R(q.q);
+      q.opts.forEach((t, k) => {
+        const b = el("button", "", `<span class="mark" aria-hidden="true">${SHAPES[k]}</span><span class="txt">${R(t)}</span>`); b.type = "button"; b.dataset.i = k; b.style.setProperty("--c", `var(--c${k+1})`);
+        b.addEventListener("pointerdown", e => { e.preventDefault(); duelAnswer(p, k); });
+        b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); duelAnswer(p, k); } });
+        box.appendChild(b);
+      }); });
+    DUEL.open = true; DUEL.end = performance.now() + DUEL_SEC * 1000; Snd.se("hint");
+    DUEL.tick = setInterval(() => { const left = Math.max(0, DUEL.end - performance.now()); $("#duelBar").style.transform = `scaleX(${left / (DUEL_SEC * 1000)})`; if (left <= 0) duelReveal(-1); }, 100);
+  }, 1100);
+}
+function duelAnswer(p, k){
+  if (!DUEL.open || DUEL.out[p]) return;
+  const q = DUEL.deck[DUEL.i], h = dHalf(p);
+  if (q.opts[k] === q.right){ DUEL.sc[p]++; Snd.se("ok"); return duelReveal(p); }
+  DUEL.out[p] = true; Snd.se("ng"); h.classList.add("rest"); h.querySelectorAll("[data-ch] button")[k].classList.add("wrong");
+  const m = h.querySelector("[data-msg]"); m.innerHTML = `<span>${R("ざんねん… この {問題|もんだい}は おやすみ")}</span>`; m.hidden = false;
+  if (DUEL.out[0] && DUEL.out[1]) duelReveal(-1);
+}
+function duelReveal(winner){
+  if (!DUEL.open) return;
+  DUEL.open = false; clearInterval(DUEL.tick);
+  const q = DUEL.deck[DUEL.i], both = DUEL.out[0] && DUEL.out[1];
+  [0,1].forEach(p => { const h = dHalf(p);
+    h.querySelectorAll("[data-ch] button").forEach(b => { if (q.opts[Number(b.dataset.i)] === q.right) b.classList.add("right"); else if (!b.classList.contains("wrong")) b.classList.add("dim"); });
+    h.classList.remove("rest"); h.classList.toggle("dwin", winner === p);
+    const m = h.querySelector("[data-msg]"); m.hidden = false;
+    m.innerHTML = `<span>${R(winner === p ? "⭕ {正解|せいかい}!1{点|てん}" : winner >= 0 ? "あいてが さきに {正解|せいかい}" : both ? "ふたりとも おやすみ" : "{時間|じかん}{切|ぎ}れ")}</span>`; });
+  duelScores();
+  const over = Math.max(DUEL.sc[0], DUEL.sc[1]) >= DUEL.goal || DUEL.i + 1 >= DUEL.deck.length;
+  DUEL.t = setTimeout(over ? duelFinish : () => { DUEL.i++; duelNext(); }, over ? 1500 : 2000);
+}
+function duelFinish(){
+  duelStop();
+  window.kTrack && kTrack("game/bible-quiz/end", "mode:duel");
+  const w = DUEL.sc[0] === DUEL.sc[1] ? -1 : DUEL.sc[0] > DUEL.sc[1] ? 0 : 1;
+  Snd.se("clear");
+  [0,1].forEach(p => { const h = dHalf(p); h.classList.remove("rest"); h.classList.toggle("dwin", w === p); h.classList.add("dfin");
+    h.querySelector("[data-ch]").innerHTML = "";
+    const m = h.querySelector("[data-msg]"); m.hidden = false;
+    m.innerHTML = `<span>${R(w < 0 ? "ひきわけ!" : w === p ? "🏆 かち!" : "おしい!")}<small>${R(`${DUEL.sc[p]}{点|てん} − ${DUEL.sc[1-p]}{点|てん}`)}</small></span>`; });
+  $("#duelQuit").hidden = true; $("#duelNo").hidden = true; $("#duelTime").hidden = true; $("#duelEnd").hidden = false;
+}
 
 /* ---------- はじまり ---------- */
 document.body.classList.toggle("hasbg", !!ART.bg_space);
