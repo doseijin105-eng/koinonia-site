@@ -36,6 +36,15 @@
 - 星はふつうと同じ(5秒未満 ★★★、10秒未満 ★★)
 - ランキングとベスト記録は別(`?mode=flock` → Blobs の `boardflock`、`koinonia-sheep-bestflock`)
 
+### 60秒チャレンジ(2026-12-28)
+- はじめの画面の3つめのボタン。60秒のあいだ、見つけるたびに次の場面に変わり、見つけた数をきそう(`mode==='rush'`)
+- さがす羊は場面ごとに色が変わる。いまさがす羊は、空の所の札(`drawChip`)にいつも出ている
+- 場面は見つけた数からその場で作る(`rushStage(n)`):羊は3匹から少しずつふえ(スマホは10匹、広い画面は15匹まで)、3匹ごとに 野原→風車の丘(風)→森(きり)→夕方(クマ。6匹目からは にた色も)と変わる。夜の場面は入れていない
+- ちがう羊・何もない所は −2秒(れんぞくも0にもどる)。金の鈴は3場面に1つで +3秒(のこりは60秒をこえない)。ヒントは −2秒
+- 見つけたあとの0.75秒は時計を止める(その間のタップは数えない)。まちがえずに3匹つづくと「れんぞく 3!」と出る。のこり5秒から、1秒ごとに小さな音
+- 結果:見つけた数と、まちがえずに つづいた数。ベストは `koinonia-sheep-bestrush`(多いほどよい)
+- ランキングは別(`?mode=rush` → `boardrush`)。数の多い順で、`time` ではなく `score`(1〜120 の整数)を送る
+
 ### 共通
 - クマ・ライオンをタップしても減点しない(かわいい絵。こわい場面にはしない)
 - 最初の画面で、さがす羊を見てからモードをえらぶ。「もう一度あそぶ」でも最初の画面にもどる
@@ -57,10 +66,10 @@
 - 画像はゲームの場所に近づいてから読み込む(トップページを重くしないため)。読めないときは図形でかいた羊で遊べる
 
 ## セーブ(localStorage)
-- `koinonia-sheep-best`(ベストの合計タイム)、`koinonia-sheep-best100`(100匹モードのベスト)、`koinonia-sheep-bestflock`(群れモードのベスト)、`koinonia-sheep-nick`(ランキングのニックネーム)、`koinonia-sheep-sound`(音 on/off)、`koinonia-sheep-ruby`(ふりがな on/off)
+- `koinonia-sheep-best`(ベストの合計タイム)、`koinonia-sheep-best100`(100匹モードのベスト)、`koinonia-sheep-bestflock`(群れモードのベスト)、`koinonia-sheep-bestrush`(60秒チャレンジのベスト。見つけた数)、`koinonia-sheep-nick`(ランキングのニックネーム)、`koinonia-sheep-sound`(音 on/off)、`koinonia-sheep-ruby`(ふりがな on/off)
 
 ## みんなのランキング
-- `/api/sheep-scores`(`functions/api/sheep-scores.js`)。合計タイムが短い順。全言語で1つのランキング
+- `/api/sheep-scores`(`functions/api/sheep-scores.js`)。合計タイムが短い順。全言語で1つのランキング(60秒チャレンジだけは、見つけた数の多い順)
 - 100匹モードは `/api/sheep-scores?mode=100`(POST は `mode:"100"`)、群れモードは `?mode=flock`。Blobs のキー `board100` / `boardflock` に別に保存
 - v2 で中身が変わったが、記録はそのまま引きつぐ
 
