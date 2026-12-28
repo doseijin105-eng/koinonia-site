@@ -537,6 +537,7 @@ button:active{background:#2a3266}
     if (!kStarted) { kStarted = true; window.kTrack&&kTrack('game/amaoto/start'); }
     audioOn(); e.preventDefault();
     if (mode !== 'stage') return;
+    if (titleOn && titleT !== null && gtNow() - titleT < 3) { titleT = gtNow() - 3; return; } // 表紙をさわったら、閉じるだけ(下の傘は動かさない)
     var r = cv.getBoundingClientRect(), id = pick((e.clientX - r.left - view.ox) / view.sc, (e.clientY - r.top - view.oy) / view.sc);
     if (id) tap(id);
   });
