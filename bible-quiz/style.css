@@ -428,3 +428,38 @@ body.hasbg .logo .l2{background:rgba(15,23,64,.72)}
 .modes + .win{margin-top:18px}.missions + .modes{margin-top:16px}
 /* 画面の短いスマホでは、4つの答えが いちどに見えるように つめる */
 @media (max-height:700px) and (max-width:539px){#play .playxp{display:none}#play .qcard{padding-top:14px;padding-bottom:8px}#play .choices{gap:7px;margin-top:10px}#play .choice{min-height:54px;padding:6px 12px}}
+
+/* ---------- ふたりで はやおし(1台のスマホで2人対戦) ---------- */
+.m-duel{background:linear-gradient(160deg,#ff9a4a,#d9541e)}
+#duel{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;background:#0a1230;touch-action:manipulation;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#duel[hidden]{display:none}
+.dhalf{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:6px;padding:8px 10px;box-sizing:border-box}
+.dtop{transform:rotate(180deg);background:linear-gradient(180deg,#1b3f8f,#102a66)}
+.dbot{background:linear-gradient(180deg,#8f2a3a,#661d2a);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.dbar{flex:none;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800;font-size:1rem}
+.dscore{display:flex;gap:5px} .dscore i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;opacity:.45;box-sizing:border-box}
+.dscore i.on{background:var(--gold);border-color:var(--gold2);opacity:1}
+.dq{flex:none;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:4.6em;padding:6px 12px;border-radius:14px;background:var(--parch);color:var(--ink);font-weight:800;font-size:1rem;line-height:1.75}
+.dq .dmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2px 8px;border-radius:14px;background:#fff;border:4px solid var(--gold-dd);font-size:1.08rem;line-height:1.6}
+.dq .dmsg[hidden]{display:none}
+.dq .dmsg small{display:block;font-size:.95rem;color:var(--muted)}
+.dhalf.dwin .dq .dmsg{background:#fff4c7;border-color:var(--gold-d)}
+/* おわり:結果を半分のまん中に大きく出す */
+.dhalf.dfin .dch{display:none} .dhalf.dfin .dq{flex:1 1 0;background:transparent} .dhalf.dfin .dq .dmsg{inset:18% 6%;font-size:1.9rem;border-radius:22px} .dhalf.dfin .dq .dmsg small{font-size:1.1rem;margin-top:4px}
+.dch{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px}
+.dch button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:4px 8px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-weight:800;font-size:1.02rem;line-height:1.55;text-align:center;overflow:hidden;touch-action:manipulation}
+.dch button .mark{flex:none;color:var(--c);font-size:.9rem}
+.dch button .txt{min-width:0;overflow-wrap:anywhere}
+.dch button.right{background:#d8f6e6;border-color:var(--c4)} .dch button.wrong{background:#ffe1dc;border-color:var(--c1)} .dch button.dim{opacity:.4}
+.dhalf.rest .dch button:not(.wrong){opacity:.4}
+.dmid{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:3px 10px;background:#0a1230;color:#fff;font-weight:800}
+.dno{font-size:.95rem}
+.dtime{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden} .dtime i{display:block;height:100%;background:var(--gold);transform-origin:left center}
+.dtime[hidden],.dend[hidden],.dbtn[hidden],.dno[hidden]{display:none}
+.dend{display:flex;gap:10px}
+.dbtn{min-height:42px;padding:4px 14px;border:2px solid rgba(255,255,255,.7);border-radius:99px;background:transparent;color:#fff;font-weight:800;font-size:.95rem}
+.dbtn.gold{background:linear-gradient(180deg,#ffe08a,#f2b93b);color:#3b2504;border-color:var(--gold-dd)}
+html[lang=en] .dch button,html[lang=en] .dq{font-size:.92rem;line-height:1.35}
+@media (max-height:640px){ .dq{min-height:3.6em;font-size:.92rem;line-height:1.6} .dch button{font-size:.92rem} }
+@media (max-height:600px){ .dhalf{gap:4px;padding:5px 8px} .dbar{font-size:.86rem} .dscore i{width:13px;height:13px} .dq{min-height:3.1em;padding:3px 8px;font-size:.86rem;line-height:1.5} .dch{gap:6px} .dch button{font-size:.86rem;line-height:1.42;padding:2px 6px;border-width:2px} .dmid{min-height:40px} .dbtn{min-height:34px;font-size:.85rem} }
+@media (min-width:700px){ .dq{font-size:1.25rem} .dch button{font-size:1.25rem} .dbar{font-size:1.2rem} }
