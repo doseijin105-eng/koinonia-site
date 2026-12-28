@@ -985,7 +985,7 @@ var Gfx = (function () {
     { id: 'yako', name: '夜光', wing: '#9ff7e6', far: '#5fd9cf', keel: '#2f9aa0', trail: '140,255,230', glow: '120,255,225', how: '「星空の海」を完走' },
     { id: 'gold', name: '金箔', wing: '#ffe08a', far: '#f0b84a', keel: '#b8842a', trail: '255,226,130', glow: '255,214,110', how: '全コースでS評価' },
     // 課題をぜんぶ達成したごほうび。色はその場で変わり、絵もプログラムで描く(素材なし)
-    { id: 'niji', name: '虹', wing: '#ffffff', far: '#e6e6ff', keel: '#b9b9e6', trail: '255,255,255', glow: '255,255,255', rainbow: 1, how: 'コースの課題を ぜんぶ 達成' }
+    { id: 'niji', name: '{虹|にじ}', wing: '#ffffff', far: '#e6e6ff', keel: '#b9b9e6', trail: '255,255,255', glow: '255,255,255', rainbow: 1, how: 'コースの{課題|かだい}を ぜんぶ {達成|たっせい}' }
   ];
 
   function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return c; }
@@ -1928,6 +1928,7 @@ var Snd = (function () {
     storm: [['cr', 0], ['st', 3], ['lap', 2]],
     starsea: [['st', 4], ['star', 8], ['rank', 'A']]
   };
+  function rb(s) { return String(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>'); }   // {漢字|よみ} → ふりがな
   function misText(m) {
     var k = m[0], n = m[1];
     return k === 'st' ? '{縫|ぬ}い{目|め}を ' + n + '{組|くみ}' : k === 'all' ? '{縫|ぬ}い{目|め}を ぜんぶ' : k === 'cr' ? (n ? '{墜落|ついらく} ' + n + '{回|かい}まで' : '{墜落|ついらく}なしで ゴール')
@@ -1943,7 +1944,7 @@ var Snd = (function () {
   function misCount() { var n = 0; courses.forEach(function (c) { misOf(c.id).forEach(function (v) { n += v; }); }); return n; }
   function misHtml(id, fresh) {
     var d = misOf(id);
-    return '<span class="mih"><ruby>課題<rt>かだい</rt></ruby></span>' + MIS[id].map(function (m, i) { return '<span class="mi' + (d[i] ? ' on' : '') + (fresh && fresh[i] ? ' new' : '') + '"><i>' + (d[i] ? '✓' : '・') + '</i><span>' + misText(m).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>') + '</span></span>'; }).join('');
+    return '<span class="mih"><ruby>課題<rt>かだい</rt></ruby></span>' + MIS[id].map(function (m, i) { return '<span class="mi' + (d[i] ? ' on' : '') + (fresh && fresh[i] ? ' new' : '') + '"><i>' + (d[i] ? '✓' : '・') + '</i><span>' + rb(misText(m)) + '</span></span>'; }).join('');
   }
   function rankOf(id, t) { var r = RANK[id]; return t <= r[0] ? 'S' : t <= r[1] ? 'A' : t <= r[2] ? 'B' : 'C'; }
   var RV = { S: 3, A: 2, B: 1, C: 0 };
@@ -2059,7 +2060,7 @@ var Snd = (function () {
     var box = $('planes'); box.innerHTML = '';
     PL.forEach(function (p, i) {
       var own = save.planes.indexOf(p.id) >= 0, d = document.createElement('button'); d.type = 'button'; d.className = 'pl' + (own ? '' : ' lock') + (save.sel === i ? ' sel' : '');
-      d.innerHTML = '<img src="' + (p.rainbow ? NIJI : 'assets/plane' + i + '.webp') + '" alt="" width="110" height="54" style="width:110px;height:54px;object-fit:contain;' + (own ? '' : 'filter:brightness(0) opacity(.45);') + '"><b>' + (own ? p.name : '？？？') + '</b><span>' + (own ? (save.sel === i ? '使用中' : 'タップで選ぶ') : p.how + (p.rainbow ? '(' + misCount() + '/18)' : '')) + '</span>';
+      d.innerHTML = '<img src="' + (p.rainbow ? NIJI : 'assets/plane' + i + '.webp') + '" alt="" width="110" height="54" style="width:110px;height:54px;object-fit:contain;' + (own ? '' : 'filter:brightness(0) opacity(.45);') + '"><b>' + (own ? rb(p.name) : '？？？') + '</b><span>' + (own ? (save.sel === i ? '使用中' : 'タップで選ぶ') : rb(p.how) + (p.rainbow ? '(' + misCount() + '/18)' : '')) + '</span>';
       d.addEventListener('click', function () { if (!own) return; save.sel = i; store(); Snd.sfx('ui'); buildHangar(); });
       box.appendChild(d);
     });
@@ -2136,7 +2137,7 @@ var Snd = (function () {
     var nx = rank === 'S' ? '' : '  ・  次の評価まで −' + (t - RANK[id][rank === 'A' ? 0 : rank === 'B' ? 1 : 2]).toFixed(2);
     $('rLaps').innerHTML = '1周目 ' + Gfx.fmt(R.lapT[0]) + '　2周目 ' + Gfx.fmt(R.lapT[1]) + '<br>縫い目 ' + st + '/' + course.pairs.length + (stars ? '(★' + stars + ')' : '') + '　隠しルート ' + sec.length + '/' + course.nGold + '　墜落 ' + R.crashes + '<br><span class="dim">最高 ' + Math.round(R.maxV * 0.36) + ' km/h' + nx + '</span>';
     $('rTip').innerHTML = tipFor(st, stars, rank, id, t).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
-    var u = ''; got.forEach(function (p) { u += '<div class="unl">機体「' + p.name + '」を解放</div>'; }); if (secNew) u += '<div class="unl">隠しルートを新しく ' + secNew + ' つ発見</div>'; $('rUnl').innerHTML = u;
+    var u = ''; got.forEach(function (p) { u += '<div class="unl">機体「' + rb(p.name) + '」を解放</div>'; }); if (secNew) u += '<div class="unl">隠しルートを新しく ' + secNew + ' つ発見</div>'; $('rUnl').innerHTML = u;
     $('bNext').style.display = ci < courses.length - 1 ? '' : 'none';
     if (isBest) Snd.sfx('record'); else if (mAny) Snd.sfx('secret');
     go('result'); state = 'result';
@@ -2206,7 +2207,7 @@ var Snd = (function () {
   on('bWipe', function () {
     if (!wipeArm) { wipeArm = 1; $('bWipe').textContent = 'もう一度押すと 記録をすべて消去'; setTimeout(function () { wipeArm = 0; $('bWipe').textContent = '記録を消す'; }, 4000); return; }
     try { courses.forEach(function (c) { localStorage.removeItem(KEY + '.g.' + c.id); }); localStorage.removeItem(KEY); } catch (e) { }
-    save.best = {}; save.sec = {}; save.sel = 0; save.runs = 0; save.stitches = 0; save.planes = ['white']; store(); wipeArm = 0; $('bWipe').textContent = '消去しました'; buildCards(); pick(ci, false);
+    save.best = {}; save.sec = {}; save.ms = {}; save.sel = 0; save.runs = 0; save.stitches = 0; save.planes = ['white']; store(); wipeArm = 0; $('bWipe').textContent = '消去しました'; buildCards(); pick(ci, false);
   });
   on('bPause', function () { setPause(true); }); on('bRetry', restart);
   on('bResume', function () { setPause(false); }); on('bRestart', function () { paused = false; restart(); }); on('bQuit', function () { Snd.sfx('ui'); go('select'); });
