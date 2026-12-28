@@ -523,7 +523,7 @@ function update(dt){
       if(e.mode==='aim'){e.look=hdx>0?1:-1;if(e.mt<=0){e.mode='chase';e.atk=.4;e.cd=rand(3.6,5)*DF().atk;throwStone(e);}}
       else{if(d>340){vx=dx/d*e.sp;vy=dy/d*e.sp;}else if(d<230){vx=-dx/d*e.sp;vy=-dy/d*e.sp;}
         if(e.cd<=0&&dh<420&&e.age>1&&aimN<DF().tok){aimN++;e.mode='aim';e.mt=.55;}}
-    }else if(e.type==='pike'){
+    }else if(e.type==='pike'&&!(e.rush>0)){
       // やりの兵:赤い線を出してから、まっすぐ突いてくる
       e.mt-=dt;e.cd-=dt;
       if(e.mode==='aim'){e.look=e.dx>0?1:-1;if(e.mt<=0){e.mode='dash';e.mt=.42;noiseF(.18,.06,'bandpass',700,2200);}}
@@ -614,7 +614,7 @@ function frameOf(e){
     case 'banner':return e.stun>0?0:e.nearA?2+(Math.floor(e.ph/3.4)&1):w;
     case 'chariot':return e.mode==='aim'?2:e.mode==='rest'?1:e.mode==='dash'?Math.floor(e.ph/1.2)&1:w;
     case 'boss':return e.stun>0||e.mode==='rest'?4:e.mode==='aim'||e.mode==='slam'?3:e.atk>0?2:e.mvg?w:0;
-    case 'pike':return e.mode==='aim'?2:e.mode==='dash'||e.hit>0?3:e.mode==='rest'?0:e.mvg?w:0;
+    case 'pike':return e.rush>0?3:e.mode==='aim'?2:e.mode==='dash'||e.hit>0?3:e.mode==='rest'?0:e.mvg?w:0;
     case 'sling':return e.mode==='aim'?2:e.atk>0?3:e.mvg?w:0;
   }
   return 0;
