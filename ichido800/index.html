@@ -1346,7 +1346,7 @@ function drawWarn(){
     else if(e.type==='boss')disc(e.x,e.y,BS_R,1-e.mt/(1.05*DF().tel),'230,40,30');}
   for(const q of stones)disc(q.tx,q.ty,ST_R,q.t/q.T,'230,40,30');
   for(const q of thuds){const p=q.t/.4;ctx.save();ctx.translate(wx(q.x),wy(q.y));ctx.scale(1,.72);ctx.globalAlpha=1-p;ctx.strokeStyle='#ffe2b0';ctx.lineWidth=(9*(1-p)+1)*S;ctx.beginPath();ctx.arc(0,0,q.r*(.6+.6*p)*S,0,7);ctx.stroke();ctx.restore();}
-  if(rushW){const m=46*S,cx=W/2,cy=H/2,ca=Math.cos(rushW.a),sa=Math.sin(rushW.a),k=Math.min((W/2-m)/Math.max(.01,Math.abs(ca)),(H/2-110*S)/Math.max(.01,Math.abs(sa)));
+  if(rushW&&!cleared){const m=46*S,cx=W/2,cy=H/2,ca=Math.cos(rushW.a),sa=Math.sin(rushW.a),k=Math.min((W/2-m)/Math.max(.01,Math.abs(ca)),(H/2-110*S)/Math.max(.01,Math.abs(sa)));
     ctx.save();ctx.translate(cx+ca*k,cy+sa*k);ctx.rotate(rushW.a+Math.PI);ctx.globalAlpha=.55+.45*pu;ctx.fillStyle='#e8412e';ctx.strokeStyle='#fff';ctx.lineWidth=3*S;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo((i*17+13)*S,0);ctx.lineTo((i*17-6)*S,-17*S);ctx.lineTo((i*17)*S,0);ctx.lineTo((i*17-6)*S,17*S);ctx.closePath();ctx.stroke();ctx.fill();}ctx.restore();}
 }
 /* 飛んでいる石 */
