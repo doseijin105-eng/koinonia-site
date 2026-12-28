@@ -1387,7 +1387,7 @@ $('bStBack').onclick=()=>{sfx.ui();openMap()};
 $('bGo').onclick=()=>{au();sfx.ui();startStage(S.cur)};
 $('pause').onclick=()=>{au();togglePause()};
 $('bResume').onclick=()=>{sfx.ui();togglePause()};
-$('bRetry').onclick=()=>{sfx.ui();if(g.id=='vs')startVs(g.vs.cpu);else startStage(g.i,g.id=='challenge')};
+$('bRetry').onclick=()=>{sfx.ui();if(g.id=='vs')startVs(g.vs.cpu);else (g.five?startFive(1):startStage(g.i,g.id=='challenge'))};
 $('bQuit').onclick=()=>{sfx.ui();openMap()};
 const sndLbl=()=>{$('bSndP').innerHTML=R(SV.snd?'🔊 {音|おと}:あり':'🔇 {音|おと}:なし')};sndLbl();
 $('bSndP').onclick=()=>{au();SV.snd=SV.snd?0:1;save();sndLbl();sfx.ui();syncAudio()};
