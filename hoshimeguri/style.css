@@ -210,3 +210,6 @@ body:not([data-size="0"]) .album button b{font-size:var(--meta)}
 /* v5.1 アプリの中で開いた人への案内 */
 .appNote{display:block;font-size:14px;line-height:1.6;font-weight:700;color:#fff4c4;background:#06182fd9;border:1px solid #ffda8488;border-radius:14px;padding:9px 12px;text-align:center;text-wrap:balance}
 #appHelp:empty{display:none}
+/* 題名と画面の見出しのふりがな */
+.home h1 rt{font:700 13px/1.1 'Hiragino Maru Gothic ProN','Yu Gothic',Meiryo,sans-serif;font-size:max(.27em,12px)!important;letter-spacing:.05em!important;color:#fff3cf;text-shadow:0 1px 4px #031634}
+.mark rt{font-size:9px;letter-spacing:0;line-height:1.1}

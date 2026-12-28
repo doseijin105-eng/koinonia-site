@@ -69,7 +69,7 @@ function musicIcon(){return orb('music()',progress.music?'music':'mute',progress
 function silence(){if(voice){voice=null;window.speechSynthesis?.cancel();cloud?.stop?.()}if(rec){let r=rec;rec=null;try{r.abort()}catch{}}bg()}
 let ticker,atHome=true;function page(title,html,back='home()',cls='',kind=''){
  clearInterval(ticker);silence();screen=title;atHome=kind==='home';if(!atHome)armBack();document.body.className=kind;
- $('#main').innerHTML='<header>'+(kind==='home'?'<span class="mark">'+icon('book')+'聖書暗唱アドベンチャー</span>':'<div class="tools">'+orb(back,'back','戻る')+'<span class="mark">'+title.split('　').map(x=>'<span class="nb">'+x+'</span>').join(' ')+'</span></div>')+'<div class="tools">'+(kind!=='home'&&back!=='home()'&&back!=='quit()'&&mode!=='duel'?orb(mode==='relay'&&relay&&relay.link<V[id].t.length?'stopRelay()':'home()','home','ホーム'):'')+btn('settings()','あ<span>'+(kind==='home'?'文字の大きさ・設定':'設定')+'</span>','orb set').replace('<button','<button aria-label="文字と音の設定"')+'<span id="music">'+musicIcon()+'</span>'+orb('help()','help','遊び方')+'</div></header>'+(kind==='home'?html:'<section class="pane '+cls+'">'+html+'</section>')+(!persist?'<small>この環境では記録は一時的です。</small>':'');window.scrollTo(0,0);focusPanel()
+ $('#main').innerHTML='<header>'+(kind==='home'?'<span class="mark">'+icon('book')+'<span>聖書暗唱アドベンチャー</span></span>':'<div class="tools">'+orb(back,'back','戻る')+'<span class="mark">'+title.split('　').map(x=>'<span class="nb">'+x+'</span>').join(' ')+'</span></div>')+'<div class="tools">'+(kind!=='home'&&back!=='home()'&&back!=='quit()'&&mode!=='duel'?orb(mode==='relay'&&relay&&relay.link<V[id].t.length?'stopRelay()':'home()','home','ホーム'):'')+btn('settings()','あ<span>'+(kind==='home'?'文字の大きさ・設定':'設定')+'</span>','orb set').replace('<button','<button aria-label="文字と音の設定"')+'<span id="music">'+musicIcon()+'</span>'+orb('help()','help','遊び方')+'</div></header>'+(kind==='home'?html:'<section class="pane '+cls+'">'+html+'</section>')+(!persist?'<small>この環境では記録は一時的です。</small>':'');window.scrollTo(0,0);focusPanel()
 }
 // 端末の「戻る」を押してもゲームが閉じず、一つ前の画面に戻る。
 let backArmed=false;
@@ -419,7 +419,7 @@ function furigana(root){
  if(!opts.furi||!root)return;
  let list=[];if(root.nodeType===3)list=[root];else if(root.nodeType===1){let w=document.createTreeWalker(root,4);while(w.nextNode())list.push(w.currentNode)}
  for(const n of list){
-  if(!n.parentElement||!/[一-龯]/.test(n.data)||n.parentElement.closest('h1,ruby,.verse,.note,.mark,.orb,textarea'))continue;
+  if(!n.parentElement||!/[一-龯]/.test(n.data)||n.parentElement.closest('ruby,.verse,.note,textarea,body:not(.home) .orb'))continue;
   let html=n.data.trim()==='中'?ruby('中{ちゅう}'):esc(n.data).replace(readingOf,x=>reading[x]);
   if(html.includes('<ruby')){let t=document.createElement('template');t.innerHTML=html;n.replaceWith(t.content)}
  }
