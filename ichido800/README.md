@@ -49,7 +49,7 @@
 - エフェクト:`fx_dash / fx_spear / fx_snow / fx_stomp .webp`、必殺技:`cutin_bg.jpg`・`<勇士>_cutin.webp`
 - BGM:`assets/music/bgm_title / bgm_story / bgm_crown / bgm_ta / bgm_surv / bgm_field / bgm_boss .mp3`、ジングル:`jingle_clear / jingle_special / jingle_over .mp3`
 - 新モードの絵:`egypt / egypt_bare / egypt_drop / lion / lion_pounce / david_sit / david_offer / well / tent / cave .webp`、`snow.jpg`(雪の地面のタイル)、`water_banner.jpg`(モード選択の絵)。Gemini で作成
-- 元ファイル:Googleドライブ「自作アプリ › ゲーム制作(素材・管理) / 一騎当八百」、進み具合は「一騎当八百 なかま・素材管理表」
+- 元ファイル:Googleドライブ「自作アプリ › ゲーム制作(素材・管理) / ギボリム(旧・一騎当八百)」、進み具合は「ギボリム(旧・一騎当八百) なかま・素材管理表」
 
 ## ゲームひろばの1分紹介動画(`games/video/ichido800.mp4`)
 - 映像:はじめの10秒は Gemini の動画、あとは実際の画面の録画。題名が映る所は 2026-12-26 に新しい題名へ差しかえた
