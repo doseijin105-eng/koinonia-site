@@ -113,7 +113,7 @@ K.about = function(){
   pad.append(el('div', { class: 'cr', text: K.CR }));
   p('物語づくりで参考にした信仰書・公開資料の一覧と、各駅での使い方は、別冊の「参考文献一覧」にまとめてあります。');
   pad.append(el('h2', { class: 'sec', text: 'つくった人' }));
-  p('企画・制作依頼：新井智也／制作指示書と原案：ChatGPT／脚本・プログラム・効果音：Claude（Anthropic）／背景・人物・小物・駅スタンプ・草花・町の絵と音楽：Gemini（Google）の生成をもとにClaudeが加工。版 ' + K.VERSION);
+  p('企画・制作依頼：新井智也／制作指示書と原案：ChatGPT／脚本・プログラム：Claude（Anthropic）／効果音：ChatGPTとClaude／背景・人物・小物・駅スタンプ・草花・町の絵と音楽：Gemini（Google）の生成をもとにClaudeが加工。版 ' + K.VERSION);
   K.screen(pad, true);
 };
 
