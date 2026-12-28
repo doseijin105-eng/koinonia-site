@@ -1,4 +1,4 @@
-/* 帰り道の余白 — 音。環境音と効果音はWeb Audioでその場で合成。曲は bgm/ の音声(Geminiで作成、tools/cut_bgm.py でくり返し用に整えた)。
+/* 帰り道の余白 — 音。環境音はWeb Audioでその場で合成。効果音は sfx/ の音声(読めないときは合成の音)。曲は bgm/ の音声(Geminiで作成、tools/cut_bgm.py でくり返し用に整えた)。
    曲が読めないときは、これまでの合成の曲(SONG)を鳴らす。
    環境音: train rain station room cafe river insects fire / v1.3.0 から night church ward kitchen library backroom car   曲: dusk / night / rain / hope / table
    効果音: chime(発車。旅じたくで選んだ旋律) buzz(着信。同じく) pop send tap punch(切符) door soft
@@ -31,7 +31,7 @@ A.init = function(){
     for (let i = 0; i < d.length; i++){ const w = Math.random() * 2 - 1; last = (last + .04 * w) / 1.04; d[i] = w * .35 + last * 6; }
     /* 音量は最初から設定値にしておく(初期値1のまま鳴り始めて、最初の一音だけ大きくなるのを防ぐ) */
     gB.gain.value = K.S.set.bgm * BG; gA.gain.value = K.S.set.amb * AG; gS.gain.value = K.S.set.sfx * SG;
-    A.on = true; A.vol();
+    A.on = true; A.vol(); loadFiles();
     if (A.cur.amb) A.amb(A.cur.amb, true);
     if (A.cur.bgm) A.bgm(A.cur.bgm, true);
   } catch(e){ A.on = false; }
@@ -57,8 +57,27 @@ function burst(t0, dur, freq, q, vol, dest){
   s.connect(f); f.connect(g); g.connect(dest || gS); s.start(t0, Math.random()); s.stop(t0 + dur + .05);
 }
 
+/* 効果音の音声(sfx/*.mp3。ChatGPTで作成)。[大きさ]。読めないとき・まだ読みこめていないときは、下の合成の音で鳴らす。
+   発車の旋律・旅じたくで選ぶ着信音・画面を押す小さな音・呼吸の音は、合成のまま */
+const FV = {
+  page: .17, pen: .14, punch: .3, stamp: .3, gate: .18, step: .41, wet: .23, latch: .27, shut: .36, open: .22, bridge: .28,
+  bag: .22, switch: .5, water: .15, pour: .16, simmer: .18, creak: .32, chair: .34, clack: .72, dishes: .16, glass: .19, drop: .28,
+  umbrella: .23, curtain: .18, car: .38, cardoor: .68, key: .32, reji: .17, doorbell: .28, purr: .2, chirp: .12, buzz: .29
+};
+const FB = {};
+function loadFiles(){
+  if (location.protocol === 'file:' || !window.fetch) return;
+  Object.keys(FV).forEach(n => { fetch('sfx/' + n + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => A.ctx.decodeAudioData(b)).then(b => { FB[n] = b; }).catch(() => {}); });
+}
+function playSfx(n){
+  if (!FB[n]) return false; const c = A.ctx, s = c.createBufferSource(), g = c.createGain();
+  s.buffer = FB[n]; s.playbackRate.value = 1 + (Math.random() - .5) * .05; g.gain.value = FV[n]; s.connect(g); g.connect(gS); s.start(); A.last = n; return true;
+}
+const RINGS = ['suzu', 'mokkin', 'shizuku', 'kotori'];
+
 A.sfx = function(name){
   if (!A.on || !K.S.set.sfx) return; A.resume();
+  if (!(name === 'buzz' && RINGS.includes(D('ring'))) && playSfx(name)) return;
   const t = A.ctx.currentTime + .01;
   switch (name){
     case 'chime': MEL[D('mel')] && MEL[D('mel')].forEach(([f, at], i) => { tone(f, t + at, 1, 'sine', .15); tone(f * 2, t + at, .4, 'sine', .025); }); break;
