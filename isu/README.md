@@ -15,7 +15,7 @@
 - 訪問者分析:`game/isu/start`・`game/isu/end`。入力や選んだ内容は送らない
 
 ## 素材
-- 絵と曲は Gemini、部屋の絵と効果音はプログラム。書体はしっぽり明朝・Klee One(SIL OFL 1.1)。ドライブ https://drive.google.com/drive/folders/1ghxugddrr01jent-K-i4YA-Aen67RahX
+- 絵と曲は Gemini、部屋の絵はプログラム、効果音は ChatGPT。書体はしっぽり明朝・Klee One(SIL OFL 1.1)。ドライブ https://drive.google.com/drive/folders/1ghxugddrr01jent-K-i4YA-Aen67RahX
 
 ## 確認の状況(2026-12-25)
 - PCの Chrome の自動操作(幅390と800):起動、開始、エラー0、横はみ出し0。終わりの画面まで出ることを確認(途中は省いた。全編の自動試験は制作のときに通過)
@@ -24,6 +24,12 @@
 ## テストプレイの記録
 | 日付 | 遊んだ人(年代だけ) | 迷ったところ | 楽しそうだったところ | 直すこと |
 |---|---|---|---|---|
+
+## 効果音(2026-12-28)
+- 9個(`page` `chair` `stamp` `coin` `door` `buzz` `pop` `fade` `chime`)を、合成から `sfx/*.mp3`(ChatGPTで作成)に入れかえた。`js/audio.js` の `FV` が大きさ。読めないときは、前からの合成の音で鳴る。`tap` と `beat` は合成のまま
+- 大きさは、ゲームの出力を測って決めた(A特性の最大で −31〜−38dB)。前の紙・判・椅子・ドアの音は −50dB 前後で、ほとんど聞こえなかった
+- 元の WAV(41音):ドライブ「ゲーム制作(素材・管理)」の `koinonia_sfx_20261228.zip`(https://drive.google.com/file/d/1zmJA2exRNHufMSTuyrNepSTdJrY083uQ/view)。`ffmpeg -c:a libmp3lame -b:a 112k -ac 1` で mp3 にした
+- 確かめたこと(画面なしの Chrome):全部の音がファイルから鳴る、ファイルが読めないときは合成の音で鳴る、エラー0。未確認:人の耳で聞いた感じ、スマホ実機、Safari
 
 ## あそびかたガイドと紹介動画(2026-12-25)
 - `guide.html`:あそびかたガイド。`/games/video/isu.mp4`:約1分の紹介動画(実際の画面の録画と、ゲームの音。声なし)

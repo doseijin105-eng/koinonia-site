@@ -1,4 +1,4 @@
-/* 最後の椅子 ― audio.js  音はすべてその場で合成する(音声ファイルなし)。音がなくても遊べる
+/* 最後の椅子 ― audio.js  曲は bgm/、効果音は sfx/ の音声。読めないときは、その場で合成した音で鳴らす。音がなくても遊べる
    K.audio.bgm('room'|'think'|'seat'|'side'|'ring'|'rain'|'end'|null) / K.audio.se('tap'|'page'|'chair'|'stamp'|'coin'|'buzz'|'pop'|'fade'|'chime'|'door') */
 'use strict';
 (function () {
@@ -10,7 +10,7 @@
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
     try {
       ctx = AU.ctx = new C(); master = ctx.createDynamicsCompressor(); master.threshold.value = -16; master.ratio.value = 3; master.connect(ctx.destination);
-      gB = ctx.createGain(); gS = ctx.createGain(); gB.connect(master); gS.connect(master); AU.vol();
+      gB = ctx.createGain(); gS = ctx.createGain(); gB.connect(master); gS.connect(master); AU.vol(); loadSe();
     } catch (e) { ctx = null; }
   };
   AU.vol = function () { if (!ctx) return; const on = K.set.sound ? 1 : 0; gB.gain.value = on * K.set.bgm / 10 * 0.5; gS.gain.value = on * K.set.se / 10 * 0.6; };
@@ -92,9 +92,20 @@
     f.type = type || 'bandpass'; f.frequency.value = hz; f.Q.value = q; g.gain.setValueAtTime(vel, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     s.connect(f); f.connect(g); g.connect(gS); s.start(t); s.stop(t + dur + 0.02);
   }
+  /* 効果音の音声(sfx/*.mp3。ChatGPTで作成)と大きさ。読めないとき・まだ読みこめていないときは、下の合成の音で鳴らす。tap と beat は合成のまま */
+  const FV = { page: 0.29, chair: 0.48, stamp: 0.6, coin: 0.4, door: 0.53, buzz: 0.42, pop: 0.39, fade: 0.55, chime: 0.36 }, FB = {};
+  function loadSe() {
+    if (location.protocol === 'file:' || !window.fetch) return;
+    Object.keys(FV).forEach(n => { bytes('sfx/' + n + '.mp3').then(b => ctx.decodeAudioData(b)).then(b => { FB[n] = b; }).catch(() => { }); });
+  }
+  function playSe(n) {
+    if (!FB[n]) return false; const s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = FB[n]; s.playbackRate.value = 1 + (Math.random() - 0.5) * 0.05; g.gain.value = FV[n]; s.connect(g); g.connect(gS); s.start(); AU.last = n; return true;
+  }
   AU.se = function (n) {
     if (!ctx || !K.set.sound || K.auto) return; const t = ctx.currentTime + 0.01;
     try {
+      if (playSe(n)) return;
       if (n === 'tap') tone(t, 84, 0.08, 0.12, 'soft', gS);
       else if (n === 'page') noise(t, 0.16, 3200, 0.8, 0.25);
       else if (n === 'chair') { tone(t + 0.12, 38, 0.2, 0.5, 'soft', gS); noise(t, 0.2, 500, 1.2, 0.3); }
