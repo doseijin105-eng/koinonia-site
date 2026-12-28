@@ -19,6 +19,7 @@
 <meta name="theme-color" content="#8fd3f4">
 <link rel="icon" href="data:,">
 <script src="/analytics.js" defer></script><script src="/pass.js" defer></script>
+<script src="/enshutsu.js"></script>
 <script src="/emoji-ic.js" defer></script>
 <script src="/sfx.js"></script>
 <script src="/finale.js" defer></script>
@@ -100,6 +101,11 @@ p{margin:6px 0;line-height:1.9;font-size:16px}
 input{font:inherit;font-size:16px;padding:8px;border:3px solid #4a2f1a;border-radius:12px;width:100%;min-width:0}
 .big{font-size:42px;font-weight:900;line-height:1.2;color:#e07a1f;text-shadow:0 3px 0 #4a2f1a}
 .verse{background:#fff3d6;border:2px dashed #c99a5b;border-radius:14px;padding:8px 12px;font-size:16px;line-height:2;text-align:left;margin:8px 0}
+.rib{display:inline-block;margin:-46px 0 2px;padding:2px 20px 4px;background:linear-gradient(#ef8a3a,#cf6420);color:#fff;border:4px solid #4a2f1a;border-radius:16px;box-shadow:0 5px 0 #4a2f1a,inset 0 3px 0 #fff5;font-size:20px;font-weight:800;line-height:1.8}.rib rt{color:#ffe9c8}
+.sum{display:flex;justify-content:center;align-items:baseline;gap:16px;flex-wrap:wrap;margin:2px 0 6px;font-size:14px;font-weight:700}.sum b{font-size:34px;line-height:1.1;color:#e07a1f}.sum span{white-space:nowrap}
+.cond{display:grid;gap:5px;margin:4px auto 6px;max-width:330px}.cond div{display:flex;align-items:center;gap:9px;background:#fff;border:2px solid #dcc69a;border-radius:12px;padding:2px 12px;font-size:14px;font-weight:700;text-align:left}.cond i{font-style:normal;font-size:19px;line-height:1.5;color:#d9ccb2}.cond .ok i{color:#f0a800}.cond .ok{border-color:#efbf55;background:#fffaec}.cond .next{border-style:dashed;border-color:#e08a2a;background:#fff1d2}.cond em{margin-left:auto;font-style:normal;font-size:12px;color:#8a6a45}
+#rQuiz{animation:gb 1.7s ease-in-out infinite}@keyframes gb{50%{transform:scale(1.025);filter:brightness(1.05)}}@media (prefers-reduced-motion:reduce){#rQuiz{animation:none}}
+@media(max-width:359px){.rib{font-size:16px;padding:1px 12px 3px}.sum{gap:10px;font-size:13px}.sum b{font-size:27px}.cond div{font-size:13px;padding:1px 9px}.cond em{font-size:11px}}@media(max-height:600px){#resCard>.cook{display:none}.rib{margin-top:-6px}#resCard .btn{margin-top:7px;padding:8px}}
 .help li{text-align:left;line-height:1.9;margin:4px 0}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:9}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
@@ -455,6 +461,9 @@ function arrive(f){
  for(let i=0;i<6;i++)G.fx.push({sp:1,x:f.x1,y:f.y1,vx:rng(-60,60),vy:rng(-120,-30),t:0,c:pick(['#ffe36b','#fff','#ffb547'])});
  if(g.got.b>=g.need.b&&g.got.f>=g.need.f){
   G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);
+  // 組が おなかいっぱいになった:つぶが はじけ、人数の所へ飛ぶ。つづくほど 音が高くなる
+  {const cx=p.x,cy=p.y-44*p.s,n=G.combo;KFx.burst(cx,cy,{n:9+Math.min(12,n),shape:['star','grain','spark'],colors:'wheat',speed:200+n*8,grav:320,life:.8,size:[3,7]});if(!g.counted)KFx.fly({x:cx,y:cy},KFx.at($('hNum')),{shape:'star',colors:'gold',size:9,arc:50,life:.5,done:()=>KFx.bump($('hNum'),{k:1.25})});
+   if(n>=3){KFx.text('れんぞく'+n+'!',cx,cy-34*p.s,{size:Math.min(34,18+n*1.4),color:n>=10?'#ffd23c':n>=6?'#ffb35a':'#fff',edge:'rgba(90,46,12,.92)',rise:34});if(!SV.mute){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}KFx.bell(AC,Math.min(10,n-2),.05)}KFx.buzz(8)}}
   g.state='eat';g.st=0;g.ppl.forEach((pp,k)=>pp.eat=(g.need.f&&k%2)?'f':'b');addBless(g.size===100?.2:.14);
   if(!g.counted){g.counted=true;G.fed+=g.size;G.score+=g.size+Math.min(100,(G.combo-1)*10);G.fx.push({tx:'+'+g.size+'{人|にん}',x:p.x,y:p.y-50*p.s,t:0,c:'#e07a1f',big:1})}
   else{G.score+=20;G.refills++;G.fx.push({tx:'おかわり ありがとう!',x:p.x,y:p.y-50*p.s,t:0,c:'#e07a1f'})}
@@ -479,7 +488,10 @@ function giveAll(gi){
 function finishStage(){
  if(G.done)return;G.done=true;
  window.kTrack&&kTrack('game/five-loaves/end',G.i==='chal'?'challenge':'stage'+(G.i+1));
- setTimeout(showResult,G.cfg.collect?600:900);se('clear',.6);
+ // みんなで よろこんでから、けっかへ。草の上は、おなかいっぱいの人で いっぱいにする
+ const me=G;if(!G.cfg.collect&&G.i!=='chal')G.groups.forEach((g,i)=>{if(g&&g.state!=='leave'){g.state='eat';g.st=0}else{const size=i%2?100:50;G.groups[i]={size,need:{b:1,f:0},got:{b:1,f:0},pat:9,patMax:9,state:'eat',st:0,ppl:newPeople(size===100?5:3),sad:false,counted:true,refill:true,mat:pick(['#e9d3a6','#d8e7f5','#f5d3d3','#e3f0c8'])};G.groups[i].ppl.forEach(p=>p.eat='b')}});
+ KFx.cannon({colors:'wheat',shape:['petal','star','paper'],n:18});if(!G.cfg.collect)G.groups.forEach((g,i)=>{const p=SLOT_POS[i];if(g&&p&&g.state==='eat')KFx.text(['おいしい!','ごちそうさま!','ありがとう!'][i%3],p.x,p.y-58*p.s,{size:16,color:'#fff8e0',edge:'rgba(90,46,12,.92)',delay:.15+i*.12,life:1.2,rise:26})});
+ setTimeout(()=>{if(G===me&&mode==='play')showResult()},G.cfg.collect?1200:1600);se('clear',.6);
 }
 
 /* ---------- 入力 ---------- */
@@ -539,7 +551,7 @@ function update(dt){
    if(g.pat<=0&&!g.sad){g.sad=true;G.sad++;G.combo=0;hud();if(G.sad===1)tip('sad','しょんぼり… いそいで とどけてあげよう!',2.2)}
    if(g.pat<0)g.pat=0;
   }
-  else if(g.state==='eat'&&g.st>1.5){
+  else if(g.state==='eat'&&g.st>1.5&&!G.done){
    // おかわり(ヨハネ6:11「彼らが望むだけ」)
    if(G.cfg.refill&&!g.refill&&Math.random()<.35&&!G.done){g.refill=true;g.state='wait';g.st=0;const k=G.cfg.fish&&Math.random()<.5?'f':'b';g.need={b:k==='b'?1:0,f:k==='f'?1:0};g.got={b:0,f:0};g.pat=g.patMax=Math.max(5,G.cfg.pat*.6);g.sad=false}
    else{g.state='leave';g.st=0}
@@ -552,7 +564,7 @@ function update(dt){
  // とんでいるパン・魚
  G.fly=G.fly.filter(f=>{f.t+=dt*3.2;if(f.t>=1){arrive(f);return false}return true});
  G.fx=G.fx.filter(f=>{f.t+=dt;if(f.sp){f.vy+=300*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;return f.t<.7}return f.t<1.3});
- if(G.i!=='chal'&&!G.done&&G.fed>=G.cfg.goal&&G.groups.every(g=>!g||g.state!=='eat'))finishStage();
+ if(G.i!=='chal'&&!G.done&&G.fed>=G.cfg.goal&&!G.fly.length&&G.groups.every(g=>!g||g.state!=='eat'||g.st>.8))finishStage();
  if(Math.floor(G.t*4)!==Math.floor((G.t-dt)*4))hud();
 }
 function updateCollect(dt){
@@ -701,8 +713,8 @@ function showResult(){
  const c=G.cfg,card=$('resCard');
  if(G.i==='chal'){
   const best=G.score>SV.best;if(best){SV.best=G.score;save()}
-  card.innerHTML='<img class="cook" src="'+COOK[best?'victory':'cheer']+'" alt=""><h2>'+R('チャレンジ おわり!')+'</h2><div class="big">'+G.score+R('<small style="font-size:18px">{点|てん}</small>')+'</div><p>'+R('とどけた{人|ひと}:'+G.fed+'{人|にん} ・ おかわり:'+G.refills+' ・ いちばんの れんぞく:'+G.maxCombo)+'</p><p>'+R(best?'じこベスト こうしん!':'ベスト:'+SV.best+'{点|てん}')+'</p><div id="rkBox"></div><button class="btn" id="rAgain">'+R('もう{一回|いっかい}')+'</button><button class="btn sub" id="rBack">タイトルへ</button>';
-  $('rAgain').onclick=()=>startStage('chal');$('rBack').onclick=openTitle;
+  card.innerHTML='<div class="rib">'+R('チャレンジ おわり!')+'</div><br><img class="cook" src="'+COOK[best?'victory':'cheer']+'" alt=""><div class="big"><span id="rSc">'+G.score+'</span>'+R('<small style="font-size:18px">{点|てん}</small>')+'</div><p>'+R('とどけた{人|ひと}:'+G.fed+'{人|にん} ・ おかわり:'+G.refills+' ・ いちばんの れんぞく:'+G.maxCombo)+'</p><p>'+R(best?'じこベスト こうしん!':'ベスト:'+SV.best+'{点|てん}')+'</p><div id="rkBox"></div><button class="btn" id="rAgain">'+R('もう{一回|いっかい}')+'</button><button class="btn sub" id="rBack">タイトルへ</button>';
+  $('rAgain').onclick=()=>startStage('chal');$('rBack').onclick=openTitle;KFx.count($('rSc'),G.score,{ms:1100});if(best)setTimeout(()=>{if(mode==='result')KFx.cheer(3)},900);
   if(rankOK&&G.score>0)showRank($('rkBox'),G.score);
   return;
  }
@@ -710,12 +722,13 @@ function showResult(){
  const s2=c.collect?G.wasted<=2:G.sad===0;
  const st=[1,prev[1]||(s2?1:0),prev[2]||0];
  SV.st[i+1]=st;if(SV.un<i+2&&i<5){SV.un=i+2;se('unlock',.5)}save();
- const cond2=c.collect?'むだ 2こ いか':'しょんぼり 0';
- card.innerHTML='<img class="cook" src="'+COOK[s2?'victory':'joy']+'" alt=""><h2>'+R(c.collect?'{十二|じゅうに}のかごが いっぱい!':'みんな おなかいっぱい!')+'</h2>'+
-  '<div class="stars">'+stars([1,s2?1:0,st[2]])+'</div>'+
-  '<p>'+R(c.collect?'むだに なった パンくず:'+G.wasted+'こ ・ '+Math.floor(G.t)+'びょう':'とどけた{人|ひと}:'+c.goal+'{人|にん} ・ しょんぼり:'+G.sad+' ・ '+Math.floor(G.t)+'びょう')+'</p>'+
-  '<p style="font-size:13px">'+R('★クリア ★'+cond2+' ★クイズに せいかい')+'</p>'+
+ const c2=c.collect?'むだ 2こ いか':'しょんぼり 0',row=(ok,t,note,next)=>'<div class="'+(ok?'ok':next?'next':'')+'"><i>★</i>'+R(t)+(note?'<em>'+R(note)+'</em>':'')+'</div>';
+ card.innerHTML='<div class="rib">'+R(c.collect?'{十二|じゅうに}のかごが いっぱい!':'みんな おなかいっぱい!')+'</div><div id="rS"></div><img class="cook sm" src="'+COOK[s2?'victory':'joy']+'" alt="">'+
+  '<div class="sum"><span>'+(c.collect?'<b id="rN">12</b> '+R('かご'):'<b id="rN">'+c.goal+'</b> '+R('{人|にん}に とどけた'))+'</span><span>'+R(Math.floor(G.t)+'びょう')+'</span>'+(G.maxCombo>2?'<span>'+R('れんぞく×'+G.maxCombo)+'</span>':'')+'</div>'+
+  '<div class="cond">'+row(1,'クリア')+row(s2,c2,c.collect?'むだ:'+G.wasted+'こ':'しょんぼり:'+G.sad)+row(st[2],'クイズに せいかい',st[2]?'':'つぎで もらえる!',!st[2])+'</div>'+
   '<button class="btn" id="rQuiz">'+R('クックの クイズへ')+'</button><button class="btn sub" id="rRetry">'+R('もう{一回|いっかい}')+'</button>';
+ // ★は、もらった順に おす。クイズの★は、せいかいしたあとで
+ KFx.stars($('rS'),{got:1+(s2?1:0)+(st[2]?1:0),max:3,size:50,delay:250,step:320,onStar:k=>{se('star',.45);KFx.buzz(10)}});KFx.count($('rN'),c.collect?12:c.goal,{ms:900});
  $('rQuiz').onclick=()=>openQuiz(i);$('rRetry').onclick=()=>startStage(i);
 }
 
@@ -733,7 +746,7 @@ $('qCh').addEventListener('click',e=>{
  $('qCh').querySelectorAll('button').forEach(x=>{if(x.dataset.k==='0')x.classList.add('ok');else if(x===b)x.classList.add('ng')});
  $('qCook').src=ok?COOK.wow:COOK.sad;
  $('qExp').innerHTML=R((ok?'<b>せいかい! ★</b><br>':'<b>ざんねん…</b><br>')+Q.e+'<br><small>('+Q.ref.replace('ヨハネ','ヨハネの{福音書|ふくいんしょ}')+')</small>');
- if(ok){const st=SV.st[qStage+1]||[1,0,0];if(!st[2]){st[2]=1;SV.st[qStage+1]=st;save()}se('star',.6)}else se('ng',.5);
+ if(ok){const st=SV.st[qStage+1]||[1,0,0];if(!st[2]){st[2]=1;SV.st[qStage+1]=st;save()}se('star',.6);const q=KFx.at(b);KFx.burst(q.x,q.y,{n:22,shape:['star','spark'],colors:'gold',speed:290,grav:340});KFx.ring(q.x,q.y,{r:110,w:7});KFx.pop($('qCook'))}else se('ng',.5);
  const lastStage=qStage===5;
  $('bQNext').textContent=lastStage?'エンディングへ':'つぎへ';$('bQNext').style.display='';
 });

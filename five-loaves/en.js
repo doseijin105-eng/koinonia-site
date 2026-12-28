@@ -27,6 +27,8 @@ KI18N.add({
 // おいわいの画面(finale.js)
 'ぜんぶ クリア':'All clear','金メダル':'Gold medal','五千人に とどいた!':'You Reached Five Thousand!','十二のかごも いっぱい!':'And twelve baskets are full!','とどけた人':'People fed','あつめた ★':'★ collected','一つも無駄にならないように、余ったパン切れを集めなさい。':'Gather up the broken pieces which are left over, that nothing be lost.','画面を タップすると 花火が あがるよ':'Tap the screen for fireworks',
 'まだ だれも いないよ。さいしょの ひとりに なろう!':'No one is here yet. Be the first!','よみこめませんでした':'Could not load','よみこみ中…':'Loading…','ニックネーム':'Nickname','のせる':'Submit','ニックネームで いれてね(ほんとうの なまえは いれないでね)':'Use a nickname (please don’t enter your real name).','ニックネームを いれてね':'Please enter a nickname','のせたよ! いま #い':'Submitted! You are now no. #','まえの きろくの ほうが 上だったよ(#い)':'Your earlier score was higher (no. #)','のせられませんでした。すこし まってから ためしてね':'Could not submit. Please try again in a moment.','のせられませんでした':'Could not submit',
+// けっかの画面・手ごたえ(2026-12-29)
+'れんぞく#!':'# in a row!','おいしい!':'Yum!','ごちそうさま!':'So good!','ありがとう!':'Thank you!','かご':'baskets','人に とどけた':'people fed','れんぞく×#':'Streak ×#','クリア':'Clear','しょんぼり 0':'No one sad','むだ 2こ いか':'2 or fewer lost','クイズに せいかい':'Quiz correct','つぎで もらえる!':'Up next!',
 // れんしゅう(tutorial/five-loaves.js)
 'パンと 魚を、ほしい 人に とどけよう。':'Take bread and fish to the people who want them.','かごから とどける':'Deliver from the basket','かごを タップして、ほしがっている 組を タップ。ゆびで ひっぱっても とどくよ。':'Tap a basket, then tap the group that wants it. You can also drag.','パンが ほしいな':'Bread, please','魚が ほしいな':'Fish, please','ふきだしを よく みてね':'Look at the bubble','パンくずを あつめる':'Gather the pieces','さいごの ステージは、ゆびで なぞって あつめるよ。':'In the last stage, sweep them up with your finger.','まっている 人が しょんぼりする まえに とどけよう。':'Deliver before the people waiting get sad.','中で「60びょう チャレンジ」も ひらくよ。':'You can also open the 60-second challenge.'
 });

@@ -195,7 +195,7 @@ ruby{ruby-align:center} rt{font-size:.5em;font-weight:700;letter-spacing:0}
 .dlg .rowb{display:flex;gap:10px}
 @media (prefers-reduced-motion:reduce){.town.pick .ring,.dot,.bubg,.swg,.fsheaf.keep,.town.src .gr.full .gr-in{animation:none}.town.pick .ring{opacity:.6}}
 </style>
-<script src="/analytics.js" defer></script><script src="/pass.js" defer></script>
+<script src="/enshutsu.js"></script><script src="/analytics.js" defer></script><script src="/pass.js" defer></script>
 </head>
 <body>
 <div id="app">
@@ -602,7 +602,10 @@ function showEnd(){window.kTrack&&kTrack('game/joseph/end');const m=MAPS[S.map],
   <button class="btn sub" id="btnMaps" type="button">ちがう{地図|ちず}を えらぶ</button>
   <button class="btn sub" id="btnSee" type="button">{地図|ちず}の あとを {見|み}る</button>
   <button class="btn sub" id="btnStory" type="button">おはなしに もどる</button></div>`);
-  $('#btnResult').onclick=()=>{sfx.tap();$('#endStory').hidden=true;$('#endResult').hidden=false;$('#end').scrollTop=0;};
+  $('#btnResult').onclick=()=>{sfx.tap();$('#endStory').hidden=true;$('#endResult').hidden=false;$('#end').scrollTop=0;
+    /* 穂を1本ずつ実らせ、道のりを数え上げる */
+    const el=[...document.querySelectorAll('#endResult .ear')].slice(0,3);el.forEach((e,i)=>{if(i>=stars)return;e.style.opacity=0;setTimeout(()=>{if(!e.isConnected)return;e.style.opacity='';KFx.pop(e,{from:.3});const q=KFx.at(e);KFx.burst(q.x,q.y,{n:16,shape:['grain','grain','star'],colors:'wheat',speed:210,grav:300,life:.9,size:[3,7]});KFx.ring(q.x,q.y,{r:46,w:5});if(A.ctx&&!A.muted)KFx.bell(A.ctx,i*2+1,.07);KFx.buzz(10);},300+i*340);});
+    KFx.count($('#endTotal'),total,{delay:200,ms:900});if(stars>2||prev!==undefined&&total<prev)setTimeout(()=>{if(!$('#endResult').hidden&&!$('#end').hidden)KFx.cheer(2,{colors:'wheat',shape:['grain','petal','star']});},1450);};
   $('#btnStory').onclick=()=>{sfx.tap();$('#endResult').hidden=true;$('#endStory').hidden=false;$('#end').scrollTop=0;};
   $('#end').hidden=false;$('#end').scrollTop=0;
   $('#btnAgain').onclick=()=>{sfx.tap();startGame(S.map);};

@@ -338,6 +338,10 @@
   .bigstars span{color:#d9cdb8;display:inline-block}
   .bigstars span.on{color:var(--gold);animation:star .45s ease}
   @keyframes star{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.35)}}
+  .rib{display:inline-block;margin:-34px 0 2px;padding:2px 20px 4px;background:linear-gradient(#5aa06a,#3a7a4c);color:#fff;border:3px solid #4a3018;border-radius:16px;box-shadow:0 4px 0 #4a3018,inset 0 3px 0 #fff5;font-size:20px;font-weight:bold;line-height:1.8}.rib rt{color:#dff3e4}
+  .cond{display:grid;gap:5px;margin:6px auto;max-width:330px}.cond div{display:flex;align-items:center;gap:9px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:3px 12px;font-size:14px;font-weight:bold;text-align:left;line-height:1.7}.cond i{font-style:normal;font-size:19px;color:#d9cdb8}.cond .ok{border-color:#efbf55;background:#fffaec}.cond .ok i{color:var(--gold)}.cond .next{border-style:dashed;border-color:var(--gold);background:#fff3d6}.cond em{margin-left:auto;font-style:normal;font-size:12px;opacity:.75}
+  @media(max-width:359px){.cond div{font-size:13px;padding:2px 9px;gap:6px}.cond em{font-size:11px}}@media(max-height:480px){#dlg .joy{display:none}.cond{margin:2px auto}}
+  #toQuiz{animation:gb 1.7s ease-in-out infinite}@keyframes gb{50%{transform:scale(1.03);filter:brightness(1.05)}}@media(prefers-reduced-motion:reduce){#toQuiz{animation:none}}
   .starnote{font-size:13px;opacity:.8;line-height:1.7}
   .choices{display:grid;gap:8px;margin-top:12px}
   .choices .btn{background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--line);text-align:left}
@@ -600,6 +604,8 @@ function afterPlace(idx){const {why}=conflicts();render();markNew(idx);const a=p
     if(missRun>=3&&!usedHint){missRun=0;cookSay("こまったら💡ヒントを使ってもいいんだよ","cook_think");}
     return;}
   sfx("place");missRun=0;
+  /* 乗った動物の足もとから、つぶが はじける。乗った数だけ 音が高くなる */
+    {const now=[...document.querySelectorAll('.cell[data-r="'+pieces[idx].pos.r+'"][data-c="'+pieces[idx].pos.c+'"]')][0];if(now){const q=KFx.at(now);KFx.burst(q.x,q.y+q.h*.3,{n:9,shape:['leaf','dust','spark'],colors:'leaf',speed:150,grav:200,life:.6,size:[2.5,6]});}if(!muted)KFx.bell(ac(),pieces.filter(p=>p.pos).length,.045);}
   if(!SAVE.zukan.includes(a)){SAVE.zukan.push(a);persist();zukanAt=Date.now();setTimeout(()=>{sfx("stamp");toast(a);},250);}
   if(pieces.every(p=>p.pos)){const sp=pieces;clearTimeout(winT);winT=setTimeout(()=>{if(pieces!==sp||$("game").classList.contains("hidden")||!pieces.every(p=>p.pos)||conflicts().why.length)return;win();},500);return;}
   setMsg(ANIMALS[a].n+"が乗りました!",false,"noah_joy");
@@ -703,19 +709,18 @@ function win(){try{window.kTrack&&kTrack("game/noah-ark/end",L.ch?"challenge:"+L
   const sp=pieces;clearTimeout(winT);winT=setTimeout(()=>{if(pieces!==sp||$("game").classList.contains("hidden"))return;if(L.ch)chResult(secs,perfect);else stageResult(perfect);},1500);}
 function stageResult(perfect){earned=1+(usedHint?0:1);
   if(perfect&&!SAVE.crown[cur]){SAVE.crown[cur]=1;persist();}
-  open(`<img src="${IMG.noah_joy}" alt="" style="width:96px;height:96px;object-fit:contain"><h2 style="margin-top:0">ステージクリア!</h2>
-    <div class="bigstars" id="bs"><span>★</span><span>★</span><span>★</span></div>
-    <div class="starnote">★ クリア<br>${usedHint?"☆ ヒントなしでクリア(つぎはヒントなしに挑戦!)":"★ ヒントなしでクリア"}<br>☆ 聖書クイズに正解すると、もうひとつ!</div>
+  open(`<div class="rib">ステージクリア!</div><div id="bs"></div><img src="${IMG.noah_joy}" alt="" class="joy" style="width:88px;height:88px;object-fit:contain">
+    <div class="cond"><div class="ok"><i>★</i><span>クリア</span></div><div class="${usedHint?"":"ok"}"><i>★</i><span>ヒントなしでクリア</span>${usedHint?"<em>つぎは挑戦!</em>":""}</div><div class="next"><i>★</i><span>聖書クイズに正解</span><em>つぎでもらえる!</em></div></div>
     ${perfect?`<p style="font-weight:bold;color:#b27a1c;margin-bottom:0">👑 1回もまちがえなかった!かんぺきクリア!</p>`:(SAVE.crown[cur]?"":`<p class="starnote" style="margin-bottom:0">ヒントなしで、1回もまちがえずにクリアすると👑がもらえるよ</p>`)}
     <div class="row"><button class="btn gold" id="toQuiz"><img src="${IMG.olive}" alt="" style="width:22px;height:22px;vertical-align:-5px"> クックの聖書クイズへ ▶</button></div>`);
-  const sp=dlg.querySelectorAll("#bs span");for(let i=0;i<earned;i++)setTimeout(()=>{sp[i].classList.add("on");sfx("star");},500+i*450);
+  KFx.stars($("bs"),{got:earned,max:3,size:52,delay:350,step:380,onStar:()=>{sfx("star");KFx.buzz(10);}});if(perfect)setTimeout(()=>{if($("bs"))KFx.cheer(2,{colors:"leaf",shape:["leaf","petal","star"]});},1500);
   $("toQuiz").onclick=()=>{sfx("page");quiz();};}
 function quiz(){const qi=(SAVE.qi[cur]||0)%L.qs.length,Q=L.qs[qi];const order=Q.c.map((t,i)=>i).sort(()=>Math.random()-.5);
   open(`<img id="qCook" src="${IMG.cook_think}" alt="クック" style="width:104px;height:104px;object-fit:contain"><div style="font-size:13px;color:var(--wood);font-weight:bold">クックの聖書クイズ ステージ${cur+1}</div><h2 style="font-size:19px">${Q.q}</h2>
     <div class="choices">${order.map(i=>`<button class="btn" data-i="${i}">${Q.c[i]}</button>`).join("")}</div><div id="qres"></div>`);
   dlg.querySelectorAll(".choices .btn").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===Q.a;
     dlg.querySelectorAll(".choices .btn").forEach(x=>{x.disabled=true;if(+x.dataset.i===Q.a)x.classList.add("ok");});
-    if(!ok)b.classList.add("ng");sfx(ok?"correct":"wrong");$("qCook").src=ok?IMG.cook_joy:IMG.cook_sad;if(ok){earned++;setTimeout(()=>sfx("star"),500);}
+    if(!ok)b.classList.add("ng");sfx(ok?"correct":"wrong");$("qCook").src=ok?IMG.cook_joy:IMG.cook_sad;if(ok){earned++;setTimeout(()=>sfx("star"),500);const q=KFx.at(b);KFx.burst(q.x,q.y,{n:20,shape:["star","spark"],colors:"gold",speed:280,grav:340});KFx.ring(q.x,q.y,{r:100,w:6});}
     const before=totalStars();const prev=starsOf(cur);SAVE.stars[cur]=Math.max(prev,earned);SAVE.qi[cur]=qi+1;let opened=false;
     if(cur+2>SAVE.unlocked&&cur+1<LEVELS.length){SAVE.unlocked=cur+2;opened=true;}
     const chNew=opened&&SAVE.unlocked===3;
@@ -862,7 +867,7 @@ function openRank(){const day=ymd(new Date());
 $("heroImg").src=IMG.title;chScene("home");$("noahFace").src=IMG.noah;$("cookHome").src=IMG.cook_arkmodel;$("cookZukan").src=IMG.cook_bible;totals();
 }
 </script>
-<script src="/finale.js"></script>
+<script src="/finale.js"></script><script src="/enshutsu.js"></script>
 <script src="furigana.js"></script>
 <script src="/feedback.js" data-game="noah-ark" defer></script><script src="/tutorial.js" data-game="noah-ark" defer></script>
 </body>

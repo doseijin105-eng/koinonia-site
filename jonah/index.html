@@ -82,7 +82,7 @@ h1 b{color:#ffd877;font-size:1.25em}
 @media(max-height:760px) and (orientation:portrait){#pimg,.seinen #pimg{width:min(300px,62vw,23vh)}#desc{line-height:1.75}}
 </style>
 <script src="/analytics.js" defer></script><script src="/pass.js" defer></script>
-<script src="/sfx.js"></script>
+<script src="/sfx.js"></script><script src="/enshutsu.js"></script><style>#stamp .off path{fill:rgba(255,255,255,.14);stroke:rgba(255,255,255,.6)}@media(max-height:480px){#stamp .kfx-stars{font-size:36px!important}}</style>
 </head>
 <body>
 <main>
@@ -91,7 +91,7 @@ h1 b{color:#ffd877;font-size:1.25em}
 <div id="hud" hidden><div id="hl"></div><div id="hr"></div></div>
 <div id="nav"><button id="sound" type="button">おと ON</button><button id="pause" type="button" hidden>やすむ Ⅱ</button></div>
 <div id="tip" hidden></div><div id="pop" hidden></div>
-<section id="panel"><img id="pimg" alt="" hidden><small id="label"></small><h1 id="title"></h1><p id="desc"></p><div id="btns"></div><div id="best"></div></section>
+<section id="panel"><img id="pimg" alt="" hidden><small id="label"></small><h1 id="title"></h1><div id="stamp"></div><p id="desc"></p><div id="btns"></div><div id="best"></div></section>
 </main>
 <script>
 'use strict';
@@ -157,6 +157,8 @@ function panel(o){
   const bx=$('btns');bx.innerHTML='';
   (o.btns||[]).forEach((b,i)=>{const e=document.createElement('button');e.type='button';e.innerHTML=R(b[0]);e.className=b[2]||(i===0?'main':'');e.onclick=()=>{audio();tone(7,.18,.04);b[1]()};bx.appendChild(e)});
   $('best').innerHTML=R(o.foot||'');p.scrollTop=0;
+  /* 章のおわり:★を1つずつ おす */
+  KFx.stop();const sb=$('stamp');sb.innerHTML='';if(o.stars){const d=document.createElement('div');sb.appendChild(d);KFx.stars(d,{got:o.stars,max:3,size:50,delay:420,step:360,onStar:i=>{if(!muted)KFx.bell(ac,i*2+1,.07);KFx.buzz(10)}});if(o.stars>2)setTimeout(()=>{if(!d.isConnected)return;/* 第3章は 悔い改めの場面なので、静かな光だけ */if(o.img==='s7')KFx.rain({shape:['spark'],colors:'gold',n:30,sec:1.4,size:[2,4.5]});else KFx.cheer(2,{colors:'sea',shape:['drop','star','bubble']})},1650)}
 }
 
 /* ===== タイトル ===== */
@@ -259,7 +261,7 @@ function beat1b(){
 }
 function end1(){
   const st=c1.bumps<=3?3:c1.bumps<=8?2:1;mark(0,st);fanfare();
-  panel({label:'{第|だい}1{章|しょう} クリア　'+starStr(st),title:'{海|うみ}が {静|しず}まった',
+  panel({stars:st,label:'{第|だい}1{章|しょう} クリア',title:'{海|うみ}が {静|しず}まった',
     desc:Y('すると{海|うみ}は、ぴたりと{静|しず}まりました。<br>{水夫|すいふ}たちは{主|しゅ}をおそれ、{主|しゅ}にいけにえをささげました。<br><br>{海|うみ}の{中|なか}へ{沈|しず}んでいくヨナ。<br>そこへ、{大|おお}きな{影|かげ}が{近|ちか}づいてきます……','{海|うみ}は、{激|はげ}しい{怒|いか}りを{収|おさ}めた。<br>{水夫|すいふ}たちは{主|しゅ}を{恐|おそ}れ、いけにえをささげた。<br><br>{海|うみ}の{中|なか}へ{沈|しず}んでいくヨナ。<br>その{下|した}から、{巨大|きょだい}な{影|かげ}が{近|ちか}づいてくる。'),
     btns:[['{第|だい}2{章|しょう}へ ▶',intro2],...again(st,intro1),['タイトルへ',home]],foot:'ごとん '+c1.bumps+'{回|かい}　(3{回|かい}までなら ★3)'});
 }
@@ -347,7 +349,7 @@ function update2(dt){
 function end2(){
   const ratio=c2.got/c2.lights.length,st=ratio>=.8&&c2.bumps<=3?3:ratio>=.5?2:1;
   mark(1,st);fanfare();
-  panel({label:'{第|だい}2{章|しょう} クリア　'+starStr(st),title:'{陸|りく}に {着|つ}いた!',
+  panel({stars:st,label:'{第|だい}2{章|しょう} クリア',title:'{陸|りく}に {着|つ}いた!',
     desc:Y('{三日三晩|みっかみばん}、ヨナは{魚|さかな}のおなかの{中|なか}で{祈|いの}りました。<br>{主|しゅ}が{魚|さかな}に{命|めい}じると、{魚|さかな}はヨナを{陸|りく}に{吐|は}き{出|だ}しました。<br><br>そして、{主|しゅ}のことばがもう{一度|いちど}ヨナにありました。<br>「{立|た}って、あの{大|おお}きな{町|まち}ニネベに{行|い}きなさい。」','{主|しゅ}が{魚|さかな}に{命|めい}じると、{魚|さかな}はヨナを{陸|りく}に{吐|は}き{出|だ}した。<br><br>そして、{主|しゅ}のことばが、もう{一度|いちど}ヨナに{臨|のぞ}む。<br>「{立|た}って、あの{大|おお}きな{町|まち}ニネベに{行|い}きなさい。」'),
     btns:[['{第|だい}3{章|しょう}へ ▶',intro3],...again(st,intro2),['タイトルへ',home]],
     foot:'いのりの{光|ひかり} '+c2.got+' / '+c2.lights.length+'　・　ごつん '+c2.bumps+'{回|かい}<br>(8{割|わり}{集|あつ}めて、ごつん3{回|かい}までなら ★3)<br>'+COPY});
@@ -419,7 +421,7 @@ function clearPalace(){
 function end3(){
   const ratio=c3.seen?c3.reached/c3.seen:1,st=ratio>=.85?3:ratio>=.6?2:1;
   save.done=1;mark(2,st);track('end');fanfare();
-  panel({img:'s7',label:'{第|だい}3{章|しょう} クリア　'+starStr(st),title:'ニネベの{人々|ひとびと}が {立|た}ち{返|かえ}った',
+  panel({stars:st,img:'s7',label:'{第|だい}3{章|しょう} クリア',title:'ニネベの{人々|ひとびと}が {立|た}ち{返|かえ}った',
     desc:Y('ニネベの{人々|ひとびと}は{神|かみ}さまを{信|しん}じ、{断食|だんじき}をして{粗布|あらぬの}をまといました。{王|おう}も、{人|ひと}も、{家畜|かちく}も。<br>{神|かみ}さまは、{人々|ひとびと}が{悪|わる}い{道|みち}から{立|た}ち{返|かえ}ったのをご{覧|らん}になり、わざわいを{下|くだ}すのをやめられました。','ニネベの{人々|ひとびと}は{神|かみ}を{信|しん}じ、{断食|だんじき}をして{粗布|あらぬの}をまとった。{王|おう}も、{民|たみ}も、{家畜|かちく}までも。<br>{彼|かれ}らが{悪|あく}の{道|みち}から{立|た}ち{返|かえ}るのを{見|み}て、{神|かみ}はわざわいを{下|くだ}すのを{思|おも}い{直|なお}された。'),
     btns:[['つづき ▶',ending],...again(st,intro3)],foot:'{届|とど}いた{人|ひと} '+c3.reached+' / '+c3.seen+'　(8{割|わり}5{分|ぶ}{以上|いじょう}で ★3)'});
 }
