@@ -10,6 +10,10 @@ KI18N.add({
 'キー':'Keys','R:やり直し / P・Esc:一時停止 / M:音':'R: restart / P or Esc: pause / M: sound',
 '音':'Sound','ゴースト':'Ghost','画質':'Graphics','記録を消す':'Erase records','やり直す':'Restart','一時停止':'Pause','ひとやすみ':'Paused','つづける':'Continue','はじめから':'Restart','コース選択へ':'Course list','もう一度':'Again','次のコース':'Next course','コース選択':'Courses',
 '朝焼けの港':'Harbor at Sunrise','夜明けの埠頭を、最初の風が渡る':'The first wind crosses the piers at dawn','水没した高速道路':'The Sunken Highway','沈んだ道の上と下に、二つの風の通り道':'Two paths for the wind, above and below the drowned road','巨大な風力発電施設':'The Great Wind Farm','まわり続ける羽根の、呼吸を読む':'Read the breathing of the turning blades','雲を突き抜ける高層都市':'The City Above the Clouds','雲の下と雲の上、どちらの空を縫うか':'Below the clouds or above: which sky will you sew?','雷雲の回廊':'Thunderhead Corridor','稲妻の間合いと、荒れる風の層':'The timing of lightning, and layers of rough wind','星空の海':'Sea of Stars','凪いだ海に、空がもう一つ':'On the calm sea lies a second sky',
+/* コースごとの課題(2026-12-28) */
+'課題':'Missions','縫い目を #組':'Stitches: # or more','縫い目を ぜんぶ':'Stitch every pair','墜落なしで ゴール':'Finish with no crashes','墜落 #回まで':'Crashes: # or fewer','2周目を #秒 速く':'Lap 2 faster by # s',
+'評価 S':'Rank S','評価 A 以上':'Rank A or better','隠しルートを #つ':'Hidden routes: #','★を #こ':'★ × # or more','最高 # km/h':'Top speed # km/h',
+'虹':'Rainbow','コースの課題を ぜんぶ 達成':'Clear every course mission','コースの課題を ぜんぶ 達成(#/#)':'Clear every course mission (#/#)',
 '白い紙':'White Paper','朝焼け':'Sunrise','方眼紙':'Graph Paper','藍の刺し子':'Indigo Sashiko','茜':'Madder Red','夜光':'Night Glow','金箔':'Gold Leaf',
 '「朝焼けの港」を完走':'Finish Harbor at Sunrise','隠しルートを3つ見つける':'Find 3 hidden routes','縫い目を通算30本つくる':'Sew 30 stitches in all','3コースでA評価以上':'Rank A or better on 3 courses','「星空の海」を完走':'Finish Sea of Stars','全コースでS評価':'Rank S on every course',
 '#周目 / 2':'Lap # / 2','#周目 / 2 ・ 自分の風に乗れ':'Lap # / 2 · Ride your own wind','自己ベスト #':'Best #','風を縫う #':'Sewing the Wind  #','点線=1周目 / 実線=2周目':'Dotted = lap 1 / Solid = lap 2',
