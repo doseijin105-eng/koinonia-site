@@ -18,6 +18,7 @@ const ORDER = {
   field: (a, b) => b.wave - a.wave || b.score - a.score,
   water: (a, b) => b.score - a.score || a.time - b.time,
   trial: (a, b) => a.time - b.time || b.score - a.score,
+  giant: (a, b) => a.time - b.time || b.score - a.score,
 };
 
 export const onRequest = async ctx => {
@@ -45,6 +46,7 @@ export const onRequest = async ctx => {
     if (board === "field") ent.wave = int(b.wave, 0, 999);
     if (board === "water") { ent.time = num1(b.time, 20, 3600); if (score > 20000) ent.score = null; }
     if (board === "trial") ent.time = num1(b.time, 15, 3600);
+    if (board === "giant") { ent.time = num1(b.time, 12, 3600); if (score > 20000) ent.score = null; }
     if (Object.values(ent).some(v => v === null)) return json({ error: "invalid" }, 400);
 
     // 同じ所からの連続送信をふせぐ(3秒に1回)
