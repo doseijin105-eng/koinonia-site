@@ -37,6 +37,7 @@ nav{display:grid;grid-template:"a p b" 1fr "c p d" 1fr/76px 1fr 76px;gap:12px 14
 .next{display:inline-block;margin:6px 0 2px;background:#ffe3a1;border:2px dashed #c97a1b;border-radius:12px;padding:3px 12px;font-size:14px}
 .duo{display:flex;justify-content:center;gap:10px;margin:2px 0}.duo img{height:92px}.duo img:first-child{animation:hop .9s ease-in-out infinite}.duo img+img{height:76px;align-self:flex-end}@keyframes hop{40%{transform:translateY(-9px)}}
 #pop #go{animation:gb 1.6s ease-in-out infinite}@keyframes gb{50%{transform:scale(1.045);filter:brightness(1.06)}}
+@media(max-height:699px){#pop.win{overflow:auto;max-height:calc(100dvh - 12px)}.rib{margin:-10px 0 2px}.duo img{height:74px}.duo img+img{height:60px}}
 @media(max-height:480px){#pop.win{overflow:auto;padding:10px 20px}.rib{margin:0 0 2px}.duo{display:none}}
 @media(prefers-reduced-motion:reduce){#pop.win,#pop #go,.duo img:first-child,#pad button.go{animation:none}}
 @media(max-width:399px){header b{font-size:12px}header button,nav button{font-size:12px;padding-inline:3px}#stats{font-size:12px}#note{font-size:12px}}</style>
