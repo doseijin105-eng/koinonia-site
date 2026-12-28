@@ -38,7 +38,7 @@ KI18N.add({
 'きょうの1面':'Today’s path','きょうの海の道':'Today’s Path','日がわりの面。みんな同じ道だよ':'New every day, the same for everyone','またあした、新しい道ができるよ':'A new path opens tomorrow','あそぶ ▶':'Play ▶',
 '#/#(日)':'#/# (Sun)','#/#(月)':'#/# (Mon)','#/#(火)':'#/# (Tue)','#/#(水)':'#/# (Wed)','#/#(木)':'#/# (Thu)','#/#(金)':'#/# (Fri)','#/#(土)':'#/# (Sat)',
 'きょうだけの道だよ。仲間を集めて旗へ！':'Today’s path only! Gather your friends and reach the flag!','みんなで 向こう岸に着いたよ！':'Everyone reached the far shore!',
-'★ クリア ★★ あと2手まで ♛ 最短クリア':'★ Cleared · ★★ Within 2 moves of the best · ♛ Fewest moves',
+'★ クリア':'★ Cleared','★★ あと2手まで':'★★ Within 2 moves of the best','♛ 最短クリア':'♛ Fewest moves',
 '最短でクリア！':'Fewest moves!','手':'moves','最短 #手':'Fewest: #',
 '仲間 # 人と向こう岸に着いたよ。':'You reached the far shore with # friends.','じぶんの新記録！':'Your new best!','これまでに # 日 遊んだね。':(n)=>'You have played on '+n+(n==1?' day':' days')+' so far.',
 '♛ まで あと # 手 ちぢめよう':(n)=>'♛ is '+n+(n==1?' move':' moves')+' away','友だちに知らせる':'Tell a friend','12面のほうへ':'To the 12 stages','コピーしたよ。はりつけて送ってね':'Copied! Paste it to send',
