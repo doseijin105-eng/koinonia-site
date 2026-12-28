@@ -232,6 +232,8 @@
     var bellsGot=0, starsGot=0, roundStars=[], nextColor=null, foundAt=0, lamp={x:W/2,y:H*0.75};
     // 60秒チャレンジ(rush):時間いっぱい、つぎつぎに さがす。見つけた数をきそう
     var RUSH_MS=60000, deadline=0, rushCount=0, combo=0, maxCombo=0, rushHold=0, chipAt=0, lastSec=-1;
+    // 終わりのない遊びにしないための上限:鈴は1回の挑戦で5つまで(+15秒まで)、120匹で終わり(ランキングの上限と同じ数)
+    var RUSH_BELLS=5, RUSH_CAP=120, rushBells=0;
     cv.style.touchAction='manipulation';
     function bestKey(){return mode==='rush'?'koinonia-sheep-bestrush':mode==='100'?'koinonia-sheep-best100':mode==='flock'?'koinonia-sheep-bestflock':'koinonia-sheep-best';}
     function getBest(){try{var v=localStorage.getItem(bestKey()); return v?parseFloat(v):null;}catch(e){return null;}}
@@ -280,7 +282,7 @@
     function small(){return (cv.clientWidth||W)<520;}
     function rushStage(n){ // n=これまでに見つけた数。3匹ごとに場所が変わり、少しずつ羊がふえる
       var d=Math.min(small()?9:14, 2+Math.floor(n*0.8));
-      var st={decoys:d, clumps:3+Math.min(4,Math.floor(n/3)), props:[n%2?'gate':'trough'], speed:Math.min(1.5,1+n*0.03), rush:true, bell:n%3===2};
+      var st={decoys:d, clumps:3+Math.min(4,Math.floor(n/3)), props:[n%2?'gate':'trough'], speed:Math.min(1.5,1+n*0.03), rush:true, bell:n%3===2&&rushBells<RUSH_BELLS};
       var k=Math.floor(n/3)%4;
       if(k===0){st.bg='bg_meadow'; st.butterflies=true;}
       else if(k===1){st.bg='bg_windmill'; st.wind=true;}
@@ -606,7 +608,7 @@
     function startRush(){
       if(window.kTrack) kTrack('game/sheep/start','mode:rush');
       if(board) board.hide();
-      rushCount=0; combo=0; maxCombo=0; lastSec=-1; pops=[]; nextColor=null;
+      rushCount=0; rushBells=0; combo=0; maxCombo=0; lastSec=-1; pops=[]; nextColor=null;
       rushScene(); playing=true; over.hidden=true; lamp={x:W/2,y:H*0.72}; bgmStep=0; bgmNext=0;
       // はじめの1匹は、ふだを見る間(0.8秒)時計を止めておく
       deadline=performance.now()+RUSH_MS+800; rushHold=performance.now()+300;
@@ -617,6 +619,7 @@
       rushCount++; combo++; if(combo>maxCombo) maxCombo=combo;
       tg.jump=now; foundAt=now; sndFound(); rEl.textContent='🐑 × '+rushCount;
       if(combo>=3) pops.push({x:Math.min(W-150,Math.max(150,tg.x)),y:tg.y-b.h-34,s:f(rbPlain(XX.comboR),{n:combo}),c:'#E8A317',t:now});
+      if(rushCount>=RUSH_CAP){rushEnd(); return;}
       // 見つけたあとの0.75秒は時計を止め、つぎの場面に変える
       var hold=750; deadline+=hold; rushHold=now+hold;
       setTimeout(function(){ if(mode==='rush'&&playing) rushScene(); },450);
@@ -718,7 +721,7 @@
       var x=p.x, y=p.y, now=performance.now(), touch=e.pointerType==='touch', rush=mode==='rush';
       if(rush&&now<rushHold) return;
       var bl=scene.bell, bs=30*depth(bl.y)*VS;
-      if(!bl.got&&Math.hypot(x-bl.x,y-(bl.y-bs/2))<bs*0.6+(touch?22:10)){bl.got=true; bellsGot++; sndBell(); if(rush){deadline=Math.min(now+RUSH_MS,deadline+3000); pops.push({x:bl.x,y:bl.y-bs,s:'🔔 +3',c:'#C88A00',t:now});} else {start+=2000; pops.push({x:bl.x,y:bl.y-bs,s:'🔔 −2',c:'#C88A00',t:now});} return;}
+      if(!bl.got&&Math.hypot(x-bl.x,y-(bl.y-bs/2))<bs*0.6+(touch?22:10)){bl.got=true; bellsGot++; sndBell(); if(rush){rushBells++; deadline=Math.min(now+RUSH_MS,deadline+3000); pops.push({x:bl.x,y:bl.y-bs,s:'🔔 +3',c:'#C88A00',t:now});} else {start+=2000; pops.push({x:bl.x,y:bl.y-bs,s:'🔔 −2',c:'#C88A00',t:now});} return;}
       var hit=null, hd=1e9, tol=(touch?(scene.st.hundred?8:16):6)*p.k;
       scene.sheep.forEach(function(sh){
         var b=sheepBox(sh), cx=sh.x, cy=sh.y-b.h*0.48, rx=b.w*0.46+tol, ry=b.h*0.46+tol;

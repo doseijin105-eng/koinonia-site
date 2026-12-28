@@ -13,7 +13,7 @@ const LANGS = new Set(["ja", "en", "es", "id", "ko", "pt", "tl", "zh-hans", "zh-
 const boardKey = m => (m === "100" ? "board100" : m === "flock" ? "boardflock" : m === "rush" ? "boardrush" : "board");
 const cmp = (a, b) => a.time - b.time || a.created_at.localeCompare(b.created_at);
 const cmpRush = (a, b) => b.score - a.score || a.created_at.localeCompare(b.created_at);
-const RUSH_MAX = 120; // 60秒で、これより多くは見つけられない
+const RUSH_MAX = 120; // 画面の側も120匹で終わる(sheep-game.js の RUSH_CAP と同じ数にする)
 
 export const onRequest = async ctx => {
   const req = ctx.request;
