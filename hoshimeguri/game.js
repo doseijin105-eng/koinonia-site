@@ -1,5 +1,7 @@
 'use strict';
-const data=[
+// 英語のとき(/i18n.js)は、聖句とお話を en.js の英語(KI18N.hoshi)に入れかえる。SP は、かけらの間の空白。
+const EN=window.KI18N&&KI18N.lang==='en'&&KI18N.hoshi||null,SP=EN?' ':'';
+const dataJa=[
 ['喜びの港','テサロニケ人への手紙 第一 5:16','いつも/喜{よろこ}んで/いなさい。','嵐で星の灯台が消えた！　クックの耳に、沖から小さな汽笛が届く。「最後の船が、港に帰れないんだ」','一つ目の灯りがついた。汽笛が、今度は二回！「聞こえたよ」の合図だ。','今日、小さな喜びをだれと分け合いたい？'],
 ['風の桟橋','テサロニケ人への手紙 第一 5:17','絶{た}えず/祈{いの}り/なさい。','風が強くて声が届かない。クックが耳を伏せた。「あの船の人たちのために、ここで祈ろう」','桟橋の先に古い海図が引っかかっている。隅に、十二個の星が描かれていた。','今、心に浮かんだ人のために短く祈ってみよう。'],
 ['しずくの入江','ヨハネの福音書 11:35','イエスは/涙{なみだ}を/流{なが}された。','浜辺で小鳥が泣いている。「お母さんが、あの船にいるの」。クックは隣に座って、そっと羽を包んだ。','「わたしはルリ。一緒に探してもいい？」小さな翼が、びしょぬれの海図を広げた。','ラザロを失った人々のそばでのイエスさまの姿を思い浮かべよう。'],
@@ -13,9 +15,10 @@ const data=[
 ['道しるべの塔','ヨハネの福音書 14:6','イエスは彼{かれ}に言{い}われた。/「わたしが道{みち}であり、/真理{しんり}であり、/いのちなのです。/わたしを通{とお}してでなければ、/だれも父{ちち}のみもとに/行{い}くことはできません。','塔の上には、四方に向いた鏡がある。「どこを照らせばいい？」。ルリが、遠くに揺れる一つの明かりを見つけた。','鏡がぴたりと止まった。はるか沖に小さな船。甲板でだれかが白い布を振っている。','道が分からないと話すトマスに、イエスさまはどう答えられたかな。'],
 ['星の灯台','ヨハネの福音書 3:16','神{かみ}は、実{じつ}に、/そのひとり子{ご}を/お与{あた}えになったほどに/世{よ}を愛{あい}された。/それは御子{みこ}を信{しん}じる者{もの}が、/一人{ひとり}として滅{ほろ}びることなく、/永遠{えいえん}のいのちを/持{も}つためである。','「お母さんだ！」。ルリが翼を広げた。十二番目の灯りを、船の人たちが待っている。さあ、最後の一節だ。','光が海いっぱいに広がった。船が桟橋にすべりこみ、ルリはお母さんの胸へ。夜明けの港に、みんなの笑い声が響いた。','神さまの愛は、どんな形で私たちに届いたのだろう。']
 ];
+const data=EN?EN.data:dataJa;
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
 plain=s=>s.replace(/\{[^}]+\}/g,''), ruby=s=>esc(s).replace(/([一-龯々]+)\{(.+?)\}/g,'<ruby>$1<rt>$2</rt></ruby>'), kana=s=>s.replace(/([一-龯々]+)\{(.+?)\}/g,'$2');
-const lex={"言葉": "ことば", "御言葉": "みことば", "燈火": "ともしび", "灯": "ともしび", "灯火": "ともしび", "ともし火": "ともしび", "友": "とも", "私たち": "わたしたち", "独りご": "ひとりご", "イエス様": "いえすさま", "下さい": "ください", "居なさい": "いなさい", "絶えず": "たえず", "祈りなさい": "いのりなさい", "行く": "いく", "ひとり子": "ひとりご", "一人子": "ひとりご", "貴方がた": "あなたがた", "此れ": "これ", "方": "かた", "互い": "たがい", "し合う": "しあう", "キリストイエス": "きりすといえす", "事": "こと", "貴方": "あなた", "貴女": "あなた", "子供": "こども", "達": "たち", "彼等": "かれら", "時": "とき", "何時も": "いつも", "居": "い", "全て": "すべて", "喜び": "よろこび", "耐えず": "たえず", "羊飼い": "ひつじかい", "下さいました": "くださいました", "打ち克": "うちか", "貴方方": "あなたがた", "あなた方": "あなたがた", "独り子": "ひとりご", "命": "いのち", "所": "ところ", "元": "もと", "誰": "だれ", "為": "ため", "出来": "でき", "作": "つく", "造": "つく", "神様": "かみさま", "１人": "ひとり", "1人": "ひとり", "1人子": "ひとりご", "一人っ子": "ひとりっこ", "1人ご": "ひとりご", "おも荷": "おもに", "子ども": "こども", "いる人": "いるひと", "祈り": "いのり", "中": "なか", "在って": "あって", "有り": "あり", "又": "また", "神が": "かみが", "輝く": "かがやく", "主": "しゅ", "私達": "わたしたち", "イエスキリスト": "いえすきりすと", "何時": "いつ", "燈": "ともしび", "灯し火": "ともしび", "灯りし火": "ともしび", "先ず": "まず", "下さ": "くださ", "紙": "かみ", "髪": "かみ", "物": "もの", "於いて": "おいて", "会って": "あって", "居られ": "おられ", "追って": "おって", "上げ": "あげ", "程": "ほど", "迄": "まで", "是": "これ", "此": "こ", "身元": "みもと", "御許": "みもと", "御元": "みもと", "御下": "みもと", "み元": "みもと", "み許": "みもと", "下": "もと", "許": "もと", "基": "もと", "心理": "しんり", "審理": "しんり", "未知": "みち", "亡": "ほろ", "夜": "よ", "代": "よ", "巫女": "みこ", "神子": "みこ", "皇子": "みこ", "着なさい": "きなさい"};
+const lex=EN?EN.lex:{"言葉": "ことば", "御言葉": "みことば", "燈火": "ともしび", "灯": "ともしび", "灯火": "ともしび", "ともし火": "ともしび", "友": "とも", "私たち": "わたしたち", "独りご": "ひとりご", "イエス様": "いえすさま", "下さい": "ください", "居なさい": "いなさい", "絶えず": "たえず", "祈りなさい": "いのりなさい", "行く": "いく", "ひとり子": "ひとりご", "一人子": "ひとりご", "貴方がた": "あなたがた", "此れ": "これ", "方": "かた", "互い": "たがい", "し合う": "しあう", "キリストイエス": "きりすといえす", "事": "こと", "貴方": "あなた", "貴女": "あなた", "子供": "こども", "達": "たち", "彼等": "かれら", "時": "とき", "何時も": "いつも", "居": "い", "全て": "すべて", "喜び": "よろこび", "耐えず": "たえず", "羊飼い": "ひつじかい", "下さいました": "くださいました", "打ち克": "うちか", "貴方方": "あなたがた", "あなた方": "あなたがた", "独り子": "ひとりご", "命": "いのち", "所": "ところ", "元": "もと", "誰": "だれ", "為": "ため", "出来": "でき", "作": "つく", "造": "つく", "神様": "かみさま", "１人": "ひとり", "1人": "ひとり", "1人子": "ひとりご", "一人っ子": "ひとりっこ", "1人ご": "ひとりご", "おも荷": "おもに", "子ども": "こども", "いる人": "いるひと", "祈り": "いのり", "中": "なか", "在って": "あって", "有り": "あり", "又": "また", "神が": "かみが", "輝く": "かがやく", "主": "しゅ", "私達": "わたしたち", "イエスキリスト": "いえすきりすと", "何時": "いつ", "燈": "ともしび", "灯し火": "ともしび", "灯りし火": "ともしび", "先ず": "まず", "下さ": "くださ", "紙": "かみ", "髪": "かみ", "物": "もの", "於いて": "おいて", "会って": "あって", "居られ": "おられ", "追って": "おって", "上げ": "あげ", "程": "ほど", "迄": "まで", "是": "これ", "此": "こ", "身元": "みもと", "御許": "みもと", "御元": "みもと", "御下": "みもと", "み元": "みもと", "み許": "みもと", "下": "もと", "許": "もと", "基": "もと", "心理": "しんり", "審理": "しんり", "未知": "みち", "亡": "ほろ", "夜": "よ", "代": "よ", "巫女": "みこ", "神子": "みこ", "皇子": "みこ", "着なさい": "きなさい"};
 const V=data.map(([name,ref,t,story,end,ask],id)=>{for(let m of t.matchAll(/([一-龯々]+)\{(.+?)\}/g))if(m[1]!=='子'||m[2]==='こ')lex[m[1]]=m[2];return {id,name,ref,t:t.split('/'),story,end,ask}});
 const token=new RegExp(Object.keys(lex).sort((a,b)=>b.length-a.length).join('|'),'g');
 function norm(s){return s.normalize('NFKC').replace(/[\s\p{P}\p{S}]/gu,'').replace(token,x=>lex[x]).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/を/g,'お').replace(/は/g,'わ').replace(/づ/g,'ず').replace(/ぢ/g,'じ').toLowerCase()}
@@ -39,6 +42,8 @@ const B=$('#bg'),D=$('#dialog'),KEY='hoshimeguri-v1',day=()=>Math.floor((Date.no
 try{progress=JSON.parse(localStorage.getItem(KEY))||{}}catch{persist=false}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(progress))}catch{persist=false}}
 const best=i=>progress[i]?.stars||0,count=()=>V.filter(v=>best(v.id)).length,stars=()=>V.reduce((s,v)=>s+best(v.id),0),due=()=>V.filter(v=>progress[v.id]?.due<=day()).map(v=>v.id);
+// まちがえたときに見せる、かけらの頭(日本語は1文字、英語は1語)
+const head=t=>{t=plain(t).trim();return EN?t.split(' ')[0].replace(/[.,”]+$/,''):t.slice(0,1)};
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // 効果音。その場で合成する(音のファイルは持たない)。聞き取り中は鳴らさない。
 let ac=null;
@@ -92,7 +97,7 @@ page('星の海図','<div class="between"><h3>灯り '+count()+' / 12</h3><span 
 const shipArt='<svg viewBox="0 0 40 40"><path d="M20 4v24" stroke="#fff3cf" stroke-width="2"/><path d="M22 6q12 8 11 18H22z" fill="#fff6dc"/><path d="M18 10q-9 6-10 14h10z" fill="#ffd36f"/><path d="M5 28h31q-3 8-9 8H13q-6 0-8-8z" fill="#a9602f" stroke="#ffe2ad" stroke-width="1.4"/><circle cx="33" cy="25" r="2.6" fill="#ffe27a"/></svg>';
 const ref=()=>V[id].ref;
 function paper(content,extra=''){return '<div class="sheet"><div class="ref">'+ref()+'</div><div class="verse">'+content+'</div>'+extra+'<div class="note">聖書 新改訳2017©2017新日本聖書刊行会</div></div>'}
-function full(){return paper(V[id].t.map((t,i)=>'<span>'+ruby(t)+'</span>').join(''),btn('say()','お手本を聞く','minor','sound'))}
+function full(){return paper(V[id].t.map((t,i)=>'<span>'+ruby(t)+'</span>').join(SP),btn('say()','お手本を聞く','minor','sound'))}
 function label(){return mode==='story'?'第 '+(id+1)+' 話　'+V[id].name:mode==='duel'?'暗唱バトル':mode==='review'?'復習　残り '+queue.length+' 節':'聖句の練習'}
 function leave(){if(mode==='story')chart(id);else if(mode==='duel')quit();else book()}
 let tiles=[],order=[],step=0;
@@ -102,15 +107,15 @@ function visibleTiles(){
  if(difficulty()!==0||rest.length<=3)return rest;
  return shuffle([step,...shuffle(rest.filter(i=>i!==step)).slice(0,2)])
 }
-function puzzlePage(){let done=step===tiles.length;page('星のかけら','<h2>'+(done?'一節がつながった！':'正しい順にタップ')+'</h2><div class="meter"><div style="width:'+step/tiles.length*100+'%"></div></div>'+paper(tiles.map((t,i)=>i<step?'<span>'+ruby(t)+'</span>':'<span class="blank">'+(i+1)+'</span>').join(''))+(done?(difficulty()===0&&mode==='story'?gold('puzzleWin()','灯りをともす','star')+btn('recall()','声でもチャレンジ','','mic'):gold('recall()','隠して暗唱する','mic')):'<div class="tiles">'+visibleTiles().map(i=>btn('tile('+i+',this)',ruby(tiles[i]))).join('')+'</div><small id="pmsg" role="status">かけらを選ぶと、上につながるよ。</small>')+btn('study(id)','お手本に戻る','minor'),'study(id)');if(done)confetti('done')}
-function tile(i,b){if(tiles[i]===tiles[step]){step++;if(step<tiles.length)sfx('link',step-1);puzzlePage()}else{sfx('miss');b.classList.add('wrong');$('#pmsg').textContent='次は「'+plain(tiles[step]).trim().slice(0,1)+'…」から始まるよ。';setTimeout(()=>b.classList.remove('wrong'),550)}}
+function puzzlePage(){let done=step===tiles.length;page('星のかけら','<h2>'+(done?'一節がつながった！':'正しい順にタップ')+'</h2><div class="meter"><div style="width:'+step/tiles.length*100+'%"></div></div>'+paper(tiles.map((t,i)=>i<step?'<span>'+ruby(t)+'</span>':'<span class="blank">'+(i+1)+'</span>').join(SP))+(done?(difficulty()===0&&mode==='story'?gold('puzzleWin()','灯りをともす','star')+btn('recall()','声でもチャレンジ','','mic'):gold('recall()','隠して暗唱する','mic')):'<div class="tiles">'+visibleTiles().map(i=>btn('tile('+i+',this)',ruby(tiles[i]))).join('')+'</div><small id="pmsg" role="status">かけらを選ぶと、上につながるよ。</small>')+btn('study(id)','お手本に戻る','minor'),'study(id)');if(done)confetti('done')}
+function tile(i,b){if(tiles[i]===tiles[step]){step++;if(step<tiles.length)sfx('link',step-1);puzzlePage()}else{sfx('miss');b.classList.add('wrong');$('#pmsg').textContent='次は「'+head(tiles[step])+'…」から始まるよ。';setTimeout(()=>b.classList.remove('wrong'),550)}}
 // お手本と暗唱のあいだの練習。読むたびに、ことばが1つずつ隠れていく。最初のことばは最後まで残す。
 let veil=[];
 function fade(){veil=[];fadePage()}
 function fadeNext(){let rest=V[id].t.map((_,i)=>i).filter(i=>i&&!veil.includes(i));veil.push(rest.length?shuffle(rest)[0]:0);sfx('hide');fadePage()}
 function fadePage(){
  let t=V[id].t,all=veil.length===t.length;
- page('少しずつ隠す','<h2>'+(all?'ぜんぶ隠れた！ 言えるかな？':veil.length?'はじめから、もう一度読もう':'まず、声に出して読もう')+'</h2>'+spread(veil.length,t.length)+paper(t.map((x,i)=>veil.includes(i)?'<button type="button" class="veil" aria-label="隠れたことば。押すと見えるよ" style="min-width:'+Math.min(9,plain(x).trim().length*.8).toFixed(1)+'em" onclick="peek('+i+',this)">✦</button>':'<span>'+ruby(x)+'</span>').join(''))+(veil.length?'<small>忘れたら、✦ を押すと見えるよ。</small>':'<small>読めたら、ことばを一つずつ隠していこう。</small>')+(all?gold('recall()','声で答える','mic')+btn('fade()','もう一度、少しずつ隠す'):gold('fadeNext()',veil.length?'読めた！ 次を隠す':'読めた！ 一つ隠す','star'))+btn('study(id)','お手本に戻る','minor'),'study(id)')
+ page('少しずつ隠す','<h2>'+(all?'ぜんぶ隠れた！ 言えるかな？':veil.length?'はじめから、もう一度読もう':'まず、声に出して読もう')+'</h2>'+spread(veil.length,t.length)+paper(t.map((x,i)=>veil.includes(i)?'<button type="button" class="veil" aria-label="隠れたことば。押すと見えるよ" style="min-width:'+Math.min(9,plain(x).trim().length*(EN?.45:.8)).toFixed(1)+'em" onclick="peek('+i+',this)">✦</button>':'<span>'+ruby(x)+'</span>').join(SP))+(veil.length?'<small>忘れたら、✦ を押すと見えるよ。</small>':'<small>読めたら、ことばを一つずつ隠していこう。</small>')+(all?gold('recall()','声で答える','mic')+btn('fade()','もう一度、少しずつ隠す'):gold('fadeNext()',veil.length?'読めた！ 次を隠す':'読めた！ 一つ隠す','star'))+btn('study(id)','お手本に戻る','minor'),'study(id)')
 }
 function peek(i,b){let open=b.classList.toggle('open');b.innerHTML=open?ruby(V[id].t[i]):'✦'}
 // 出す聖句は、くじ引きにせず、12節を順番に回す。次の始まりを端末に残す(新改訳2017の利用のきまりに合わせるため)。
@@ -128,7 +133,7 @@ function startReview(){mode='review';if(!queue.length){page('復習','<h2>今日
 
 let used=false;
 function recall(){if(mode==='story')track('start','story:'+(id+1));hints=0;used=false;let vs=mode==='duel';page(label(),(vs?scoreBoard():'')+'<div class="eyebrow">'+(vs?player()+' の番　・　':'')+(difficulty()===0?'見えているところも、はじめから読もう':'本文だけを暗唱しよう')+'</div><h2>'+ref()+'</h2><div class="dim">'+(vs?difficultyNames[difficulty()]+' ・ 1問100点':difficultyNames[difficulty()]+' ・ '+goal()+'％でクリア')+'</div><div id="hidden"></div><div class="stack"><button class="cta aqua" id="speak" onclick="listen()">'+icon('mic')+lb('マイクで答える')+'</button><div class="dim" id="notice" role="status">押してから話してね。区切って続きも話せるよ。</div><div id="appHelp"></div><div id="heard"></div><textarea id="answer" aria-label="暗唱の回答" placeholder="聞き取ったことばがここに出ます。手入力もOK" rows="2" maxlength="500" oninput="check()"></textarea><div class="between">'+btn('hint()','ヒント'+(vs?' −10点':''),'minor','star').replace('<button','<button id="hint"')+btn('erase()','消して言い直す','minor')+'</div>'+gold('submitAnswer()','答え合わせ','go').replace('<button','<button id="submit" disabled')+'</div><small class="note">音声はブラウザの認識サービスに送られる場合があります。<br>聞き違いは採点前に直してね。回答文は保存しません。</small>'+(vs?'':btn('study(id)','もう一度、見本を見る','minor')),'leave()');mask()}
-function mask(){let t=V[id].t;$('#hidden').innerHTML=paper(t.map((x,i)=>i<hints+Number(difficulty()===0)?'<span>'+ruby(x)+'</span>':'<span class="blank">✦</span>').join(''));$('#hint').disabled=hints+Number(difficulty()===0)>=t.length-1||difficulty()===2;$('#hint').hidden=difficulty()===2}
+function mask(){let t=V[id].t;$('#hidden').innerHTML=paper(t.map((x,i)=>i<hints+Number(difficulty()===0)?'<span>'+ruby(x)+'</span>':'<span class="blank">✦</span>').join(SP));$('#hint').disabled=hints+Number(difficulty()===0)>=t.length-1||difficulty()===2;$('#hint').hidden=difficulty()===2}
 function hint(){if(difficulty()!==2&&hints+Number(difficulty()===0)<V[id].t.length-1){hints++;mask();check()}}
 function glow(s){
  let len=norm(s).length,acc=0;
@@ -150,7 +155,7 @@ const webPage=()=>typeof location!=='undefined'&&/^https?:$/.test(location.proto
 function wanted(){return norm(kana(mode==='relay'&&relay?V[id].t[relay.link]:V[id].t.join('')))}
 const allHeard=()=>norm($('#answer').value)===wanted();
 // 同じことばが重なって届いたとき(Androidで起こる)は、足さずに置きかえる。
-function joinHeard(a,b){let x=norm(a),y=norm(b);if(!y)return a;if(!x||y.startsWith(x))return b;if(y.length>3&&x.endsWith(y))return a;return a+b}
+function joinHeard(a,b){let x=norm(a),y=norm(b);if(!y)return a;if(!x||y.startsWith(x))return b;if(y.length>3&&x.endsWith(y))return a;return a+SP+b}
 // 候補のうち、聖句のどこかに一番近いものを選ぶ(「紙」と「神」など)。
 function distance(text,target){
  let a=norm(text),row=Array(target.length+1).fill(0);
@@ -181,7 +186,7 @@ function listen(){
  startEar(SR,{begun:Date.now(),quiet:0,any:false})
 }
 function startEar(SR,ear){
- try{let r=rec=new SR();bg();r.ear=ear;r.before=$('#answer').value.trim();r.last='';r.lang='ja-JP';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
+ try{let r=rec=new SR();bg();r.ear=ear;r.before=$('#answer').value.trim();r.last='';r.lang=EN?'en-US':'ja-JP';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
  $('#speak').className='cta recording';$('#speak').innerHTML=icon('stop')+lb('話し終えたら停止');$('#answer').readOnly=true;
  if(!ear.any)$('#notice').textContent='マイクを準備中…';check();
  r.onstart=()=>{if(rec===r)$('#notice').textContent=ear.any?'続きをどうぞ。終わったら停止を押してね。':'聞いているよ。ゆっくり話してね。'};
@@ -217,7 +222,7 @@ const cheer=[
 function cook(score,win){let a=cheer[score===100?4:win&&score>=90?3:win?2:score>=45?1:0];return '<div class="cook"><span class="face" role="img" aria-label="クック"></span><p>'+shuffle(a)[0]+'</p></div>'}
 function submitAnswer(){if(used||rec||!norm($('#answer').value))return;used=true;
  let ans=$('#answer').value.trim(),v=V[id],{score,miss}=grade(v,ans),win=score>=goal(),vs=mode==='duel',st=mode==='story',award=win?earned(score):0,points=Math.max(0,score-hints*10);
- let recap=paper(v.t.map((t,i)=>'<span class="'+(miss[i]?'miss':'correct')+'">'+ruby(t)+'</span>').join(''),btn('say()','お手本を聞く','minor','sound')+(miss.includes(true)?'<div class="tiles">'+miss.map((bad,i)=>bad?btn('say('+i+')','部分 '+(i+1),'minor','sound'):'').join('')+'</div>':''))+'<div class="dim" style="overflow-wrap:anywhere">回答　'+esc(ans)+'</div>';
+ let recap=paper(v.t.map((t,i)=>'<span class="'+(miss[i]?'miss':'correct')+'">'+ruby(t)+'</span>').join(SP),btn('say()','お手本を聞く','minor','sound')+(miss.includes(true)?'<div class="tiles">'+miss.map((bad,i)=>bad?btn('say('+i+')','部分 '+(i+1),'minor','sound'):'').join('')+'</div>':''))+'<div class="dim" style="overflow-wrap:anywhere">回答　'+esc(ans)+'</div>';
   if(!win)sfx('miss');
  if(st&&win)track('end','story:'+(id+1));
  if(vs){duel.scores[duel.turn]+=points;duel.history[duel.round][duel.turn]=points;page('暗唱バトル','<h3>'+player()+' の結果</h3><div class="big">'+points+' 点</div><small>一致率 '+score+'％　ヒント −'+hints*10+'点</small>'+recap+gold('nextPlayer()',solo?'クックの結果を見る':duel.turn===duel.first?'次の人に交代':'この回の結果へ'),'quit()');if(points>=90)confetti();return}
@@ -254,7 +259,7 @@ function cometRound(){
  let c=comet;
  if(c.q===5){track('end','comet');if(c.score>0)stamp(3);progress[c.key]=Math.max(c.score,progress[c.key]||0);save();page('流れ星チャレンジ',(c.score>0?illustration(3)+'<b class="sun">絵はがき「夜明けの港」を手に入れたよ。</b>':'')+'<h2>流れ星の結果</h2><div class="big">'+c.score+' 点</div><p>最高 '+progress[c.key]+' 点　／　満点 750 点</p>'+gold('cometExit()',c.from?'物語に戻る':'聖句ノートへ')+btn('cometStart(comet.end)','再挑戦'),'cometExit()');confetti();return}
  let [n,k]=c.deck[c.q];id=n;let a=V[n].t;let pool=shuffle([...new Set(c.range.flatMap(v=>v.t))].filter(t=>t!==a[k]&&t!==a[k-1]));c.choices=shuffle([a[k],...pool.slice(0,2)]);c.right=c.choices.indexOf(a[k]);c.waiting=true;
- page('流れ星チャレンジ','<div class="between"><b>第 '+(c.q+1)+' 問 / 5</b><span id="currentPoints" class="sun">'+c.combo+' 連続　'+c.score+' 点</span></div>'+(c.timed?'<div class="comet"><b id="tail"></b></div>':'')+paper(ruby(a.slice(0,k).join(''))+' <span class="blank">？</span>')+'<div id="choice" class="stack">'+c.choices.map((s,i)=>btn('cometCheck('+i+')',ruby(s),'pickword')).join('')+'</div><div id="explain" role="status">続くことばはどれ？</div>','cometExit()');
+ page('流れ星チャレンジ','<div class="between"><b>第 '+(c.q+1)+' 問 / 5</b><span id="currentPoints" class="sun">'+c.combo+' 連続　'+c.score+' 点</span></div>'+(c.timed?'<div class="comet"><b id="tail"></b></div>':'')+paper(ruby(a.slice(0,k).join(SP))+' <span class="blank">？</span>')+'<div id="choice" class="stack">'+c.choices.map((s,i)=>btn('cometCheck('+i+')',ruby(s),'pickword')).join('')+'</div><div id="explain" role="status">続くことばはどれ？</div>','cometExit()');
  if(c.timed){let remain=opts.seconds*1000,last=performance.now();ticker=setInterval(()=>{let now=performance.now();if(!document.hidden&&!D.open)remain-=now-last;last=now;$('#tail').style.width=Math.max(0,remain/(opts.seconds*10))+'%';if(remain<=0)cometCheck(-1)},50)}
 }
 function cometCheck(i){
@@ -278,7 +283,7 @@ function clearView(){Object.assign(opts,{size:1,rate:.68,still:true,contrast:tru
 function settings(){
  if(rec)finishVoice();let y=D.open?D.scrollTop:0;
  function line(k,title,labels,values){return '<section data-opt="'+k+'"><h3>'+title+'</h3>'+tabs(labels,values,opts[k],v=>"setting('"+k+"',"+v+")")+'</section>'}
- D.innerHTML='<div class="stack prefs"><div class="between"><h2>文字と音の設定</h2>'+btn('D.close()','閉じる')+'</div>'+btn('clearView()','大きく・ゆっくりにする','aqua')+line('size','文字の大きさ',['標準','大きく','特大'],[0,1,2])+'<div class="sample verse">'+ruby('星{ほし}の海{うみ}')+'へ</div>'+line('furi','ふりがな',['ぜんぶに','聖句だけ'],[true,false])+line('rate','読み上げの速さ',['ゆっくり','ふつう','速く'],[.68,.88,1.08])+line('contrast','文字の見やすさ',['いつもの色','くっきり'],[false,true])+line('still','星や画面の動き',['動く','止める'],[false,true])+line('cont','マイクの聞き方',['続けて聞く','ひと息ずつ'],[true,false])+line('fx','効果音',['鳴らす','止める'],[true,false])+line('volume','音楽の大きさ',['小','中','大'],[10,23,45])+'<small>「続けて聞く」は、ことばの間があいても待つよ。</small><small>音楽のオン・オフは、画面上の音符で切り替えます。難しさは冒険や対戦の中で選べます。</small>'+gold('D.close()','ゲームに戻る')+'</div>';
+ D.innerHTML='<div class="stack prefs"><div class="between"><h2>文字と音の設定</h2>'+btn('D.close()','閉じる')+'</div>'+btn('clearView()','大きく・ゆっくりにする','aqua')+line('size','文字の大きさ',['標準','大きく','特大'],[0,1,2])+'<div class="sample verse">'+ruby('星{ほし}の海{うみ}')+'へ</div>'+(EN?'':line('furi','ふりがな',['ぜんぶに','聖句だけ'],[true,false]))+line('rate','読み上げの速さ',['ゆっくり','ふつう','速く'],[.68,.88,1.08])+line('contrast','文字の見やすさ',['いつもの色','くっきり'],[false,true])+line('still','星や画面の動き',['動く','止める'],[false,true])+line('cont','マイクの聞き方',['続けて聞く','ひと息ずつ'],[true,false])+line('fx','効果音',['鳴らす','止める'],[true,false])+line('volume','音楽の大きさ',['小','中','大'],[10,23,45])+'<small>「続けて聞く」は、ことばの間があいても待つよ。</small><small>音楽のオン・オフは、画面上の音符で切り替えます。難しさは冒険や対戦の中で選べます。</small>'+gold('D.close()','ゲームに戻る')+'</div>';
  if(!D.open)D.showModal();D.scrollTop=y||0
 }
 // 読み上げ。まず端末の日本語の声を使い、鳴らないときは、表示しているページの読み上げ機能(あれば)に切りかえる。
@@ -287,9 +292,9 @@ try{window.claude?.use?.('tts').then(t=>{cloud=t}).catch(()=>{})}catch{}
 function talk(text){
  if(rec)finishVoice();
  if(voice){silence();return}
- let list=window.speechSynthesis?.getVoices?.()||[],ja=list.find(v=>/^(ja|jpn)/i.test(v.lang));
+ let list=window.speechSynthesis?.getVoices?.()||[],ja=list.find(v=>(EN?/^(en|eng)/i:/^(ja|jpn)/i).test(v.lang));
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance||(list.length&&!ja&&cloud)){cloudTalk(text);return}
- let u=voice=new SpeechSynthesisUtterance(text),started=false;u.lang='ja-JP';u.rate=opts.rate;if(ja)u.voice=ja;bg();
+ let u=voice=new SpeechSynthesisUtterance(text),started=false;u.lang=EN?'en-US':'ja-JP';u.rate=opts.rate;if(ja)u.voice=ja;bg();
  const other=()=>{if(u!==voice)return;voice=null;try{speechSynthesis.cancel()}catch{}cloudTalk(text)};
  u.onstart=()=>{started=true};
  u.onend=()=>{if(u!==voice)return;voice=null;bg()};
@@ -303,7 +308,7 @@ function cloudTalk(text){
  let t=voice={};bg();
  cloud.speak(text,{rate:Math.min(1.5,Math.max(.7,opts.rate))}).then(()=>{if(voice===t){voice=null;bg()}},()=>{if(voice===t)sorry()})
 }
-function say(idx=-1){let t=V[id].t;talk((idx<0?t:[t[idx]]).map(c=>plain(c).replace(/　/g,'、').replace('御子','みこ').replace('ひとり子','ひとりご')).join(''))}
+function say(idx=-1){let t=V[id].t;talk((idx<0?t:[t[idx]]).map(c=>plain(c).replace(/　/g,'、').replace('御子','みこ').replace('ひとり子','ひとりご')).join(SP))}
 function help(){if(rec)finishVoice();modal('<h2>あそびかた</h2><p><b>はじめてなら</b>　「冒険をはじめる」で「やさしい」を選ぼう。星のかけらを順に並べると、声を使わずに次の島へ行けます。暗唱のときは、聖句を初めから最後まで話してね。</p><p><b>覚えるコツ</b>　お手本の「少しずつ隠して覚える」を押すと、読むたびにことばが一つずつ隠れていくよ。</p><p><b>読みやすくする</b>　上の「あ 設定」から、文字、色、動き、声の速さを変えられます。読み上げボタンはもう一度押すと止まります。</p><p><b>星を集めよう</b>　クリアで★。追加ヒントなしの90％以上で★★。「ふつう」か「達人」でヒントなしの100％なら★★★。光る星は話した長さの目安です。</p><p><b>みんなで遊ぶ</b>　「みんなでリレー」で1人ずつことばをつなごう。「暗唱バトル」は3回戦。チームごとに難しさを選べます。</p><p><b>たからばこ</b>　絵はがきを4枚集めよう。「旅のアルバム」では、灯りをともした島の絵とお話を見返せます。ペア探しと流れ星もここから遊べます。</p><p><b>マイクについて</b>　ブラウザの音声認識サービスに音声が送られることがあります。聖句だけを話してね。ゲームは声や回答文を保存しません。採点はことばの一致度の目安です。進行はこのブラウザに保存します。</p><small>物語は創作です。<br>聖書 新改訳2017©2017新日本聖書刊行会</small>')}
 icons.team='M6 11a3 3 0 1 0 0-6 3 3 0 1 0 0 6m12 0a3 3 0 1 0 0-6 3 3 0 1 0 0 6M1 20v-2a5 5 0 0 1 10 0v2m2 0v-2a5 5 0 0 1 10 0v2';
 icons.box='M3 10h18v11H3zM2 6h20v4H2zM12 6v15M12 6C4 8 4-2 10 3L12 6C20 8 20-2 14 3Z';
@@ -327,7 +332,7 @@ function chooseDifficulty(d){
  if(active?.scrollIntoView){active.scrollIntoView({block:'center'});active.focus({preventScroll:true})}
 }
 function study(n){id=n;let v=V[id],story=mode==='story';
- page(label(),(story?'<div class="sceneWrap">'+scene(id)+btn("talk(V[id].story)","お話を聞く","listenStory","sound")+'</div><p class="story">'+v.story+'</p>':'<div class="eyebrow">好きなだけ声に出してみよう</div>')+paper(V[id].t.map(t=>'<span>'+ruby(t)+'</span>').join(''),'<div class="lines helpers">'+btn('say()','お手本を聞く','minor','sound')+btn('fade()','少しずつ隠して覚える','minor','star')+'</div>')+'<div class="stack"><div class="between"><b>むずかしさ</b><small>いつでも変えられるよ</small></div>'+tabs(difficultyNames,[0,1,2],opts.diff,x=>'chooseDifficulty('+x+')')+'<small>'+explainLevel[opts.diff]+'</small></div><div class="row">'+btn('puzzle()',opts.diff===0?'ならべて遊ぶ':'並べて覚える',opts.diff===0?'aqua':'','star')+gold('recall()',ruby('暗唱{あんしょう}する'),'mic')+'</div>','leave()','lesson')}
+ page(label(),(story?'<div class="sceneWrap">'+scene(id)+btn("talk(V[id].story)","お話を聞く","listenStory","sound")+'</div><p class="story">'+v.story+'</p>':'<div class="eyebrow">好きなだけ声に出してみよう</div>')+paper(V[id].t.map(t=>'<span>'+ruby(t)+'</span>').join(SP),'<div class="lines helpers">'+btn('say()','お手本を聞く','minor','sound')+btn('fade()','少しずつ隠して覚える','minor','star')+'</div>')+'<div class="stack"><div class="between"><b>むずかしさ</b><small>いつでも変えられるよ</small></div>'+tabs(difficultyNames,[0,1,2],opts.diff,x=>'chooseDifficulty('+x+')')+'<small>'+explainLevel[opts.diff]+'</small></div><div class="row">'+btn('puzzle()',opts.diff===0?'ならべて遊ぶ':'並べて覚える',opts.diff===0?'aqua':'','star')+gold('recall()',ruby('暗唱{あんしょう}する'),'mic')+'</div>','leave()','lesson')}
 function puzzleWin(){
  if(step!==tiles.length||mode!=='story'||difficulty()!==0)return;
  let old=progress[id]||{};progress[id]={...old,stars:Math.max(1,best(id)),due:old.due??day()+1};awardCard();sail=id;save();track('end','story:'+(id+1));
@@ -355,10 +360,10 @@ function relayLink(){
  let r=relay,a=V[id].t;r.tried=false;r.busy=false;
  let pool=shuffle([...new Set(V.flatMap(v=>v.t))].filter(t=>t!==a[r.link]&&t!==a[r.link-1]));
  r.options=shuffle([a[r.link],...pool.slice(0,relayLevel+1)]);r.right=r.options.indexOf(a[r.link]);
- page('みんなでリレー','<div class="between"><span class="badge">第 '+(1+r.round)+' 区間 / 3</span><b class="ice">'+r.link+' / '+a.length+' つないだ！</b></div>'+spread(r.link,a.length)+'<h2 class="sun">'+(r.turn%people+1)+' 番さんの番</h2>'+paper((r.link?ruby(a.slice(0,r.link).join('')):'')+'<span class="blank">？</span>')+'<p id="relayTip" role="status">'+(r.link?'続きのことばは？':'最初のことばは？')+'</p><div id="relayTiles" class="stack">'+r.options.map((t,i)=>btn('relayPick('+i+')',ruby(t),'pickword')).join('')+'</div><div class="row">'+btn('say(relay.link)','答えを聞く','minor','sound')+btn('relayVoice()','声で答える','minor','mic')+'</div>','stopRelay()')
+ page('みんなでリレー','<div class="between"><span class="badge">第 '+(1+r.round)+' 区間 / 3</span><b class="ice">'+r.link+' / '+a.length+' つないだ！</b></div>'+spread(r.link,a.length)+'<h2 class="sun">'+(r.turn%people+1)+' 番さんの番</h2>'+paper((r.link?ruby(a.slice(0,r.link).join(SP))+SP:'')+'<span class="blank">？</span>')+'<p id="relayTip" role="status">'+(r.link?'続きのことばは？':'最初のことばは？')+'</p><div id="relayTiles" class="stack">'+r.options.map((t,i)=>btn('relayPick('+i+')',ruby(t),'pickword')).join('')+'</div><div class="row">'+btn('say(relay.link)','答えを聞く','minor','sound')+btn('relayVoice()','声で答える','minor','mic')+'</div>','stopRelay()')
 }
 function relayVoice(){
- const r=relay;page('みんなでリレー','<h2>'+(r.turn%people+1)+' 番さんの番</h2>'+paper(ruby(V[id].t.slice(0,r.link).join(''))+'<span class="blank">？</span>')+'<p>次のかけらを、ひとつだけ話してね。</p><button id="speak" class="cta aqua" onclick="listen()">'+icon('mic')+lb('マイクで答える')+'</button><p role="status" class="dim" id="notice">話したあと、答えを確認してね。</p><div id="heard"></div><textarea id="answer" rows="2" aria-label="次のことば" maxlength="100" oninput="check()"></textarea>'+btn('erase()','もう一度言う','minor')+'<button id="submit" class="cta gold" disabled onclick="relaySpoken()"><span class="lb">答え合わせ</span></button><small>音声がブラウザの認識サービスに送られる場合があります。</small>'+btn('relayLink()','選んで答える'),'relayLink()')
+ const r=relay;page('みんなでリレー','<h2>'+(r.turn%people+1)+' 番さんの番</h2>'+paper(ruby(V[id].t.slice(0,r.link).join(SP))+SP+'<span class="blank">？</span>')+'<p>次のかけらを、ひとつだけ話してね。</p><button id="speak" class="cta aqua" onclick="listen()">'+icon('mic')+lb('マイクで答える')+'</button><p role="status" class="dim" id="notice">話したあと、答えを確認してね。</p><div id="heard"></div><textarea id="answer" rows="2" aria-label="次のことば" maxlength="100" oninput="check()"></textarea>'+btn('erase()','もう一度言う','minor')+'<button id="submit" class="cta gold" disabled onclick="relaySpoken()"><span class="lb">答え合わせ</span></button><small>音声がブラウザの認識サービスに送られる場合があります。</small>'+btn('relayLink()','選んで答える'),'relayLink()')
 }
 function relaySpoken(){if(rec||!norm($('#answer').value))return;let r=relay;let result=grade({t:[V[id].t[r.link]]},$('#answer').value);
  if(result.score>=80){relayPick(r.right);return}
@@ -366,7 +371,7 @@ function relaySpoken(){if(rec||!norm($('#answer').value))return;let r=relay;let 
 }
 function relayPick(i){
  let r=relay;if(r.busy)return;
- if(i!==r.right){r.tried=true;sfx('miss');$('#relayTip').textContent='もう一度どうぞ。「'+plain(V[id].t[r.link]).slice(0,1)+'…」だよ。';return}
+ if(i!==r.right){r.tried=true;sfx('miss');$('#relayTip').textContent='もう一度どうぞ。「'+head(V[id].t[r.link])+'…」だよ。';return}
  r.busy=true;r.turn++;r.link++;if(!r.tried)r.clean++;
  if(r.link===V[id].t.length){
   const final=r.round===2;if(final){track('end','relay');stamp(0);progress.relays=(progress.relays||0)+1;save()}
@@ -408,7 +413,7 @@ function chest(){mode='chest';let n=cards.filter(Boolean).length;
 // 灯りをともした島の絵とお話を、あとから見返せるアルバム。
 function album(){mode='chest';page('旅のアルバム','<div class="between"><h2>旅のアルバム</h2><span class="badge">'+count()+' / 12 枚</span></div>'+spread(count(),12)+'<small>灯りをともした島の絵が、ここに集まるよ。</small><div class="gallery album">'+V.map((v,i)=>'<button '+(best(i)?'onclick="albumPage('+i+')"':'disabled')+'>'+(best(i)?art(i,'whole'):'<span class="covered">'+icon('lock')+'</span>')+'<b>'+(i+1)+'　'+v.name+'</b></button>').join('')+'</div>'+btn('chest()','たからばこへ'),'chest()')}
 function albumPage(n){if(!best(n))return album();mode='chest';id=n;let near=[-1,1].map(d=>{let k=n+d;while(k>=0&&k<12&&!best(k))k+=d;return k>=0&&k<12?k:-1});
- page('旅のアルバム',art(n,'whole')+'<h2>'+(n+1)+'　'+V[n].name+'</h2><p class="story">'+V[n].story+'<br>'+V[n].end+'</p>'+btn('talk(V[id].story+V[id].end)','お話を聞く','minor','sound')+full()+(near.some(k=>k>=0)?'<div class="row">'+near.map((k,j)=>k<0?'':btn('albumPage('+k+')',j?'次の絵':'前の絵')).join('')+'</div>':'')+btn('album()','アルバムに戻る','aqua','book'),'album()')}
+ page('旅のアルバム',art(n,'whole')+'<h2>'+(n+1)+'　'+V[n].name+'</h2><p class="story">'+V[n].story+'<br>'+V[n].end+'</p>'+btn('talk(V[id].story+SP+V[id].end)','お話を聞く','minor','sound')+full()+(near.some(k=>k>=0)?'<div class="row">'+near.map((k,j)=>k<0?'':btn('albumPage('+k+')',j?'次の絵':'前の絵')).join('')+'</div>':'')+btn('album()','アルバムに戻る','aqua','book'),'album()')}
 function postcard(i,a=-1){let x=letters[i];if(!cards[i])return modal('<h3>'+artNames[i]+'</h3><p>'+keys[i]+'で手に入るよ。</p>');
  page('旅の絵はがき',illustration(i,true)+'<h2>'+artNames[i]+'</h2><p>'+x[0]+'</p>'+(a<0?'<div class="row">'+[0,1].map(j=>btn('postcard('+i+','+j+')',x[1+j],'aqua')).join('')+'</div>':'<div class="story">'+x[a+3]+'<br><strong>✦ '+x[5]+'</strong></div>'+btn('postcard('+i+')','別のほうも選んでみる'))+btn('talk(letters['+i+']['+(a<0?0:a+3)+']'+(a<0?'':'+letters['+i+'][5]')+')','お話を聞く','minor','sound')+btn('chest()','たからばこへ'),'chest()')}
 
@@ -416,7 +421,7 @@ function postcard(i,a=-1){let x=letters[i];if(!cards[i])return modal('<h3>'+artN
 const reading={};for(const w of ("新日本聖書刊行会 新改訳 順番{じゅんばん} 前{まえ} 効果音{こうかおん} 調子{ちょうし} 忘{わす}れ 全部{ぜんぶ} 人{ひと}たち 第一{だいいち} 聞{き}き方{かた} 1人 2人 人{びと}への手紙{てがみ} 福音書{ふくいんしょ} 詩篇{しへん} 聖書{せいしょ} 聖句{せいく} 暗唱{あんしょう} 物語{ものがたり} 創作{そうさく} 並{なら}べ 並{なら}ぶ 並{なら}ん やり直{なお}せ 言{い}い直{なお}す 仲直{なかなお}り 直{なお}し 一歩{いっぽ} 一杯{いっぱい} 一番{いちばん} 一節{いっせつ} 一緒{いっしょ} 一致率{いっちりつ} 一致度{いっちど} 一行{いちぎょう} 一枚{いちまい} 一度{いちど} 一時的{いちじてき} 一{ひと}つ 一枚{いちまい}ずつ 息{いき} 二回{にかい} 二人{ふたり} 二{ふた}つ 四{よっ}つ 四方{しほう} 八回{はっかい} 十二個{じゅうにこ} 十二番目{じゅうにばんめ} 十二{じゅうに} 何人{なんにん} 何度{なんど} 何{なに}も 何{なん} 画面上{がめんじょう} 画面{がめん} 上{うえ} 下線{かせん} 下{した} 両側{りょうがわ} 内側{うちがわ} 向{む}こう 向{む}かう 向{む}いた 中{ちゅう}くらい の中{なか} 半分{はんぶん} 部分{ぶぶん} 自分{じぶん} 分{わ}かち合{あ} 分{わ}け合{あ} 分{わ}かれ 分{わ}から 分{わ}け 分厚{ぶあつ}い 交代{こうたい} 旅人{たびびと} 守{も}り人{びと} 人々{ひとびと} 3人{にん} 4人{にん} 5人{にん} 6人{にん} 7人{にん} 人{ひと} 旅{たび} 今回{こんかい} 今度{こんど} 今日{きょう} 今{いま} 毎回{まいかい} 以上{いじょう} 最初{さいしょ} 最後{さいご} 最高{さいこう} 最終{さいしゅう} 最少{さいしょう} 最大{さいだい} 初{はじ}め 始{はじ}ま 伏{ふ}せ 休{やす} 伝{つた}え 低{ひく} 使{つか} 保存{ほぞん} 停止{ていし} 兄弟{きょうだい} 先攻{せんこう} 先{さき} 光{ひか}っ 光{ひか}る 光{ひかり} 入力{にゅうりょく} 手入力{てにゅうりょく} 入{い}れ替{か}わ 手{て}に入{い}れ 手{て}に入{はい}る 入{い}れ 入{はい}る 入江{いりえ} 全部{ぜんぶ} 全{ぜん} 再生{さいせい} 冒険{ぼうけん} 出発{しゅっぱつ} 出題{しゅつだい} 出会{であ}い 差{さ}し出{だ} 思{おも}い出{だ}し 思{おも}い出{で} 思{おも}い浮{う}かべ 思{おも} 出{で}ま 出{で}る 出{だ} 切{き}り替{か}え 時間切{じかんぎ}れ 区切{くぎ}っ 切{き}っ 刻{きざ}ま 別{べつ} 利用{りよう} 制{せい}し 制限{せいげん} 名前{なまえ} 力{ちから} 助{たす} 励{はげ}まし 動{うご} 勝負{しょうぶ} 勝{か}ち 包{つつ} 区間{くかん} 古{ふる} 叫{さけ} 台{だい} 各{かく} 合図{あいず} 同{おな}じ 味{あじ} 問題{もんだい} 問{と}い 問{もん} 喜{よろこ}び 器{うつわ} 回数{かいすう} 回答{かいとう} 回戦{かいせん} 回{かい} 場所{ばしょ} 場合{ばあい} 塔{とう} 音声{おんせい} 音楽{おんがく} 音符{おんぷ} 音量{おんりょう} 音{おと} 笑{わら}い声{ごえ} 笑{わら} 声{こえ} 変{か}え 夜空{よぞら} 夜明{よあ}け 夜{よる} 月夜{つきよ} 大{おお}き 特大{とくだい} 大丈夫{だいじょうぶ} 大{だい} 小{ちい}さ 小鳥{ことり} 小{しょう} 失{うしな} 好{す}き 姿{すがた} 完成{かんせい} 完走{かんそう} 家{いえ} 対応{たいおう} 対戦{たいせん} 対決{たいけつ} 少{すこ}し 届{とど} 岬{みさき} 島{しま} 嵐{あらし} 巻{ま}き物{もの} 荷物{にもつ} 布{ぬの} 帰{かえ} 広場{ひろば} 広{ひろ} 座{すわ} 隣{となり} 引{ひ}き分{わ}け 引{ひ}っかか 引{ひ}く 強{つよ} 形{かたち} 待{ま} 得点{とくてん} 復習日{ふくしゅうび} 復習{ふくしゅう} 心{こころ} 応{おう}じ 感謝{かんしゃ} 戻{もど} 扉{とびら} お手本{てほん} 手紙{てがみ} 手{て} 抱{だ}き合{あ} 押{お} 抽選{ちゅうせん} 指{ゆび}さ 指{ゆび} 挑戦{ちょうせん} 振{ふ} 採点{さいてん} 探{さが} 接続{せつぞく} 描{えが}かれ 描{えが}く 絵{え}を描{か}く 揺{ゆ}れ 支{ささ}え 教{おし}え 文字{もじ} 文{ぶん} 灯台{とうだい} 灯{あか}り 明{あ}かり 流{なが}れ星{ぼし} 星読{ほしよ}み 星{ほし} 時間{じかん} 暖炉{だんろ} 書{か} 本文{ほんぶん} 見本{みほん} 一本{いっぽん} 来{き}た 枚{まい} 桟橋{さんばし} 標準{ひょうじゅん} 横{よこ} 橋{はし} 欄{らん} 次{つぎ} 歌{うた} 止{と} 正{ただ}しい 正解{せいかい} 残{のこ} 母{かあ}さん 気{き} 決{き}め 汽笛{きてき} 沖{おき} 波{なみ} 泣{な} 流{なが} 浜辺{はまべ} 砂浜{すなはま} 浜{はま} 浮{う} 海図{かいず} 海面{かいめん} 航海士{こうかいし} 航海{こうかい} 海{うみ} 消{き}え 消{け} 渡{わた} 温{あたた} 港{みなと} 満点{まんてん} 準備{じゅんび} 漁師{りょうし} 潮{しお} 点{てん} 無数{むすう} 照{て} 煮{に} 現{あらわ}れ 環境{かんきょう} 甲板{かんぱん} 町{まち} 番{ばん} 白{しろ} 目安{めやす} 目指{めざ} 目{め} 相談{そうだん} 真{ま}っ暗{くら} 眺{なが}め 着{つ}い 知{し}ら 短{みじか} 確認{かくにん} 祈{いの} 神{かみ}さま 私{わたし} 秒{びょう} 穴{あな} 章{しょう} 端末{たんまつ} 笛{ふえ} 第{だい} 答{こた}え合{あ}わせ 答{こた}え 合{あ}わせ 節{せつ} 終{お}わ 終{お}え 終了{しゅうりょう} 組数{くみすう} 組{くみ} 結果{けっか} 結{むす}び 絵{え} 続{つづ} 綱{つな} 練習{れんしゅう} 羽{はね} 翼{つばさ} 耳{みみ} 聞{き} 背中{せなか} 胸{むね} 船{ふね} 色{いろ} 水色{みずいろ} 苦{くる}し 落{お}ち着{つ} 行{い} 裏{うら} 覆{おお}う 見張{みは}り 見{み} 覚{おぼ}え 言{い}い争{あらそ} 言{い} 記録{きろく} 設定{せってい} 許可{きょか} 認識{にんしき} お話{はなし} 話{はな}し 話{はな}す 話{はな}せ 話{わ} 語{かた}り手{て} 読{よ}み上{あ}げ 読{よ} 貸{か} 貼{は} 足{あし}もと 足{た}し 返事{へんじ} 返{かえ} 迷{まよ} 追加{ついか} 送{おく} 通信{つうしん} 速{はや} 連続{れんぞく} 進行{しんこう} 進{すす} 遊{あそ}び方{かた} 遊{あそ} 道{みち} 達人{たつじん} 遠{とお}く 選{えら} 重荷{おもに} 野菜{やさい} 鏡{かがみ} 鐘{かね} 長{なが} 門{もん} 閉{と}じ 開始{かいし} 開{あ}け 開{ひら} 岬{みさき}の間{あいだ} 間{ま}があ 隅{すみ} 階段{かいだん} 隠{かく} 集{あつ} 難{むずか}し 霧{きり} 青{あお} 響{ひび} 順{じゅん} 頭{あたま} 風{かぜ} 食{た}べ 香{かお}り 高{たか} 鳴{な} 黙{だま} 個{こ} 愛{あい} 難易度{なんいど}").split(' '))reading[plain(w)]=ruby(w);
 const readingOf=new RegExp(Object.keys(reading).sort((a,b)=>b.length-a.length).join('|'),'g');
 function furigana(root){
- if(!opts.furi||!root)return;
+ if(EN||!opts.furi||!root)return;
  let list=[];if(root.nodeType===3)list=[root];else if(root.nodeType===1){let w=document.createTreeWalker(root,4);while(w.nextNode())list.push(w.currentNode)}
  for(const n of list){
   if(!n.parentElement||!/[一-龯]/.test(n.data)||n.parentElement.closest('ruby,.verse,.note,textarea,body:not(.home) .orb'))continue;
