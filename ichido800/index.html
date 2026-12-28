@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>GIBBORIM(ギボリム) ― ダビデの勇士</title>
+<script src="/i18n.js" data-dict="en.js" data-in=".tbtns" data-watch="#ov" data-style="min-height:44px;background:#fff6e2;color:#5a3a1a"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="コイノニア ゲームひろば">
 <meta property="og:title" content="GIBBORIM(ギボリム) ― ダビデの勇士">
@@ -627,6 +628,7 @@ const FXCH={'★':'fx_stun','❄':'fx_freeze','♪':'fx_note','✦':'fx_twinkle'
 function fxt(s,x,y,size,color,align,alpha){const k=FXCH[s],im=k&&IMG[k];if(!im)return txt(s,x,y,size,color,align,alpha);const z=size*1.9;ctx.save();ctx.globalAlpha=alpha==null?1:Math.max(0,Math.min(1,alpha));ctx.drawImage(im,x-z/2,y-z/2,z,z*im.height/im.width);ctx.restore();}
 function txt(s,x,y,size,color,align,alpha){
   ctx.save();ctx.globalAlpha=alpha==null?1:Math.max(0,alpha);ctx.font='900 '+size+'px "Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif';
+  if(window.KI18N&&KI18N.lang==='en'){const w=ctx.measureText(s).width;if(w>W*.92){size*=W*.92/w;ctx.font='900 '+size+'px sans-serif';}} // 英語は長いので画面の幅に収める
   ctx.textAlign=align||'center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.strokeStyle='rgba(50,25,8,.9)';ctx.lineWidth=Math.max(3,size/5);ctx.strokeText(s,x,y);ctx.fillStyle=color;ctx.fillText(s,x,y);ctx.restore();
 }
 function heroFrame(){
