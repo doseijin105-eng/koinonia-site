@@ -19,7 +19,7 @@
 | `KFx.cheer(1〜3)` | おいわい(強さ3段階)。迷ったらこれ |
 | `KFx.fly(from,to,{img|shape,done})` | ひろった物を、数字の所まで飛ばす |
 | `KFx.text('+10',x,y,{size,color})` | 飛び出す文字。ふりがなが付かないので、かなと数字だけ |
-| `KFx.stars(box,{got,max,onStar,done})` | ★を1つずつスタンプのように押す |
+| `KFx.stars(box,{got,max,dark,onStar,done})` | ★を1つずつスタンプのように押す。うしろが暗い画面では `dark:true`(まだの★を白い点線にする) |
 | `KFx.count(el,数,{ms,fmt,tick,done})` | 数字が、はじめは速く だんだんゆっくり上がる |
 | `KFx.rays(box,{color})` | 後ろで ゆっくり回る光。`box` には `position` を付ける |
 | `KFx.banner(html,{size,top,color,ms})` | 横に流れる帯のことば(ステージの始まりなど) |
@@ -47,4 +47,4 @@
 使っている例:`goliath/index.html` の `result()`
 
 ## 入れたゲーム
-ダビデとゴリヤテ・羊飼いの旅(2026-12-29)
+ダビデとゴリヤテ・羊飼いの旅・モーセと海の道・ルツと黄金の穂(2026-12-29)
