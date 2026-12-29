@@ -388,8 +388,8 @@ function openQa(id){
    ${q.verse?.text?`<div class="verse"><p>${fr(q.verse.text)}</p><cite>${fr(q.verse.ref||"")}</cite></div>`:""}
    ${box("ic_step","今日やってみること",q.apply,"do")}${box("ic_pray","ひとことの祈り",q.prayer)}${box("ic_talk","保護者の方へ",q.parent)}`,"img/sp_qa.webp");
 }
-document.addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c){cat=c.dataset.c;const w=c.parentNode;renderNews();w.querySelector(`[data-c="${cat}"]`).focus({preventScroll:true})}const n=e.target.closest("[data-n]");if(n)openNews(n.dataset.n);const g=e.target.closest("[data-g]");if(g&&!g.disabled)openGospel(+g.dataset.g);const q=e.target.closest("[data-q]");if(q)openQa(q.dataset.q)});
-let view="top";
+document.addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c){cat=c.dataset.c;const w=c.parentNode;renderNews();w.querySelector(`[data-c="${cat}"]`).focus({preventScroll:true})}const n=e.target.closest("[data-n]");if(n){stay=true;location.hash="news-"+n.dataset.n}const g=e.target.closest("[data-g]");if(g&&!g.disabled)openGospel(+g.dataset.g);const q=e.target.closest("[data-q]");if(q)openQa(q.dataset.q)});
+let view="top",stay=false;
 function setView(v,scroll){
   const changed=v!==view;view=v;
   document.querySelectorAll("[data-v]").forEach(e=>e.hidden=!e.dataset.v.split(" ").includes(v));
@@ -400,13 +400,13 @@ const VIEWS=["top","today","news","qa","gospel","parents"];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(/^(gospel|qa|news)-/.test(h)){
-    const v=h.split("-")[0];if($("#sheet").hidden)setView(v);
+    const v=h.split("-")[0];if($("#sheet").hidden&&!stay)setView(v);stay=false;
     if(v==="gospel")openGospel(+h.slice(7));else if(v==="qa")openQa(h.slice(3));else openNews(h.slice(5));
     return;
   }
-  if(!$("#sheet").hidden)closeSheet();
+  const wasOpen=!$("#sheet").hidden;if(wasOpen)closeSheet();
   renderDay();
-  setView(h.startsWith("day-")?"today":VIEWS.includes(h)?h:"top",true);
+  setView(h.startsWith("day-")?"today":VIEWS.includes(h)?h:"top",!wasOpen);
 }
 addEventListener("hashchange",route);
 renderSteps();streak();setView(VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"top");
