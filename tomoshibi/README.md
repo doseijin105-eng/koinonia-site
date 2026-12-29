@@ -10,6 +10,11 @@
 - 読みましたボタンと7日スタンプ（localStorage `tomoshibi-read`）
 - URL: `#day-YYYY-MM-DD` / `#gospel-N` / `#qa-ID`
 
+## 画面の組み方(2026-12-30 ニュースサイト型)
+- いちばん上に3サイト共通の年代の帯(小学生・中高生・青年)。その下のメニューで画面を切りかえる: `#top` `#today` `#news` `#qa` `#gospel` `#parents`
+- ニュースは日ごとの `news` を集めて分類で見せる。1本ずつの URL は `#news-YYYY-MM-DD`
+- 分類は4つ: `help` 助け合い・平和 / `learn` 学び・科学 / `peer` 同世代 / `culture` 文化・行事。`news.cat` に書けばそれを使う。無いときはページの中の表 `CAT_OF`、それも無ければ言葉で自動で決める
+
 ## データ
 `data/days.json`, `data/gospel.json`, `data/qa.json`。
 ページは次の順に読み込み、日付・回数で重複を除いて合わせる。
