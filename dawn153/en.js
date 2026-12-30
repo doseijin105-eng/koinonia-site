@@ -38,7 +38,7 @@ KI18N.add({
 '{}を あと # 投 へらすと ★がふえるよ':(a,n)=>a+': '+n+(n==1?' cast':' casts')+' fewer earns another ★',
 '第#章 {}　':'Chapter {1}: {2}',
 // むずかしさ・チャレンジ・60びょうの漁・きょうの湖・ふたりで・れんしゅうの湖・漁の手帳(2026-12-30)
-'やさしい':'Easy','ふつう':'Normal','むずかしい':'Hard','チャレンジ':'Challenges','60びょうの漁':'60-Second Catch','何匹 とれる？':'How many?','きょうの湖':'Today’s Lake','ふたりで':'Two Players','漁くらべ':'Fishing match','れんしゅう':'Practice','じゆうに 打てる':'Cast freely','漁の手帳':'Fishing Log','しるし # / #':'Badges # / #','クリアしたよ':'Cleared','ベスト # 匹':'Best: # fish',
+'やさしい':'Easy','ふつう':'Normal','むずかしい':'Hard','チャレンジ':'Challenges','60びょうの漁':'60-Second Catch','何匹 とれる？':'How many?','きょうの湖':'Today’s Lake','ふたりで':'Two Players','漁くらべ':'Fishing match','れんしゅう':'Practice','じゆうに 打つ':'Free Casting','漁の手帳':'Fishing Log','しるし # / #':'Badges # / #','クリアしたよ':'Cleared','ベスト # 匹':'Best: # fish',
 '#/#(日)':'#/# (Sun)','#/#(月)':'#/# (Mon)','#/#(火)':'#/# (Tue)','#/#(水)':'#/# (Wed)','#/#(木)':'#/# (Thu)','#/#(金)':'#/# (Fri)','#/#(土)':'#/# (Sat)',
 'まだ':'Not yet','クリアで ひらく':'Clear the one before','タイトルへ':'Back to title',
 'まるい群れ':'The Ring','しましまの うず':'Striped Whirl','すれちがい':'Passing By','いきをする群れ':'The Breathing School','うずの まんなか':'Eye of the Whirl','金のかけ橋':'The Golden Bridge','光を まって':'Wait for the Light','しましまの急流':'Striped Rapids','ふたつの いき':'Two Breaths','金のかけ橋 ふたつ':'Two Golden Bridges','三つの島':'Three Islands','153匹の湖':'The Lake of 153',
