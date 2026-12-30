@@ -107,7 +107,7 @@ function reset(ph=0,one=false){rule('story',{d:P.d,pool:153,sun:()=>total/153,en
 function home(){reset();homeT=0;page('home','ヨハネの<ruby>福音書<rt>ふくいんしょ</rt></ruby> 21<ruby>章<rt>しょう</rt></ruby>','<ruby>夜明<rt>よあ</rt></ruby>けの <b>153</b>','<ruby>夜通<rt>よどお</rt></ruby>し<ruby>漁<rt>りょう</rt></ruby>をしても、<ruby>魚<rt>さかな</rt></ruby>はゼロ。<br><ruby>夜明<rt>よあ</rt></ruby>けに<ruby>岸<rt>きし</rt></ruby>から<ruby>声<rt>こえ</rt></ruby>がする。<br><ruby>舟<rt>ふね</rt></ruby>の<ruby>右<rt>みぎ</rt></ruby>に<ruby>網<rt>あみ</rt></ruby>を<ruby>打<rt>う</rt></ruby>とう。','<ruby>漁<rt>りょう</rt></ruby>に<ruby>出<rt>で</rt></ruby>る　▶',()=>set(0),[0,1,2,3].some(bestOf)?'<ruby>章<rt>しょう</rt></ruby>をえらぶ':'',chapters);menu()}
 /* ホームのメニュー:むずかしさと、ほかの遊び方 */
 function menu(){const k=KKyou.get('dawn153'),sts=ST.reduce((a,q)=>a+stStar(q),0);
- $('menu').innerHTML='<div class=seg>'+DIFF.map((d,i)=>'<button data-d='+i+(i===P.d?' class=on':'')+'>'+d.n+'</button>').join('')+'</div><div class=mn>'+[['st','チャレンジ','★ '+sts+' / '+ST.length*3],['rush','60びょうの{漁|りょう}',P.rush?'ベスト '+P.rush+' {匹|ひき}':'{何匹|なんびき} とれる？'],['day','きょうの{湖|みずうみ}',k.n?'クリアしたよ ★':dlabel()],['vs','ふたりで','{漁|りょう}くらべ'],['free','れんしゅう','じゆうに {打|う}てる'],['book','{漁|りょう}の{手帳|てちょう}','しるし '+Object.keys(P.bd).length+' / '+BADGE.length]].map(q=>'<button data-m='+q[0]+'><b>'+R(q[1])+'</b><small>'+R(q[2])+'</small></button>').join('')+'</div>';
+ $('menu').innerHTML='<div class=seg>'+DIFF.map((d,i)=>'<button data-d='+i+(i===P.d?' class=on':'')+'>'+d.n+'</button>').join('')+'</div><div class=mn>'+[['st','チャレンジ','★ '+sts+' / '+ST.length*3],['rush','60びょうの{漁|りょう}',P.rush?'ベスト '+P.rush+' {匹|ひき}':'{何匹|なんびき} とれる？'],['day','きょうの{湖|みずうみ}',k.n?'クリアしたよ ★':dlabel()],['vs','ふたりで','{漁|りょう}くらべ'],['free','れんしゅうの{湖|みずうみ}','じゆうに {打|う}てる'],['book','{漁|りょう}の{手帳|てちょう}','しるし '+Object.keys(P.bd).length+' / '+BADGE.length]].map(q=>'<button data-m='+q[0]+'><b>'+R(q[1])+'</b><small>'+R(q[2])+'</small></button>').join('')+'</div>';
  $('menu').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{audio();note(7);P.d=+b.dataset.d;keep();rule('story',Object.assign({},M,{d:P.d,net:.128*DIFF[P.d].net,lit:TUNE[3]*DIFF[P.d].net,spd:DIFF[P.d].spd,every:DIFF[P.d].every,life:DIFF[P.d].life,link:DIFF[P.d].link}));menu();$('best').innerHTML=bestLine();const c=[0,1,2,3].some(bestOf);$('sub').hidden=!c;if(c){$('sub').innerHTML='<ruby>章<rt>しょう</rt></ruby>をえらぶ';$('sub').onclick=chapters}});
  const to={st:stages,rush:rushIntro,day:dayIntro,vs:vsMenu,free:()=>free(0),book};$('menu').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{audio();note(7);to[b.dataset.m]()})}
 /* 夜にもどってから始まる */
@@ -272,7 +272,7 @@ const SHAPE={
  /* すれちがい:向かい合って泳ぐ列(three で3つめの速い列) */
  rows(cx,cy,s,o={}){const n=o.n||Math.max(4,Math.floor(s*.62/.046)),lo=cx-s*U,hi=cx+s*U,v=.1*M.spd,dy=o.three?.075:.024;for(let i=0;i<n;i++){F({x:lo+(.03+i*.046)*U,y:cy-dy*U,v,lo,hi,a:1});F({x:hi-(.03+i*.046)*U,y:cy+dy*U,v:-v,lo,hi,a:1});if(o.three)F({x:lo+(.03+i*.046)*U,y:cy,v:v*1.7,lo,hi,a:1,k:1})}},
  /* しましまの急流:速さのちがう3つの列 */
- stripes(cx,cy,s,o={}){const lo=cx-s*U,hi=cx+s*U,n=o.n||(s>.36?5:4);for(let j=0;j<3;j++)for(let i=0;i<n;i++)F({x:lo+(.04+i*.046+j*s*.45)*U,y:cy+(j-1)*.08*U,v:(.19+j*.05)*M.spd,k:1,lo,hi,a:1})},
+ stripes(cx,cy,s,o={}){const lo=cx-s*U,hi=cx+s*U,n=o.n||(s>.36?5:4);for(let j=0;j<3;j++)for(let i=0;i<n;i++)F({x:lo+(.04+i*.046+j*s*.62)*U,y:cy+(j-1)*.08*U,v:(.19+j*.05)*M.spd,k:1,lo,hi,a:1})},
  /* うずのまんなか:外の輪と、中で いきをする群れ */
  eye(cx,cy,s,o={}){SHAPE.ring(cx,cy,s,o);SHAPE.puff(cx,cy,s*.42,{p:o.p,n:Math.max(5,Math.round(7*s*s/.0625))})},
  /* 金のかけ橋:はなれた群れの間を、金の魚が たてに泳ぐ(c=群れの数) */
@@ -313,7 +313,7 @@ function setEnd(){const hide=()=>{mode='clear';$('pause').hidden=$('tip').hidden
  if(M.lim&&tries>=M.lim||M.lake==='set'&&!fish.length){hide();after={t:.9,fn:stageFail};return true}}
 function stageEnd(){const q=M.st,i=M.i,n=tries,old=P.st[q.id],k=starN(q,n),next=i+1<ST.length;if(!old||n<old)P.st[q.id]=n;keep();const got=give(ST.every(z=>P.st[z.id])&&'st',ST.every(z=>stStar(z)>2)&&'st3');window.kTrack&&window.kTrack('game/dawn153/end','st'+(i+1));
  page('stend','チャレンジ '+(i+1)+'　・　'+R(old&&n>=old?'ベスト '+old+' {投|とう}':'{新記録|しんきろく}！'),R(q.n),R(n+' {投|とう}で クリア！　／　{最大|さいだい} '+high+' れんさ')+(k<3?'<br><span class=goal>'+R('★'.repeat(k+1)+' まで あと '+(n-(k>1?q.p:p2(q)))+' {投|とう} へらそう')+'</span>':'')+badgeLine(got),next?'つぎの チャレンジ':'チャレンジを えらぶ',next?()=>stage(i+1):stages,'もういちど',()=>stage(i));if(next)extra('チャレンジを えらぶ',stages);stamp(k);if(k>2)setTimeout(()=>{if(mode==='stend')KFx.cheer(2)},1300)}
-function stageFail(){const i=M.i;page('stfail',R('あと '+Math.max(1,M.goal-total)+' {匹|ひき}'),'おしい！',R(M.st.d+'。<br>なんどでも ためせるよ。'),'もういちど',()=>stage(i),'チャレンジを えらぶ',stages)}
+function stageFail(){const i=M.i;page('stfail',R('あと '+Math.max(1,M.goal-total)+' {匹|ひき}'),'おしい！',R(M.st.d+'。<br>なんどでも ためせるよ。')+badgeLine([]),'もういちど',()=>stage(i),'チャレンジを えらぶ',stages)}
 
 /* ---------- きょうの湖(日がわり。日付から形を決めるので、同じ日なら だれでも同じ) ---------- */
 /* 群れの数(月〜日)と、目あての投数。となりの群れを1投で つなげるので、目あては 群れの数より少ない */
