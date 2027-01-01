@@ -44,6 +44,7 @@ window.ART = {
  "icon_exam": "icon_exam.webp",
  "icon_free": "icon_free.webp",
  "icon_journey": "icon_journey.webp",
+ "icon_kris": "icon_kris.webp",
  "icon_people": "icon_people.webp",
  "icon_places": "icon_places.webp",
  "logo_mark": "logo_mark.webp",

@@ -35,11 +35,11 @@ function fillArt(root){ (root || document).querySelectorAll(".art[data-art]").fo
 document.querySelectorAll("[data-r]").forEach(e => setR(e, e.dataset.r));
 
 const store = { getItem(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, setItem(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
-if (window.KI18N && KI18N.quiz) KI18N.quiz([window.QDATA, window.PEOPLE, window.PLACES, window.ANIMALS]);   // 英語のとき:同じ日本語でも問題によって英語がちがう選択肢を直す(en.js)
+if (window.KI18N && KI18N.quiz) KI18N.quiz([window.QDATA, window.PEOPLE, window.PLACES, window.ANIMALS, window.KRIS]);   // 英語のとき:同じ日本語でも問題によって英語がちがう選択肢を直す(en.js)
 let questions = (window.QDATA || []).slice().sort((a,b) => (a.order||0) - (b.order||0));
 
 // テーマの100問(人物・地名・動物)。検定・チャレンジ・旅・今日の5問には出さないので、questions には まぜない
-const PEOPLE = window.PEOPLE || [], PLACES = window.PLACES || [], ANIMALS = window.ANIMALS || [], allQs = () => questions.concat(PEOPLE, PLACES, ANIMALS);
+const PEOPLE = window.PEOPLE || [], PLACES = window.PLACES || [], ANIMALS = window.ANIMALS || [], KRIS = window.KRIS || [], allQs = () => questions.concat(PEOPLE, PLACES, ANIMALS, KRIS);
 const SETS = {
   people:{ list:PEOPLE, theme:"人物", title:"{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}", label:"この{人|ひと}は だれ?", sub:"3つの ヒントで {当|あ}てよう",
     got:(n, all) => `${all}{人|にん}のうち ${n}{人|にん}と であったよ`, say:"3つの ヒントから、だれのことか {当|あ}ててね。{時間|じかん}は きにしなくて いいよ。",
@@ -83,8 +83,8 @@ document.addEventListener("keydown", () => Snd.unlock(), { once:true, capture:tr
 document.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.classList.contains("choice") && !b.closest(".topbar")) Snd.se("tap"); });
 
 /* ---------- 画面の切りかえ ---------- */
-const SCREENS = ["home","journey","chapter","intro","start","play","result","shelf","titles","board","stickers","exams","people","duelSetup","duel"];
-const BGM_OF = { home:"menu", stickers:"shelf", shelf:"shelf", titles:"shelf", exams:"exam", board:"menu", start:"menu", people:"menu", duelSetup:"menu", duel:"quiz", journey:"journey", chapter:"journey", intro:"journey", play:"quiz", result:"result" };
+const SCREENS = ["home","journey","chapter","intro","start","play","result","shelf","titles","board","stickers","exams","people","kris","duelSetup","duel"];
+const BGM_OF = { home:"menu", stickers:"shelf", shelf:"shelf", titles:"shelf", exams:"exam", board:"menu", start:"menu", people:"menu", kris:"journey", duelSetup:"menu", duel:"quiz", journey:"journey", chapter:"journey", intro:"journey", play:"quiz", result:"result" };
 let screenNow = "home";
 function show(name){
   screenNow = name;
@@ -164,6 +164,10 @@ const SPECIALS = [
   { id:"pfriend", name:"{聖書|せいしょ}の{人|ひと}たちの{友|とも}",   ico:"🤝", desc:"「{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}」の100{人|にん}{全員|ぜんいん}を{当|あ}てる", test:s => PEOPLE.length > 0 && PEOPLE.every(q => s.correctIds.includes(q.id)) },
   { id:"places100", name:"{約束|やくそく}の{地|ち}の{旅人|たびびと}", ico:"🧭", desc:"「{地名|ちめい}と {土地|とち}」の100{問|もん}に ぜんぶ {正解|せいかい}する", test:s => PLACES.length > 0 && PLACES.every(q => s.correctIds.includes(q.id)) },
   { id:"animals100", name:"{動物|どうぶつ}たちの{友|とも}", ico:"🐑", desc:"「{聖書|せいしょ}に{出|で}てくる{動物|どうぶつ}」の100{問|もん}に ぜんぶ {正解|せいかい}する", test:s => ANIMALS.length > 0 && ANIMALS.every(q => s.correctIds.includes(q.id)) },
+  { id:"kris1",   name:"はじめの {礼拝堂|れいはいどう}", ico:"⛪", desc:"「キリスト{教|きょう}クイズ」の {初級|しょきゅう}(3だんまで)を クリアする", test:() => core.krisTop() >= 3 },
+  { id:"kris2",   name:"{歴史|れきし}の {旅人|たびびと}", ico:"🧭", desc:"「キリスト{教|きょう}クイズ」の {中級|ちゅうきゅう}(7だんまで)を クリアする", test:() => core.krisTop() >= 7 },
+  { id:"kris3",   name:"キリスト{教|きょう}{博士|はかせ}", ico:"🎓", desc:"「キリスト{教|きょう}クイズ」の 10だんを ぜんぶ クリアする", test:() => core.krisTop() >= 10 },
+  { id:"kris300", name:"{三百|さんびゃく}の ともしび", ico:"🕯️", desc:"「キリスト{教|きょう}クイズ」の 300{問|もん}に ぜんぶ {正解|せいかい}する", test:s => KRIS.length > 0 && KRIS.every(q => s.correctIds.includes(q.id)) },
   { id:"parable", name:"たとえ{話|ばなし}の{名人|めいじん}",     ico:"🌾", desc:"テーマ「たとえ{話|ばなし}」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_parable") },
   { id:"events",  name:"{歴史|れきし}の{語|かた}り{部|べ}",       ico:"🏺", desc:"テーマ「できごと」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_events") },
   { id:"basics",  name:"みことばの{道|みち}しるべ", ico:"🧭", desc:"テーマ「{聖書|せいしょ}の{基本|きほん}」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_basics") },
@@ -303,6 +307,7 @@ function goHome(){
   setR($("#mExamSub"), et ? `${et.name} {合格|ごうかく}!` + (eo ? ` つぎは ${eo.name}` : "") : "10{級|きゅう}から ちょうせん");
   setR($("#mChalSub"), core.state.chal.best ? `さいこう ${core.state.chal.best}{問|もん}` : "3{回|かい} まちがえるまで");
   [["people","#mPeopleSub"],["places","#mPlacesSub"],["animals","#mAnimalsSub"]].forEach(([k, id]) => { const S = SETS[k], n = setGot(k).length; setR($(id), n ? S.got(n, S.list.length) : S.sub); });
+  { const t = core.krisTop(), n = krisGot().length; setR($("#mKrisSub"), t || n ? `10だんの うち ${t}だん クリア(${n} / ${KRIS.length}{問|もん})` : "{全部|ぜんぶ}で 300{問|もん}。10だんの {階|かい}だんを のぼろう"); }
   renderMissions(); refreshChips();
   // 受け取れるミッションがあるときだけ、遊びのボタンより上に出す
   const mis = $("#missions"), modes = $("#home .modes");
@@ -318,6 +323,7 @@ $("#goFree").addEventListener("click", () => { show("start"); updateStart(); });
 $("#goPeople").addEventListener("click", () => openSet("people"));
 $("#goPlaces").addEventListener("click", () => openSet("places"));
 $("#goAnimals").addEventListener("click", () => openSet("animals"));
+$("#goKris").addEventListener("click", openKris);
 $("#goShelf").addEventListener("click", openShelf);
 $("#goStickers").addEventListener("click", openStickers);
 $("#goExam").addEventListener("click", openExams);
@@ -540,6 +546,35 @@ function updateSet(){ const n = setPool(setNow, pLevel, pCat).length; setR($("#p
   $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); set(b.dataset[a]); updateSet(); }));
 $("#pStart").addEventListener("click", () => startSet(setNow, pLevel, pCat));
 
+/* ---------- キリスト教クイズ(300問・10だん) ---------- */
+const KR_NAMES = ["はじめての キリスト{教|きょう}","{教会|きょうかい}って どんな ところ?","しるしと {教会|きょうかい}の たてもの","{行事|ぎょうじ}と くらしの {中|なか}の キリスト{教|きょう}","{聖書|せいしょ}という {本|ほん}","キリスト{教|きょう}が {信|しん}じていること","{教会|きょうかい}の {歴史|れきし}:はじまりから {中世|ちゅうせい}","{宗教改革|しゅうきょうかいかく}と {世界|せかい}への {宣教|せんきょう}","{日本|にほん}の キリスト{教|きょう}","{博士|はかせ}に ちょうせん"];
+const KR_RANK = [["{初級|しょきゅう}", 1, 3, "r1"], ["{中級|ちゅうきゅう}", 4, 7, "r2"], ["{上級|じょうきゅう}", 8, 10, "r3"]];
+const krisGot = n => KRIS.filter(q => (!n || q.step === n) && progress.correctIds.includes(q.id));
+const krStars = n => `<span class="krs" aria-hidden="true">${[1,2,3].map(i => `<i class="${(core.state.kris.stars[n]||0) >= i ? "on" : ""}">★</i>`).join("")}</span>`;
+function openKris(){
+  show("kris"); document.body.classList.remove("kids"); const top = core.krisTop();
+  cook("#cookKris", top >= 10 ? "win" : top ? "happy" : "read", top >= 10 ? "10だん ぜんぶ クリア!すばらしい!まだの {問題|もんだい}も あつめてみよう。" : top ? `いまは ${top}だんまで クリア。つぎは ${top + 1}だんだよ!` : "{教会|きょうかい}の ことから、{世界|せかい}の {歴史|れきし}まで。1だんから じゅんばんに のぼって いこう!");
+  const box = $("#krSteps"); box.innerHTML = "";
+  KR_RANK.forEach(([name, a, b, cls]) => {
+    const w = el("div", "krg " + cls, `<h3 class="rl">${R(name)}</h3>`);
+    for (let n = a; n <= b; n++){
+      const open = core.krisOpen(n), got = krisGot(n).length, clear = core.state.kris.stars[n] >= 1;
+      const c = el("button", "krb" + (open ? "" : " locked") + (clear ? " clear" : open ? " next" : ""), `<span class="krn">${n}</span><span class="krt"><b class="rl">${R(KR_NAMES[n-1])}</b><span class="krm">${open ? krStars(n) + `<small class="rl">${R(`${got} / 30{問|もん}`)}</small>` : `<small>🔒</small>`}</span></span>`);
+      c.addEventListener("click", () => open ? krisInfo(n) : toast("{下|した}の だんを クリアすると ひらくよ")); w.appendChild(c);
+    }
+    box.appendChild(w);
+  });
+}
+function krisInfo(n){
+  const got = krisGot(n);
+  modal(`<p class="krd rl">${R(`${n}だん`)}</p><h3 class="rl">${R(KR_NAMES[n-1])}</h3>${krStars(n)}
+    <button class="btn gold" id="krGo">${R("スタート(10{問|もん})")}</button>
+    <details class="krlist"><summary class="rl">${R("おぼえた {問題|もんだい}")} <b>${R(`${got.length} / 30{問|もん}`)}</b></summary>${got.length ? got.map(q => `<div class="rl"><p>${R(q.q)}</p><p class="kra">${R(`こたえ:${q.answer}`)}</p><p class="krnote">${R(q.note)}${q.ref ? ` <span>📖 ${R(q.ref)}</span>` : ""}</p></div>`).join("") : `<p class="rl">${R("まだ ありません。{正解|せいかい}した {問題|もんだい}が、ここに ならびます。")}</p>`}</details>
+    <button class="btn sub" data-close>とじる</button>`);
+  $("#krGo").addEventListener("click", () => { $("#modal").hidden = true; startKris(n); });
+}
+function startKris(n){ startGame(core.pickKris(KRIS, n), { kind:"kris", step:n, keepOrder:true, label:KR_NAMES[n-1] }); }
+
 /* ---------- クイズ ---------- */
 let lives = 3, chalUsed = new Set();
 let ctx = null, deck=[], idx=0, score=0, streak=0, maxStreak=0, timerId=null, deadline=0, locked=false, results=[], kids=false, hintsLeft=0, xpRun=0, lvStart=1, quitArmed=false;
@@ -668,7 +703,7 @@ function finish(){
     correctIds:[...cids], flags:[...flags], calmPlays: progress.calmPlays + (free && c.mode === "calm" ? 1 : 0), reviewCorrect: progress.reviewCorrect + (reviewing ? score : 0), lastDay: today, dayStreak });
 
   // モードごとの ごほうび
-  let finaleNow = false; const afterFinale = [];
+  let finaleNow = false, krisFirst = false; const afterFinale = [];
   let stars = null, cleared = true, bonus = 0, stampBook = null, title = "けっか", cookPose = "happy", cookLine = sayOf("free"), nextStep = null;
   if (c.kind === "stage"){
     const r = core.setStage(c.book, score); stars = r.stars; cleared = stars > 0; title = cleared ? "ステージ クリア!" : "もう すこし!";
@@ -698,6 +733,13 @@ function finish(){
     cookPose = r.newBest ? "win" : score >= 5 ? "happy" : "sad";
     cookLine = r.newBest && r.prev ? `{自己|じこ}ベスト {更新|こうしん}!${score}{問|もん}も {正解|せいかい}したよ!` : score >= 10 ? "すごい しゅうちゅう{力|りょく}!" : "つぎは もっと とおくまで いけるよ!";
   } else if (reviewing) title = "{復習|ふくしゅう}";
+  else if (c.kind === "kris"){
+    const r = core.setKris(c.step, score); stars = r.stars; cleared = stars > 0; title = cleared ? `${c.step}だん クリア!` : "もう すこし!";
+    if (r.firstClear) bonus = Core.XP.stage; krisFirst = r.firstClear && [3,7,10].includes(c.step);
+    cookPose = stars === 3 ? "win" : cleared ? "happy" : "sad";
+    cookLine = !cleared ? "あと すこし!{解説|かいせつ}を {読|よ}んだら、もう{一度|いちど} のぼってみよう。" : !r.firstClear ? "クリア おめでとう!まだの {問題|もんだい}にも ちょうせんしてね。" : c.step === 10 ? "10だん ぜんぶ のぼりきったね!すばらしい!" : "つぎの だんが ひらいたよ!この ちょうしで のぼろう!";
+    if (cleared && c.step < 10) nextStep = { label:`つぎの だんへ:${c.step + 1}だん`, go:() => startKris(c.step + 1) };
+  }
   else if (c.kind === "book") title = bookByName(c.book).rname;
   else if (c.kind === "set"){ const S = SETS[c.set], n = setGot(c.set).length, all = S.list.length; title = S.title; cookPose = score >= total * .6 ? "win" : "happy"; cookLine = n >= all ? S.all(all) : S.end(n, all - n); nextStep = { label:S.see, go:() => openSet(c.set) }; }
   if (bonus){ core.bonus(bonus); xpRun += bonus; }
@@ -710,6 +752,7 @@ function finish(){
   if (c.kind === "gate" && cleared && core.state.gates[c.group] && !core.state.seen["gate_" + c.group]){ core.state.seen["gate_" + c.group] = 1; const g = core.grantSticker(); if (g) gotStickers.push(g); }
   if (c.kind === "daily" && bonus && core.state.daily.streak % 3 === 0){ const g = core.grantSticker(); if (g) gotStickers.push(g); }
   if (c.kind === "exam" && examResult.first){ const g = core.grantSticker(); if (g) gotStickers.push(g); }
+  if (krisFirst){ const g = core.grantSticker(); if (g) gotStickers.push(g); }
   if (c.kind === "chal") [10,20,30].forEach(m => { if (score >= m && !core.state.seen["chal_" + m]){ core.state.seen["chal_" + m] = 1; const g = core.grantSticker(); if (g) gotStickers.push(g); } });
   const misDone = core.missions(todayKey()).filter(x => x.done && !x.claimed).length;
   const got = checkTitles(); saveProgress();
@@ -729,6 +772,7 @@ function finish(){
   if (c.kind === "exam") sub = examResult.passed ? `${examResult.need}{問|もん}{正解|せいかい}で {合格|ごうかく}です。` + (examResult.first ? " {合格証|ごうかくしょう}と シールを もらいました!" : "") : `${examResult.need}{問|もん}{正解|せいかい}で {合格|ごうかく}です。`;
   if (c.kind === "chal") sub = chalResult.newBest && chalResult.prev ? `{自己|じこ}ベストを {更新|こうしん}しました!(まえは ${chalResult.prev}{問|もん})` : `{自己|じこ}ベストは ${chalResult.best}{問|もん}です。`;
   if ((c.kind === "stage" || c.kind === "gate") && !cleared) sub = c.kind === "stage" ? `${Core.STAGE_PASS}{問|もん}{正解|せいかい}で クリアです。` : `${Core.GATE_PASS}{問|もん}{正解|せいかい}で とっぱです。`;
+  if (c.kind === "kris" && !cleared) sub = `${Core.GATE_PASS}{問|もん}{正解|せいかい}で クリアです。`;
   setR($("#resultSub"), sub.trim());
   const sg = $("#stampGet"); sg.hidden = !stampBook;
   if (stampBook){ const b = bookByName(stampBook); sg.innerHTML = `${emblem(b.group)}<span class="rl">${R(`${b.rname} の スタンプを ゲット!`)}</span>`; setTimeout(() => Snd.se("stamp"), 700); }
@@ -743,7 +787,7 @@ function finish(){
   $("#readlist").hidden = wrong.length === 0;
   const ns = $("#nextStepBtn"); ns.hidden = !nextStep; if (nextStep){ setR(ns, nextStep.label); ns.onclick = nextStep.go; }
   setR($("#againBtn"), c.kind === "daily" ? "{本棚|ほんだな}を {見|み}る" : "もう{一度|いちど} あそぶ");
-  setR($("#homeBtn"), c.kind === "stage" || c.kind === "gate" ? "{旅|たび}の{地図|ちず}へ" : c.kind === "exam" ? "{検定|けんてい}の {一覧|いちらん}へ" : "ホームへ");
+  setR($("#homeBtn"), c.kind === "stage" || c.kind === "gate" ? "{旅|たび}の{地図|ちず}へ" : c.kind === "exam" ? "{検定|けんてい}の {一覧|いちらん}へ" : c.kind === "kris" ? "{階|かい}だんの {一覧|いちらん}へ" : "ホームへ");
   if (c.kind === "exam") setR($("#againBtn"), examResult.passed ? "つぎの {級|きゅう}へ" : "もう{一度|いちど} うける");
   Snd.se(cleared && r >= .6 ? "clear" : "fail");
   if (stars) setTimeout(() => Snd.se("star"), 500);
@@ -752,7 +796,7 @@ function finish(){
   if (c.kind === "exam" && examResult.first && !(lvAfter.lv > lvStart) && !gotStickers.length) later(() => showCert(c.exam.id), 1500);
   pendingStickers = gotStickers.slice(lvAfter.lv > lvStart ? lvAfter.lv - lvStart : 0);
   if (lvAfter.lv > lvStart) later(() => levelUp(lvAfter.lv, lvStart, gotStickers.slice(0, lvAfter.lv - lvStart)), 1300);
-  else if (gotStickers.length) later(() => stickerGet(gotStickers, c.kind === "gate" ? "{関門|かんもん}を とっぱ!" : "{今日|きょう}の5{問|もん}が つづいているよ!"), 1300);
+  else if (gotStickers.length) later(() => stickerGet(gotStickers, c.kind === "gate" ? "{関門|かんもん}を とっぱ!" : c.kind === "kris" ? "{階|かい}だんを のぼったよ!" : "{今日|きょう}の5{問|もん}が つづいているよ!"), 1300);
   if (misDone) setTimeout(() => toast(`📋 ミッション ${misDone}つ たっせい!ホームで うけとろう`), 2600);
   boardAfterGame();
   if (finaleNow) setTimeout(() => { const q = afterFinale.splice(0); showFinale(true, () => q.forEach((fn, i) => setTimeout(fn, 400 + i * 200))); }, 900);
@@ -774,6 +818,7 @@ $("#againBtn").addEventListener("click", () => {
   else if (c.kind === "daily") openShelf();
   else if (c.kind === "exam"){ const nx = Core.EXAMS[Core.EXAMS.indexOf(c.exam) + 1]; startExam(examResult && examResult.passed && nx ? nx.id : c.exam.id); }
   else if (c.kind === "chal") startChallenge();
+  else if (c.kind === "kris") startKris(c.step);
   else if (c.kind === "review"){ const p = reviewPool(); if (p.length) startGame(p, c); else goHome(); }
   else if (c.kind === "set") startSet(c.set, c.level, c.cat);
   else if (c.kind === "book") startGame(core.bookQs(c.book), c);
@@ -782,7 +827,7 @@ $("#againBtn").addEventListener("click", () => {
 });
 $("#finaleAgain").addEventListener("click", () => showFinale(false));
 if (/[?&]finale\b/.test(location.search)) setTimeout(() => showFinale(false), 500);   // おためし:URLに ?finale で演出だけ見られる
-$("#homeBtn").addEventListener("click", () => { const c = ctx; if (c.kind === "stage") openChapter(bookByName(c.book).group); else if (c.kind === "gate") openChapter(c.group); else if (c.kind === "exam") openExams(); else goHome(); });
+$("#homeBtn").addEventListener("click", () => { const c = ctx; if (c.kind === "stage") openChapter(bookByName(c.book).group); else if (c.kind === "gate") openChapter(c.group); else if (c.kind === "exam") openExams(); else if (c.kind === "kris") openKris(); else goHome(); });
 let examResult = null, chalResult = null;
 
 /* ---------- 聖書知識検定 ---------- */

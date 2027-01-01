@@ -33,7 +33,7 @@ const EXAMS = [
   { id:"sp",  name:"{特級|とっきゅう}", n:30, pass:27, sec:15, hints:0, levels:[2,3], spread:true },
   { id:"dr",  name:"{聖書|せいしょ}{博士|はかせ}", n:30, pass:29, sec:12, hints:0, levels:[3], spread:true }
 ];
-const CHAL_LIVES = 3, CHAL_MAX = 100;
+const CHAL_LIVES = 3, CHAL_MAX = 100, KRIS_STEPS = 10;
 // 教会暦:イースター(春分のあとの最初の満月の次の日曜日。グレゴリオ暦の計算)
 function easter(y){
   const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
@@ -67,8 +67,8 @@ function create(storage, questions, books, groups, legacy, stickerIds){
   stickerIds = stickerIds || [];
   // legacy: これまでの記録 { totalCorrect, correctIds, missed }(参照だけ。書きかえは画面側)
   legacy = legacy || { totalCorrect:0, correctIds:[], missed:[] };
-  let st = { xp:null, stages:{}, gates:{}, daily:{ last:"", streak:0, best:0, count:0 }, seen:{}, sound:{ vol:0.6, mute:false }, stickers:{}, mission:{ key:"", prog:{}, claimed:[], bonus:false }, exam:{ passed:{}, best:{}, tries:{} }, chal:{ best:0, plays:0 } };
-  try { const s = storage && storage.getItem(JKEY); if (s){ const d = JSON.parse(s); if (d && typeof d === "object") st = Object.assign(st, d, { daily:Object.assign(st.daily, d.daily||{}), sound:Object.assign(st.sound, d.sound||{}), stickers:Object.assign({}, d.stickers||{}), mission:Object.assign(st.mission, d.mission||{}), exam:{ passed:Object.assign({}, (d.exam||{}).passed||{}), best:Object.assign({}, (d.exam||{}).best||{}), tries:Object.assign({}, (d.exam||{}).tries||{}) }, chal:Object.assign(st.chal, d.chal||{}) }); } } catch(e){}
+  let st = { xp:null, stages:{}, gates:{}, daily:{ last:"", streak:0, best:0, count:0 }, seen:{}, sound:{ vol:0.6, mute:false }, stickers:{}, mission:{ key:"", prog:{}, claimed:[], bonus:false }, exam:{ passed:{}, best:{}, tries:{} }, chal:{ best:0, plays:0 }, kris:{ stars:{}, best:{} } };
+  try { const s = storage && storage.getItem(JKEY); if (s){ const d = JSON.parse(s); if (d && typeof d === "object") st = Object.assign(st, d, { daily:Object.assign(st.daily, d.daily||{}), sound:Object.assign(st.sound, d.sound||{}), stickers:Object.assign({}, d.stickers||{}), mission:Object.assign(st.mission, d.mission||{}), exam:{ passed:Object.assign({}, (d.exam||{}).passed||{}), best:Object.assign({}, (d.exam||{}).best||{}), tries:Object.assign({}, (d.exam||{}).tries||{}) }, chal:Object.assign(st.chal, d.chal||{}), kris:{ stars:Object.assign({}, (d.kris||{}).stars||{}), best:Object.assign({}, (d.kris||{}).best||{}) } }); } } catch(e){}
   if (typeof st.xp !== "number") st.xp = (legacy.totalCorrect||0) * XP.ok;   // 前から遊んでいた人は、累計正解数から始める
   function save(){ try { storage && storage.setItem(JKEY, JSON.stringify(st)); } catch(e){} }
   const byBook = {}; questions.forEach(q => { if (q.book) (byBook[q.book] = byBook[q.book] || []).push(q); });
@@ -95,6 +95,16 @@ function create(storage, questions, books, groups, legacy, stickerIds){
   const gateOpen = gid => groupReady(gid) && groupBooks(gid).every(b => (st.stages[b.name]||0) >= 1);
   function setStage(name, correct){ const stars = correct >= 5 ? 3 : correct >= 4 ? 2 : correct >= STAGE_PASS ? 1 : 0; const firstClear = stars > 0 && !(st.stages[name] >= 1); if (stars > (st.stages[name]||0)) st.stages[name] = stars; return { stars, firstClear }; }
   function setGate(gid, correct){ const stars = correct >= 10 ? 3 : correct >= 9 ? 2 : correct >= GATE_PASS ? 1 : 0; const firstClear = stars > 0 && !(st.gates[gid] >= 1); if (stars > (st.gates[gid]||0)) st.gates[gid] = stars; return { stars, firstClear }; }
+
+  // キリスト教クイズ:10だん。下のだんをクリア(10問中7問)すると次がひらく
+  const krisOpen = n => n === 1 || (st.kris.stars[n - 1]||0) >= 1;
+  const krisTop = () => { let n = 0; while (n < KRIS_STEPS && st.kris.stars[n + 1] >= 1) n++; return n; };
+  function setKris(n, correct){ const stars = correct >= 10 ? 3 : correct >= 9 ? 2 : correct >= GATE_PASS ? 1 : 0, firstClear = stars > 0 && !(st.kris.stars[n] >= 1); if (stars > (st.kris.stars[n]||0)) st.kris.stars[n] = stars; st.kris.best[n] = Math.max(st.kris.best[n]||0, correct); return { stars, firstClear }; }
+  // まだ正解していない問題を先に出し、10問にとどかないときは、正解したものからも足す
+  function pickKris(list, n, rng){
+    rng = rng || Math.random; const cs = correctSet(), miss = new Set(legacy.missed || []), p = shuffled(list.filter(q => q.step === n), rng), fresh = q => !cs.has(q.id) || miss.has(q.id);
+    return shuffled(p.filter(fresh).concat(p.filter(q => !fresh(q))).slice(0, GATE_N), rng);
+  }
 
   // まだ正解していない問題・まちがえた問題を先に、やさしい順に出す
   function pickStage(name, rng){
@@ -177,7 +187,7 @@ function create(storage, questions, books, groups, legacy, stickerIds){
   function setChallenge(score){ const c = st.chal; c.plays++; const prev = c.best, newBest = score > prev; if (newBest) c.best = score; return { newBest, best:c.best, prev }; }
   const hintsPerPlay = () => levelOf(st.xp).lv >= 5 ? 2 : 1;
   const stamps = () => books.filter(b => (st.stages[b.name]||0) >= 1).length;
-  return { state:st, save, level:() => levelOf(st.xp), award, bonus, mastery, bookQs, stageReady, groupBooks, groupReady, stageOpen, gateOpen, setStage, setGate, pickStage, pickGate, pickDaily, fiftyFifty, daily, finishDaily, hintsPerPlay, stamps, grantSticker, stickerCount, missions, track, claim, examPool, pickExam, examOpen, setExam, examPassedCount, examTop, pickChallenge, challengeSec, setChallenge };
+  return { state:st, save, level:() => levelOf(st.xp), award, bonus, mastery, bookQs, stageReady, groupBooks, groupReady, stageOpen, gateOpen, setStage, setGate, krisOpen, krisTop, setKris, pickKris, pickStage, pickGate, pickDaily, fiftyFifty, daily, finishDaily, hintsPerPlay, stamps, grantSticker, stickerCount, missions, track, claim, examPool, pickExam, examOpen, setExam, examPassedCount, examTop, pickChallenge, challengeSec, setChallenge };
 }
 const api = { create, MISSION_POOL, EXAMS, CHAL_LIVES, CHAL_MAX, easter, adventStart, season, SEASON_KOYOMI, dateKey, prevDay, seeded, levelOf, needFor, XP, STAGE_N, STAGE_PASS, STAGE_MIN, GATE_N, GATE_PASS, DAILY_N, JKEY };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Core = api;
