@@ -2,7 +2,7 @@ import test from "node:test"; import assert from "node:assert/strict";
 import { createRequire } from "node:module"; import fs from "node:fs"; import vm from "node:vm";
 const require = createRequire(import.meta.url); const Core = require("../core.js");
 const ctx = { window:{} }; vm.createContext(ctx);
-for (const f of ["questions.js","people.js","places.js","animals.js","kris.js","books.js"]) vm.runInContext(fs.readFileSync(new URL("../"+f, import.meta.url), "utf8"), ctx);
+for (const f of ["questions.js","people.js","places.js","animals.js","kris.js","words.js","books.js"]) vm.runInContext(fs.readFileSync(new URL("../"+f, import.meta.url), "utf8"), ctx);
 const Q = ctx.window.QDATA, BOOKS = ctx.window.BOOKS, GROUPS = ctx.window.GROUPS;
 const plain = s => String(s).replace(/\{([^{}|]+)\|([^{}]+)\}/g, "$1");
 const mem = init => { const m = new Map(Object.entries(init||{})); return { getItem:k => m.has(k) ? m.get(k) : null, setItem:(k,v) => m.set(k,String(v)), m }; };
@@ -189,9 +189,19 @@ for (const [key, name, ot, all] of [["PLACES","地名と土地",114,200],["ANIMA
   }
 });
 test("テーマの100問: id がどの問題とも重ならない", () => {
-  const all = [...Q, ...ctx.window.PEOPLE, ...ctx.window.PLACES, ...ctx.window.ANIMALS, ...ctx.window.KRIS]; assert.equal(new Set(all.map(q => q.id)).size, all.length);
+  const all = [...Q, ...ctx.window.PEOPLE, ...ctx.window.PLACES, ...ctx.window.ANIMALS, ...ctx.window.KRIS, ...ctx.window.WORDS]; assert.equal(new Set(all.map(q => q.id)).size, all.length);
 });
 
+test("キリスト教の ことば: 200問・4つの分野とレベルごとに10問以上・選択肢4つが別・答えが問題文に出ていない・ほかの問題文と重ならない・ふりがな", () => {
+  const P = ctx.window.WORDS, bare = s => String(s).replace(/\{[^{}|]+\|[^{}]+\}/g, "");
+  assert.equal(P.length, 200); assert.equal(new Set(P.map(q => plain(q.q))).size, 200); assert.equal(new Set(P.map(q => plain(q.card))).size, 200);
+  const old = new Set([...Q, ...ctx.window.PEOPLE, ...ctx.window.PLACES, ...ctx.window.ANIMALS, ...ctx.window.KRIS].map(q => plain(q.q)));
+  for (const c of ["礼拝と教会","信仰の教え","聖書のことば","教派と歴史"]){ assert.equal(P.filter(q => q.cat === c).length, 50, c); for (const l of [1,2,3]) assert.ok(P.filter(q => q.level === l && q.cat === c).length >= 10, l + c); }
+  for (const q of P){
+    assert.equal(new Set([q.answer, ...q.wrong].map(plain)).size, 4, q.id); assert.ok(!old.has(plain(q.q)), q.id); assert.ok(!plain(q.q).includes(plain(q.answer)), q.id); assert.ok(q.note, q.id);
+    for (const f of [q.q, q.answer, ...q.wrong, q.card, q.ref, q.note]) assert.ok(!/[一-龥々{}|]/.test(bare(f)), q.id + " " + f);
+  }
+});
 test("キリスト教クイズ: 300問・10だんに30問ずつ・選択肢4つが別・答えが問題文に出ていない・ふりがな", () => {
   const K = ctx.window.KRIS, bare = s => String(s).replace(/\{[^{}|]+\|[^{}]+\}/g, "");
   assert.equal(K.length, 300); assert.equal(new Set(K.map(q => plain(q.q))).size, 300);

@@ -35,11 +35,11 @@ function fillArt(root){ (root || document).querySelectorAll(".art[data-art]").fo
 document.querySelectorAll("[data-r]").forEach(e => setR(e, e.dataset.r));
 
 const store = { getItem(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, setItem(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
-if (window.KI18N && KI18N.quiz) KI18N.quiz([window.QDATA, window.PEOPLE, window.PLACES, window.ANIMALS, window.KRIS]);   // 英語のとき:同じ日本語でも問題によって英語がちがう選択肢を直す(en.js)
+if (window.KI18N && KI18N.quiz) KI18N.quiz([window.QDATA, window.PEOPLE, window.PLACES, window.ANIMALS, window.KRIS, window.WORDS]);   // 英語のとき:同じ日本語でも問題によって英語がちがう選択肢を直す(en.js)
 let questions = (window.QDATA || []).slice().sort((a,b) => (a.order||0) - (b.order||0));
 
 // テーマの100問(人物・地名・動物)。検定・チャレンジ・旅・今日の5問には出さないので、questions には まぜない
-const PEOPLE = window.PEOPLE || [], PLACES = window.PLACES || [], ANIMALS = window.ANIMALS || [], KRIS = window.KRIS || [], allQs = () => questions.concat(PEOPLE, PLACES, ANIMALS, KRIS);
+const PEOPLE = window.PEOPLE || [], PLACES = window.PLACES || [], ANIMALS = window.ANIMALS || [], KRIS = window.KRIS || [], WORDS = window.WORDS || [], allQs = () => questions.concat(PEOPLE, PLACES, ANIMALS, KRIS, WORDS);
 const SETS = {
   people:{ list:PEOPLE, theme:"人物", title:"{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}", label:"この{人|ひと}は だれ?", sub:"3つの ヒントで {当|あ}てよう",
     got:(n, all) => `${all}{人|にん}のうち ${n}{人|にん}と であったよ`, say:"3つの ヒントから、だれのことか {当|あ}ててね。{時間|じかん}は きにしなくて いいよ。",
@@ -52,8 +52,15 @@ const SETS = {
   animals:{ list:ANIMALS, theme:"動物", title:"{聖書|せいしょ}に{出|で}てくる{動物|どうぶつ}", label:"{聖書|せいしょ}の {動物|どうぶつ}", sub:"100の おはなしに あおう",
     got:(n, all) => `${all}のうち ${n}この おはなし`, say:"{羊|ひつじ}に {鳩|はと}に {獅子|しし}…。{神|かみ}さまは {動物|どうぶつ}たちも たいせつに しているよ。{時間|じかん}は きにしなくて いいよ。",
     grid:"であった {動物|どうぶつ}の おはなし", lead:(n, all) => `${all}このうち ${n}こ。{正解|せいかい}した おはなしを おすと、もう{一度|いちど} {読|よ}めます。`,
-    end:(n, left) => `これで ${n}この おはなしに であったよ。のこりは ${left}こ!`, all:n => `${n}この おはなし、ぜんぶに であえたね!すごい!`, see:"であった おはなしを {見|み}る", none:"まだ であっていないおはなし" }
+    end:(n, left) => `これで ${n}この おはなしに であったよ。のこりは ${left}こ!`, all:n => `${n}この おはなし、ぜんぶに であえたね!すごい!`, see:"であった おはなしを {見|み}る", none:"まだ であっていないおはなし" },
+  // ことばだけは 旧約/新約ではなく、4つの分野(cats)で分ける
+  words:{ list:WORDS, theme:"用語", title:"キリスト{教|きょう}の ことば", label:"キリスト{教|きょう}の ことば", sub:"200の ことばを おぼえよう",
+    cats:[["礼拝と教会","{礼拝|れいはい}と {教会|きょうかい}"],["信仰の教え","{信仰|しんこう}の {教|おし}え"],["聖書のことば","{聖書|せいしょ}の ことば"],["教派と歴史","{教派|きょうは}と {歴史|れきし}"]],
+    got:(n, all) => `${all}のうち ${n}この ことばを おぼえたよ`, say:"{礼拝|れいはい}に つかう ことばから、{教会|きょうかい}の {歴史|れきし}の ことばまで。{意味|いみ}が わかると、もっと おもしろいよ。{時間|じかん}は きにしなくて いいよ。",
+    grid:"おぼえた ことば", lead:(n, all) => `${all}このうち ${n}こ。{正解|せいかい}した ことばを おすと、もう{一度|いちど} {読|よ}めます。`,
+    end:(n, left) => `これで ${n}この ことばを おぼえたよ。のこりは ${left}こ!`, all:n => `${n}この ことば、ぜんぶ おぼえたね!すごい!`, see:"おぼえた ことばを {見|み}る", none:"まだ おぼえていない ことば" }
 };
+const CATS2 = [["旧約","{旧約|きゅうやく}{聖書|せいしょ}"],["新約","{新約|しんやく}{聖書|せいしょ}"]];
 function qHTML(q){ return q.hints ? `<span class="whoq">${R(q.q)}</span>` + q.hints.map((h, i) => `<span class="whoh"><i>ヒント${i+1}</i><span>${R(h)}</span></span>`).join("") : R(q.q); }
 
 /* ---------- これまでの記録(累計正解数・称号) ---------- */
@@ -167,6 +174,7 @@ const SPECIALS = [
   { id:"places100", name:"{約束|やくそく}の{地|ち}の{旅人|たびびと}", ico:"🧭", desc:"「{地名|ちめい}と {土地|とち}」の はじめの100{問|もん}に {正解|せいかい}する", test:s => gotAll(s, PLACES.slice(0, 100)) },
   { id:"places200", name:"{聖書|せいしょ}{地図|ちず}の {達人|たつじん}", ico:"🗺️", desc:"「{地名|ちめい}と {土地|とち}」の200{問|もん}に ぜんぶ {正解|せいかい}する", test:s => gotAll(s, PLACES) },
   { id:"animals100", name:"{動物|どうぶつ}たちの{友|とも}", ico:"🐑", desc:"「{聖書|せいしょ}に{出|で}てくる{動物|どうぶつ}」の100{問|もん}に ぜんぶ {正解|せいかい}する", test:s => ANIMALS.length > 0 && ANIMALS.every(q => s.correctIds.includes(q.id)) },
+  { id:"words200", name:"ことばの {宝箱|たからばこ}", ico:"🗝️", desc:"「キリスト{教|きょう}の ことば」の200{問|もん}に ぜんぶ {正解|せいかい}する", test:s => gotAll(s, WORDS) },
   { id:"kris1",   name:"はじめの {礼拝堂|れいはいどう}", ico:"⛪", desc:"「キリスト{教|きょう}クイズ」の {初級|しょきゅう}(3だんまで)を クリアする", test:() => core.krisTop() >= 3 },
   { id:"kris2",   name:"{歴史|れきし}の {旅人|たびびと}", ico:"🧭", desc:"「キリスト{教|きょう}クイズ」の {中級|ちゅうきゅう}(7だんまで)を クリアする", test:() => core.krisTop() >= 7 },
   { id:"kris3",   name:"キリスト{教|きょう}{博士|はかせ}", ico:"🎓", desc:"「キリスト{教|きょう}クイズ」の 10だんを ぜんぶ クリアする", test:() => core.krisTop() >= 10 },
@@ -309,7 +317,7 @@ function goHome(){
   const et = core.examTop(), eo = Core.EXAMS.find(e => !core.state.exam.passed[e.id]);
   setR($("#mExamSub"), et ? `${et.name} {合格|ごうかく}!` + (eo ? ` つぎは ${eo.name}` : "") : "10{級|きゅう}から ちょうせん");
   setR($("#mChalSub"), core.state.chal.best ? `さいこう ${core.state.chal.best}{問|もん}` : "3{回|かい} まちがえるまで");
-  [["people","#mPeopleSub"],["places","#mPlacesSub"],["animals","#mAnimalsSub"]].forEach(([k, id]) => { const S = SETS[k], n = setGot(k).length; setR($(id), n ? S.got(n, S.list.length) : S.sub); });
+  [["people","#mPeopleSub"],["places","#mPlacesSub"],["animals","#mAnimalsSub"],["words","#mWordsSub"]].forEach(([k, id]) => { const S = SETS[k], n = setGot(k).length; setR($(id), n ? S.got(n, S.list.length) : S.sub); });
   { const t = core.krisTop(), n = krisGot().length; setR($("#mKrisSub"), t || n ? `10だんの うち ${t}だん クリア(${n} / ${KRIS.length}{問|もん})` : "{全部|ぜんぶ}で 300{問|もん}。10だんの {階|かい}だんを のぼろう"); }
   renderMissions(); refreshChips();
   // 受け取れるミッションがあるときだけ、遊びのボタンより上に出す
@@ -327,6 +335,7 @@ $("#goPeople").addEventListener("click", () => openSet("people"));
 $("#goPlaces").addEventListener("click", () => openSet("places"));
 $("#goAnimals").addEventListener("click", () => openSet("animals"));
 $("#goKris").addEventListener("click", openKris);
+$("#goWords").addEventListener("click", () => openSet("words"));
 $("#goShelf").addEventListener("click", openShelf);
 $("#goStickers").addEventListener("click", openStickers);
 $("#goExam").addEventListener("click", openExams);
@@ -515,7 +524,7 @@ $("#startBtn").addEventListener("click", () => startGame(pool(), { kind:"free", 
 $("#reviewBtn").addEventListener("click", () => startGame(reviewPool(), { kind:"review", label:"{復習|ふくしゅう}" }));
 function reviewPool(){ const ids = new Set(missedAvailable()); return allQs().filter(q => ids.has(q.id)); }
 
-/* ---------- テーマの問題(人物200・地名と土地200・動物100) ---------- */
+/* ---------- テーマの問題(人物200・地名と土地200・動物100・ことば200) ---------- */
 let setNow = "people", pLevel = "1", pCat = "all";
 function setGot(k){ return SETS[k].list.filter(q => progress.correctIds.includes(q.id)); }
 function setPool(k, l, c){ return SETS[k].list.filter(q => (l === "mix" || String(q.level) === l) && (c === "all" || q.cat === c)); }
@@ -526,16 +535,22 @@ function startSet(k, l, c){
 }
 function setCard(q){
   const body = q.hints ? `<ul class="phints rl">${q.hints.map(h => `<li>${R(h)}</li>`).join("")}</ul>` : `<p class="rl pq">${R(q.q)}</p><p class="rl pa">${R(`こたえ:${q.answer}`)}</p>`;
-  modal(`<h3 class="rl">${R(q.card || q.answer)}</h3>${body}<p class="rl" style="text-align:left">${R(q.note)}</p><p class="ref rl">📖 ${R(q.ref)}</p><button class="btn gold" data-close>とじる</button>`);
+  modal(`<h3 class="rl">${R(q.card || q.answer)}</h3>${body}<p class="rl" style="text-align:left">${R(q.note)}</p>${q.ref ? `<p class="ref rl">📖 ${R(q.ref)}</p>` : ""}<button class="btn gold" data-close>とじる</button>`);
+}
+// 「出題範囲」のボタン。テーマを替えたら、そのテーマの分け方に作り直して「すべて」にもどす
+function catSeg(k){
+  const cs = SETS[k].cats || [["旧約","{旧約|きゅうやく}"],["新約","{新約|しんやく}"]], g = $("#pCatSeg"); pCat = "all"; g.innerHTML = ""; g.classList.toggle("five", cs.length > 2);
+  [["all","すべて"], ...cs].forEach(([c, name], i) => { const b = el("button", "", R(name)); b.dataset.cat = c; b.setAttribute("aria-pressed", String(i === 0)); g.appendChild(b); });
 }
 function openSet(k){
+  if (k !== setNow) catSeg(k);
   setNow = k; const S = SETS[k], all = S.list.length, n = setGot(k).length;
   show("people"); document.body.classList.remove("kids");
   setR($("#pTitle"), S.title); setR($("#pGridTitle"), S.grid);
   cook("#cookPeople", n >= all ? "win" : "read", n >= all ? S.all(all) : S.say);
   updateSet(); setR($("#pLead"), S.lead(n, all));
   const g = $("#pGrid"); g.innerHTML = ""; g.className = "set-" + k;
-  [["旧約","{旧約|きゅうやく}{聖書|せいしょ}"],["新約","{新約|しんやく}{聖書|せいしょ}"]].forEach(([c, name]) => {
+  (S.cats || CATS2).forEach(([c, name]) => {
     g.appendChild(el("h4", "rl", R(name))); const row = el("div", "plist");
     S.list.filter(q => q.cat === c).forEach(q => {
       const ok = progress.correctIds.includes(q.id), b = el("button", "pl1 rl" + (ok ? " got" : ""), ok ? R(q.card || q.answer) : "?"); b.disabled = !ok; if (!ok) b.setAttribute("aria-label", S.none);

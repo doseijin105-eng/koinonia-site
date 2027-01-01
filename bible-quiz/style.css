@@ -466,6 +466,9 @@ html[lang=en] .dch button,html[lang=en] .dq{font-size:.92rem;line-height:1.35}
 
 /* ---- キリスト教クイズ(10だんの階だん、2027-01-01) ---- */
 .m-kris{background:linear-gradient(160deg,#8b6fd6,#4b3a9a)}
+.m-words{background:linear-gradient(160deg,#c77a3f,#8a4526)}
+.seg.five button{flex:1 1 40%} .seg.five button:first-child{flex-basis:100%}
+.set-words .plist{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))} .set-words .pl1{font-size:.82rem}
 .krg{position:relative;z-index:1;margin:0 0 16px;padding:10px 12px 14px;border-radius:20px;background:rgba(15,23,64,.62);border:2px solid rgba(255,243,207,.35)}
 .krg h3{margin:0 0 8px;color:#fff3cf;font-size:1.1rem;text-align:center;letter-spacing:.1em}
 .krb{--k:#4fae7a;display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin-top:8px;padding:8px 12px;border:3px solid var(--gold-d);border-radius:16px;background:linear-gradient(180deg,var(--parch),#ffeebe);color:var(--ink);text-align:left;box-shadow:0 4px 0 var(--gold-dd)}
