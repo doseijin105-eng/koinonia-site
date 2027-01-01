@@ -45,7 +45,7 @@ const SETS = {
     got:(n, all) => `${all}{人|にん}のうち ${n}{人|にん}と であったよ`, say:"3つの ヒントから、だれのことか {当|あ}ててね。{時間|じかん}は きにしなくて いいよ。",
     grid:"であった {人|ひと}たち", lead:(n, all) => `${all}{人|にん}のうち ${n}{人|にん}。{当|あ}てた {人|ひと}を おすと、もう{一度|いちど} {読|よ}めます。`,
     end:(n, left) => `これで ${n}{人|にん}と であったよ。のこりは ${left}{人|にん}!`, all:n => `${n}{人|にん} みんなと であえたね!すごい!`, see:"であった {人|ひと}たちを {見|み}る", none:"まだ であっていない人" },
-  places:{ list:PLACES, theme:"地名", title:"{聖書|せいしょ}の {地名|ちめい}と {土地|とち}", label:"{地名|ちめい}と {土地|とち}", sub:"100の {場所|ばしょ}を たずねよう",
+  places:{ list:PLACES, theme:"地名", title:"{聖書|せいしょ}の {地名|ちめい}と {土地|とち}", label:"{地名|ちめい}と {土地|とち}", sub:"200の {場所|ばしょ}を たずねよう",
     got:(n, all) => `${all}のうち ${n}か{所|しょ} たずねたよ`, say:"{聖書|せいしょ}の {町|まち}や {山|やま}や {川|かわ}を、いっしょに {旅|たび}しよう!{時間|じかん}は きにしなくて いいよ。",
     grid:"たずねた {場所|ばしょ}", lead:(n, all) => `${all}か{所|しょ}のうち ${n}か{所|しょ}。{正解|せいかい}した {場所|ばしょ}を おすと、もう{一度|いちど} {読|よ}めます。`,
     end:(n, left) => `これで ${n}か{所|しょ} たずねたよ。のこりは ${left}か{所|しょ}!`, all:n => `${n}か{所|しょ} ぜんぶ たずねたね!すごい!`, see:"たずねた {場所|ばしょ}を {見|み}る", none:"まだ たずねていない場所" },
@@ -153,6 +153,7 @@ const RANKS = [
   { id:"r8", n:1000, name:"{信仰|しんこう}の{勇者|ゆうしゃ}",    ico:"🛡️" }
 ];
 const allStamped = gid => core.groupBooks(gid).every(b => (core.state.stages[b.name]||0) >= 1);
+const gotAll = (s, list) => list.length > 0 && list.every(q => s.correctIds.includes(q.id));   // はじめの100問の称号は、問題を増やしても そのまま取れるように分ける
 const SPECIALS = [
   { id:"first",   name:"はじめの{一歩|いっぽ}",       ico:"🌱", desc:"はじめてクイズに{挑戦|ちょうせん}する", test:s => s.plays >= 1 },
   { id:"five",    name:"{五|いつ}つのパン",         ico:"🍞", desc:"1{回|かい}のゲームで5{問|もん}{連続|れんぞく}{正解|せいかい}する", test:s => s.flags.includes("streak5") },
@@ -161,8 +162,10 @@ const SPECIALS = [
   { id:"normal",  name:"{良|よ}い{牧者|ぼくしゃ}",           ico:"🧑‍🌾", desc:"フリークイズの「ふつう」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect2") },
   { id:"solomon", name:"ソロモンの{知恵|ちえ}",     ico:"👑", desc:"フリークイズの「むずかしい」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect3") },
   { id:"people",  name:"{人物|じんぶつ}{博士|はかせ}",           ico:"🧑‍🤝‍🧑", desc:"テーマ「{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}」で{全|ぜん}{問|もん}{正解|せいかい}する", test:s => s.flags.includes("perfect_people") },
-  { id:"pfriend", name:"{聖書|せいしょ}の{人|ひと}たちの{友|とも}",   ico:"🤝", desc:"「{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}」の100{人|にん}{全員|ぜんいん}を{当|あ}てる", test:s => PEOPLE.length > 0 && PEOPLE.every(q => s.correctIds.includes(q.id)) },
-  { id:"places100", name:"{約束|やくそく}の{地|ち}の{旅人|たびびと}", ico:"🧭", desc:"「{地名|ちめい}と {土地|とち}」の100{問|もん}に ぜんぶ {正解|せいかい}する", test:s => PLACES.length > 0 && PLACES.every(q => s.correctIds.includes(q.id)) },
+  { id:"pfriend", name:"{聖書|せいしょ}の{人|ひと}たちの{友|とも}",   ico:"🤝", desc:"「{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}」の はじめの100{人|にん}を {当|あ}てる", test:s => gotAll(s, PEOPLE.slice(0, 100)) },
+  { id:"people200", name:"{大|おお}ぜいの {証人|しょうにん}", ico:"☁️", desc:"「{聖書|せいしょ}に{出|で}てくる{人物|じんぶつ}」の200{人|にん}{全員|ぜんいん}を{当|あ}てる", test:s => gotAll(s, PEOPLE) },
+  { id:"places100", name:"{約束|やくそく}の{地|ち}の{旅人|たびびと}", ico:"🧭", desc:"「{地名|ちめい}と {土地|とち}」の はじめの100{問|もん}に {正解|せいかい}する", test:s => gotAll(s, PLACES.slice(0, 100)) },
+  { id:"places200", name:"{聖書|せいしょ}{地図|ちず}の {達人|たつじん}", ico:"🗺️", desc:"「{地名|ちめい}と {土地|とち}」の200{問|もん}に ぜんぶ {正解|せいかい}する", test:s => gotAll(s, PLACES) },
   { id:"animals100", name:"{動物|どうぶつ}たちの{友|とも}", ico:"🐑", desc:"「{聖書|せいしょ}に{出|で}てくる{動物|どうぶつ}」の100{問|もん}に ぜんぶ {正解|せいかい}する", test:s => ANIMALS.length > 0 && ANIMALS.every(q => s.correctIds.includes(q.id)) },
   { id:"kris1",   name:"はじめの {礼拝堂|れいはいどう}", ico:"⛪", desc:"「キリスト{教|きょう}クイズ」の {初級|しょきゅう}(3だんまで)を クリアする", test:() => core.krisTop() >= 3 },
   { id:"kris2",   name:"{歴史|れきし}の {旅人|たびびと}", ico:"🧭", desc:"「キリスト{教|きょう}クイズ」の {中級|ちゅうきゅう}(7だんまで)を クリアする", test:() => core.krisTop() >= 7 },
@@ -512,7 +515,7 @@ $("#startBtn").addEventListener("click", () => startGame(pool(), { kind:"free", 
 $("#reviewBtn").addEventListener("click", () => startGame(reviewPool(), { kind:"review", label:"{復習|ふくしゅう}" }));
 function reviewPool(){ const ids = new Set(missedAvailable()); return allQs().filter(q => ids.has(q.id)); }
 
-/* ---------- テーマの100問(人物・地名と土地・動物) ---------- */
+/* ---------- テーマの問題(人物200・地名と土地200・動物100) ---------- */
 let setNow = "people", pLevel = "1", pCat = "all";
 function setGot(k){ return SETS[k].list.filter(q => progress.correctIds.includes(q.id)); }
 function setPool(k, l, c){ return SETS[k].list.filter(q => (l === "mix" || String(q.level) === l) && (c === "all" || q.cat === c)); }
