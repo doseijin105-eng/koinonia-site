@@ -166,10 +166,10 @@ test("教会暦の問題: どの季節にも問題が10問以上ある", () => {
   K.filter(q => q.koyomi === "advent" || q.koyomi === "epiphany").forEach(q => assert.ok(q.xmas, q.id));
 });
 
-test("人物: 100人(旧約50・新約50)・レベルと旧約/新約ごとに10問以上・ヒント3つに答えの名前が入っていない・ふりがな", () => {
+test("人物: 200人(旧約106・新約94)・レベルと旧約/新約ごとに10問以上・ヒント3つに答えの名前が入っていない・ふりがな", () => {
   const P = ctx.window.PEOPLE, names = new Set(BOOKS.map(b => b.name)), bare = s => String(s).replace(/\{[^{}|]+\|[^{}]+\}/g, "");
-  assert.equal(P.length, 100); assert.equal(new Set(P.map(q => plain(q.answer))).size, 100); assert.equal(P.filter(q => q.cat === "旧約").length, 50);
-  assert.equal(new Set([...Q, ...P].map(q => q.id)).size, Q.length + 100);
+  assert.equal(P.length, 200); assert.equal(new Set(P.map(q => plain(q.answer))).size, 200); assert.equal(P.filter(q => q.cat === "旧約").length, 106);
+  assert.equal(new Set([...Q, ...P].map(q => q.id)).size, Q.length + 200);
   for (const l of [1,2,3]) for (const c of ["旧約","新約"]) assert.ok(P.filter(q => q.level === l && q.cat === c).length >= 10);
   for (const q of P){
     assert.equal(q.hints.length, 3, q.id); assert.equal(new Set([q.answer, ...q.wrong].map(plain)).size, 4, q.id); assert.ok(names.has(q.book), q.id);
@@ -178,9 +178,9 @@ test("人物: 100人(旧約50・新約50)・レベルと旧約/新約ごとに10
   }
 });
 
-for (const [key, name, ot] of [["PLACES","地名と土地",58],["ANIMALS","動物",65]]) test(`${name}: 100問・レベルと旧約/新約ごとに10問以上・答えが問題文に出ていない・ふりがな`, () => {
+for (const [key, name, ot, all] of [["PLACES","地名と土地",114,200],["ANIMALS","動物",65,100]]) test(`${name}: ${all}問・レベルと旧約/新約ごとに10問以上・答えが問題文に出ていない・ふりがな`, () => {
   const P = ctx.window[key], names = new Set(BOOKS.map(b => b.name)), bare = s => String(s).replace(/\{[^{}|]+\|[^{}]+\}/g, "");
-  assert.equal(P.length, 100); assert.equal(new Set(P.map(q => plain(q.q))).size, 100); assert.equal(new Set(P.map(q => plain(q.card))).size, 100);
+  assert.equal(P.length, all); assert.equal(new Set(P.map(q => plain(q.q))).size, all); assert.equal(new Set(P.map(q => plain(q.card))).size, all);
   assert.equal(P.filter(q => q.cat === "旧約").length, ot);
   for (const l of [1,2,3]) for (const c of ["旧約","新約"]) assert.ok(P.filter(q => q.level === l && q.cat === c).length >= 10, l + c);
   for (const q of P){

@@ -409,7 +409,7 @@ body.hasbg .logo .l2{background:rgba(15,23,64,.72)}
 .plbook{margin-top:18px} .plbook h4{margin:12px 0 6px}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px}
 #pLevelSeg button{flex:1 1 40%}
-.pl1{min-height:48px;padding:6px 4px;border:2px dashed #d8c48a;border-radius:12px;background:#f3ecd6;color:#8a7a48;font-weight:800;font-size:.86rem;line-height:1.35}
+.pl1{overflow-wrap:anywhere;min-height:48px;padding:6px 4px;border:2px dashed #d8c48a;border-radius:12px;background:#f3ecd6;color:#8a7a48;font-weight:800;font-size:.86rem;line-height:1.35}
 .pl1.got{border:2px solid var(--gold-dd);background:linear-gradient(180deg,#ffe08a,#f2b93b);color:#3b2504}
 .phints{margin:10px 0;padding-left:1.3em;text-align:left;font-weight:700}
 
