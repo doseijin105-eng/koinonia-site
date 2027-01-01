@@ -45,6 +45,7 @@ Claude・ChatGPT(Codex)・Gemini など、どのAIで作業するときも、ま
 | `kishibe/` | 【おやすみ中】276人の岸辺 | `kishibe/README.md` |
 | `kumo/` | 【おやすみ中】雲の柱、火の柱 〜荒野の旅〜 | `kumo/README.md` |
 | `yohaku/` | 帰り道の余白 〜信仰と、日常と、僕らの選択。〜(大学生・青年向け) | `yohaku/README.md` |
+| `yohaku4/` | 帰り道の余白 Ⅳ 〜写真の外にいた君へ〜(大学生・青年向け) | `yohaku4/README.md` |
 | `isu/` | 最後の椅子 〜あなたが席を外したあとで〜(奉仕するリーダー向け) | `isu/README.md` |
 | `hitsujikai/` | 羊を飼う人 〜言葉にならない日曜日〜(青年・大人向け) | `hitsujikai/README.md` |
 | `shokutaku/` | ひび割れた食卓 〜土星うさぎのクックと消えた四食〜(青年・大人向け) | `shokutaku/README.md` |
