@@ -9,10 +9,10 @@ K.syncKnow = function(){
   ['f_promise', 'f_knew', 'f_said', 'f_reason', 'f_kept', 'f_means', 'f_yui'].forEach(id => { delete C[id]; });
   delete L.haruka.f_said; delete L.haruka.f_reason;
   if (dn(5)){ const h = f(5, 'hreply', 'none'); if (f(5, 'ask18') === 'talk'){ L.haruka.f_said = 1; L.haruka.f_reason = 1; } if (h !== 'none') C.f_promise = 1; if (h === 'long') C.f_knew = 1; if (h === 'tell') C.f_said = 1; }
-  if (dn(6) && f(6, 'send', 'none') === 'msg'){ C.f_said = 1; if ((f(6, 'cards', []) || []).some(x => 'SEY'.includes(x))) C.f_reason = 1; }
+  if (dn(6) && f(6, 'send', 'none') === 'msg'){ if (K.apology.names(f(6, 'cards', []))) C.f_said = 1; if ((f(6, 'cards', []) || []).some(x => 'SEY'.includes(x))) C.f_reason = 1; }
   if (dn(7) && f(7, 'sent', false) && f(7, 'path') === 'now'){ C.f_promise = 1; C.f_knew = 1; }
   if (dn(8)) C.f_means = 1;
-  if (K.store().fin){ C.f_yui = 1; if (f(6, 'send', 'none') === 'meet' && K.store().fin !== 'distance') C.f_said = 1; if (K.store().fin === 'reconcile' && f(5, 'plate', 'keep') === 'keep') C.f_kept = 1; }
+  if (K.store().fin){ C.f_yui = 1; if (f(6, 'send', 'none') === 'meet' && K.store().fin !== 'distance' && K.apology.names(f(6, 'cards', []))) C.f_said = 1; if (K.store().fin === 'reconcile' && f(5, 'plate', 'keep') === 'keep') C.f_kept = 1; }
 };
 K.ending = function(){
   const f = K.flag, path = f(7, 'path', 'later'), sent = f(7, 'sent', true);
@@ -62,7 +62,7 @@ K.finale = async function(){
     await K.t('外にいるさみしさを、私は知っている。知っている者にしか、見えない戸口がある。');
 
     /* ---- それぞれの道 ---- */
-    if (send === 'meet' && E !== 'distance') K.gain('chihiro', ['f_said']);
+    if (send === 'meet' && E !== 'distance' && K.apology.names(f(6, 'cards', []))) K.gain('chihiro', ['f_said']);
     const why = K.knows('chihiro', 'f_said');
     if (E === 'reconcile'){
       await K.scene('akaneya', { amb: 'diner', bgm: 'finale' }); K.chip('洋食 茜屋', '次の金曜の夜');

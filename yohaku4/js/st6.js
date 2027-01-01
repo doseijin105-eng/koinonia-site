@@ -19,6 +19,8 @@ const CARDS = [
 const has = (ids, x) => ids.includes(x);
 K.apology = {
   CARDS,
+  /* 「声をかけないと決めたのは湊」と、文から分かるか */
+  names(ids){ return ['R', 'I'].some(x => has(ids || [], x)); },
   score(ids){ return { core: ['R', 'S', 'I', 'C'].filter(x => has(ids, x)).length, trap: ['B', 'M', 'Q', 'D'].filter(x => has(ids, x)).length, lead: ids[0] || '' }; },
   review(ids){
     const o = [], iR = ids.indexOf('R');
@@ -62,7 +64,7 @@ K.EP[6] = async function(){
     await K.chat(r.ids.map((id, i) => ({ f: 'me', x: CARDS.find(c => c.id === id).t, t: i ? '' : '21:48', w: 260 })));
     await K.n('しばらくして、小さく「既読」の二文字がついた。返事は、来ない。');
     K.phone.close();
-    K.gain('chihiro', ['f_said'].concat(r.ids.some(x => 'SEY'.includes(x)) ? ['f_reason'] : []));
+    K.gain('chihiro', (K.apology.names(r.ids) ? ['f_said'] : []).concat(r.ids.some(x => 'SEY'.includes(x)) ? ['f_reason'] : []));
   } else if (F.send === 'meet'){
     K.phone.open('千尋さん', '');
     await K.chat([{ f: 'me', x: '千尋さん。日曜のことで、会って話したいです。', t: '21:48' }, { f: 'me', x: '場所と時間は、千尋さんが決めてください。だれかに一緒にいてもらうのでも、かまいません。会わない、でも、かまいません。' }]);

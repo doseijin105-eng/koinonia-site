@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const K = window.K = {};
-K.VERSION = '1.0.1';
+K.VERSION = '1.0.2';
 K.KEY = 'kaerimichi4.v1';
 
 /* ---------- 小道具 ---------- */

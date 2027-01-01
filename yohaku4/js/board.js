@@ -58,7 +58,7 @@ K.board = {
     back = back || K.map;
     const st = K.store(), cards = st.cards = st.cards || {}; let held = null;
     const L = K.learned().chihiro || {};
-    const ids = Object.keys(K.FACTS).filter(id => cards[id] || (K.FACTS[id].kind === 'fact' && L[id]));
+    const ids = Object.keys(K.FACTS).filter(id => K.FACTS[id].kind === 'fact' ? L[id] : cards[id]);
     ids.forEach(id => { cards[id] = cards[id] || { slot: null }; if (cards[id].box == null) cards[id].box = { fact: 0, guess: 1, ask: 2 }[K.FACTS[id].kind]; });
     const root = el('div', {});
     root.append(el('button', { class: 'back', 'data-act': 'back', on: { click: () => back() } }, '← もどる'), el('h1', { text: '車窓の手帳' }), el('p', { class: 'lead', text: ids.length ? '千尋が、自分で見たこと・人から聞いたことだけが、ここに入ります。時刻のわかる札は、車窓の時間に置けます。置かずに残しても、かまいません。' : 'まだ、何も書かれていません。第1駅を通ると、札が入ります。' }));
