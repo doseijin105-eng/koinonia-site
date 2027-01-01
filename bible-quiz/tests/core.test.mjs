@@ -2,7 +2,7 @@ import test from "node:test"; import assert from "node:assert/strict";
 import { createRequire } from "node:module"; import fs from "node:fs"; import vm from "node:vm";
 const require = createRequire(import.meta.url); const Core = require("../core.js");
 const ctx = { window:{} }; vm.createContext(ctx);
-for (const f of ["questions.js","people.js","places.js","animals.js","books.js"]) vm.runInContext(fs.readFileSync(new URL("../"+f, import.meta.url), "utf8"), ctx);
+for (const f of ["questions.js","people.js","places.js","animals.js","kris.js","books.js"]) vm.runInContext(fs.readFileSync(new URL("../"+f, import.meta.url), "utf8"), ctx);
 const Q = ctx.window.QDATA, BOOKS = ctx.window.BOOKS, GROUPS = ctx.window.GROUPS;
 const plain = s => String(s).replace(/\{([^{}|]+)\|([^{}]+)\}/g, "$1");
 const mem = init => { const m = new Map(Object.entries(init||{})); return { getItem:k => m.has(k) ? m.get(k) : null, setItem:(k,v) => m.set(k,String(v)), m }; };
@@ -189,5 +189,27 @@ for (const [key, name, ot] of [["PLACES","地名と土地",58],["ANIMALS","動�
   }
 });
 test("テーマの100問: id がどの問題とも重ならない", () => {
-  const all = [...Q, ...ctx.window.PEOPLE, ...ctx.window.PLACES, ...ctx.window.ANIMALS]; assert.equal(new Set(all.map(q => q.id)).size, all.length);
+  const all = [...Q, ...ctx.window.PEOPLE, ...ctx.window.PLACES, ...ctx.window.ANIMALS, ...ctx.window.KRIS]; assert.equal(new Set(all.map(q => q.id)).size, all.length);
+});
+
+test("キリスト教クイズ: 300問・10だんに30問ずつ・選択肢4つが別・答えが問題文に出ていない・ふりがな", () => {
+  const K = ctx.window.KRIS, bare = s => String(s).replace(/\{[^{}|]+\|[^{}]+\}/g, "");
+  assert.equal(K.length, 300); assert.equal(new Set(K.map(q => plain(q.q))).size, 300);
+  const old = new Set([...Q, ...ctx.window.PEOPLE, ...ctx.window.PLACES, ...ctx.window.ANIMALS].map(q => plain(q.q)));
+  for (let n = 1; n <= 10; n++) assert.equal(K.filter(q => q.step === n && q.level === (n <= 3 ? 1 : n <= 7 ? 2 : 3)).length, 30, "step" + n);
+  for (const q of K){
+    assert.equal(new Set([q.answer, ...q.wrong].map(plain)).size, 4, q.id); assert.ok(!old.has(plain(q.q)), q.id); assert.ok(!plain(q.q).includes(plain(q.answer)), q.id + plain(q.q)); assert.ok(q.note, q.id);
+    for (const f of [q.q, q.answer, ...q.wrong, q.ref, q.note]) assert.ok(!/[一-龥﨑々{}|]/.test(bare(f)), q.id + " " + f);
+  }
+});
+test("キリスト教クイズ: 下のだんを7問正解でクリアすると次がひらく・★・まだの問題から出す・前の版の記録でも動く", () => {
+  const K = ctx.window.KRIS, store = mem({ "bible-quiz-journey-v1": JSON.stringify({ xp:50 }) }), legacy = { correctIds:[], missed:[] };
+  const c = Core.create(store, Q, BOOKS, GROUPS, legacy);
+  assert.equal(c.state.xp, 50); assert.ok(c.krisOpen(1)); assert.ok(!c.krisOpen(2)); assert.equal(c.krisTop(), 0);
+  assert.deepEqual(c.setKris(1, 6), { stars:0, firstClear:false }); assert.ok(!c.krisOpen(2));
+  assert.deepEqual(c.setKris(1, 7), { stars:1, firstClear:true }); assert.ok(c.krisOpen(2)); assert.ok(!c.krisOpen(3));
+  assert.deepEqual(c.setKris(1, 10), { stars:3, firstClear:false }); c.setKris(1, 7); assert.equal(c.state.kris.stars[1], 3); assert.equal(c.krisTop(), 1);
+  const a = c.pickKris(K, 1); assert.equal(a.length, 10); assert.ok(a.every(q => q.step === 1)); legacy.correctIds = a.map(q => q.id);
+  assert.ok(c.pickKris(K, 1).every(q => !legacy.correctIds.includes(q.id)));
+  legacy.correctIds = K.map(q => q.id); assert.equal(c.pickKris(K, 1).length, 10);
 });

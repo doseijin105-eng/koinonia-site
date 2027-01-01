@@ -463,3 +463,18 @@ html[lang=en] .dch button,html[lang=en] .dq{font-size:.92rem;line-height:1.35}
 @media (max-height:640px){ .dq{min-height:3.6em;font-size:.92rem;line-height:1.6} .dch button{font-size:.92rem} }
 @media (max-height:600px){ .dhalf{gap:4px;padding:5px 8px} .dbar{font-size:.86rem} .dscore i{width:13px;height:13px} .dq{min-height:3.1em;padding:3px 8px;font-size:.86rem;line-height:1.5} .dch{gap:6px} .dch button{font-size:.86rem;line-height:1.42;padding:2px 6px;border-width:2px} .dmid{min-height:40px} .dbtn{min-height:34px;font-size:.85rem} }
 @media (min-width:700px){ .dq{font-size:1.25rem} .dch button{font-size:1.25rem} .dbar{font-size:1.2rem} }
+
+/* ---- キリスト教クイズ(10だんの階だん、2027-01-01) ---- */
+.m-kris{background:linear-gradient(160deg,#8b6fd6,#4b3a9a)}
+.krg{position:relative;z-index:1;margin:0 0 16px;padding:10px 12px 14px;border-radius:20px;background:rgba(15,23,64,.62);border:2px solid rgba(255,243,207,.35)}
+.krg h3{margin:0 0 8px;color:#fff3cf;font-size:1.1rem;text-align:center;letter-spacing:.1em}
+.krb{--k:#4fae7a;display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin-top:8px;padding:8px 12px;border:3px solid var(--gold-d);border-radius:16px;background:linear-gradient(180deg,var(--parch),#ffeebe);color:var(--ink);text-align:left;box-shadow:0 4px 0 var(--gold-dd)}
+.r2 .krb{--k:#3a86d8}.r3 .krb{--k:#b5487e}
+.krb:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gold-dd)}.krb:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.krn{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--k);color:#fff;font-size:1.4rem;font-weight:800}
+.krt{flex:1;min-width:0}.krt b{display:block;font-size:1.02rem;line-height:1.6}.krm{display:flex;align-items:center;gap:10px}.krm small{font-size:.84rem;font-weight:800;color:var(--muted)}
+.krs i{font-style:normal;color:#d9cba0;font-size:1.05rem}.krs i.on{color:#e8930c}
+.krb.clear{border-color:var(--ok)}.krb.locked{filter:grayscale(.85) brightness(.85);box-shadow:0 3px 0 #666}.krb.next{animation:glow 1.6s ease-in-out infinite}
+.krd{margin:0;font-weight:800;color:var(--muted)}.modalbox .krs i{font-size:1.6rem}
+.krlist{margin:12px 0 4px;text-align:left}.krlist summary{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:800}.krlist div{padding:8px 4px;border-top:2px dashed #e6cf95}.krlist p{margin:2px 0;font-weight:700;line-height:1.8}.krlist .kra{color:#9a5a12;font-weight:800}.krlist .krnote{font-size:.9rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.krb.next{animation:none}}
